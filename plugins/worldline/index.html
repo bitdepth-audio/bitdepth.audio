@@ -82,6 +82,8 @@
     "@id": "https://bitdepth.audio/#bloom"
    },
    "url": "https://bitdepth.audio/plugins/worldline/",
+   "image": "https://bitdepth.audio/img/plugins/worldline.webp",
+   "screenshot": "https://bitdepth.audio/img/plugins/worldline.webp",
    "offers": {
     "@type": "Offer",
     "url": "https://ryanbahan.gumroad.com/l/bloom",
@@ -126,21 +128,21 @@
 <main class="wrap">
   <p class="crumbs"><a href="../../">Bloom</a> / <a href="../../plugins/">Plugins</a> / Worldline</p>
   <h1>Worldline <em>A time warp you draw: where in the past the playhead sits, step by step</em></h1>
+  <figure class="stage" style="--accent:#f0a640"><img src="../../img/plugins/worldline.webp" width="1040" height="629" alt="The Worldline plugin interface" fetchpriority="high"></figure>
   <p class="answer">Worldline records the recent past, and you draw where in that past the playhead sits at each of sixteen steps. Hold a depth and the past plays back late; let it grow and the playhead slows, stops and runs backwards; jump and it stutters. One knob, DOPPLER, decides what a moving playhead means: a time stretch at 0, tape at 100%.</p>
-  <p class="meta">Time warp · Delay, echo and time · VST3 and CLAP · Mac, Apple Silicon · Included with Bloom</p>
+  <ul class="specs"><li>Time warp</li><li>Delay, echo and time</li><li>VST3 and CLAP</li><li>Mac, Apple Silicon</li><li>Included with Bloom</li></ul>
+  <h2>Hear it</h2>
+  <p>Factory presets on a short loop, rendered by the plugin itself. Click one to play, and switch while it plays to compare. <b>DRY</b> is the loop without Worldline.</p>
+  <div class="hear" style="--accent:#f0a640"><div class="presets"><button type="button" data-src="../../audio/plugins/worldline-dry.m4a" aria-pressed="false"><span class="ic" aria-hidden="true"></span>DRY</button><button type="button" data-src="../../audio/plugins/worldline-event_horizon.m4a" aria-pressed="false"><span class="ic" aria-hidden="true"></span>EVENT HORIZON</button><button type="button" data-src="../../audio/plugins/worldline-folded_echo.m4a" aria-pressed="false"><span class="ic" aria-hidden="true"></span>FOLDED ECHO</button><button type="button" data-src="../../audio/plugins/worldline-freeze_frame.m4a" aria-pressed="false"><span class="ic" aria-hidden="true"></span>FREEZE FRAME</button><button type="button" data-src="../../audio/plugins/worldline-half-time.m4a" aria-pressed="false"><span class="ic" aria-hidden="true"></span>HALF-TIME</button><button type="button" data-src="../../audio/plugins/worldline-reverse.m4a" aria-pressed="false"><span class="ic" aria-hidden="true"></span>REVERSE</button></div><audio preload="none"></audio></div>
   <h2>What does Worldline do?</h2>
-  <ul>
-    <li>Sixteen drawable steps per CYCLE, synced to TEMPO.</li>
-    <li>GLIDE and SNAP set how the playhead moves between steps.</li>
-    <li>DOPPLER: 0 keeps pitch (time stretch), 100% is tape (speed is pitch).</li>
-    <li>FOLD writes the output back into the past, so the line reads its own warps.</li>
+  <ul class="feats">
+    <li><span class="fn">01</span>Sixteen drawable steps per CYCLE, synced to TEMPO.</li>
+    <li><span class="fn">02</span>GLIDE and SNAP set how the playhead moves between steps.</li>
+    <li><span class="fn">03</span>DOPPLER: 0 keeps pitch (time stretch), 100% is tape (speed is pitch).</li>
+    <li><span class="fn">04</span>FOLD writes the output back into the past, so the line reads its own warps.</li>
   </ul>
   <h2>What is it good for?</h2>
-  <ul>
-    <li>Tape stops and stutters drawn to the beat</li>
-    <li>Half-time and reverse moments</li>
-    <li>Glitch edits on drums and vocals</li>
-  </ul>
+  <ul class="uses"><li>Tape stops and stutters drawn to the beat</li><li>Half-time and reverse moments</li><li>Glitch edits on drums and vocals</li></ul>
   <h2>Controls</h2>
   <ul class="controls">
     <li><b>Line</b><code>CYCLE</code> <code>TEMPO</code> <code>GLIDE</code> <code>SNAP</code></li>
@@ -151,7 +153,30 @@
   <p>Yes. Worldline runs as a VST3 and CLAP plugin in Ableton Live, Bitwig, Reaper, Studio One and other VST3 or CLAP hosts. It is not available as an Audio Unit yet, so Logic Pro cannot load it.</p>
   <h2>How do I get Worldline?</h2>
   <p>Worldline is one of the 26 Bitdepth plugins included with Bloom early access. Buying Bloom gets you the DAW and all 26 plugins, with every update through v1.</p>
-  <p>Related: <a href="../heirloom/">Heirloom</a> · <a href="../saga/">Saga</a> · <a href="../lodestone/">Lodestone</a>. <a href="../">All 26 Bitdepth plugins</a>.</p>
+  <h2>Related plugins</h2>
+  <div class="pgrid small">
+    <a class="pcard" href="../../plugins/heirloom/"><span class="pthumb" style="--accent:#f08a4b"><img src="../../img/plugins/heirloom-card.webp" width="192" height="200" alt="" loading="lazy"></span><span class="pn">Heirloom</span><span class="pk">Reverse machines on vinyl</span><span class="pl2">Reverse machines played back off a worn record.</span></a>
+    <a class="pcard" href="../../plugins/saga/"><span class="pthumb" style="--accent:#c49a8a"><img src="../../img/plugins/saga-card.webp" width="244" height="200" alt="" loading="lazy"></span><span class="pn">Saga</span><span class="pk">Reverse and reverb soundscapes</span><span class="pl2">Reverse delays and reverbs in series, on a clock you can pull.</span></a>
+    <a class="pcard" href="../../plugins/lodestone/"><span class="pthumb" style="--accent:#37e3cf"><img src="../../img/plugins/lodestone-card.webp" width="313" height="200" alt="" loading="lazy"></span><span class="pn">Lodestone</span><span class="pk">Distortion</span><span class="pl2">Magnetic distortion: the wave is a ball on a spring over a floor of magnets.</span></a>
+  </div>
+  <p><a href="../">All 26 Bitdepth plugins</a></p>
+<script>
+document.querySelectorAll('.hear').forEach(function (box) {
+  var audio = box.querySelector('audio'), buttons = box.querySelectorAll('button');
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var same = audio.dataset.src === b.dataset.src;
+      buttons.forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+      if (same && !audio.paused) { audio.pause(); return; }
+      var t = same ? audio.currentTime : 0;
+      if (!same) { audio.src = b.dataset.src; audio.dataset.src = b.dataset.src; }
+      audio.currentTime = t; audio.play();
+      b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
+    });
+  });
+  audio.addEventListener('ended', function () { buttons.forEach(function (x) { x.classList.remove('on'); }); });
+});
+</script>
   <section class="buy" aria-label="Get Bloom">
     <p><strong>Bloom is in early access.</strong> Founder pricing: buyers 2 to 10 pay $9.99, then the next 90 pay $29.99. Every update through v1 is included. macOS 11 or later, Apple Silicon.</p>
     <a class="btn" href="https://ryanbahan.gumroad.com/l/bloom">Buy early access <span>from $9.99</span></a>

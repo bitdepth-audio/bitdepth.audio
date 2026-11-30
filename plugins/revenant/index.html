@@ -82,6 +82,8 @@
     "@id": "https://bitdepth.audio/#bloom"
    },
    "url": "https://bitdepth.audio/plugins/revenant/",
+   "image": "https://bitdepth.audio/img/plugins/revenant.webp",
+   "screenshot": "https://bitdepth.audio/img/plugins/revenant.webp",
    "offers": {
     "@type": "Offer",
     "url": "https://ryanbahan.gumroad.com/l/bloom",
@@ -126,21 +128,21 @@
 <main class="wrap">
   <p class="crumbs"><a href="../../">Bloom</a> / <a href="../../plugins/">Plugins</a> / Revenant</p>
   <h1>Revenant <em>A listening machine that learns your playing and keeps playing when you stop</em></h1>
+  <figure class="stage" style="--accent:#7aa3c8"><img src="../../img/plugins/revenant.webp" width="744" height="683" alt="The Revenant plugin interface" fetchpriority="high"></figure>
   <p class="answer">Revenant contains a reservoir computer, a small recurrent network, whose output learns as you play to predict what you will play a few milliseconds from now. What you hear is its guess: a ghost a step ahead of you. Let it dream and it listens to itself instead, and keeps playing in the shape of what it learned after you stop. The face shows the living network and a surprise meter.</p>
-  <p class="meta">Learning effect · Synths and generators · VST3 and CLAP · Mac, Apple Silicon · Included with Bloom</p>
+  <ul class="specs"><li>Learning effect</li><li>Synths and generators</li><li>VST3 and CLAP</li><li>Mac, Apple Silicon</li><li>Included with Bloom</li></ul>
+  <h2>Hear it</h2>
+  <p>Factory presets on a short loop, rendered by the plugin itself. Click one to play, and switch while it plays to compare.</p>
+  <div class="hear" style="--accent:#7aa3c8"><div class="presets"><button type="button" data-src="../../audio/plugins/revenant-daydream.m4a" aria-pressed="false"><span class="ic" aria-hidden="true"></span>DAYDREAM</button><button type="button" data-src="../../audio/plugins/revenant-edge.m4a" aria-pressed="false"><span class="ic" aria-hidden="true"></span>EDGE</button><button type="button" data-src="../../audio/plugins/revenant-haunting.m4a" aria-pressed="false"><span class="ic" aria-hidden="true"></span>HAUNTING</button><button type="button" data-src="../../audio/plugins/revenant-prophet.m4a" aria-pressed="false"><span class="ic" aria-hidden="true"></span>PROPHET</button></div><audio preload="none"></audio></div>
   <h2>What does Revenant do?</h2>
-  <ul>
-    <li>LEARN sets how fast it learns your playing.</li>
-    <li>MEMORY and HORIZON set how much it remembers and how far ahead it guesses.</li>
-    <li>DREAM lets it listen to itself instead of you.</li>
-    <li>CHAOS makes it wilder; SLEEP lets it rest.</li>
+  <ul class="feats">
+    <li><span class="fn">01</span>LEARN sets how fast it learns your playing.</li>
+    <li><span class="fn">02</span>MEMORY and HORIZON set how much it remembers and how far ahead it guesses.</li>
+    <li><span class="fn">03</span>DREAM lets it listen to itself instead of you.</li>
+    <li><span class="fn">04</span>CHAOS makes it wilder; SLEEP lets it rest.</li>
   </ul>
   <h2>What is it good for?</h2>
-  <ul>
-    <li>Generative performance</li>
-    <li>Textures that continue after the part ends</li>
-    <li>Experimental sound design</li>
-  </ul>
+  <ul class="uses"><li>Generative performance</li><li>Textures that continue after the part ends</li><li>Experimental sound design</li></ul>
   <h2>Controls</h2>
   <ul class="controls">
     <li><b>Learning</b><code>LEARN</code> <code>MEMORY</code> <code>HORIZON</code></li>
@@ -151,7 +153,30 @@
   <p>Yes. Revenant runs as a VST3 and CLAP plugin in Ableton Live, Bitwig, Reaper, Studio One and other VST3 or CLAP hosts. It is not available as an Audio Unit yet, so Logic Pro cannot load it.</p>
   <h2>How do I get Revenant?</h2>
   <p>Revenant is one of the 26 Bitdepth plugins included with Bloom early access. Buying Bloom gets you the DAW and all 26 plugins, with every update through v1.</p>
-  <p>Related: <a href="../engram/">Engram</a> · <a href="../dynamo/">Dynamo</a> · <a href="../worldline/">Worldline</a>. <a href="../">All 26 Bitdepth plugins</a>.</p>
+  <h2>Related plugins</h2>
+  <div class="pgrid small">
+    <a class="pcard" href="../../plugins/engram/"><span class="pthumb" style="--accent:#8b7bff"><img src="../../img/plugins/engram-card.webp" width="273" height="200" alt="" loading="lazy"></span><span class="pn">Engram</span><span class="pk">Associative reverb</span><span class="pl2">A reverb that remembers what you played and answers with it.</span></a>
+    <a class="pcard" href="../../plugins/dynamo/"><span class="pthumb" style="--accent:#a3b48c"><img src="../../img/plugins/dynamo-card.webp" width="268" height="200" alt="" loading="lazy"></span><span class="pn">Dynamo</span><span class="pk">Physical-modelling synth</span><span class="pl2">A physical-modelling synth built from machinery that never existed.</span></a>
+    <a class="pcard" href="../../plugins/worldline/"><span class="pthumb" style="--accent:#f0a640"><img src="../../img/plugins/worldline-card.webp" width="320" height="193" alt="" loading="lazy"></span><span class="pn">Worldline</span><span class="pk">Time warp</span><span class="pl2">A time warp you draw: where in the past the playhead sits, step by step.</span></a>
+  </div>
+  <p><a href="../">All 26 Bitdepth plugins</a></p>
+<script>
+document.querySelectorAll('.hear').forEach(function (box) {
+  var audio = box.querySelector('audio'), buttons = box.querySelectorAll('button');
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var same = audio.dataset.src === b.dataset.src;
+      buttons.forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+      if (same && !audio.paused) { audio.pause(); return; }
+      var t = same ? audio.currentTime : 0;
+      if (!same) { audio.src = b.dataset.src; audio.dataset.src = b.dataset.src; }
+      audio.currentTime = t; audio.play();
+      b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
+    });
+  });
+  audio.addEventListener('ended', function () { buttons.forEach(function (x) { x.classList.remove('on'); }); });
+});
+</script>
   <section class="buy" aria-label="Get Bloom">
     <p><strong>Bloom is in early access.</strong> Founder pricing: buyers 2 to 10 pay $9.99, then the next 90 pay $29.99. Every update through v1 is included. macOS 11 or later, Apple Silicon.</p>
     <a class="btn" href="https://ryanbahan.gumroad.com/l/bloom">Buy early access <span>from $9.99</span></a>

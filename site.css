@@ -67,3 +67,39 @@ pre code { background: none; border: 0; padding: 0; font-size: 13px; overflow-wr
 .controls li { margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
 .controls li b { min-width: 120px; color: var(--fg); font-weight: 600; font-size: 14px; }
 .controls code { font-size: 12px; letter-spacing: .04em; }
+/* Product visuals: plugin stage, cards, demos */
+.stage { --accent: var(--teal); margin: 28px calc(50% - 50vw) 34px; padding: clamp(28px, 6vw, 72px) 16px; display: grid; place-items: center;
+  background: radial-gradient(60% 80% at 50% 40%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 70%),
+    radial-gradient(120% 60% at 50% 120%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%), #05070d;
+  border-block: 1px solid var(--line); }
+.stage img { display: block; max-width: min(100%, 1040px); max-height: min(68vh, 620px); width: auto; height: auto; object-fit: contain; border-radius: 12px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.06), 0 0 90px color-mix(in srgb, var(--accent) 22%, transparent); }
+.specs { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.specs li { margin: 0; font: 500 12px/1 var(--mono); letter-spacing: .04em; color: var(--fg); padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); }
+.feats { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.feats li { margin: 0; padding: 16px 16px 16px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; font-size: 15px; line-height: 1.5; }
+.feats .fn { display: block; font: 800 22px/1 var(--display); font-stretch: 118%; color: transparent; -webkit-text-stroke: 1px var(--teal); margin-bottom: 10px; }
+.uses { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.uses li { margin: 0; padding: 8px 12px; border-radius: 8px; background: var(--raise); border: 1px solid var(--line); font-size: 14px; color: var(--fg); }
+.hear { --accent: var(--teal); padding: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.hear .presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.hear button { display: inline-flex; align-items: center; gap: 8px; font: 500 12.5px/1 var(--mono); letter-spacing: .06em; color: var(--fg); background: var(--raise); border: 1px solid var(--line); border-radius: 999px; padding: 9px 14px 9px 10px; cursor: pointer; }
+.hear button:hover { border-color: var(--accent); }
+.hear button.on { background: color-mix(in srgb, var(--accent) 22%, var(--raise)); border-color: var(--accent); }
+.hear .ic { width: 0; height: 0; border-left: 9px solid var(--accent); border-block: 6px solid transparent; }
+.hear button.on .ic { width: 9px; height: 11px; border: 0; border-inline: 3px solid var(--accent); }
+.hear button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin: 10px 0 8px; }
+.pgrid.small { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.pcard { display: flex; flex-direction: column; text-decoration: none; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; transition: border-color .15s, transform .15s; }
+.pcard:hover { border-color: var(--teal); transform: translateY(-2px); }
+.pthumb { --accent: var(--teal); display: grid; place-items: center; aspect-ratio: 16/10; padding: 12px;
+  background: radial-gradient(70% 90% at 50% 45%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 75%), #05070d; }
+.pthumb { position: relative; }
+.pthumb img { position: absolute; inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); object-fit: contain; filter: drop-shadow(0 10px 22px rgba(0,0,0,.6)); }
+.pcard .pn { padding: 12px 14px 0; font: 700 17px/1.2 var(--display); font-stretch: 112%; color: var(--fg); }
+.pcard .pk { padding: 4px 14px 0; font: 500 11px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.pcard .pl2 { padding: 6px 14px 14px; font-size: 14px; line-height: 1.45; color: #c9d0de; }
+.pgrid.small .pl2 { display: none; }
+@media (prefers-reduced-motion: reduce) { .pcard { transition: none; } .pcard:hover { transform: none; } }
+html { overflow-x: clip; }

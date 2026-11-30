@@ -82,6 +82,8 @@
     "@id": "https://bitdepth.audio/#bloom"
    },
    "url": "https://bitdepth.audio/plugins/saga/",
+   "image": "https://bitdepth.audio/img/plugins/saga.webp",
+   "screenshot": "https://bitdepth.audio/img/plugins/saga.webp",
    "offers": {
     "@type": "Offer",
     "url": "https://ryanbahan.gumroad.com/l/bloom",
@@ -126,21 +128,21 @@
 <main class="wrap">
   <p class="crumbs"><a href="../../">Bloom</a> / <a href="../../plugins/">Plugins</a> / Saga</p>
   <h1>Saga <em>Reverse delays and reverbs in series, on a clock you can pull</em></h1>
+  <figure class="stage" style="--accent:#c49a8a"><img src="../../img/plugins/saga.webp" width="884" height="723" alt="The Saga plugin interface" fetchpriority="high"></figure>
   <p class="answer">Saga is a stereo soundscape generator: two time machines in series, reverse delays and reverbs, each with its own feedback path, running on a clock you can pull down and push up. DIVE and RAMP bend the clock, and SHIFT moves the pitch of what comes back.</p>
-  <p class="meta">Reverse and reverb soundscapes · Delay, echo and time · VST3 and CLAP · Mac, Apple Silicon · Included with Bloom</p>
+  <ul class="specs"><li>Reverse and reverb soundscapes</li><li>Delay, echo and time</li><li>VST3 and CLAP</li><li>Mac, Apple Silicon</li><li>Included with Bloom</li></ul>
+  <h2>Hear it</h2>
+  <p>Factory presets on a short loop, rendered by the plugin itself. Click one to play, and switch while it plays to compare.</p>
+  <div class="hear" style="--accent:#c49a8a"><div class="presets"><button type="button" data-src="../../audio/plugins/saga-factory-blue.m4a" aria-pressed="false"><span class="ic" aria-hidden="true"></span>FACTORY / BLUE</button><button type="button" data-src="../../audio/plugins/saga-factory-green.m4a" aria-pressed="false"><span class="ic" aria-hidden="true"></span>FACTORY / GREEN</button><button type="button" data-src="../../audio/plugins/saga-factory-red.m4a" aria-pressed="false"><span class="ic" aria-hidden="true"></span>FACTORY / RED</button><button type="button" data-src="../../audio/plugins/saga-ii-veil.m4a" aria-pressed="false"><span class="ic" aria-hidden="true"></span>II / VEIL</button></div><audio preload="none"></audio></div>
   <h2>What does Saga do?</h2>
-  <ul>
-    <li>MODE picks the machines in the chain.</li>
-    <li>TIME, FEEDBACK and REGEN set the length and how it builds.</li>
-    <li>MOD, MOD RATE and MOD SHAPE move it; DIVE and RAMP bend the clock.</li>
-    <li>TONE, WIDTH and SHIFT shape what comes back.</li>
+  <ul class="feats">
+    <li><span class="fn">01</span>MODE picks the machines in the chain.</li>
+    <li><span class="fn">02</span>TIME, FEEDBACK and REGEN set the length and how it builds.</li>
+    <li><span class="fn">03</span>MOD, MOD RATE and MOD SHAPE move it; DIVE and RAMP bend the clock.</li>
+    <li><span class="fn">04</span>TONE, WIDTH and SHIFT shape what comes back.</li>
   </ul>
   <h2>What is it good for?</h2>
-  <ul>
-    <li>Ambient guitar and keys</li>
-    <li>Reverse swells</li>
-    <li>Pitch-shifted, evolving pads from simple parts</li>
-  </ul>
+  <ul class="uses"><li>Ambient guitar and keys</li><li>Reverse swells</li><li>Pitch-shifted, evolving pads from simple parts</li></ul>
   <h2>Controls</h2>
   <ul class="controls">
     <li><b>Machine</b><code>MODE</code> <code>TIME</code> <code>FEEDBACK</code> <code>REGEN</code> <code>X</code> <code>SYNC</code></li>
@@ -152,7 +154,30 @@
   <p>Yes. Saga runs as a VST3 and CLAP plugin in Ableton Live, Bitwig, Reaper, Studio One and other VST3 or CLAP hosts. It is not available as an Audio Unit yet, so Logic Pro cannot load it.</p>
   <h2>How do I get Saga?</h2>
   <p>Saga is one of the 26 Bitdepth plugins included with Bloom early access. Buying Bloom gets you the DAW and all 26 plugins, with every update through v1.</p>
-  <p>Related: <a href="../heirloom/">Heirloom</a> · <a href="../ribbon/">Ribbon</a> · <a href="../engram/">Engram</a>. <a href="../">All 26 Bitdepth plugins</a>.</p>
+  <h2>Related plugins</h2>
+  <div class="pgrid small">
+    <a class="pcard" href="../../plugins/heirloom/"><span class="pthumb" style="--accent:#f08a4b"><img src="../../img/plugins/heirloom-card.webp" width="192" height="200" alt="" loading="lazy"></span><span class="pn">Heirloom</span><span class="pk">Reverse machines on vinyl</span><span class="pl2">Reverse machines played back off a worn record.</span></a>
+    <a class="pcard" href="../../plugins/ribbon/"><span class="pthumb" style="--accent:#d0524f"><img src="../../img/plugins/ribbon-card.webp" width="217" height="200" alt="" loading="lazy"></span><span class="pn">Ribbon</span><span class="pk">Tape echo</span><span class="pl2">A tape echo with a real loop and an erase head you can turn down.</span></a>
+    <a class="pcard" href="../../plugins/engram/"><span class="pthumb" style="--accent:#8b7bff"><img src="../../img/plugins/engram-card.webp" width="273" height="200" alt="" loading="lazy"></span><span class="pn">Engram</span><span class="pk">Associative reverb</span><span class="pl2">A reverb that remembers what you played and answers with it.</span></a>
+  </div>
+  <p><a href="../">All 26 Bitdepth plugins</a></p>
+<script>
+document.querySelectorAll('.hear').forEach(function (box) {
+  var audio = box.querySelector('audio'), buttons = box.querySelectorAll('button');
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var same = audio.dataset.src === b.dataset.src;
+      buttons.forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+      if (same && !audio.paused) { audio.pause(); return; }
+      var t = same ? audio.currentTime : 0;
+      if (!same) { audio.src = b.dataset.src; audio.dataset.src = b.dataset.src; }
+      audio.currentTime = t; audio.play();
+      b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
+    });
+  });
+  audio.addEventListener('ended', function () { buttons.forEach(function (x) { x.classList.remove('on'); }); });
+});
+</script>
   <section class="buy" aria-label="Get Bloom">
     <p><strong>Bloom is in early access.</strong> Founder pricing: buyers 2 to 10 pay $9.99, then the next 90 pay $29.99. Every update through v1 is included. macOS 11 or later, Apple Silicon.</p>
     <a class="btn" href="https://ryanbahan.gumroad.com/l/bloom">Buy early access <span>from $9.99</span></a>

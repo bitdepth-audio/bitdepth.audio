@@ -1,0 +1,384 @@
+{
+ "aeolian": {
+  "w": 798,
+  "h": 567,
+  "cw": 281,
+  "ch": 200,
+  "accent": "#3fb8a8",
+  "demos": [
+   {
+    "file": "aeolian-aeolian_wind.m4a",
+    "label": "AEOLIAN WIND"
+   },
+   {
+    "file": "aeolian-cello_bed.m4a",
+    "label": "CELLO BED"
+   },
+   {
+    "file": "aeolian-glacier.m4a",
+    "label": "GLACIER"
+   },
+   {
+    "file": "aeolian-glass.m4a",
+    "label": "GLASS"
+   }
+  ]
+ },
+ "anvil": {
+  "w": 1040,
+  "h": 430,
+  "cw": 320,
+  "ch": 132,
+  "accent": "#37e3cf"
+ },
+ "ballast": {
+  "w": 1034,
+  "h": 559,
+  "cw": 320,
+  "ch": 173,
+  "accent": "#c8564e"
+ },
+ "chime": {
+  "w": 946,
+  "h": 655,
+  "cw": 289,
+  "ch": 200,
+  "accent": "#e8cf9a"
+ },
+ "contour": {
+  "w": 1040,
+  "h": 625,
+  "cw": 320,
+  "ch": 192,
+  "accent": "#5b86ff"
+ },
+ "dynamo": {
+  "w": 966,
+  "h": 719,
+  "cw": 268,
+  "ch": 200,
+  "accent": "#a3b48c"
+ },
+ "eddy": {
+  "w": 920,
+  "h": 681,
+  "cw": 270,
+  "ch": 200,
+  "accent": "#e0a632"
+ },
+ "engram": {
+  "w": 968,
+  "h": 709,
+  "cw": 273,
+  "ch": 200,
+  "accent": "#8b7bff",
+  "demos": [
+   {
+    "file": "engram-call_&_response.m4a",
+    "label": "CALL & RESPONSE"
+   },
+   {
+    "file": "engram-cloud_memory.m4a",
+    "label": "CLOUD MEMORY"
+   },
+   {
+    "file": "engram-collective.m4a",
+    "label": "COLLECTIVE"
+   },
+   {
+    "file": "engram-drum_ghosts.m4a",
+    "label": "DRUM GHOSTS"
+   }
+  ]
+ },
+ "forge": {
+  "w": 937,
+  "h": 711,
+  "cw": 263,
+  "ch": 200,
+  "accent": "#c98b5a"
+ },
+ "halo": {
+  "w": 876,
+  "h": 559,
+  "cw": 313,
+  "ch": 200,
+  "accent": "#f0d79a"
+ },
+ "heirloom": {
+  "w": 632,
+  "h": 659,
+  "cw": 192,
+  "ch": 200,
+  "accent": "#f08a4b",
+  "demos": [
+   {
+    "file": "heirloom-attic_lp.m4a",
+    "label": "ATTIC LP"
+   },
+   {
+    "file": "heirloom-dying_deck.m4a",
+    "label": "DYING DECK"
+   },
+   {
+    "file": "heirloom-eternal.m4a",
+    "label": "ETERNAL"
+   },
+   {
+    "file": "heirloom-home_movie.m4a",
+    "label": "HOME MOVIE"
+   }
+  ]
+ },
+ "lodestone": {
+  "w": 930,
+  "h": 593,
+  "cw": 313,
+  "ch": 200,
+  "accent": "#37e3cf",
+  "demos": [
+   {
+    "file": "lodestone-dry.m4a",
+    "label": "DRY"
+   },
+   {
+    "file": "lodestone-compass_gate.m4a",
+    "label": "COMPASS GATE"
+   },
+   {
+    "file": "lodestone-iron_filings.m4a",
+    "label": "IRON FILINGS"
+   },
+   {
+    "file": "lodestone-pole_shift.m4a",
+    "label": "POLE SHIFT"
+   },
+   {
+    "file": "lodestone-ringing_slips.m4a",
+    "label": "RINGING SLIPS"
+   }
+  ]
+ },
+ "lucid": {
+  "w": 1040,
+  "h": 866,
+  "cw": 240,
+  "ch": 200,
+  "accent": "#37e3cf",
+  "demos": [
+   {
+    "file": "lucid-dry.m4a",
+    "label": "DRY"
+   },
+   {
+    "file": "lucid-dark___warm.m4a",
+    "label": "DARK & WARM"
+   },
+   {
+    "file": "lucid-full_clarity.m4a",
+    "label": "FULL CLARITY"
+   },
+   {
+    "file": "lucid-gentle_master.m4a",
+    "label": "GENTLE MASTER"
+   },
+   {
+    "file": "lucid-mix_glue.m4a",
+    "label": "MIX GLUE"
+   }
+  ]
+ },
+ "meridian": {
+  "w": 1040,
+  "h": 831,
+  "cw": 250,
+  "ch": 200,
+  "accent": "#7d8bff"
+ },
+ "multiband-comp": {
+  "w": 946,
+  "h": 696,
+  "cw": 272,
+  "ch": 200,
+  "accent": "#37e3cf"
+ },
+ "opal": {
+  "w": 946,
+  "h": 583,
+  "cw": 320,
+  "ch": 197,
+  "accent": "#9a7bd8"
+ },
+ "replica": {
+  "w": 1040,
+  "h": 356,
+  "cw": 320,
+  "ch": 109,
+  "accent": "#37e3cf"
+ },
+ "revenant": {
+  "w": 744,
+  "h": 683,
+  "cw": 218,
+  "ch": 200,
+  "accent": "#7aa3c8",
+  "demos": [
+   {
+    "file": "revenant-daydream.m4a",
+    "label": "DAYDREAM"
+   },
+   {
+    "file": "revenant-edge.m4a",
+    "label": "EDGE"
+   },
+   {
+    "file": "revenant-haunting.m4a",
+    "label": "HAUNTING"
+   },
+   {
+    "file": "revenant-prophet.m4a",
+    "label": "PROPHET"
+   }
+  ]
+ },
+ "ribbon": {
+  "w": 750,
+  "h": 691,
+  "cw": 217,
+  "ch": 200,
+  "accent": "#d0524f",
+  "demos": [
+   {
+    "file": "ribbon-archive.m4a",
+    "label": "ARCHIVE"
+   },
+   {
+    "file": "ribbon-dub_siren.m4a",
+    "label": "DUB SIREN"
+   },
+   {
+    "file": "ribbon-gallop.m4a",
+    "label": "GALLOP"
+   },
+   {
+    "file": "ribbon-loop_of_years.m4a",
+    "label": "LOOP OF YEARS"
+   }
+  ]
+ },
+ "saga": {
+  "w": 884,
+  "h": 723,
+  "cw": 244,
+  "ch": 200,
+  "accent": "#c49a8a",
+  "demos": [
+   {
+    "file": "saga-factory-blue.m4a",
+    "label": "FACTORY / BLUE"
+   },
+   {
+    "file": "saga-factory-green.m4a",
+    "label": "FACTORY / GREEN"
+   },
+   {
+    "file": "saga-factory-red.m4a",
+    "label": "FACTORY / RED"
+   },
+   {
+    "file": "saga-ii-veil.m4a",
+    "label": "II / VEIL"
+   }
+  ]
+ },
+ "shiver": {
+  "w": 1040,
+  "h": 829,
+  "cw": 251,
+  "ch": 200,
+  "accent": "#37e3cf"
+ },
+ "smear": {
+  "w": 848,
+  "h": 651,
+  "cw": 260,
+  "ch": 200,
+  "accent": "#c25aa8"
+ },
+ "tolex": {
+  "w": 972,
+  "h": 713,
+  "cw": 272,
+  "ch": 200,
+  "accent": "#d8b35a"
+ },
+ "undertow": {
+  "w": 1040,
+  "h": 541,
+  "cw": 320,
+  "ch": 166,
+  "accent": "#37e3cf",
+  "demos": [
+   {
+    "file": "undertow-dry.m4a",
+    "label": "DRY"
+   },
+   {
+    "file": "undertow-drop_floor.m4a",
+    "label": "DROP FLOOR"
+   },
+   {
+    "file": "undertow-fundamental.m4a",
+    "label": "FUNDAMENTAL"
+   },
+   {
+    "file": "undertow-octave_ghost.m4a",
+    "label": "OCTAVE GHOST"
+   },
+   {
+    "file": "undertow-octave_under.m4a",
+    "label": "OCTAVE UNDER"
+   }
+  ]
+ },
+ "vault": {
+  "w": 920,
+  "h": 669,
+  "cw": 275,
+  "ch": 200,
+  "accent": "#9b6bd6"
+ },
+ "worldline": {
+  "w": 1040,
+  "h": 629,
+  "cw": 320,
+  "ch": 193,
+  "accent": "#f0a640",
+  "demos": [
+   {
+    "file": "worldline-dry.m4a",
+    "label": "DRY"
+   },
+   {
+    "file": "worldline-event_horizon.m4a",
+    "label": "EVENT HORIZON"
+   },
+   {
+    "file": "worldline-folded_echo.m4a",
+    "label": "FOLDED ECHO"
+   },
+   {
+    "file": "worldline-freeze_frame.m4a",
+    "label": "FREEZE FRAME"
+   },
+   {
+    "file": "worldline-half-time.m4a",
+    "label": "HALF-TIME"
+   },
+   {
+    "file": "worldline-reverse.m4a",
+    "label": "REVERSE"
+   }
+  ]
+ }
+}

@@ -82,6 +82,8 @@
     "@id": "https://bitdepth.audio/#bloom"
    },
    "url": "https://bitdepth.audio/plugins/engram/",
+   "image": "https://bitdepth.audio/img/plugins/engram.webp",
+   "screenshot": "https://bitdepth.audio/img/plugins/engram.webp",
    "offers": {
     "@type": "Offer",
     "url": "https://ryanbahan.gumroad.com/l/bloom",
@@ -126,21 +128,21 @@
 <main class="wrap">
   <p class="crumbs"><a href="../../">Bloom</a> / <a href="../../plugins/">Plugins</a> / Engram</p>
   <h1>Engram <em>A reverb that remembers what you played and answers with it</em></h1>
+  <figure class="stage" style="--accent:#8b7bff"><img src="../../img/plugins/engram.webp" width="968" height="709" alt="The Engram plugin interface" fetchpriority="high"></figure>
   <p class="answer">Engram is a reverb with a memory. As you play it stores short moments, keyed by harmony, timbre and groove, and its tail is retrieved as much as reverberated: what you play now picks the past moments most like it, and those play back into a room of sixteen nodes you can drag. Play something you played before and the room answers with that earlier moment.</p>
-  <p class="meta">Associative reverb · Reverb and space · VST3 and CLAP · Mac, Apple Silicon · Included with Bloom</p>
+  <ul class="specs"><li>Associative reverb</li><li>Reverb and space</li><li>VST3 and CLAP</li><li>Mac, Apple Silicon</li><li>Included with Bloom</li></ul>
+  <h2>Hear it</h2>
+  <p>Factory presets on a short loop, rendered by the plugin itself. Click one to play, and switch while it plays to compare.</p>
+  <div class="hear" style="--accent:#8b7bff"><div class="presets"><button type="button" data-src="../../audio/plugins/engram-call_&_response.m4a" aria-pressed="false"><span class="ic" aria-hidden="true"></span>CALL &amp; RESPONSE</button><button type="button" data-src="../../audio/plugins/engram-cloud_memory.m4a" aria-pressed="false"><span class="ic" aria-hidden="true"></span>CLOUD MEMORY</button><button type="button" data-src="../../audio/plugins/engram-collective.m4a" aria-pressed="false"><span class="ic" aria-hidden="true"></span>COLLECTIVE</button><button type="button" data-src="../../audio/plugins/engram-drum_ghosts.m4a" aria-pressed="false"><span class="ic" aria-hidden="true"></span>DRUM GHOSTS</button></div><audio preload="none"></audio></div>
   <h2>What does Engram do?</h2>
-  <ul>
-    <li>RECALL sets how much of the tail is memory rather than room.</li>
-    <li>TEXTURE goes from seamless to shattered; MATCH sets how close a memory must be.</li>
-    <li>PLASTICITY lets the room rewire itself as you play; FORGET lets memories fade.</li>
-    <li>Sixteen nodes in a SPACE you can drag and STEER.</li>
+  <ul class="feats">
+    <li><span class="fn">01</span>RECALL sets how much of the tail is memory rather than room.</li>
+    <li><span class="fn">02</span>TEXTURE goes from seamless to shattered; MATCH sets how close a memory must be.</li>
+    <li><span class="fn">03</span>PLASTICITY lets the room rewire itself as you play; FORGET lets memories fade.</li>
+    <li><span class="fn">04</span>Sixteen nodes in a SPACE you can drag and STEER.</li>
   </ul>
   <h2>What is it good for?</h2>
-  <ul>
-    <li>Ambient and generative performance</li>
-    <li>Reverb that responds to the song&#x27;s harmony</li>
-    <li>Drums that echo earlier hits</li>
-  </ul>
+  <ul class="uses"><li>Ambient and generative performance</li><li>Reverb that responds to the song&#x27;s harmony</li><li>Drums that echo earlier hits</li></ul>
   <h2>Controls</h2>
   <ul class="controls">
     <li><b>Room</b><code>SIZE</code> <code>DECAY</code> <code>TONE</code> <code>SPACE</code> <code>SPACE X</code> <code>SPACE Y</code> <code>STEER</code> <code>DRIFT</code> <code>FOCUS</code></li>
@@ -152,7 +154,30 @@
   <p>Yes. Engram runs as a VST3 and CLAP plugin in Ableton Live, Bitwig, Reaper, Studio One and other VST3 or CLAP hosts. It is not available as an Audio Unit yet, so Logic Pro cannot load it.</p>
   <h2>How do I get Engram?</h2>
   <p>Engram is one of the 26 Bitdepth plugins included with Bloom early access. Buying Bloom gets you the DAW and all 26 plugins, with every update through v1.</p>
-  <p>Related: <a href="../revenant/">Revenant</a> · <a href="../vault/">Vault</a> · <a href="../saga/">Saga</a>. <a href="../">All 26 Bitdepth plugins</a>.</p>
+  <h2>Related plugins</h2>
+  <div class="pgrid small">
+    <a class="pcard" href="../../plugins/revenant/"><span class="pthumb" style="--accent:#7aa3c8"><img src="../../img/plugins/revenant-card.webp" width="218" height="200" alt="" loading="lazy"></span><span class="pn">Revenant</span><span class="pk">Learning effect</span><span class="pl2">A listening machine that learns your playing and keeps playing when you stop.</span></a>
+    <a class="pcard" href="../../plugins/vault/"><span class="pthumb" style="--accent:#9b6bd6"><img src="../../img/plugins/vault-card.webp" width="275" height="200" alt="" loading="lazy"></span><span class="pn">Vault</span><span class="pk">Reverb</span><span class="pl2">A reverb with room, plate and other spaces.</span></a>
+    <a class="pcard" href="../../plugins/saga/"><span class="pthumb" style="--accent:#c49a8a"><img src="../../img/plugins/saga-card.webp" width="244" height="200" alt="" loading="lazy"></span><span class="pn">Saga</span><span class="pk">Reverse and reverb soundscapes</span><span class="pl2">Reverse delays and reverbs in series, on a clock you can pull.</span></a>
+  </div>
+  <p><a href="../">All 26 Bitdepth plugins</a></p>
+<script>
+document.querySelectorAll('.hear').forEach(function (box) {
+  var audio = box.querySelector('audio'), buttons = box.querySelectorAll('button');
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var same = audio.dataset.src === b.dataset.src;
+      buttons.forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+      if (same && !audio.paused) { audio.pause(); return; }
+      var t = same ? audio.currentTime : 0;
+      if (!same) { audio.src = b.dataset.src; audio.dataset.src = b.dataset.src; }
+      audio.currentTime = t; audio.play();
+      b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
+    });
+  });
+  audio.addEventListener('ended', function () { buttons.forEach(function (x) { x.classList.remove('on'); }); });
+});
+</script>
   <section class="buy" aria-label="Get Bloom">
     <p><strong>Bloom is in early access.</strong> Founder pricing: buyers 2 to 10 pay $9.99, then the next 90 pay $29.99. Every update through v1 is included. macOS 11 or later, Apple Silicon.</p>
     <a class="btn" href="https://ryanbahan.gumroad.com/l/bloom">Buy early access <span>from $9.99</span></a>

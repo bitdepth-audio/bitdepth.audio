@@ -332,8 +332,45 @@ assert len(P) == 26, len(P)
 NAMES = {s: p["name"] for s, p in P.items()}
 
 
+MEDIA = _json.loads((pathlib.Path(__file__).with_name("plugin_media.json")).read_text()) if (pathlib.Path(__file__).with_name("plugin_media.json")).exists() else {}
+
+PLAYER_JS = """<script>
+document.querySelectorAll('.hear').forEach(function (box) {
+  var audio = box.querySelector('audio'), buttons = box.querySelectorAll('button');
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var same = audio.dataset.src === b.dataset.src;
+      buttons.forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+      if (same && !audio.paused) { audio.pause(); return; }
+      var t = same ? audio.currentTime : 0;
+      if (!same) { audio.src = b.dataset.src; audio.dataset.src = b.dataset.src; }
+      audio.currentTime = t; audio.play();
+      b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
+    });
+  });
+  audio.addEventListener('ended', function () { buttons.forEach(function (x) { x.classList.remove('on'); }); });
+});
+</script>"""
+
+
+def stage(slug, name, m, root):
+    if not m:
+        return ""
+    return (f'  <figure class="stage" style="--accent:{m["accent"]}"><img src="{root}img/plugins/{slug}.webp" '
+            f'width="{m["w"]}" height="{m["h"]}" alt="The {E(name)} plugin interface" fetchpriority="high"></figure>')
+
+
+def plugin_card(slug, root, cls="pcard"):
+    p, m = P[slug], MEDIA.get(slug)
+    img = (f'<span class="pthumb" style="--accent:{m["accent"]}"><img src="{root}img/plugins/{slug}-card.webp" '
+           f'width="{m["cw"]}" height="{m["ch"]}" alt="" loading="lazy"></span>') if m else ""
+    return (f'<a class="{cls}" href="{root}plugins/{slug}/">{img}<span class="pn">{E(p["name"])}</span>'
+            f'<span class="pk">{E(p["kind"])}</span><span class="pl2">{E(p["line"])}</span></a>')
+
+
 def plugin_page(p):
     s = p["slug"]
+    m = MEDIA.get(s)
     ctl = "\n".join(
         f'    <li><b>{E(g)}</b>' + " ".join(f"<code>{E(c.upper())}</code>" for c in cs) + "</li>" for g, cs in p["controls"])
     note = p["note"]
@@ -341,35 +378,48 @@ def plugin_page(p):
     if note:
         text, links = note
         note_html = f"  <p>{E(text)}" + "".join(f' <a href="{h}">{E(t)}</a>.' for h, t in links) + "</p>\n"
-    rel = " · ".join(f'<a href="../{r}/">{E(NAMES[r])}</a>' for r in p["related"])
+    rel = "\n".join(f"    {plugin_card(r, '../../')}" for r in p["related"])
+    hear = ""
+    if m and m.get("demos"):
+        btns = "".join(f'<button type="button" data-src="../../audio/plugins/{d["file"]}" aria-pressed="false">'
+                       f'<span class="ic" aria-hidden="true"></span>{E(d["label"])}</button>' for d in m["demos"])
+        hear = (f'  <h2>Hear it</h2>\n  <p>Factory presets on a short loop, rendered by the plugin itself. Click one to play, and switch while it plays to compare.{(" <b>DRY</b> is the loop without " + E(p["name"]) + ".") if any(d["label"] == "DRY" for d in m["demos"]) else ""}</p>\n'
+                f'  <div class="hear" style="--accent:{m["accent"]}"><div class="presets">{btns}</div><audio preload="none"></audio></div>')
     qas = [
         (f"Does {p['name']} work in other DAWs?",
          f"Yes. {p['name']} runs as a VST3 and CLAP plugin in Ableton Live, Bitwig, Reaper, Studio One and other VST3 or CLAP hosts. It is not available as an Audio Unit yet, so Logic Pro cannot load it."),
         (f"How do I get {p['name']}?",
          f"{p['name']} is one of the 26 Bitdepth plugins included with Bloom early access. Buying Bloom gets you the DAW and all 26 plugins, with every update through v1."),
     ]
-    body = f"""  <p class="answer">{E(p['lede'])}</p>
-  <p class="meta">{E(p['kind'])} · {E(p['group'])} · VST3 and CLAP · Mac, Apple Silicon · Included with Bloom</p>
+    feats = "\n".join(f'    <li><span class="fn">{i + 1:02d}</span>{E(d)}</li>' for i, d in enumerate(p["does"]))
+    body = f"""{stage(s, p['name'], m, '../../')}
+  <p class="answer">{E(p['lede'])}</p>
+  <ul class="specs"><li>{E(p['kind'])}</li><li>{E(p['group'])}</li><li>VST3 and CLAP</li><li>Mac, Apple Silicon</li><li>Included with Bloom</li></ul>
+{hear}
   <h2>What does {E(p['name'])} do?</h2>
-  <ul>
-{chr(10).join(f"    <li>{E(d)}</li>" for d in p['does'])}
+  <ul class="feats">
+{feats}
   </ul>
   <h2>What is it good for?</h2>
-  <ul>
-{chr(10).join(f"    <li>{E(u)}</li>" for u in p['uses'])}
-  </ul>
+  <ul class="uses">{"".join(f"<li>{E(u)}</li>" for u in p['uses'])}</ul>
   <h2>Controls</h2>
   <ul class="controls">
 {ctl}
   </ul>
 {note_html}{qa_html(qas)}
-  <p>Related: {rel}. <a href="../">All 26 Bitdepth plugins</a>.</p>"""
+  <h2>Related plugins</h2>
+  <div class="pgrid small">
+{rel}
+  </div>
+  <p><a href="../">All 26 Bitdepth plugins</a></p>
+{PLAYER_JS if hear else ""}"""
     url = f"{SITE}/plugins/{s}/"
     app = {"@type": "SoftwareApplication", "@id": url + "#app", "name": f"Bitdepth {p['name']}",
            "applicationCategory": "MultimediaApplication", "applicationSubCategory": f"Audio plugin ({p['kind']})",
            "operatingSystem": "macOS 11 or later (Apple Silicon)", "description": p["line"],
            "publisher": {"@type": "Organization", "name": "Bitdepth Audio", "url": f"{SITE}/"},
            "isPartOf": {"@id": f"{SITE}/#bloom"}, "url": url,
+           **({"image": f"{SITE}/img/plugins/{s}.webp", "screenshot": f"{SITE}/img/plugins/{s}.webp"} if m else {}),
            "offers": {"@type": "Offer", "url": BUY, "price": "9.99", "priceCurrency": "USD",
                       "description": "Included with Bloom early access"}}
     out = page(slug=f"plugins/{s}", crumb=p["name"], root="../../",
@@ -381,4 +431,14 @@ def plugin_page(p):
 
 for _p in P.values():
     plugin_page(_p)
+
+# The plugins index: each group's list becomes a grid of cards with the UI.
+import re as _re
+_idx = REPO / "plugins" / "index.html"
+_t = _idx.read_text()
+_t = _re.sub(r'<ul class="grid">(.*?)</ul>',
+             lambda mm: '<div class="pgrid">\n' + "\n".join(
+                 "    " + plugin_card(sl, "../") for sl in _re.findall(r'href="([a-z-]+)/"', mm.group(1))) + "\n  </div>",
+             _t, flags=_re.S)
+_idx.write_text(_t)
 print(f"{len(P)} plugin pages written")
