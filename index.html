@@ -50,7 +50,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--amber); outline
 .pitch .tag { grid-column: 1 / -1; }
 .pitch .side { display: grid; gap: 10px; align-content: end; }
 h1 { margin: 0; font-family: var(--display); font-size: clamp(26px, min(3.6vw, 6vh), 56px); line-height: .95; font-weight: 800; font-stretch: 122%; letter-spacing: -.02em; text-wrap: balance; }
-h1 em { font-style: normal; color: var(--teal); text-shadow: 0 0 28px color-mix(in srgb, var(--teal) 45%, transparent); }
+h1 em { display: block; font-style: normal; font-weight: 300; color: transparent; -webkit-text-stroke: 1.2px var(--teal); text-shadow: 0 0 28px color-mix(in srgb, var(--teal) 30%, transparent); }
 .lede { margin: 0; color: var(--dim); font-size: clamp(14px, min(1.2vw, 2vh), 17px); max-width: 44ch; }
 .proof { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .proof li { display: flex; gap: 8px; align-items: baseline; font-size: 13px; color: var(--dim); }
@@ -115,14 +115,14 @@ h1 em { font-style: normal; color: var(--teal); text-shadow: 0 0 28px color-mix(
   <header class="top">
     <div class="brand">
       <svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#0e1320" stroke="#222b3e"/><path d="M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2" fill="none" stroke="#37e3cf" stroke-width="1.8"/></svg>
-      BITDEPTH
+      BLOOM
     </div>
     <a class="btn" id="buy" href="https://ryanbahan.gumroad.com/l/bloom">Buy early access <span>from $9.99</span></a>
   </header>
 
   <main class="main">
     <section class="pitch">
-      <h1>Bloom: the studio for your plugins <em>and your gear.</em></h1>
+      <h1>Bloom <em>the future of the DAW</em></h1>
     </section>
 
     <section class="daw" aria-label="Playable demo session">
