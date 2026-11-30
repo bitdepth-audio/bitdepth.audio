@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Import audio and use the Browser | Learn Bloom</title>
+<meta name="description" content="Bring in samples and loops from Finder or the Browser. A step-by-step Bloom tutorial for Mac.">
+<link rel="canonical" href="https://bitdepth.audio/learn/import/">
+<meta name="theme-color" content="#070a12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bitdepth Audio">
+<meta property="og:url" content="https://bitdepth.audio/learn/import/">
+<meta property="og:title" content="Import audio and use the Browser | Learn Bloom">
+<meta property="og:description" content="Bring in samples and loops from Finder or the Browser. A step-by-step Bloom tutorial for Mac.">
+<meta property="og:image" content="https://bitdepth.audio/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Import audio and use the Browser | Learn Bloom">
+<meta name="twitter:description" content="Bring in samples and loops from Finder or the Browser. A step-by-step Bloom tutorial for Mac.">
+<meta name="twitter:image" content="https://bitdepth.audio/img/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%230e1320'/%3E%3Cpath d='M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2' fill='none' stroke='%2337e3cf' stroke-width='1.8'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://bitdepth.audio/learn/import/",
+   "url": "https://bitdepth.audio/learn/import/",
+   "name": "Import audio and use the Browser | Learn Bloom",
+   "description": "Bring in samples and loops from Finder or the Browser. A step-by-step Bloom tutorial for Mac.",
+   "isPartOf": {
+    "@id": "https://bitdepth.audio/#website"
+   },
+   "about": {
+    "@id": "https://bitdepth.audio/#bloom"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Bloom",
+     "item": "https://bitdepth.audio/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Learn",
+     "item": "https://bitdepth.audio/learn/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Import audio and use the Browser",
+     "item": "https://bitdepth.audio/learn/import/"
+    }
+   ]
+  },
+  {
+   "@type": "HowTo",
+   "name": "Import audio and use the Browser",
+   "description": "Bring in samples and loops from Finder or the Browser.",
+   "tool": [
+    {
+     "@type": "HowToTool",
+     "name": "Bloom for Mac"
+    }
+   ],
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "Drag from Finder",
+     "text": "Drop audio files onto a track. Bloom reads WAV, AIFF, FLAC, MP3 and M4A."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "Open the Browser",
+     "text": "Press ⌥⌘B to browse your folders inside Bloom."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "Preview and drop",
+     "text": "Preview a file in the Browser, then drag it onto a track."
+    }
+   ]
+  }
+ ]
+}
+</script>
+
+<style>
+  .wrap.learn { max-width: 1080px; }
+  .sections { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 6px; padding: 0; list-style: none; }
+  .sections a { display: inline-block; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--fg); text-decoration: none; font-size: 14px; }
+  .sections a:hover { border-color: var(--teal); color: var(--teal); }
+  .lessons { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .lessons li { margin: 0; }
+  .lesson { display: block; color: inherit; text-decoration: none; }
+  .lesson:hover .lt { color: var(--teal); }
+  .lesson:hover .thumb { border-color: var(--teal); }
+  .thumb { position: relative; display: block; aspect-ratio: 16/9; border-radius: 10px; border: 1px solid var(--line); overflow: hidden;
+    background: radial-gradient(120% 90% at 85% 10%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 60%),
+      repeating-linear-gradient(90deg, transparent 0 22px, rgba(255,255,255,.025) 22px 23px), var(--panel); }
+  .thumb[data-sec="start"] { --accent: #37e3cf; } .thumb[data-sec="make"] { --accent: #7aa2ff; }
+  .thumb[data-sec="guitar"] { --accent: #ffb547; } .thumb[data-sec="finish"] { --accent: #b48cff; } .thumb[data-sec="ai"] { --accent: #ff6fa8; }
+  .thumb .num { position: absolute; left: 14px; top: 10px; font: 800 34px/1 var(--display); font-stretch: 118%; color: transparent; -webkit-text-stroke: 1px var(--accent); }
+  .thumb .play { position: absolute; inset: 0; margin: auto; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgba(7,10,18,.65); border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); color: var(--accent); }
+  .thumb .play svg { width: 22px; height: 22px; margin-left: 2px; }
+  .thumb .dur, .thumb .soon { position: absolute; bottom: 8px; font: 500 11px/1 var(--mono); padding: 4px 6px; border-radius: 4px; background: rgba(7,10,18,.8); color: var(--fg); }
+  .thumb .dur { right: 8px; } .thumb .soon { left: 8px; color: var(--dim); }
+  .lt { display: block; margin-top: 10px; font: 700 16px/1.3 var(--display); font-stretch: 108%; color: var(--fg); }
+  .ls { display: block; margin-top: 4px; font-size: 14px; color: var(--dim); line-height: 1.45; }
+  .featured { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; align-items: center; margin: 26px 0 8px; padding: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+  .featured .thumb { border-radius: 8px; }
+  .featured .kicker { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--teal); }
+  .featured h2 { margin: 8px 0 6px; }
+  .featured p { margin: 0 0 14px; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .sec-head p { margin: 0; color: var(--dim); font-size: 14px; }
+  .player { position: relative; aspect-ratio: 16/9; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #000; margin: 6px 0 10px; }
+  .player iframe, .player video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .player .thumb { position: absolute; inset: 0; border: 0; border-radius: 0; aspect-ratio: auto; }
+  .player .notice { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; font-size: 14px; color: var(--fg); }
+  .player .notice a { color: var(--teal); }
+  .lmeta { font: 500 12px/1.4 var(--mono); color: var(--dim); letter-spacing: .04em; }
+  .keys { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 8px 0 0; }
+  .keys kbd { font: 500 13px var(--mono); background: var(--raise); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 2px 7px; color: var(--fg); justify-self: start; }
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps li { counter-increment: s; position: relative; padding: 2px 0 2px 44px; margin: 14px 0; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--teal); color: var(--teal); font: 600 13px var(--mono); }
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 40px 0 0; }
+  .pager a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; color: var(--fg); }
+  .pager a:hover { border-color: var(--teal); }
+  .pager small { display: block; font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-bottom: 6px; }
+  .pager .next { text-align: right; grid-column: 2; }
+  @media (max-width: 720px) { .featured { grid-template-columns: 1fr; } .pager { grid-template-columns: 1fr; } .pager .next { grid-column: 1; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#0e1320" stroke="#222b3e"/><path d="M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2" fill="none" stroke="#37e3cf" stroke-width="1.8"/></svg> BLOOM</a>
+  <nav class="cta" aria-label="Buy">
+    <a class="ghost" href="https://ryanbahan.gumroad.com/l/vtnywl">Sponsor</a>
+    <a class="btn" href="https://ryanbahan.gumroad.com/l/bloom">Buy early access <span>from $9.99</span></a>
+  </nav>
+</header>
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Bloom</a> / <a href="../../learn/">Learn</a> / Import audio and use the Browser</p>
+  <h1>Import audio and use the Browser</h1>
+  <div class="player"><span class="thumb" data-sec="make" aria-hidden="true"><span class="num">08</span><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="soon">Video soon</span><span class="dur">2 min</span></span><p class="notice">The video for this lesson is coming soon. <a href="#steps">Follow the written steps</a>.</p></div>
+  <p class="lmeta">Lesson 8 of 15 · Making music · 2 min</p>
+  <p class="answer">Bring in samples and loops from Finder or the Browser.</p>
+  <h2 id="steps">Steps</h2>
+  <ol class="steps">
+    <li><strong>Drag from Finder.</strong> Drop audio files onto a track. Bloom reads WAV, AIFF, FLAC, MP3 and M4A.</li>
+    <li><strong>Open the Browser.</strong> Press ⌥⌘B to browse your folders inside Bloom.</li>
+    <li><strong>Preview and drop.</strong> Preview a file in the Browser, then drag it onto a track.</li>
+  </ol>
+  <h2>Shortcuts</h2>
+  <div class="keys">
+    <kbd>⌥⌘B</kbd><span>Browser</span>
+  </div>
+  <nav class="pager" aria-label="Lessons"><a href="../mixing/"><small>Previous</small>Mix with sends, returns and automation</a><a class="next" href="../nam/"><small>Next</small>Play a Neural Amp Modeler (.nam) model</a></nav>
+  <p><a href="../">All lessons</a></p>
+  <section class="buy" aria-label="Get Bloom">
+    <p><strong>Bloom is in early access.</strong> Founder pricing: buyers 2 to 10 pay $9.99, then the next 90 pay $29.99. Every update through v1 is included. macOS 11 or later, Apple Silicon.</p>
+    <a class="btn" href="https://ryanbahan.gumroad.com/l/bloom">Buy early access <span>from $9.99</span></a>
+  </section>
+</main>
+<footer class="wrap pages">
+  <nav aria-label="Bloom pages"><a href="../../">Home</a><a href="../../learn/">Learn</a><a href="../../features/">Features</a><a href="../../nam/">NAM</a><a href="../../capture/">Capture</a><a href="../../plugins/">Plugins</a><a href="../../mcp/">MCP</a><a href="../../faq/">FAQ</a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,109 @@
+"""Generate bitdepth.audio reading pages from one template.
+usage: python3 build_pages.py <repo> <which: 404|pages>"""
+import json, sys, pathlib, html
+
+REPO = pathlib.Path(sys.argv[1])
+WHICH = sys.argv[2]
+SITE = "https://bitdepth.audio"
+FONTS = "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%230e1320'/%3E%3Cpath d='M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2' fill='none' stroke='%2337e3cf' stroke-width='1.8'/%3E%3C/svg%3E"
+LOGO = '<svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#0e1320" stroke="#222b3e"/><path d="M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2" fill="none" stroke="#37e3cf" stroke-width="1.8"/></svg>'
+BUY = "https://ryanbahan.gumroad.com/l/bloom"
+SPONSOR = "https://ryanbahan.gumroad.com/l/vtnywl"
+
+NAV = [("learn", "Learn"), ("features", "Features"), ("nam", "NAM"), ("capture", "Capture"), ("plugins", "Plugins"), ("mcp", "MCP"), ("faq", "FAQ")]
+
+
+def page(*, slug, title, desc, h1, h1em, crumb, body, ld=(), root="../", og_title=None, parents=()):
+    """parents: (name, slug) pairs between Bloom and this page, for the breadcrumb."""
+    url = f"{SITE}/{slug}/" if slug else f"{SITE}/"
+    graph = [{
+        "@type": "WebPage", "@id": url, "url": url, "name": title, "description": desc,
+        "isPartOf": {"@id": f"{SITE}/#website"}, "about": {"@id": f"{SITE}/#bloom"}, "inLanguage": "en",
+    }]
+    if slug:
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Bloom", "item": f"{SITE}/"},
+            *[{"@type": "ListItem", "position": i + 2, "name": n, "item": f"{SITE}/{ps}/"} for i, (n, ps) in enumerate(parents)],
+            {"@type": "ListItem", "position": len(parents) + 2, "name": crumb, "item": url}]})
+    graph += list(ld)
+    ldjson = json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=1, ensure_ascii=False)
+    if slug is None:
+        graph = []
+    links = "" if slug is None else "".join(
+        f'<a href="{root}{s}/"' + (' aria-current="page"' if s == slug else "") + f">{n}</a>" for s, n in NAV)
+    ldblock = f'<script type="application/ld+json">\n{ldjson}\n</script>\n' if graph else ""
+    e = html.escape
+    ogt = og_title or title
+    canon = "" if slug is None else f'<link rel="canonical" href="{url}">\n'
+    robots = '<meta name="robots" content="noindex">\n' if slug is None else ""
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+{canon}{robots}<meta name="theme-color" content="#070a12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bitdepth Audio">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="{e(ogt)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{SITE}/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(ogt)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{SITE}/img/og.png">
+<link rel="icon" href="{ICON}">
+<link rel="apple-touch-icon" href="{root}img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="{FONTS}">
+<link rel="stylesheet" href="{root}site.css">
+{ldblock}</head>
+<body>
+<header class="top">
+  <a class="brand" href="{root}">{LOGO} BLOOM</a>
+  <nav class="cta" aria-label="Buy">
+    <a class="ghost" href="{SPONSOR}">Sponsor</a>
+    <a class="btn" href="{BUY}">Buy early access <span>from $9.99</span></a>
+  </nav>
+</header>
+<main class="wrap">
+  <p class="crumbs"><a href="{root}">Bloom</a> / {"".join(f'<a href="{root}{ps}/">{e(n)}</a> / ' for n, ps in parents)}{e(crumb)}</p>
+  <h1>{h1}{f" <em>{h1em}</em>" if h1em else ""}</h1>
+{body}
+  <section class="buy" aria-label="Get Bloom">
+    <p><strong>Bloom is in early access.</strong> Founder pricing: buyers 2 to 10 pay $9.99, then the next 90 pay $29.99. Every update through v1 is included. macOS 11 or later, Apple Silicon.</p>
+    <a class="btn" href="{BUY}">Buy early access <span>from $9.99</span></a>
+  </section>
+</main>
+<footer class="wrap pages">
+  <nav aria-label="Bloom pages"><a href="{root}">Home</a>{links}</nav>
+</footer>
+</body>
+</html>
+"""
+
+
+def faq_ld(qas):
+    return {"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qas]}
+
+
+def qa_html(qas):
+    return "\n".join(f"  <h2>{html.escape(q)}</h2>\n  <p>{html.escape(a)}</p>" for q, a in qas)
+
+
+if WHICH == "404":
+    body = """  <p class="answer">There is no page at this address. It may have moved, or the link may be mistyped.</p>
+  <p><a href="/">Go to the Bloom home page</a> to hear the demo session, or <a href="/llms.txt">read the product facts</a>.</p>"""
+    out = page(slug=None, title="Page not found | Bloom by Bitdepth Audio", desc="This page does not exist on bitdepth.audio.",
+               h1="Not found", h1em="404", crumb="404", body=body, root="/")
+    # 404 is served at any depth: absolute asset paths, and no page links block (they'd be relative).
+    (REPO / "404.html").write_text(out)
+    sys.exit(0)
+
+exec(open(pathlib.Path(__file__).with_name("pages_content.py")).read())

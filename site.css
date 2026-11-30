@@ -59,3 +59,11 @@ pre code { background: none; border: 0; padding: 0; font-size: 13px; overflow-wr
   .btn { padding: 10px 12px; font-size: 14px; }
   .answer { font-size: 17px; }
 }
+/* Plugin detail pages */
+.grid li a.pl { display: block; color: inherit; text-decoration: none; margin: -12px -14px; padding: 12px 14px; border-radius: 8px; }
+.grid li:has(a.pl:hover) { border-color: var(--teal); }
+.meta { font: 500 12px/1.5 var(--mono); color: var(--dim); letter-spacing: .03em; margin: 0 0 8px; }
+.controls { list-style: none; padding: 0; }
+.controls li { margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+.controls li b { min-width: 120px; color: var(--fg); font-weight: 600; font-size: 14px; }
+.controls code { font-size: 12px; letter-spacing: .04em; }
