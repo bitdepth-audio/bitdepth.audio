@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Bloom by Bitdepth: a Mac DAW for your plugins and your gear. Low latency, 26 Bitdepth plugins included, capture your own hardware. Early access.">
+<meta property="og:title" content="Bloom by Bitdepth">
+<meta property="og:description" content="The studio for your plugins and your gear.">
+<meta property="og:image" content="https://stave-dsp.github.io/bitdepth/img/studio.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%230e1320'/%3E%3Cpath d='M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2' fill='none' stroke='%2337e3cf' stroke-width='1.8'/%3E%3C/svg%3E">
+<title>Bloom by Bitdepth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=block">
+<script>document.documentElement.classList.add("wait")</script>
+<style>
+/* Layout: one locked screen. The pitch on the left; on the right a
+   playable Bitdepth session (real plugin renders) in the studio's own look. */
+:root {
+  --ground: #070a12;
+  --panel: #0e1320;
+  --raise: #161d2d;
+  --line: #222b3e;
+  --fg: #e3e8f2;
+  --dim: #8a94ad;
+  --teal: #37e3cf;
+  --amber: #ffb547;
+  --violet: #a78bfa;
+  --rose: #f472b6;
+  --red: #ff4d5e;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; }
+body { background: var(--ground); color: var(--fg); font: 15px/1.5 var(--body); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.wait .page { opacity: 0; }
+.page { transition: opacity .25s ease; height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: clamp(10px, 2vh, 20px); padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-block: clamp(10px, 2vh, 18px); max-width: 1480px; margin: 0 auto; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; font: 700 15px/1 var(--display); font-stretch: 120%; letter-spacing: .04em; }
+.brand svg { width: 24px; height: 24px; }
+.tag { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.btn { display: inline-flex; align-items: baseline; gap: 10px; border-radius: 7px; padding: 12px 18px; font: 600 15px/1 var(--body); text-decoration: none; background: var(--teal); color: #04110f; border: 0; cursor: pointer; box-shadow: 0 0 24px color-mix(in srgb, var(--teal) 35%, transparent); white-space: nowrap; }
+.btn:hover { filter: brightness(1.08); }
+.main { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: clamp(10px, 2vh, 18px); min-height: 0; }
+.pitch { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: clamp(20px, 4vw, 56px); row-gap: 8px; align-items: end; min-height: 0; }
+.pitch .tag { grid-column: 1 / -1; }
+.pitch .side { display: grid; gap: 10px; align-content: end; }
+h1 { margin: 0; font-family: var(--display); font-size: clamp(26px, min(3.6vw, 6vh), 56px); line-height: .95; font-weight: 800; font-stretch: 122%; letter-spacing: -.02em; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--teal); text-shadow: 0 0 28px color-mix(in srgb, var(--teal) 45%, transparent); }
+.lede { margin: 0; color: var(--dim); font-size: clamp(14px, min(1.2vw, 2vh), 17px); max-width: 44ch; }
+.proof { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.proof li { display: flex; gap: 8px; align-items: baseline; font-size: 13px; color: var(--dim); }
+.proof b { font: 700 16px/1 var(--display); font-stretch: 115%; color: var(--fg); font-variant-numeric: tabular-nums; }
+.fine { font: 11.5px/1.5 var(--mono); color: var(--dim); }
+
+/* The session */
+.daw { min-height: 0; height: 100%; font-size: 13px; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(55,227,207,.07); font-size: 12px; user-select: none; }
+.bar { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+.bar .dots { display: flex; gap: 6px; margin-right: 6px; }
+.bar .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.chip { min-width: 9ch; text-align: center; font: 12px/1 var(--mono); padding: 5px 8px; border-radius: 4px; background: var(--raise); color: var(--dim); font-variant-numeric: tabular-nums; }
+.play { width: 34px; height: 26px; border-radius: 5px; border: 0; background: var(--raise); cursor: pointer; display: grid; place-items: center; }
+.play.on { background: var(--teal); }
+.play svg { width: 12px; height: 12px; fill: var(--fg); }
+.play.on svg { fill: #04110f; }
+.bar .grow { flex: 1; }
+.bar .title { font: 600 12px var(--body); color: var(--dim); }
+.ruler { display: grid; grid-template-columns: var(--head) minmax(0, 1fr); height: 24px; border-bottom: 1px solid var(--line); background: var(--ground); --head: clamp(130px, 14vw, 220px); }
+.ruler .marks { position: relative; }
+.ruler .marks span { position: absolute; top: 4px; font: 10px var(--mono); color: var(--dim); }
+.tracks { position: relative; min-height: 0; display: grid; grid-auto-rows: minmax(44px, 1fr); --head: clamp(130px, 14vw, 220px); }
+.track { display: grid; grid-template-columns: var(--head) minmax(0, 1fr); border-bottom: 1px solid var(--line); min-height: 0; }
+.head { display: flex; align-items: center; gap: 6px; padding: 0 8px 0 0; background: var(--panel); border-right: 1px solid var(--line); border-left: 3px solid var(--c); min-width: 0; }
+.head b { flex: 1; font: 600 14px/1.2 var(--body); padding-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sq { width: 20px; height: 16px; border-radius: 3px; border: 1px solid var(--line); background: var(--raise); font: 10px/1 var(--body); color: var(--dim); cursor: pointer; padding: 0; }
+.sq.m.on { background: var(--amber); border-color: var(--amber); color: #120c00; }
+.sq.s.on { background: #5684ff; border-color: #5684ff; color: #fff; }
+.lane { position: relative; background: var(--ground); overflow: hidden; }
+.clip { position: absolute; inset: 3px 0 3px 0; border-radius: 3px; background: color-mix(in srgb, var(--c) 16%, transparent); border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); overflow: hidden; }
+.clip canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.clip span { position: absolute; left: 6px; top: 2px; font: 10px var(--body); color: var(--fg); opacity: .9; }
+.playhead { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--amber); box-shadow: 0 0 8px var(--amber); pointer-events: none; left: var(--head); }
+.dock { border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 8px 10px; background: var(--panel); align-items: center; }
+.dock .label { font: 500 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); display: block; margin-bottom: 6px; }
+.choices { display: flex; flex-wrap: wrap; gap: 5px; }
+.choice { border: 1px solid var(--line); background: var(--raise); color: var(--fg); border-radius: 4px; padding: 6px 9px; font: 600 11.5px/1 var(--body); cursor: pointer; }
+.choice.on { background: var(--teal); border-color: var(--teal); color: #04110f; box-shadow: 0 0 14px color-mix(in srgb, var(--teal) 40%, transparent); }
+.choice[data-gear="ballast"].on { background: var(--amber); border-color: var(--amber); color: #120c00; box-shadow: 0 0 14px color-mix(in srgb, var(--amber) 40%, transparent); }
+.face { position: relative; width: clamp(160px, 22vw, 340px); aspect-ratio: 2.5/1; border-radius: 4px; background: #000; border: 1px solid var(--line); overflow: hidden; }
+.face img, .face span { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .15s; }
+.face span { display: grid; place-items: center; font: 11px var(--mono); color: var(--dim); }
+.face .on { opacity: 1; }
+.status { height: 22px; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: 10.5px/16px var(--mono); color: var(--dim); padding: 0 10px 6px; background: var(--panel); }
+
+@media (max-width: 900px) {
+  .pitch { grid-template-columns: 1fr; }
+  .proof, .lede { display: none; }
+  h1 { font-size: clamp(26px, 7.5vw, 40px); }
+  .face { display: none; }
+  .dock { grid-template-columns: 1fr; }
+}
+@media (max-height: 700px) and (min-width: 901px) { .proof { display: none; } }
+@media (prefers-reduced-motion: reduce) { .playhead { box-shadow: none; } }
+</style>
+<style>html,body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+
+
+<div class="page">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#0e1320" stroke="#222b3e"/><path d="M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2" fill="none" stroke="#37e3cf" stroke-width="1.8"/></svg>
+      BITDEPTH
+    </div>
+    <a class="btn" id="buy" href="https://ryanbahan.gumroad.com/l/bloom">Buy early access <span>from $9.99</span></a>
+  </header>
+
+  <main class="main">
+    <section class="pitch">
+      <span class="tag">Bloom by Bitdepth · macOS · Early access · founder #1 taken · next 9 at $9.99, then 90 at $29.99</span>
+      <h1>Bloom: the studio for your plugins <em>and your gear.</em></h1>
+      <div class="side">
+      <p class="lede">Bloom is a Mac DAW with a low-latency engine, 26 Bitdepth instruments and effects docked in the window, and outboard hardware that plays in time like a plugin. Press play and swap the amp.</p>
+      <ul class="proof">
+        <li><b>32</b><span>sample buffers, 200 tracks, no dropouts</span></li>
+        <li><b>26</b><span>Bitdepth plugins included</span></li>
+        <li><b>3 min</b><span>to model your own amp or pedal</span></li>
+      </ul>
+      </div>
+    </section>
+
+    <section class="daw" aria-label="Playable demo session">
+      <div class="bar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <button class="play" id="play" aria-label="Play"><svg viewBox="0 0 12 12"><path id="glyph" d="M2 1l9 5-9 5z"/></svg></button>
+        <span class="chip" id="pos">1. 1. 1</span>
+        <span class="chip">96 BPM</span>
+        <span class="grow"></span>
+        <span class="title">Bloom · Demo session</span>
+      </div>
+      <div class="ruler"><span></span><div class="marks" id="marks"></div></div>
+      <div class="tracks" id="tracks">
+        <div class="playhead" id="ph" aria-hidden="true"></div>
+      </div>
+      <div class="dock">
+        <div>
+          <span class="label" id="docklabel">Guitar · amp</span>
+          <div class="choices" id="amps"></div>
+          <span class="label" style="margin-top:8px">Bass · Ballast</span>
+          <div class="choices" id="bassfx"></div>
+        </div>
+        <div class="face" id="face" aria-hidden="true"><img data-face="anvil" src="img/anvil.jpg" alt="" width="1000" height="401"><img data-face="halo" src="img/halo.jpg" alt="" width="800" height="491"><span data-face="none">no amp: dry DI</span></div>
+      </div>
+      <div class="status" id="status">Press play. Every sound here was rendered by the real Bitdepth plugins.</div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  const LOOP = 10.1;
+  const tracks = [
+    { id: 'drums', name: 'Drums', color: '#5684ff', stems: { on: 'drums' }, gain: 0.8 },
+    { id: 'bass', name: 'Bass', color: '#ffb547', stems: { dry: 'bass-dry', ballast: 'bass-ballast' }, pick: 'ballast', gain: 0.85 },
+    { id: 'guitar', name: 'Guitar', color: '#37e3cf', stems: { di: 'gtr-di', anvil: 'gtr-anvil', collapse: 'gtr-collapse', drop: 'gtr-drop', halo: 'gtr-halo' }, pick: 'anvil', gain: 0.9 },
+  ];
+  const AMPS = [
+    ['di', 'DI (dry)', null], ['anvil', 'Anvil', 'img/anvil.jpg'], ['collapse', 'Anvil · Collapse', 'img/anvil.jpg'],
+    ['drop', 'Anvil · Drop −5', 'img/anvil.jpg'], ['halo', 'Halo', 'img/halo.jpg'],
+  ];
+  const $ = (id) => document.getElementById(id);
+  const tracksEl = $('tracks');
+
+  // Ruler: 4 bars.
+  for (let b = 0; b < 4; b++) {
+    const s = document.createElement('span');
+    s.style.left = (b * 25) + '%';
+    s.style.paddingLeft = '4px';
+    s.textContent = b + 1;
+    $('marks').appendChild(s);
+  }
+
+  // Track rows.
+  for (const t of tracks) {
+    const row = document.createElement('div');
+    row.className = 'track';
+    row.style.setProperty('--c', t.color);
+    row.innerHTML = `<div class="head"><b>${t.name}</b><button class="sq m" aria-pressed="false" title="Mute">M</button><button class="sq s" aria-pressed="false" title="Solo">S</button></div><div class="lane"><div class="clip"><canvas></canvas><span>${t.name}</span></div></div>`;
+    tracksEl.appendChild(row);
+    t.row = row;
+    t.canvas = row.querySelector('canvas');
+    row.querySelector('.m').addEventListener('click', (e) => { t.mute = !t.mute; e.currentTarget.classList.toggle('on', t.mute); e.currentTarget.setAttribute('aria-pressed', t.mute); mix(); });
+    row.querySelector('.s').addEventListener('click', (e) => { t.solo = !t.solo; e.currentTarget.classList.toggle('on', t.solo); e.currentTarget.setAttribute('aria-pressed', t.solo); mix(); });
+  }
+
+  // Plugin choices.
+  const guitar = tracks[2], bass = tracks[1];
+  function choiceButtons(el, list, track, gear) {
+    for (const [key, label] of list) {
+      const b = document.createElement('button');
+      b.className = 'choice' + (track.pick === key ? ' on' : '');
+      b.textContent = label;
+      if (gear) b.dataset.gear = gear;
+      b.addEventListener('click', () => {
+        track.pick = key;
+        for (const x of el.children) x.classList.toggle('on', x === b);
+        mix(); face();
+        drawWave(track);
+      });
+      el.appendChild(b);
+    }
+  }
+  choiceButtons($('amps'), AMPS, guitar);
+  choiceButtons($('bassfx'), [['dry', 'Off'], ['ballast', 'On · Bass Guitar']], bass, 'ballast');
+  function face() {
+    const amp = AMPS.find((a) => a[0] === guitar.pick);
+    const which = amp && amp[2] ? (amp[2].includes('halo') ? 'halo' : 'anvil') : 'none';
+    for (const el of $('face').children) el.classList.toggle('on', el.dataset.face === which);
+  }
+  face();
+
+  // Audio.
+  let ctx = null, buffers = {}, started = false, t0 = 0, playing = false, loading = null;
+  function bufferFor(name) { return buffers[name]; }
+  async function load() {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const names = [...new Set(tracks.flatMap((t) => Object.values(t.stems)))];
+    $('status').textContent = 'Loading the session…';
+    await Promise.all(names.map(async (n) => {
+      const r = await fetch(`audio/${n}.mp4`);
+      buffers[n] = await ctx.decodeAudioData(await r.arrayBuffer());
+    }));
+    for (const t of tracks) {
+      t.out = ctx.createGain();
+      t.out.connect(ctx.destination);
+      t.taps = {};
+      for (const [key, name] of Object.entries(t.stems)) {
+        const g = ctx.createGain();
+        g.gain.value = 0;
+        g.connect(t.out);
+        t.taps[key] = g;
+      }
+    }
+    mix();
+  }
+  function start() {
+    const when = ctx.currentTime + 0.05;
+    for (const t of tracks) {
+      t.sources = [];
+      for (const [key, name] of Object.entries(t.stems)) {
+        const b = bufferFor(name);
+        const s = ctx.createBufferSource();
+        s.buffer = b;
+        s.loop = true;
+        // Encoder priming, if a browser kept it: loop the last LOOP seconds.
+        const lead = Math.max(0, b.duration - LOOP);
+        s.loopStart = lead;
+        s.loopEnd = lead + LOOP;
+        s.connect(t.taps[key]);
+        s.start(when, lead);
+        t.sources.push(s);
+      }
+    }
+    t0 = when;
+  }
+  function stop() { for (const t of tracks) for (const s of t.sources || []) s.stop(); }
+  function mix() {
+    if (!ctx) return;
+    const solo = tracks.some((t) => t.solo);
+    for (const t of tracks) {
+      const audible = !t.mute && (!solo || t.solo);
+      t.out.gain.setTargetAtTime(audible ? t.gain : 0, ctx.currentTime, 0.015);
+      const keys = Object.keys(t.stems);
+      for (const k of keys) {
+        const on = keys.length === 1 || k === t.pick;
+        t.taps[k].gain.setTargetAtTime(on ? 1 : 0, ctx.currentTime, 0.02);
+      }
+    }
+  }
+
+  // Clip waveforms from the selected stem.
+  // Waveform peaks, precomputed from the same stems (one character per column).
+  const PEAKS = {"drums": "w^TPJFDB@><OHA=91000000oePKA>;86543ncWQMHFCA?><sj]PJHEC@?=<OC=:81000000o[MEA;976443PMJFEB@>=<;9zbVSMJGEBA>OJA=91000000oeTKA>;86543neZQMHFCA?><sj]UJHEC@?><OC=:81_UQMJGzk]RNFB?=;:3PMJFEB@>=<;9zbVSMJGEBA>GOA=91000000ohTKA>;96543neZQMHFCA?><sj]WJHECA?><OC=;81000000o\\MEA=976443PMJFEB@?=<;9zbVSMJGEBA?=OA=91000000ohTKA>;96543neZQMHFCA@><ms]WJHFCA?><OE=;81_VRMJHzk]RNFC?>;:3PMJFEB@?=<;988665544333220000000", "bass-dry": "pPE?=;98765443222221110^uNEB?<:9860hhF@<9765540nnID><;98665543332222110lQJFA@=<;910oND@=:987600zRIC?<:8765544333222110TsWJDA?=<:70bhC?<9765440tePDA?<;:976654433322220ibFA<:876510jRJDA>;:8710qTFC?=<:977655444333220ToOKGA?<;960jWD<86554330phIC@<:97654433322222110kPC?<;987620fIDA>=;:9820pgQKFB?<:97654333222220PrSJEA?=<:90jlD=:9765430ifQG@<;98765444332222210mkGB=;:76530r[F@>;87652000000000000000000000", "bass-ballast": "tRE?<:98765544332222110YoMDA><98760thD>;9876550nkOG>;987655444333222210oTHD?=:98610gRF@>;:88630o_GC@=;:876544332222210WqWHC@=;9870oeG@<9875540koSECA?<;:98766544433320kgHC><:87610lXPGD?;:8720qQGCA=;9876654433322220SoPHDB><:981c^F?;9765440vaOE@>;98766544333222210oNEA><:87640tHB>=;:98720phOJEA>;987654333222210OzYQLIFDB@>1onFA>:976540epMIEC@>=<99876554433310mlEA<9865430rWJFA?<;972000000000000000000000", "gtr-di": "u\\OJEDA@>=<Z^IEA?=<:988f`LGB?=<:987WMDA><VLB?=;t\\KDA><:9876554443332222_IB@><;:9876TGA><;:98776pRJEB><;:87765544LMA><;bgME@><;:987766554443333twbSMHDA?>=<;:9887665554443333222222111111111111zfZRLFDB@?=KaMDA?><;987adKEA>=;:987YUA=:9WQD?<:l_SMIFBA><;:987665544333^PD=:8766544ZE?<98765443kD<98765544333322HOB=;9cgLFB?=;:987665544333322t\\MGB?<;:98876655444333322222211111111111110000000000000000000000000", "gtr-anvil": "ntonllklljihifgbccddefffmrokjklnpprrljkkimjjomjcbbdgkoolkkkkihgecabbaaa`ZY[^_`^^\\ZZ_pnmkihgedffeghhggggfdddc`_^]]hqnlnolnnlljhghgfdbeeedcb`_^]]lkmnmlliklkjhfcaaaaaaaaaabbbbba`_^][\\^^_`aabccdijggjkkkjkkkc`^]\\^`bccbboyzyxzyvtpnljmnlkpoxxvvwaaadb`_^`abba__aacdcb`abglnonmmlhffeehhgdcaaabce^ejmmmmllkkjjjjjjjb`___a`^]][ZWWVVVUTSSSSTTTTT`dghklkkiiiijiklkjkkkjigfeeddccb`_^^]]]]\\\\[[ZZYYX3100000000000000000", "gtr-collapse": "ehb````^]^_`a\\^^abb`__^]gqkhklmosruylmnjihbcfeicf^``b`^_bkaebdg`dn\\jjbb_`ae`ge_`c\\b]ekbaejakdjghjjmjtomgeedb`jedcnrpshmcepcfe``[`ec__]`cacbbafbgamhbe_hb]c^``dfd`i^_^b`][\\]cb\\c\\aYbpi^gi_b\\d`Ychjkcnfedgcf_g_[_b]aa_dc]iadffbef^bailnjmmcnpproa_b`^`b^bcbgbj``cjed`fcbihimoekidcdahfc`ea\\Y\\^cfjkcmhpozrutiusijnbb]]XY_b^][[YXZ[WXX^\\^ZXYWWWW^hehpmolnltmpknouxoofnikcijda_\\a[X\\ZZUW\\SVSSRRSUJ@?BBDBAA<;<BBJNFBDJ", "gtr-drop": "_nojmgneifmvn\\c_a^ZaX[Y[glkiblnoldncb_]_Zegekfncfuqopljcgia_]h[a\\ZZUWUY\\otstpnppmkecnlmffbbdgc__^[dY`]_a]_bfWj]_jj`ihe]ab^_^`\\ZZaXgfZahb[[[]]Y_`gmrjjnedjgcd_``d[a\\Z^W_Y]W`WZZY\\Z]ZYZX]U[ZZUaV]]j_bXlg^ada]ee_[g^d`bk^_pvytztrxqoqbXdZZZbd\\d_[fkfkfceab^a^^Z[b]bV[_aaYghkjgfgac_^`ne^dge^Y_[X`a^[]_YUUUWWXVVUYZ[`[\\WZ\\]ba^Z_XY`X^XW\\XZ_\\\\c^_Z^hgcbdgedd_`\\[Z[^\\[Z\\\\\\Y\\_b`^\\\\_^^[[ZXXZZZYYWVST7521100000000000000", "gtr-halo": "lf[RKEA>;:9V`OH@=976543YbVKD?<:9765SRKC?<TUFA<9`ULD>;976543322221111111WOD<97654332JD>;87544433k_UJC>;9876544332CL@<:8P]TIA=986554433322222111gqdWOGB><:87654433322222211111111111000000000000to`RKGC@><:<`TIC=:86543][PDA=;97665NRIB<9T[OE?<YYMEA>;:8765543332222111WOD>86443322OH?;75433222VF=85432221111111:G:754az^ND?;86544332221111111hdRF?;97654332221111111111100000000000000000000000000000000000000000"};
+  function drawWave(t) {
+    const name = Object.keys(t.stems).length === 1 ? Object.values(t.stems)[0] : t.stems[t.pick];
+    const peaks = PEAKS[name];
+    const c = t.canvas;
+    const r = c.getBoundingClientRect();
+    const d = devicePixelRatio || 1;
+    c.width = Math.max(1, Math.round(r.width * d)); c.height = Math.max(1, Math.round(r.height * d));
+    const g = c.getContext('2d');
+    g.clearRect(0, 0, c.width, c.height);
+    if (!peaks) return;
+    const cols = peaks.length, w = c.width / cols;
+    g.fillStyle = t.color;
+    for (let i = 0; i < cols; i++) {
+      const v = (peaks.charCodeAt(i) - 48) / 74;
+      const h = Math.max(0.5 * d, v * c.height * 0.4);
+      g.fillRect(i * w, c.height / 2 - h, Math.max(1, w - d * 0.5), h * 2);
+    }
+  }
+  addEventListener('resize', () => tracks.forEach(drawWave));
+  // Show the page once the fonts are in, so nothing reflows after it appears.
+  const ready = document.fonts ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]) : Promise.resolve();
+  ready.then(() => requestAnimationFrame(() => {
+    tracks.forEach(drawWave);
+    document.documentElement.classList.remove('wait');
+  }));
+
+  // Transport.
+  const BEAT = 60 / 96;
+  function tick() {
+    if (!playing) return;
+    const t = ((ctx.currentTime - t0) % LOOP + LOOP) % LOOP;
+    const lane = tracksEl.querySelector('.lane').getBoundingClientRect();
+    const host = tracksEl.getBoundingClientRect();
+    $('ph').style.left = (lane.left - host.left + t / LOOP * lane.width) + 'px';
+    const beats = t / BEAT;
+    $('pos').textContent = `${Math.floor(beats / 4) + 1}. ${Math.floor(beats % 4) + 1}. ${Math.floor((beats % 1) * 4) + 1}`;
+    requestAnimationFrame(tick);
+  }
+  $('play').addEventListener('click', async () => {
+    if (!ctx) {
+      loading = loading || load().catch((e) => { $('status').textContent = 'The demo could not load its audio: ' + e.message; throw e; });
+      await loading;
+    }
+    if (ctx.state === 'suspended') await ctx.resume();
+    playing = !playing;
+    $('play').classList.toggle('on', playing);
+    $('play').setAttribute('aria-label', playing ? 'Stop' : 'Play');
+    $('glyph').setAttribute('d', playing ? 'M2 2h8v8H2z' : 'M2 1l9 5-9 5z');
+    if (playing) { start(); $('status').textContent = 'Swap the amp while it plays. Mute and solo work too.'; requestAnimationFrame(tick); }
+    else { stop(); }
+  });
+})();
+</script>
+
+</body>
+</html>
