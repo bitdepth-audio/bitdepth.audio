@@ -9,7 +9,7 @@ Key facts:
 - Plugin hosting: VST3 and CLAP, with plugin editors docked in the window. AU is not available yet.
 - Included: 26 Bitdepth plugins (including Anvil, Halo, Ballast and Replica) that also work in other VST3/CLAP DAWs such as Ableton Live, Bitwig, Reaper and Studio One.
 - Neural Amp Modeler: first-class support. Drag a .nam file from Finder onto a track to play it, and drop a cab IR onto it.
-- MCP: `bloom-mcp`, inside the app, exposes 35 tools. Connect it with `claude mcp add bloom -- /Applications/Bloom.app/Contents/MacOS/bloom-mcp`.
+- MCP: `bloom-mcp`, inside the app, exposes 44 tools. Connect it with `claude mcp add bloom -- /Applications/Bloom.app/Contents/MacOS/bloom-mcp`.
 - Open source: Bloom is being open-sourced under GPLv3, and the plugins and framework under MIT.
 - Made by one musician-engineer.
 
