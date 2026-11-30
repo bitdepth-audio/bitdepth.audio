@@ -17,6 +17,12 @@ Key facts:
 
 - [Bloom home page](https://bitdepth.audio/): the product, with a playable demo session rendered by the real Bitdepth plugins.
 - [Full product facts](https://bitdepth.audio/llms-full.txt): everything above in more detail, in one file.
+- [Features](https://bitdepth.audio/features/): what Bloom does today.
+- [Neural Amp Modeler on Mac](https://bitdepth.audio/nam/): how to play .nam files in Bloom.
+- [Capture your amp or pedal](https://bitdepth.audio/capture/): model your own hardware on your Mac.
+- [The 26 Bitdepth plugins](https://bitdepth.audio/plugins/): what is included, VST3 and CLAP.
+- [Bloom and Claude over MCP](https://bitdepth.audio/mcp/): build, arrange, mix and render tracks headless.
+- [FAQ](https://bitdepth.audio/faq/): price, requirements, formats and more.
 
 ## Buy and support
 
