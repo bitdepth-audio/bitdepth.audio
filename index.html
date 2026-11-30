@@ -40,6 +40,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--amber); outline
 .wait .page { opacity: 0; }
 .page { transition: opacity .25s ease; height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: clamp(10px, 2vh, 20px); padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-block: clamp(10px, 2vh, 18px); max-width: 1480px; margin: 0 auto; }
 .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.cta { display: flex; align-items: center; gap: 14px; }
+.ghost { color: var(--fg, #e8edf6); text-decoration: none; font-weight: 600; font-size: 15px; padding: 10px 16px; border: 1px solid #2a3448; border-radius: 10px; }
+.ghost:hover { border-color: var(--teal); color: var(--teal); }
 .brand { display: flex; align-items: center; gap: 10px; font: 700 15px/1 var(--display); font-stretch: 120%; letter-spacing: .04em; }
 .brand svg { width: 24px; height: 24px; }
 .tag { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
@@ -117,7 +120,10 @@ h1 em { display: block; font-style: normal; font-weight: 300; color: transparent
       <svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#0e1320" stroke="#222b3e"/><path d="M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2" fill="none" stroke="#37e3cf" stroke-width="1.8"/></svg>
       BLOOM
     </div>
-    <a class="btn" id="buy" href="https://ryanbahan.gumroad.com/l/bloom">Buy early access <span>from $9.99</span></a>
+    <nav class="cta">
+      <a class="ghost" href="https://ryanbahan.gumroad.com/l/vtnywl">Sponsor</a>
+      <a class="btn" id="buy" href="https://ryanbahan.gumroad.com/l/bloom">Buy early access <span>from $9.99</span></a>
+    </nav>
   </header>
 
   <main class="main">
