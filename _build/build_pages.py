@@ -81,7 +81,7 @@ def page(*, slug, title, desc, h1, h1em, crumb, body, ld=(), root="../", og_titl
   </section>
 </main>
 <footer class="wrap pages">
-  <nav aria-label="Bloom pages"><a href="{root}">Home</a>{links}</nav>
+  <nav aria-label="Bloom pages"><a href="{root}">Home</a>{links}<a href="https://www.youtube.com/@bitdepth_audio">YouTube</a></nav>
 </footer>
 </body>
 </html>
