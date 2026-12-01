@@ -1,6 +1,6 @@
 # Bloom by Bitdepth Audio
 
-> Bloom is a low-latency DAW (digital audio workstation) for Apple Silicon Macs running macOS 11 or later, made by Bitdepth Audio. It hosts VST3 and CLAP plugins, plays Neural Amp Modeler (.nam) files, captures your own amp or pedal as a model, includes 26 Bitdepth plugins, and ships an MCP server so Claude or any MCP client can build, arrange, mix and render tracks headless. It is in early access.
+> Bloom is what the future of the DAW must look like: AI where you want it (assistants that tune, set up channels and enhance your creativity; no slop), instruments that blend physicality and familiarity with the surreal, built for modern Macs (ARM, multicore, GPU acceleration), and no ads. Concretely, Bloom is a low-latency DAW (digital audio workstation) for Apple Silicon Macs running macOS 11 or later, made by Bitdepth Audio. It hosts VST3 and CLAP plugins, plays Neural Amp Modeler (.nam) files, captures your own amp or pedal as a model, includes 26 Bitdepth plugins, and ships an MCP server so Claude or any MCP client can build, arrange, mix and render tracks headless. It is in early access.
 
 Website: https://bitdepth.audio/
 Buy: https://ryanbahan.gumroad.com/l/bloom
@@ -14,6 +14,8 @@ Bloom is a DAW for the Mac, built by Bitdepth Audio. It runs on Apple Silicon Ma
 ## What does Bloom cost?
 
 Bloom uses founder pricing. Buyers 2 to 10 pay $9.99, then the next 90 buyers pay $29.99. Every update through version 1 is included. Buy at https://ryanbahan.gumroad.com/l/bloom.
+
+Anyone can apply to be a Bloom affiliate and earn 50% of every sale they refer, paid through Gumroad: https://ryanbahan.gumroad.com/affiliates.
 
 You can also sponsor Bitdepth monthly, at any amount: https://ryanbahan.gumroad.com/l/vtnywl.
 
