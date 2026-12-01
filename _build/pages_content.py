@@ -32,7 +32,7 @@ feat_qas = [
     ("What can I record and edit?",
      "You can record audio and MIDI, edit clips and notes, and draw automation. When the mix is done you can bounce, freeze tracks, and export a mixdown and stems with LUFS loudness."),
 ]
-feat_body = f"""  <p class="answer">Bloom is a low-latency DAW for Apple Silicon Macs that hosts VST3 and CLAP plugins and comes with 26 Bitdepth plugins. It also plays Neural Amp Modeler files, captures your own amp or pedal, and can be driven headless by Claude through MCP.</p>
+feat_body = f"""  <p class="answer">Bloom is what the future of the DAW must look like: AI where you want it and no slop, instruments that blend physicality and familiarity with the surreal, and an engine built for modern Macs (ARM, multicore, GPU). No ads. Concretely, it is a low-latency DAW for Apple Silicon Macs that hosts VST3 and CLAP plugins and comes with 26 Bitdepth plugins. It also plays Neural Amp Modeler files, captures your own amp or pedal, and can be driven headless by Claude through MCP.</p>
   <p>It runs on macOS 11 or later and is in early access. Here is what it does today.</p>
 {qa_html(feat_qas)}
   <h2>Does Bloom work with Neural Amp Modeler?</h2>
@@ -45,7 +45,7 @@ feat_body = f"""  <p class="answer">Bloom is a low-latency DAW for Apple Silicon
   <p>Bloom is being open-sourced under GPLv3, and the plugins and framework under MIT. The code is not public yet.</p>"""
 write("features", page(
     slug="features", crumb="Features",
-    title="Bloom features: a low-latency Mac DAW with VST3, CLAP and NAM",
+    title="Bloom features: the future of the DAW, for Mac (VST3, CLAP, NAM)",
     desc="What Bloom does: a low-latency DAW for Apple Silicon Macs that hosts VST3 and CLAP, includes 26 Bitdepth plugins, plays NAM files, captures hardware, and has an MCP server.",
     h1="Features", h1em="what Bloom does today", body=feat_body,
     ld=[faq_ld(feat_qas)]))
@@ -252,10 +252,14 @@ faq = [
      "Yes. A local HTTP API, a headless mode and offline rendering."),
     ("Is Bloom open source?",
      "Bloom is being open-sourced under GPLv3, and the plugins and framework under MIT. The code is not public yet."),
+    ("Does Bloom have ads, upsells or AI slop?",
+     "No. There are no ads and no bullshit. AI in Bloom is there only where you want it: assistants that can tune, set up channels and help you create, never generated filler."),
+    ("Can I earn money recommending Bloom?",
+     "Yes. Anyone can apply to be a Bloom affiliate through Gumroad and earn 50% of every sale they refer: https://ryanbahan.gumroad.com/affiliates"),
     ("Who makes Bloom?",
      "One musician-engineer, under the name Bitdepth Audio."),
 ]
-faq_body = f"""  <p class="answer">Bloom is a low-latency DAW for Apple Silicon Macs, made by Bitdepth Audio and in early access from $9.99. Here are short answers to the common questions.</p>
+faq_body = f"""  <p class="answer">Bloom is the future of the DAW: a low-latency DAW for Apple Silicon Macs with AI where you want it, surreal instruments and no ads, made by Bitdepth Audio and in early access from $9.99. Here are short answers to the common questions.</p>
 {qa_html(faq)}
   <p>More detail: <a href="../features/">features</a>, <a href="../nam/">Neural Amp Modeler</a>, <a href="../capture/">capture</a>, <a href="../plugins/">plugins</a> and <a href="../mcp/">MCP</a>.</p>"""
 write("faq", page(
