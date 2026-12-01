@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bloom: a DAW for Mac with NAM, VST3, CLAP and MCP | Bitdepth Audio</title>
-<meta name="description" content="Bloom is a low-latency DAW for Apple Silicon Macs. Hosts VST3 and CLAP, plays Neural Amp Modeler (.nam) files, captures your own amp, includes 26 Bitdepth plugins, and has an MCP server so Claude can build tracks. Early access.">
+<title>Bloom: the future of the DAW, for Mac | Bitdepth Audio</title>
+<meta name="description" content="Bloom is the future of the DAW: AI where you want it and no slop, surreal instruments with real physicality, built for Apple Silicon Macs. Hosts VST3, CLAP and Neural Amp Modeler, 26 Bitdepth plugins included. No ads. Early access from $9.99.">
 <link rel="canonical" href="https://bitdepth.audio/">
 <meta name="theme-color" content="#070a12">
 <meta name="author" content="Bitdepth Audio">
@@ -108,12 +108,12 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html, body { height: 100%; overflow: hidden; }
+html, body { overflow-x: hidden; }
 body { background: var(--ground); color: var(--fg); font: 15px/1.5 var(--body); -webkit-font-smoothing: antialiased; }
 button { font: inherit; color: inherit; }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 .wait .page { opacity: 0; }
-.page { transition: opacity .25s ease; height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: clamp(10px, 2vh, 20px); padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-block: clamp(10px, 2vh, 18px); max-width: 1480px; margin: 0 auto; }
+.page { transition: opacity .25s ease; height: 100vh; height: 100svh; min-height: 560px; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: clamp(10px, 2vh, 20px); padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-block: clamp(10px, 2vh, 18px); max-width: 1480px; margin: 0 auto; }
 .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .cta { display: flex; align-items: center; gap: 14px; }
 .top { flex-wrap: wrap; }
@@ -177,6 +177,34 @@ h1 em { display: block; font-style: normal; font-weight: 300; color: transparent
 .face span { display: grid; place-items: center; font: 11px var(--mono); color: var(--dim); }
 .face .on { opacity: 1; }
 .status { height: 22px; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: 10.5px/16px var(--mono); color: var(--dim); padding: 0 10px 6px; background: var(--panel); }
+
+
+/* Below the demo: why Bloom, the founder tiers, the affiliate program. */
+.why { max-width: 1080px; margin: 0 auto; padding: clamp(48px, 9vh, 96px) max(20px, env(safe-area-inset-left, 0px)) 72px; display: grid; gap: clamp(28px, 5vh, 48px); }
+.why h2 { margin: 0; font-family: var(--display); font-size: clamp(28px, 4.6vw, 52px); line-height: 1; font-weight: 800; font-stretch: 118%; letter-spacing: -.02em; text-wrap: balance; max-width: 18ch; }
+.why h2 em { font-style: normal; color: var(--teal); }
+.pillars { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.pillars li { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 18px 20px; font-size: 15px; line-height: 1.55; color: var(--dim); }
+.pillars b { display: block; margin-bottom: 8px; color: var(--fg); font: 700 19px/1.15 var(--display); font-stretch: 112%; }
+.pillars li::before { content: ""; display: block; width: 18px; height: 3px; border-radius: 2px; background: var(--teal); margin-bottom: 14px; box-shadow: 0 0 12px var(--teal); }
+.early { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: start; padding-top: clamp(24px, 4vh, 40px); border-top: 1px solid var(--line); }
+.early blockquote { margin: 0; font: 400 clamp(17px, 1.6vw, 21px)/1.55 var(--body); color: var(--fg); }
+.early blockquote p { margin: 0 0 12px; }
+.early cite { display: block; font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); font-style: normal; }
+.tiers { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.tiers li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.tiers li span { color: var(--dim); font-size: 14px; }
+.tiers li b { font: 700 22px/1 var(--display); font-stretch: 112%; font-variant-numeric: tabular-nums; }
+.tiers li.gone { opacity: .5; }
+.tiers li.gone b { text-decoration: line-through; }
+.tiers li.now { border-color: var(--teal); box-shadow: 0 0 0 1px var(--teal) inset, 0 0 28px color-mix(in srgb, var(--teal) 18%, transparent); }
+.buyrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 14px; }
+.refer { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 18px 20px; border: 1px dashed #2f3a52; border-radius: 10px; }
+.refer p { margin: 0; color: var(--dim); }
+.refer p b { color: var(--fg); }
+@media (max-width: 900px) {
+  .early, .refer { grid-template-columns: 1fr; }
+}
 
 @media (max-width: 900px) {
   .links { order: 3; flex-basis: 100%; margin: 0; gap: 4px 14px; }
@@ -246,6 +274,39 @@ h1 em { display: block; font-style: normal; font-weight: 300; color: transparent
     </section>
   </main>
 </div>
+
+<section class="why" id="why" aria-labelledby="why-h">
+  <p class="tag">Why Bloom</p>
+  <h2 id="why-h">Bloom is what the future of the DAW <em>must look like.</em></h2>
+  <ul class="pillars">
+    <li><b>AI where you want it.</b>Assistants that can tune, set up channels, and enhance your creativity. No slop. Ever.</li>
+    <li><b>Instruments never seen before.</b>Instruments that blend physicality and familiarity with the surreal.</li>
+    <li><b>Built for the machine you own.</b>ARM, multicore, GPU acceleration. Plug in your hardware and the DAW runs better.</li>
+    <li><b>No ads. No bullshit.</b>Just your creativity.</li>
+  </ul>
+  <div class="early">
+    <blockquote>
+      <p>Please buy early. It supports my ability to invest in the hardware and software that can accelerate development on this product.</p>
+      <p>I have unyielding belief that Bloom will be the greatest DAW and creative tool of the next decade.</p>
+      <cite>Ryan, Bitdepth Audio</cite>
+    </blockquote>
+    <div>
+      <ul class="tiers" aria-label="Founder pricing">
+        <li class="gone"><span>Founder #1</span><b>$0.99</b></li>
+        <li class="now"><span>First 10 buyers</span><b>$9.99</b></li>
+        <li><span>First 100 buyers</span><b>$29.99</b></li>
+      </ul>
+      <div class="buyrow">
+        <a class="btn" href="https://ryanbahan.gumroad.com/l/bloom">Buy early access <span>from $9.99</span></a>
+        <span class="fine">Mac with Apple Silicon, macOS 11 or later.<br>Every update through v1 included.</span>
+      </div>
+    </div>
+  </div>
+  <div class="refer">
+    <p><b>Tell people about Bloom and keep half.</b> Affiliates earn 50% of every sale they refer, through Gumroad.</p>
+    <a class="ghost" href="https://ryanbahan.gumroad.com/affiliates">Become an affiliate</a>
+  </div>
+</section>
 
 <script>
 (function () {
