@@ -34,4 +34,6 @@ Key facts:
 
 ## Optional
 
-- [Bitdepth on GitHub](https://github.com/stave-dsp): the Stave DSP organisation.
+- [Bitdepth on GitHub](https://github.com/bitdepth-audio): the plugins, the Stave framework and this site.
+- [r/bitdepth_audio](https://www.reddit.com/r/bitdepth_audio/): the community subreddit.
+- [Discord](https://discord.com/invite/Pzs5bxfKk): the community server.

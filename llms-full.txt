@@ -5,7 +5,9 @@
 Website: https://bitdepth.audio/
 Buy: https://ryanbahan.gumroad.com/l/bloom
 Sponsor: https://ryanbahan.gumroad.com/l/vtnywl
-GitHub: https://github.com/stave-dsp
+GitHub: https://github.com/bitdepth-audio
+Reddit: https://www.reddit.com/r/bitdepth_audio/
+Discord: https://discord.com/invite/Pzs5bxfKk
 
 ## What is Bloom?
 
