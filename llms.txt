@@ -25,6 +25,7 @@ Key facts:
 - [Bloom and Claude over MCP](https://bitdepth.audio/mcp/): build, arrange, mix and render tracks headless.
 - [Learn Bloom](https://bitdepth.audio/learn/): step-by-step tutorials, from setup and first recording to NAM, capture, export and MCP.
 - Each plugin has its own page at https://bitdepth.audio/plugins/<name>/ (for example [Anvil](https://bitdepth.audio/plugins/anvil/), [Replica](https://bitdepth.audio/plugins/replica/), [Ballast](https://bitdepth.audio/plugins/ballast/)), listing what it does and every control.
+- [Free samples](https://bitdepth.audio/samples/): 69 free, royalty-free 24-bit WAV textures rendered through the Bitdepth plugins, downloadable per plugin or all at once.
 - [FAQ](https://bitdepth.audio/faq/): price, requirements, formats and more.
 
 ## Buy and support

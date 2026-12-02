@@ -1,0 +1,298 @@
+{
+ "aeolian": [
+  {
+   "name": "Aeolian Wind",
+   "slug": "bitdepth-aeolian-aeolian-wind"
+  },
+  {
+   "name": "Cello Bed",
+   "slug": "bitdepth-aeolian-cello-bed"
+  },
+  {
+   "name": "Glacier",
+   "slug": "bitdepth-aeolian-glacier"
+  },
+  {
+   "name": "Glass",
+   "slug": "bitdepth-aeolian-glass"
+  },
+  {
+   "name": "Harp Echo",
+   "slug": "bitdepth-aeolian-harp-echo"
+  }
+ ],
+ "engram": [
+  {
+   "name": "Call & Response",
+   "slug": "bitdepth-engram-call-response"
+  },
+  {
+   "name": "Cloud Memory",
+   "slug": "bitdepth-engram-cloud-memory"
+  },
+  {
+   "name": "Collective",
+   "slug": "bitdepth-engram-collective"
+  },
+  {
+   "name": "Drum Ghosts",
+   "slug": "bitdepth-engram-drum-ghosts"
+  },
+  {
+   "name": "Echo Of Now",
+   "slug": "bitdepth-engram-echo-of-now"
+  },
+  {
+   "name": "Halo Of Chords",
+   "slug": "bitdepth-engram-halo-of-chords"
+  },
+  {
+   "name": "Long Ago",
+   "slug": "bitdepth-engram-long-ago"
+  },
+  {
+   "name": "Shattered",
+   "slug": "bitdepth-engram-shattered"
+  }
+ ],
+ "heirloom": [
+  {
+   "name": "Attic LP",
+   "slug": "bitdepth-heirloom-attic-lp"
+  },
+  {
+   "name": "Dying Deck",
+   "slug": "bitdepth-heirloom-dying-deck"
+  },
+  {
+   "name": "Eternal",
+   "slug": "bitdepth-heirloom-eternal"
+  },
+  {
+   "name": "Home Movie",
+   "slug": "bitdepth-heirloom-home-movie"
+  },
+  {
+   "name": "Hot Car",
+   "slug": "bitdepth-heirloom-hot-car"
+  },
+  {
+   "name": "Seasick",
+   "slug": "bitdepth-heirloom-seasick"
+  }
+ ],
+ "lodestone": [
+  {
+   "name": "Compass Gate",
+   "slug": "bitdepth-lodestone-compass-gate"
+  },
+  {
+   "name": "Iron Filings",
+   "slug": "bitdepth-lodestone-iron-filings"
+  },
+  {
+   "name": "Pole Shift",
+   "slug": "bitdepth-lodestone-pole-shift"
+  },
+  {
+   "name": "Ringing Slips",
+   "slug": "bitdepth-lodestone-ringing-slips"
+  },
+  {
+   "name": "Rust",
+   "slug": "bitdepth-lodestone-rust"
+  },
+  {
+   "name": "Staircase",
+   "slug": "bitdepth-lodestone-staircase"
+  },
+  {
+   "name": "Sticky Fuzz",
+   "slug": "bitdepth-lodestone-sticky-fuzz"
+  },
+  {
+   "name": "Undercoat",
+   "slug": "bitdepth-lodestone-undercoat"
+  }
+ ],
+ "lucid": [
+  {
+   "name": "Dark Warm",
+   "slug": "bitdepth-lucid-dark-warm"
+  },
+  {
+   "name": "Full Clarity",
+   "slug": "bitdepth-lucid-full-clarity"
+  },
+  {
+   "name": "Gentle Master",
+   "slug": "bitdepth-lucid-gentle-master"
+  },
+  {
+   "name": "Mix Glue",
+   "slug": "bitdepth-lucid-mix-glue"
+  },
+  {
+   "name": "Start Here",
+   "slug": "bitdepth-lucid-start-here"
+  },
+  {
+   "name": "Tame Harsh",
+   "slug": "bitdepth-lucid-tame-harsh"
+  },
+  {
+   "name": "Vocal Forward",
+   "slug": "bitdepth-lucid-vocal-forward"
+  }
+ ],
+ "revenant": [
+  {
+   "name": "Daydream",
+   "slug": "bitdepth-revenant-daydream"
+  },
+  {
+   "name": "Edge",
+   "slug": "bitdepth-revenant-edge"
+  },
+  {
+   "name": "Haunting",
+   "slug": "bitdepth-revenant-haunting"
+  },
+  {
+   "name": "Prophet",
+   "slug": "bitdepth-revenant-prophet"
+  },
+  {
+   "name": "Shadow",
+   "slug": "bitdepth-revenant-shadow"
+  }
+ ],
+ "ribbon": [
+  {
+   "name": "Archive",
+   "slug": "bitdepth-ribbon-archive"
+  },
+  {
+   "name": "Dub Siren",
+   "slug": "bitdepth-ribbon-dub-siren"
+  },
+  {
+   "name": "Gallop",
+   "slug": "bitdepth-ribbon-gallop"
+  },
+  {
+   "name": "Loop Of Years",
+   "slug": "bitdepth-ribbon-loop-of-years"
+  },
+  {
+   "name": "Runaway",
+   "slug": "bitdepth-ribbon-runaway"
+  },
+  {
+   "name": "Slap",
+   "slug": "bitdepth-ribbon-slap"
+  }
+ ],
+ "saga": [
+  {
+   "name": "Factory Blue",
+   "slug": "bitdepth-saga-factory-blue"
+  },
+  {
+   "name": "Factory Green",
+   "slug": "bitdepth-saga-factory-green"
+  },
+  {
+   "name": "Factory Red",
+   "slug": "bitdepth-saga-factory-red"
+  },
+  {
+   "name": "II Veil",
+   "slug": "bitdepth-saga-ii-veil"
+  },
+  {
+   "name": "III Undertow",
+   "slug": "bitdepth-saga-iii-undertow"
+  },
+  {
+   "name": "V Choir",
+   "slug": "bitdepth-saga-v-choir"
+  },
+  {
+   "name": "V Stairwell",
+   "slug": "bitdepth-saga-v-stairwell"
+  }
+ ],
+ "undertow": [
+  {
+   "name": "Drop Floor",
+   "slug": "bitdepth-undertow-drop-floor"
+  },
+  {
+   "name": "Fundamental",
+   "slug": "bitdepth-undertow-fundamental"
+  },
+  {
+   "name": "Octave Ghost",
+   "slug": "bitdepth-undertow-octave-ghost"
+  },
+  {
+   "name": "Octave Under",
+   "slug": "bitdepth-undertow-octave-under"
+  },
+  {
+   "name": "Power Under",
+   "slug": "bitdepth-undertow-power-under"
+  },
+  {
+   "name": "Shadow Vocal",
+   "slug": "bitdepth-undertow-shadow-vocal"
+  },
+  {
+   "name": "Small Speakers",
+   "slug": "bitdepth-undertow-small-speakers"
+  },
+  {
+   "name": "Subterranean",
+   "slug": "bitdepth-undertow-subterranean"
+  }
+ ],
+ "worldline": [
+  {
+   "name": "Event Horizon",
+   "slug": "bitdepth-worldline-event-horizon"
+  },
+  {
+   "name": "Folded Echo",
+   "slug": "bitdepth-worldline-folded-echo"
+  },
+  {
+   "name": "Freeze Frame",
+   "slug": "bitdepth-worldline-freeze-frame"
+  },
+  {
+   "name": "Half Time",
+   "slug": "bitdepth-worldline-half-time"
+  },
+  {
+   "name": "Reverse",
+   "slug": "bitdepth-worldline-reverse"
+  },
+  {
+   "name": "Scratch",
+   "slug": "bitdepth-worldline-scratch"
+  },
+  {
+   "name": "Stretch",
+   "slug": "bitdepth-worldline-stretch"
+  },
+  {
+   "name": "Stutter",
+   "slug": "bitdepth-worldline-stutter"
+  },
+  {
+   "name": "Tape Stop",
+   "slug": "bitdepth-worldline-tape-stop"
+  }
+ ]
+}

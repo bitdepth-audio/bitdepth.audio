@@ -11,7 +11,7 @@ LOGO = '<svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26"
 BUY = "https://ryanbahan.gumroad.com/l/bloom"
 SPONSOR = "https://ryanbahan.gumroad.com/l/vtnywl"
 
-NAV = [("learn", "Learn"), ("features", "Features"), ("nam", "NAM"), ("capture", "Capture"), ("plugins", "Plugins"), ("mcp", "MCP"), ("faq", "FAQ")]
+NAV = [("learn", "Learn"), ("features", "Features"), ("nam", "NAM"), ("capture", "Capture"), ("plugins", "Plugins"), ("mcp", "MCP"), ("samples", "Free samples"), ("faq", "FAQ")]
 
 
 def page(*, slug, title, desc, h1, h1em, crumb, body, ld=(), root="../", og_title=None, parents=()):

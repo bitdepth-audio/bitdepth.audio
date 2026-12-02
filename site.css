@@ -103,3 +103,8 @@ pre code { background: none; border: 0; padding: 0; font-size: 13px; overflow-wr
 .pgrid.small .pl2 { display: none; }
 @media (prefers-reduced-motion: reduce) { .pcard { transition: none; } .pcard:hover { transform: none; } }
 html { overflow-x: clip; }
+
+/* Free samples: one row per sound, name then player. */
+ul.samples { list-style: none; padding: 0; display: grid; gap: 8px; }
+ul.samples li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 8px 0; border-top: 1px solid rgba(127,127,127,.2); }
+ul.samples audio { height: 32px; max-width: 100%; }

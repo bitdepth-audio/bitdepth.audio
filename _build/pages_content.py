@@ -268,6 +268,6 @@ write("faq", page(
     desc="Answers about Bloom, the Mac DAW by Bitdepth Audio: price, system requirements, VST3 and CLAP support, Neural Amp Modeler, hardware capture, MCP and open source.",
     h1="FAQ", h1em="short answers about Bloom", body=faq_body,
     ld=[faq_ld(faq)]))
-for _extra in ("plugin_pages.py", "learn_pages.py"):
+for _extra in ("plugin_pages.py", "learn_pages.py", "samples_page.py"):
     exec(open(pathlib.Path(__file__).with_name(_extra)).read())
 print("pages written")
