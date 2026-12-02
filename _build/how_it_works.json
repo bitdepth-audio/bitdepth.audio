@@ -1,0 +1,51 @@
+[
+ {
+  "key": "engram",
+  "vid": "DdnfsQEfUTI",
+  "title": "How Engram remembers: a reverb with an attention memory",
+  "dur": "PT1M20S",
+  "desc": "Engram is a reverb that files what you play into grains with a fingerprint of notes, tone and rhythm, then uses softmax attention to recall the memories closest to the moment.",
+  "plugin": "engram",
+  "paras": [
+   "This is Engram, a reverb I built for Bloom.",
+   "Most reverbs simulate a room. Your sound bounces around and fades away. Engram does that too: sixteen delay lines, mixed so that any shape you draw stays stable.",
+   "But it also listens. While you play, it cuts what it hears into short grains, and files each one away with a fingerprint: which notes were sounding, what the tone was like, and the rhythm.",
+   "When you stop, it asks a question. What did I hear earlier that sounds like this moment? It compares the moment with every memory, the way an attention layer in a language model weighs its context, and plays the closest ones back through the room.",
+   "So the tail isn't just your last note fading out. It's an answer. Play a chord you played a minute ago, and Engram remembers what came with it.",
+   "Focus sets how picky it is. Déjà sets how old a memory has to be before it can come back. Forget wipes the slate.",
+   "That's what I mean by instruments hardware can't build. Engram is part of Bloom, the DAW I'm building. Early access and free samples are linked below."
+  ]
+ },
+ {
+  "key": "audio-thread",
+  "vid": "9hcz5lK59u4",
+  "title": "Why the audio thread can never wait",
+  "dur": "PT1M11S",
+  "desc": "The one rule every DAW lives by, and a real Bloom bug: a 34-track export that reached 25 GB on a 16 GB laptop, fixed by streaming renders to disk.",
+  "plugin": null,
+  "paras": [
+   "Every DAW lives by one rule: the audio thread can never wait.",
+   "Your sound card asks for a new block of audio every few milliseconds. Miss that deadline, even once, and you hear it: a click, a dropout.",
+   "So nothing on that thread is allowed to block. No allocating memory, no locks, no reading from disk. Everything it needs is prepared ahead of time, and anything slow happens somewhere else.",
+   "Here's a bug I hit building Bloom. Exporting a thirty-four track session held every recording in memory. About nine gigabytes per render. Two renders in a row reached twenty-five gigabytes, on a laptop with sixteen, and the whole machine froze.",
+   "The fix was to stream. Renders now spool to disk as they go, so memory stays flat no matter how long the session is.",
+   "That's most of the work of building a DAW: not features, but making sure the audio never waits. Bloom is in early access. Links are below."
+  ]
+ },
+ {
+  "key": "revenant",
+  "vid": "NbJS4P-v99A",
+  "title": "How Revenant learns your playing",
+  "dur": "PT1M12S",
+  "desc": "Revenant is an effect built on a 96-neuron reservoir computer that learns online to predict your playing, and dreams on in the shape of it when you stop.",
+  "plugin": "revenant",
+  "paras": [
+   "This is Revenant, an effect I built for Bloom that learns how you play.",
+   "Inside is a tiny brain: ninety-six artificial neurons wired at random, a kind of network called a reservoir. Your sound ripples through it, and every neuron echoes a slightly different piece of what you just played.",
+   "While you play, Revenant is always guessing what comes next. It learns online, sample by sample, and what you hear is its guess, a little ahead of you. The needle on the front is surprise: how wrong it was a moment ago.",
+   "Then stop playing, and turn on sleep. The loop closes. The network feeds its own predictions back in, and keeps going. It dreams in the shape of what you taught it, within a couple of percent of the pitch you were playing.",
+   "Chaos sets how wild the brain is allowed to get. Low, and it settles. High, and the dreams wander off somewhere new.",
+   "Revenant is one of the instruments in Bloom, the DAW I'm building. Early access and free samples are linked below."
+  ]
+ }
+]
