@@ -40,6 +40,7 @@ _body = f"""  <p class="answer">{_total} free, royalty-free sounds: textures, to
   <h2 id="license">License</h2>
   <p>Free to use in any music, commercial or not, with no credit required. Please don't resell or redistribute the samples themselves as samples or in a sample pack.</p>
 {qa_html(_faq)}
+  <p>The plugins that made these sounds are open source (MIT). If they're useful to you, <a href="https://github.com/bitdepth-audio/stave-plugins">star them on GitHub</a>; it helps other people find them.</p>
   <p>Share what you make in <a href="https://www.reddit.com/r/bitdepth_audio/">r/bitdepth_audio</a> or on <a href="https://discord.com/invite/Pzs5bxfKk">Discord</a>.</p>"""
 
 write("samples", page(

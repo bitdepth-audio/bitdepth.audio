@@ -82,7 +82,7 @@ def page(*, slug, title, desc, h1, h1em, crumb, body, ld=(), root="../", og_titl
   </section>
 </main>
 <footer class="wrap pages">
-  <nav aria-label="Bloom pages"><a href="{root}">Home</a>{links}<a href="https://www.youtube.com/@bitdepth_audio">YouTube</a></nav>
+  <nav aria-label="Bloom pages"><a href="{root}">Home</a>{links}<a href="https://www.youtube.com/@bitdepth_audio">YouTube</a><a href="https://github.com/bitdepth-audio/stave-plugins">★ Star the plugins on GitHub</a></nav>
 </footer>
 </body>
 </html>
