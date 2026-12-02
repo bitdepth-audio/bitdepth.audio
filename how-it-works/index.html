@@ -64,34 +64,23 @@
    "@type": "VideoObject",
    "name": "How Engram remembers: a reverb with an attention memory",
    "description": "Engram is a reverb that files what you play into grains with a fingerprint of notes, tone and rhythm, then uses softmax attention to recall the memories closest to the moment.",
-   "thumbnailUrl": "https://i.ytimg.com/vi/DdnfsQEfUTI/hqdefault.jpg",
+   "thumbnailUrl": "https://i.ytimg.com/vi/LFMj6A6uk_M/hqdefault.jpg",
    "uploadDate": "2026-12-02",
-   "duration": "PT1M20S",
-   "embedUrl": "https://www.youtube.com/embed/DdnfsQEfUTI",
-   "contentUrl": "https://www.youtube.com/watch?v=DdnfsQEfUTI",
+   "duration": "PT1M9S",
+   "embedUrl": "https://www.youtube.com/embed/LFMj6A6uk_M",
+   "contentUrl": "https://www.youtube.com/watch?v=LFMj6A6uk_M",
    "transcript": "This is Engram, a reverb I built for Bloom. Most reverbs simulate a room. Your sound bounces around and fades away. Engram does that too: sixteen delay lines, mixed so that any shape you draw stays stable. But it also listens. While you play, it cuts what it hears into short grains, and files each one away with a fingerprint: which notes were sounding, what the tone was like, and the rhythm. When you stop, it asks a question. What did I hear earlier that sounds like this moment? It compares the moment with every memory, the way an attention layer in a language model weighs its context, and plays the closest ones back through the room. So the tail isn't just your last note fading out. It's an answer. Play a chord you played a minute ago, and Engram remembers what came with it. Focus sets how picky it is. Déjà sets how old a memory has to be before it can come back. Forget wipes the slate. That's what I mean by instruments hardware can't build. Engram is part of Bloom, the DAW I'm building. Early access and free samples are linked below."
   },
   {
    "@type": "VideoObject",
    "name": "Why the audio thread can never wait",
    "description": "The one rule every DAW lives by, and a real Bloom bug: a 34-track export that reached 25 GB on a 16 GB laptop, fixed by streaming renders to disk.",
-   "thumbnailUrl": "https://i.ytimg.com/vi/9hcz5lK59u4/hqdefault.jpg",
+   "thumbnailUrl": "https://i.ytimg.com/vi/d7MwcIEAT6o/hqdefault.jpg",
    "uploadDate": "2026-12-02",
-   "duration": "PT1M11S",
-   "embedUrl": "https://www.youtube.com/embed/9hcz5lK59u4",
-   "contentUrl": "https://www.youtube.com/watch?v=9hcz5lK59u4",
+   "duration": "PT59S",
+   "embedUrl": "https://www.youtube.com/embed/d7MwcIEAT6o",
+   "contentUrl": "https://www.youtube.com/watch?v=d7MwcIEAT6o",
    "transcript": "Every DAW lives by one rule: the audio thread can never wait. Your sound card asks for a new block of audio every few milliseconds. Miss that deadline, even once, and you hear it: a click, a dropout. So nothing on that thread is allowed to block. No allocating memory, no locks, no reading from disk. Everything it needs is prepared ahead of time, and anything slow happens somewhere else. Here's a bug I hit building Bloom. Exporting a thirty-four track session held every recording in memory. About nine gigabytes per render. Two renders in a row reached twenty-five gigabytes, on a laptop with sixteen, and the whole machine froze. The fix was to stream. Renders now spool to disk as they go, so memory stays flat no matter how long the session is. That's most of the work of building a DAW: not features, but making sure the audio never waits. Bloom is in early access. Links are below."
-  },
-  {
-   "@type": "VideoObject",
-   "name": "How Revenant learns your playing",
-   "description": "Revenant is an effect built on a 96-neuron reservoir computer that learns online to predict your playing, and dreams on in the shape of it when you stop.",
-   "thumbnailUrl": "https://i.ytimg.com/vi/NbJS4P-v99A/hqdefault.jpg",
-   "uploadDate": "2026-12-02",
-   "duration": "PT1M12S",
-   "embedUrl": "https://www.youtube.com/embed/NbJS4P-v99A",
-   "contentUrl": "https://www.youtube.com/watch?v=NbJS4P-v99A",
-   "transcript": "This is Revenant, an effect I built for Bloom that learns how you play. Inside is a tiny brain: ninety-six artificial neurons wired at random, a kind of network called a reservoir. Your sound ripples through it, and every neuron echoes a slightly different piece of what you just played. While you play, Revenant is always guessing what comes next. It learns online, sample by sample, and what you hear is its guess, a little ahead of you. The needle on the front is surprise: how wrong it was a moment ago. Then stop playing, and turn on sleep. The loop closes. The network feeds its own predictions back in, and keeps going. It dreams in the shape of what you taught it, within a couple of percent of the pitch you were playing. Chaos sets how wild the brain is allowed to get. Low, and it settles. High, and the dreams wander off somewhere new. Revenant is one of the instruments in Bloom, the DAW I'm building. Early access and free samples are linked below."
   }
  ]
 }
@@ -108,10 +97,10 @@
 <main class="wrap">
   <p class="crumbs"><a href="../">Bloom</a> / How it works</p>
   <h1>How it works <em>narrated explainers</em></h1>
-  <p class="answer">Short narrated videos on how the instruments and the engine inside Bloom work. Each has its full transcript below. All of them are in the <a href="https://www.youtube.com/playlist?list=PLEpsrFJu7qT8">How Bloom works playlist</a> on YouTube.</p>
+  <p class="answer">Short narrated videos on how the instruments and the engine inside Bloom work. Each has its full transcript below. All of them are on the <a href="https://www.youtube.com/@bitdepth_audio/videos">Bitdepth Audio YouTube channel</a>.</p>
   <h2 id="engram">How Engram remembers: a reverb with an attention memory</h2>
   <p>Engram is a reverb that files what you play into grains with a fingerprint of notes, tone and rhythm, then uses softmax attention to recall the memories closest to the moment. More about <a href="../plugins/engram/">Engram</a>.</p>
-  <iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px" src="https://www.youtube-nocookie.com/embed/DdnfsQEfUTI" title="How Engram remembers: a reverb with an attention memory" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  <iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px" src="https://www.youtube-nocookie.com/embed/LFMj6A6uk_M" title="How Engram remembers: a reverb with an attention memory" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
   <details><summary>Transcript</summary>
     <p>This is Engram, a reverb I built for Bloom.</p>
     <p>Most reverbs simulate a room. Your sound bounces around and fades away. Engram does that too: sixteen delay lines, mixed so that any shape you draw stays stable.</p>
@@ -123,7 +112,7 @@
   </details>
   <h2 id="audio-thread">Why the audio thread can never wait</h2>
   <p>The one rule every DAW lives by, and a real Bloom bug: a 34-track export that reached 25 GB on a 16 GB laptop, fixed by streaming renders to disk.</p>
-  <iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px" src="https://www.youtube-nocookie.com/embed/9hcz5lK59u4" title="Why the audio thread can never wait" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  <iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px" src="https://www.youtube-nocookie.com/embed/d7MwcIEAT6o" title="Why the audio thread can never wait" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
   <details><summary>Transcript</summary>
     <p>Every DAW lives by one rule: the audio thread can never wait.</p>
     <p>Your sound card asks for a new block of audio every few milliseconds. Miss that deadline, even once, and you hear it: a click, a dropout.</p>
@@ -131,17 +120,6 @@
     <p>Here&#x27;s a bug I hit building Bloom. Exporting a thirty-four track session held every recording in memory. About nine gigabytes per render. Two renders in a row reached twenty-five gigabytes, on a laptop with sixteen, and the whole machine froze.</p>
     <p>The fix was to stream. Renders now spool to disk as they go, so memory stays flat no matter how long the session is.</p>
     <p>That&#x27;s most of the work of building a DAW: not features, but making sure the audio never waits. Bloom is in early access. Links are below.</p>
-  </details>
-  <h2 id="revenant">How Revenant learns your playing</h2>
-  <p>Revenant is an effect built on a 96-neuron reservoir computer that learns online to predict your playing, and dreams on in the shape of it when you stop. More about <a href="../plugins/revenant/">Revenant</a>.</p>
-  <iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px" src="https://www.youtube-nocookie.com/embed/NbJS4P-v99A" title="How Revenant learns your playing" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-  <details><summary>Transcript</summary>
-    <p>This is Revenant, an effect I built for Bloom that learns how you play.</p>
-    <p>Inside is a tiny brain: ninety-six artificial neurons wired at random, a kind of network called a reservoir. Your sound ripples through it, and every neuron echoes a slightly different piece of what you just played.</p>
-    <p>While you play, Revenant is always guessing what comes next. It learns online, sample by sample, and what you hear is its guess, a little ahead of you. The needle on the front is surprise: how wrong it was a moment ago.</p>
-    <p>Then stop playing, and turn on sleep. The loop closes. The network feeds its own predictions back in, and keeps going. It dreams in the shape of what you taught it, within a couple of percent of the pitch you were playing.</p>
-    <p>Chaos sets how wild the brain is allowed to get. Low, and it settles. High, and the dreams wander off somewhere new.</p>
-    <p>Revenant is one of the instruments in Bloom, the DAW I&#x27;m building. Early access and free samples are linked below.</p>
   </details>
   <p>Hear the instruments: <a href="../samples/">free samples from a real session</a>, or read the <a href="../plugins/">plugin pages</a>.</p>
   <section class="buy" aria-label="Get Bloom">

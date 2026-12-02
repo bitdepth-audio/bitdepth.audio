@@ -2,7 +2,7 @@
 # Exec'd from pages_content.py. Data: how_it_works.json (transcripts are the narration scripts).
 _hw = json.loads(pathlib.Path(__file__).with_name("how_it_works.json").read_text())
 _hw_ld, _hw_body = [], ['  <p class="answer">Short narrated videos on how the instruments and the engine inside Bloom work. Each has its full transcript below. '
-                        'All of them are in the <a href="https://www.youtube.com/playlist?list=PLEpsrFJu7qT8">How Bloom works playlist</a> on YouTube.</p>']
+                        'All of them are on the <a href="https://www.youtube.com/@bitdepth_audio/videos">Bitdepth Audio YouTube channel</a>.</p>']
 for _v in _hw:
     _url = f"https://www.youtube.com/watch?v={_v['vid']}"
     _hw_ld.append({"@type": "VideoObject", "name": _v["title"], "description": _v["desc"],
