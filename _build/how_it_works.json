@@ -1,7 +1,7 @@
 [
  {
   "key": "engram",
-  "vid": "6PDtEmiASgc",
+  "vid": null,
   "title": "How Engram remembers: a reverb with an attention memory",
   "dur": "PT1M9S",
   "desc": "Engram is a reverb that files what you play into grains with a fingerprint of notes, tone and rhythm, then uses softmax attention to recall the memories closest to the moment.",
@@ -18,7 +18,7 @@
  },
  {
   "key": "audio-thread",
-  "vid": "xZsa4uc6WBw",
+  "vid": null,
   "title": "Why the audio thread can never wait",
   "dur": "PT59S",
   "desc": "The one rule every DAW lives by, and a real Bloom bug: a 34-track export that reached 25 GB on a 16 GB laptop, fixed by streaming renders to disk.",

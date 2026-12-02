@@ -396,7 +396,7 @@ def plugin_page(p):
                  f'royalty-free 24-bit WAV.</p>')
     if s in _shorts:
         hear += f'\n  <p><a href="https://youtube.com/shorts/{_shorts[s]}">Watch {E(p["name"])} on YouTube</a>.</p>'
-    _explain = {"engram": ("6PDtEmiASgc", "How Engram remembers")}
+    _explain = {}  # narrated explainers are being re-recorded
     if s in _explain:
         _v, _t = _explain[s]
         hear += (f'\n  <h2>How it works</h2>\n  <iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px" '
