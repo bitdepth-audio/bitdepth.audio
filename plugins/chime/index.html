@@ -133,6 +133,7 @@
   <p class="answer">Chime is a simple polyphonic synth with sixteen voices, a sine-to-saw SHAPE control, an ADSR envelope and an LFO with tempo sync, rise and retrigger. It is quick to play and easy to sit in a mix.</p>
   <ul class="specs"><li>Synth</li><li>Synths and generators</li><li>VST3 and CLAP</li><li>Mac today, Windows and Linux coming</li><li>Included with Bloom</li></ul>
 
+  <p><a href="https://youtube.com/shorts/EnyxeHVvCUM">Watch Chime on YouTube</a>.</p>
   <h2>What does Chime do?</h2>
   <ul class="feats">
     <li><span class="fn">01</span>SHAPE morphs the oscillator from sine to saw.</li>
@@ -160,7 +161,23 @@
     <a class="pcard" href="../../plugins/eddy/"><span class="pthumb" style="--accent:#e0a632"><img src="../../img/plugins/eddy-card.webp" width="270" height="200" alt="" loading="lazy"></span><span class="pn">Eddy</span><span class="pk">Delay and chorus</span><span class="pl2">A delay and chorus with modern and vintage motion.</span></a>
   </div>
   <p><a href="../">All 26 Bitdepth plugins</a></p>
-
+<script>
+document.querySelectorAll('.hear').forEach(function (box) {
+  var audio = box.querySelector('audio'), buttons = box.querySelectorAll('button');
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var same = audio.dataset.src === b.dataset.src;
+      buttons.forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+      if (same && !audio.paused) { audio.pause(); return; }
+      var t = same ? audio.currentTime : 0;
+      if (!same) { audio.src = b.dataset.src; audio.dataset.src = b.dataset.src; }
+      audio.currentTime = t; audio.play();
+      b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
+    });
+  });
+  audio.addEventListener('ended', function () { buttons.forEach(function (x) { x.classList.remove('on'); }); });
+});
+</script>
   <section class="buy" aria-label="Get Bloom">
     <p><strong>Bloom is in early access.</strong> Founder pricing: buyers 2 to 10 pay $9.99, then the next 90 pay $29.99. Every update through v1 is included. Runs on Apple Silicon Macs (macOS 11+) today; Windows and Linux are coming.</p>
     <a class="btn" href="https://ryanbahan.gumroad.com/l/bloom">Buy early access <span>from $9.99</span></a>

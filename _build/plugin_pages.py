@@ -387,7 +387,7 @@ def plugin_page(p):
                 f'  <div class="hear" style="--accent:{m["accent"]}"><div class="presets">{btns}</div><audio preload="none"></audio></div>')
     # Free samples rendered through this plugin, and its YouTube Short, when they exist.
     _sm = json.loads((REPO / "samples" / "manifest.json").read_text()) if (REPO / "samples" / "manifest.json").exists() else {}
-    _shorts = {"anvil": "fCS9jCHygMc", "engram": "ax5iesYvsPA", "revenant": "sRB8FwNz3kQ"}
+    _shorts = {"halo": "ml0BwudOWyQ", "chime": "EnyxeHVvCUM", "engram": "49FrWiXBJLg", "worldline": "iM4uCfEaIxk", "heirloom": "Gxx-dmOyCBA", "lodestone": "Na5Gh7n-f50"}
     if s in _sm:
         hear += (f'\n  <p><a href="../../samples/#{s}">Free samples: {len(_sm[s])} sounds rendered through {E(p["name"])}</a>, '
                  f'royalty-free 24-bit WAV.</p>')
