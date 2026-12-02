@@ -387,7 +387,7 @@ def plugin_page(p):
                 f'  <div class="hear" style="--accent:{m["accent"]}"><div class="presets">{btns}</div><audio preload="none"></audio></div>')
     # Free samples rendered through this plugin, and its YouTube Short, when they exist.
     _sm = json.loads((REPO / "samples" / "manifest.json").read_text()) if (REPO / "samples" / "manifest.json").exists() else {}
-    _shorts = {"halo": "ml0BwudOWyQ", "chime": "EnyxeHVvCUM", "engram": "49FrWiXBJLg", "worldline": "iM4uCfEaIxk", "heirloom": "Gxx-dmOyCBA", "lodestone": "Na5Gh7n-f50"}
+    _shorts = {"halo": "oanuICpIrVI", "chime": "Jjzr7EYI04M", "engram": "_BlKqH2KHrI", "worldline": "PW6c-Pp_Mjk", "heirloom": "FcJBhjZFmww", "lodestone": "tqIlJyAZP4Q"}
     _groups = [(k, g) for k, g in _sm.items() if isinstance(g, dict) and p["name"] in g.get("chain", "")]
     if _groups:
         k, g = _groups[0]
