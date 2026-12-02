@@ -62,6 +62,7 @@ def page(*, slug, title, desc, h1, h1em, crumb, body, ld=(), root="../", og_titl
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="{root}site.css">
+<script>/* Visit counter: page views only, no cookies or personal data; counts total, per page and the referring site's category. */(function(){{try{{var b="https://abacus.jasoncameron.dev/hit/bitdepth-audio-site/",p=(location.pathname.replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"home").toLowerCase().slice(0,60),h="";try{{h=document.referrer?new URL(document.referrer).hostname:""}}catch(e){{}}var r="";if(h&&h!==location.hostname){{var m=[["reddit","reddit"],["youtube","youtube"],["youtu.be","youtube"],["indiehackers","indiehackers"],["dev.to","devto"],["google","google"],["bing","bing"],["duckduckgo","duckduckgo"],["discord","discord"],["gumroad","gumroad"],["github","github"],["t.co","x"],["x.com","x"],["twitter","x"],["bsky","bluesky"],["news.ycombinator","hackernews"],["chatgpt","chatgpt"],["perplexity","perplexity"],["claude.ai","claude"]];r="other";for(var i=0;i<m.length;i++){{if(h.indexOf(m[i][0])>=0){{r=m[i][1];break}}}}}}var k=["total","page-"+p];if(r)k.push("ref-"+r);k.forEach(function(x){{fetch(b+x,{{mode:"no-cors",keepalive:true}}).catch(function(){{}})}})}}catch(e){{}}}})();</script>
 {ldblock}</head>
 <body>
 <header class="top">
