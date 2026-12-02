@@ -396,6 +396,12 @@ def plugin_page(p):
                  f'royalty-free 24-bit WAV.</p>')
     if s in _shorts:
         hear += f'\n  <p><a href="https://youtube.com/shorts/{_shorts[s]}">Watch {E(p["name"])} on YouTube</a>.</p>'
+    _explain = {"engram": ("DdnfsQEfUTI", "How Engram remembers"), "revenant": ("NbJS4P-v99A", "How Revenant learns your playing")}
+    if s in _explain:
+        _v, _t = _explain[s]
+        hear += (f'\n  <h2>How it works</h2>\n  <iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px" '
+                 f'src="https://www.youtube-nocookie.com/embed/{_v}" title="{E(_t)}" loading="lazy" '
+                 f'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>')
     qas = [
         (f"Does {p['name']} work in other DAWs?",
          f"Yes. {p['name']} runs as a VST3 and CLAP plugin in Ableton Live, Bitwig, Reaper, Studio One and other VST3 or CLAP hosts. It is not available as an Audio Unit yet, so Logic Pro cannot load it."),
