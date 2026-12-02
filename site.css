@@ -108,3 +108,11 @@ html { overflow-x: clip; }
 ul.samples { list-style: none; padding: 0; display: grid; gap: 8px; }
 ul.samples li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 8px 0; border-top: 1px solid rgba(127,127,127,.2); }
 ul.samples audio { height: 32px; max-width: 100%; }
+
+/* Home: the Shorts, four vertical players in a row that wrap on phones. */
+section.watch { max-width: 1100px; margin: 64px auto 0; padding: 0 max(16px, env(safe-area-inset-left, 0px)); }
+section.watch .shorts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 20px; }
+section.watch .short { margin: 0; }
+section.watch iframe { width: 100%; aspect-ratio: 9 / 16; border: 0; border-radius: 12px; background: #000; }
+section.watch figcaption { font-size: 14px; margin-top: 8px; opacity: .8; }
+section.watch .more { margin-top: 16px; }
