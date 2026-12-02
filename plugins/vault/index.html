@@ -133,6 +133,7 @@
   <p class="answer">Vault is an algorithmic reverb built on an eight-line feedback delay network, with input diffusion and a character space you move through: material, topology and distance as well as size and decay. Its decay time is a measured promise, tested against the setting.</p>
   <ul class="specs"><li>Reverb</li><li>Reverb and space</li><li>VST3 and CLAP</li><li>Mac today, Windows and Linux coming</li><li>Included with Bloom</li></ul>
 
+  <p><a href="../../samples/#heavy-trem-guitar">Free samples: 11 sounds from a real session, through Vault</a>, royalty-free 24-bit WAV.</p>
   <h2>What does Vault do?</h2>
   <ul class="feats">
     <li><span class="fn">01</span>SIZE, DECAY and PREDELAY for the space.</li>
@@ -160,7 +161,23 @@
     <a class="pcard" href="../../plugins/saga/"><span class="pthumb" style="--accent:#c49a8a"><img src="../../img/plugins/saga-card.webp" width="244" height="200" alt="" loading="lazy"></span><span class="pn">Saga</span><span class="pk">Reverse and reverb soundscapes</span><span class="pl2">Reverse delays and reverbs in series, on a clock you can pull.</span></a>
   </div>
   <p><a href="../">All 26 Bitdepth plugins</a></p>
-
+<script>
+document.querySelectorAll('.hear').forEach(function (box) {
+  var audio = box.querySelector('audio'), buttons = box.querySelectorAll('button');
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var same = audio.dataset.src === b.dataset.src;
+      buttons.forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+      if (same && !audio.paused) { audio.pause(); return; }
+      var t = same ? audio.currentTime : 0;
+      if (!same) { audio.src = b.dataset.src; audio.dataset.src = b.dataset.src; }
+      audio.currentTime = t; audio.play();
+      b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
+    });
+  });
+  audio.addEventListener('ended', function () { buttons.forEach(function (x) { x.classList.remove('on'); }); });
+});
+</script>
   <section class="buy" aria-label="Get Bloom">
     <p><strong>Bloom is in early access.</strong> Founder pricing: buyers 2 to 10 pay $9.99, then the next 90 pay $29.99. Every update through v1 is included. Runs on Apple Silicon Macs (macOS 11+) today; Windows and Linux are coming.</p>
     <a class="btn" href="https://ryanbahan.gumroad.com/l/bloom">Buy early access <span>from $9.99</span></a>

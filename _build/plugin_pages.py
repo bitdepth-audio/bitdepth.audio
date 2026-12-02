@@ -388,8 +388,11 @@ def plugin_page(p):
     # Free samples rendered through this plugin, and its YouTube Short, when they exist.
     _sm = json.loads((REPO / "samples" / "manifest.json").read_text()) if (REPO / "samples" / "manifest.json").exists() else {}
     _shorts = {"halo": "ml0BwudOWyQ", "chime": "EnyxeHVvCUM", "engram": "49FrWiXBJLg", "worldline": "iM4uCfEaIxk", "heirloom": "Gxx-dmOyCBA", "lodestone": "Na5Gh7n-f50"}
-    if s in _sm:
-        hear += (f'\n  <p><a href="../../samples/#{s}">Free samples: {len(_sm[s])} sounds rendered through {E(p["name"])}</a>, '
+    _groups = [(k, g) for k, g in _sm.items() if isinstance(g, dict) and p["name"] in g.get("chain", "")]
+    if _groups:
+        k, g = _groups[0]
+        _n = sum(len(x["items"]) for _, x in _groups)
+        hear += (f'\n  <p><a href="../../samples/#{k}">Free samples: {_n} sounds from a real session, through {E(p["name"])}</a>, '
                  f'royalty-free 24-bit WAV.</p>')
     if s in _shorts:
         hear += f'\n  <p><a href="https://youtube.com/shorts/{_shorts[s]}">Watch {E(p["name"])} on YouTube</a>.</p>'

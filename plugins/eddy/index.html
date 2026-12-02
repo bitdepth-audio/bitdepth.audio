@@ -133,6 +133,7 @@
   <p class="answer">Eddy is a stereo delay and chorus. Its echoes run in mid/side lanes with their own feedback, and its modulation ranges from pristine to the classic chorus and vibe recipes. Further down it has grain, diffusion and texture controls that turn repeats into washes.</p>
   <ul class="specs"><li>Delay and chorus</li><li>Delay, echo and time</li><li>VST3 and CLAP</li><li>Mac today, Windows and Linux coming</li><li>Included with Bloom</li></ul>
 
+  <p><a href="../../samples/#heavy-trem-guitar">Free samples: 11 sounds from a real session, through Eddy</a>, royalty-free 24-bit WAV.</p>
   <h2>What does Eddy do?</h2>
   <ul class="feats">
     <li><span class="fn">01</span>TIME, FEEDBACK, DRY and WET for the echo.</li>
@@ -161,7 +162,23 @@
     <a class="pcard" href="../../plugins/vault/"><span class="pthumb" style="--accent:#9b6bd6"><img src="../../img/plugins/vault-card.webp" width="275" height="200" alt="" loading="lazy"></span><span class="pn">Vault</span><span class="pk">Reverb</span><span class="pl2">A reverb with room, plate and other spaces.</span></a>
   </div>
   <p><a href="../">All 26 Bitdepth plugins</a></p>
-
+<script>
+document.querySelectorAll('.hear').forEach(function (box) {
+  var audio = box.querySelector('audio'), buttons = box.querySelectorAll('button');
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var same = audio.dataset.src === b.dataset.src;
+      buttons.forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+      if (same && !audio.paused) { audio.pause(); return; }
+      var t = same ? audio.currentTime : 0;
+      if (!same) { audio.src = b.dataset.src; audio.dataset.src = b.dataset.src; }
+      audio.currentTime = t; audio.play();
+      b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
+    });
+  });
+  audio.addEventListener('ended', function () { buttons.forEach(function (x) { x.classList.remove('on'); }); });
+});
+</script>
   <section class="buy" aria-label="Get Bloom">
     <p><strong>Bloom is in early access.</strong> Founder pricing: buyers 2 to 10 pay $9.99, then the next 90 pay $29.99. Every update through v1 is included. Runs on Apple Silicon Macs (macOS 11+) today; Windows and Linux are coming.</p>
     <a class="btn" href="https://ryanbahan.gumroad.com/l/bloom">Buy early access <span>from $9.99</span></a>

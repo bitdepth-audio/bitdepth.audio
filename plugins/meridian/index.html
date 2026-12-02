@@ -133,6 +133,7 @@
   <p class="answer">Meridian answers two questions: where is the sound, and how big is it? Drag it between two speakers and pull its ends to set its width. Under that are the studio&#x27;s tools: pan laws, stereo pan or balance, time panning, mono below a frequency, swap and polarity flips, a mono check, a vectorscope and correlation. At its defaults the signal passes bit-exact.</p>
   <ul class="specs"><li>Pan and stereo image</li><li>Mixing and mastering</li><li>VST3 and CLAP</li><li>Mac today, Windows and Linux coming</li><li>Included with Bloom</li></ul>
 
+  <p><a href="../../samples/#lead-pad">Free samples: 3 sounds from a real session, through Meridian</a>, royalty-free 24-bit WAV.</p>
   <h2>What does Meridian do?</h2>
   <ul class="feats">
     <li><span class="fn">01</span>PAN and WIDTH set by dragging the image.</li>
@@ -159,7 +160,23 @@
     <a class="pcard" href="../../plugins/shiver/"><span class="pthumb" style="--accent:#37e3cf"><img src="../../img/plugins/shiver-card.webp" width="251" height="200" alt="" loading="lazy"></span><span class="pn">Shiver</span><span class="pk">Tremolo</span><span class="pl2">Tremolo with seven ways to move the sound, free or tempo-synced.</span></a>
   </div>
   <p><a href="../">All 26 Bitdepth plugins</a></p>
-
+<script>
+document.querySelectorAll('.hear').forEach(function (box) {
+  var audio = box.querySelector('audio'), buttons = box.querySelectorAll('button');
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var same = audio.dataset.src === b.dataset.src;
+      buttons.forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+      if (same && !audio.paused) { audio.pause(); return; }
+      var t = same ? audio.currentTime : 0;
+      if (!same) { audio.src = b.dataset.src; audio.dataset.src = b.dataset.src; }
+      audio.currentTime = t; audio.play();
+      b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
+    });
+  });
+  audio.addEventListener('ended', function () { buttons.forEach(function (x) { x.classList.remove('on'); }); });
+});
+</script>
   <section class="buy" aria-label="Get Bloom">
     <p><strong>Bloom is in early access.</strong> Founder pricing: buyers 2 to 10 pay $9.99, then the next 90 pay $29.99. Every update through v1 is included. Runs on Apple Silicon Macs (macOS 11+) today; Windows and Linux are coming.</p>
     <a class="btn" href="https://ryanbahan.gumroad.com/l/bloom">Buy early access <span>from $9.99</span></a>
