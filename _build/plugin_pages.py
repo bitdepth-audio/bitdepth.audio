@@ -423,8 +423,11 @@ def plugin_page(p):
            "offers": {"@type": "Offer", "url": BUY, "price": "9.99", "priceCurrency": "USD",
                       "description": "Included with Bloom early access"}}
     out = page(slug=f"plugins/{s}", crumb=p["name"], root="../../",
-               title=f"{p['name']}: {p['line'].rstrip('.')} | Bitdepth VST3/CLAP",
-               desc=f"{p['line']} {p['name']} is a {p['kind'].lower()} plugin from Bitdepth Audio, included with the Bloom DAW and available as VST3 and CLAP for Mac.",
+               # Search shows ~60 characters of a title: name and kind first; the full line is the
+               # social title and the H1.
+               title=f"{p['name']}, {p['kind'][0].lower() + p['kind'][1:]} plugin for Mac | Bitdepth",
+               og_title=f"{p['name']}: {p['line'].rstrip('.')}",
+               desc=f"{p['line']} A {p['kind'][0].lower() + p['kind'][1:]} for Mac (VST3, CLAP), included with the Bloom DAW.",
                h1=p["name"], h1em=E(p["line"].rstrip(".")), body=body, ld=[app, faq_ld(qas)], parents=[("Plugins", "plugins")])
     write(f"plugins/{s}", out)
 
