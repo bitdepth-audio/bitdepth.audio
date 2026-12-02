@@ -132,7 +132,9 @@
   <figure class="stage" style="--accent:#f0d79a"><img src="../../img/plugins/halo.webp" width="876" height="559" alt="The Halo plugin interface" fetchpriority="high"></figure>
   <p class="answer">Halo is a clean amp head with a lot of headroom. Its attack can stay cleaner than its sustain, so a hard pick stays clear and the note blooms as it rings. Its power reserves are split, so heavy bass does not use up the sparkle on top.</p>
   <ul class="specs"><li>Amp head</li><li>Amps and drive</li><li>VST3 and CLAP</li><li>Mac today, Windows and Linux coming</li><li>Included with Bloom</li></ul>
-
+  <h2>Hear it</h2>
+  <p>Factory presets on a short loop, rendered by the plugin itself. Click one to play, and switch while it plays to compare. <b>DRY</b> is the loop without Halo.</p>
+  <div class="hear" style="--accent:#f0d79a"><div class="presets"><button type="button" data-src="../../audio/plugins/gtr-di.m4a" aria-pressed="false"><span class="ic" aria-hidden="true"></span>DRY</button><button type="button" data-src="../../audio/plugins/gtr-halo.m4a" aria-pressed="false"><span class="ic" aria-hidden="true"></span>HALO</button></div><audio preload="none"></audio></div>
   <h2>What does Halo do?</h2>
   <ul class="feats">
     <li><span class="fn">01</span>HEADROOM sets how much it takes before the amp starts to work.</li>
@@ -161,7 +163,23 @@
     <a class="pcard" href="../../plugins/ribbon/"><span class="pthumb" style="--accent:#d0524f"><img src="../../img/plugins/ribbon-card.webp" width="217" height="200" alt="" loading="lazy"></span><span class="pn">Ribbon</span><span class="pk">Tape echo</span><span class="pl2">A tape echo with a real loop and an erase head you can turn down.</span></a>
   </div>
   <p><a href="../">All 26 Bitdepth plugins</a></p>
-
+<script>
+document.querySelectorAll('.hear').forEach(function (box) {
+  var audio = box.querySelector('audio'), buttons = box.querySelectorAll('button');
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var same = audio.dataset.src === b.dataset.src;
+      buttons.forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+      if (same && !audio.paused) { audio.pause(); return; }
+      var t = same ? audio.currentTime : 0;
+      if (!same) { audio.src = b.dataset.src; audio.dataset.src = b.dataset.src; }
+      audio.currentTime = t; audio.play();
+      b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
+    });
+  });
+  audio.addEventListener('ended', function () { buttons.forEach(function (x) { x.classList.remove('on'); }); });
+});
+</script>
   <section class="buy" aria-label="Get Bloom">
     <p><strong>Bloom is in early access.</strong> Founder pricing: buyers 2 to 10 pay $9.99, then the next 90 pay $29.99. Every update through v1 is included. Runs on Apple Silicon Macs (macOS 11+) today; Windows and Linux are coming.</p>
     <a class="btn" href="https://ryanbahan.gumroad.com/l/bloom">Buy early access <span>from $9.99</span></a>

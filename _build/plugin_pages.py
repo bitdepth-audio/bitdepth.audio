@@ -385,6 +385,14 @@ def plugin_page(p):
                        f'<span class="ic" aria-hidden="true"></span>{E(d["label"])}</button>' for d in m["demos"])
         hear = (f'  <h2>Hear it</h2>\n  <p>Factory presets on a short loop, rendered by the plugin itself. Click one to play, and switch while it plays to compare.{(" <b>DRY</b> is the loop without " + E(p["name"]) + ".") if any(d["label"] == "DRY" for d in m["demos"]) else ""}</p>\n'
                 f'  <div class="hear" style="--accent:{m["accent"]}"><div class="presets">{btns}</div><audio preload="none"></audio></div>')
+    # Free samples rendered through this plugin, and its YouTube Short, when they exist.
+    _sm = json.loads((REPO / "samples" / "manifest.json").read_text()) if (REPO / "samples" / "manifest.json").exists() else {}
+    _shorts = {"anvil": "fCS9jCHygMc", "engram": "ax5iesYvsPA", "revenant": "sRB8FwNz3kQ"}
+    if s in _sm:
+        hear += (f'\n  <p><a href="../../samples/#{s}">Free samples: {len(_sm[s])} sounds rendered through {E(p["name"])}</a>, '
+                 f'royalty-free 24-bit WAV.</p>')
+    if s in _shorts:
+        hear += f'\n  <p><a href="https://youtube.com/shorts/{_shorts[s]}">Watch {E(p["name"])} on YouTube</a>.</p>'
     qas = [
         (f"Does {p['name']} work in other DAWs?",
          f"Yes. {p['name']} runs as a VST3 and CLAP plugin in Ableton Live, Bitwig, Reaper, Studio One and other VST3 or CLAP hosts. It is not available as an Audio Unit yet, so Logic Pro cannot load it."),

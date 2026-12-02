@@ -132,7 +132,10 @@
   <figure class="stage" style="--accent:#37e3cf"><img src="../../img/plugins/anvil.webp" width="1040" height="430" alt="The Anvil plugin interface" fetchpriority="high"></figure>
   <p class="answer">Anvil is a modern high-gain amp head, modelled from the circuit up. It holds two complete rigs, one honest tube path and one where the low end cannot muddy the pick attack, and its FOCUS knob crossfades between them. A built-in drop pedal tunes you down, and Collapse turns each pick into a decaying loop.</p>
   <ul class="specs"><li>Amp head</li><li>Amps and drive</li><li>VST3 and CLAP</li><li>Mac today, Windows and Linux coming</li><li>Included with Bloom</li></ul>
-
+  <h2>Hear it</h2>
+  <p>Factory presets on a short loop, rendered by the plugin itself. Click one to play, and switch while it plays to compare. <b>DRY</b> is the loop without Anvil.</p>
+  <div class="hear" style="--accent:#37e3cf"><div class="presets"><button type="button" data-src="../../audio/plugins/gtr-di.m4a" aria-pressed="false"><span class="ic" aria-hidden="true"></span>DRY</button><button type="button" data-src="../../audio/plugins/gtr-anvil.m4a" aria-pressed="false"><span class="ic" aria-hidden="true"></span>ANVIL</button><button type="button" data-src="../../audio/plugins/gtr-drop.m4a" aria-pressed="false"><span class="ic" aria-hidden="true"></span>DROP PEDAL</button><button type="button" data-src="../../audio/plugins/gtr-collapse.m4a" aria-pressed="false"><span class="ic" aria-hidden="true"></span>COLLAPSE</button></div><audio preload="none"></audio></div>
+  <p><a href="https://youtube.com/shorts/fCS9jCHygMc">Watch Anvil on YouTube</a>.</p>
   <h2>What does Anvil do?</h2>
   <ul class="feats">
     <li><span class="fn">01</span>FOCUS sets how separately the lows and highs saturate: at 0 one tube path, at 1 a tight squash where the chug never smears the top.</li>
@@ -163,7 +166,23 @@
     <a class="pcard" href="../../plugins/forge/"><span class="pthumb" style="--accent:#c98b5a"><img src="../../img/plugins/forge-card.webp" width="263" height="200" alt="" loading="lazy"></span><span class="pn">Forge</span><span class="pk">Saturator</span><span class="pl2">An amp-topology saturator: two clipping stages with interstage memory.</span></a>
   </div>
   <p><a href="../">All 26 Bitdepth plugins</a></p>
-
+<script>
+document.querySelectorAll('.hear').forEach(function (box) {
+  var audio = box.querySelector('audio'), buttons = box.querySelectorAll('button');
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var same = audio.dataset.src === b.dataset.src;
+      buttons.forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+      if (same && !audio.paused) { audio.pause(); return; }
+      var t = same ? audio.currentTime : 0;
+      if (!same) { audio.src = b.dataset.src; audio.dataset.src = b.dataset.src; }
+      audio.currentTime = t; audio.play();
+      b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
+    });
+  });
+  audio.addEventListener('ended', function () { buttons.forEach(function (x) { x.classList.remove('on'); }); });
+});
+</script>
   <section class="buy" aria-label="Get Bloom">
     <p><strong>Bloom is in early access.</strong> Founder pricing: buyers 2 to 10 pay $9.99, then the next 90 pay $29.99. Every update through v1 is included. Runs on Apple Silicon Macs (macOS 11+) today; Windows and Linux are coming.</p>
     <a class="btn" href="https://ryanbahan.gumroad.com/l/bloom">Buy early access <span>from $9.99</span></a>

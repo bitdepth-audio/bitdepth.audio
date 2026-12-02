@@ -29,7 +29,25 @@
   "h": 430,
   "cw": 320,
   "ch": 132,
-  "accent": "#37e3cf"
+  "accent": "#37e3cf",
+  "demos": [
+   {
+    "file": "gtr-di.m4a",
+    "label": "DRY"
+   },
+   {
+    "file": "gtr-anvil.m4a",
+    "label": "ANVIL"
+   },
+   {
+    "file": "gtr-drop.m4a",
+    "label": "DROP PEDAL"
+   },
+   {
+    "file": "gtr-collapse.m4a",
+    "label": "COLLAPSE"
+   }
+  ]
  },
  "ballast": {
   "w": 1034,
@@ -103,7 +121,17 @@
   "h": 559,
   "cw": 313,
   "ch": 200,
-  "accent": "#f0d79a"
+  "accent": "#f0d79a",
+  "demos": [
+   {
+    "file": "gtr-di.m4a",
+    "label": "DRY"
+   },
+   {
+    "file": "gtr-halo.m4a",
+    "label": "HALO"
+   }
+  ]
  },
  "heirloom": {
   "w": 632,
