@@ -387,7 +387,7 @@ def plugin_page(p):
                 f'  <div class="hear" style="--accent:{m["accent"]}"><div class="presets">{btns}</div><audio preload="none"></audio></div>')
     # Free samples rendered through this plugin, and its YouTube Short, when they exist.
     _sm = json.loads((REPO / "samples" / "manifest.json").read_text()) if (REPO / "samples" / "manifest.json").exists() else {}
-    _shorts = {"halo": "7g0lXgX5wYs", "engram": "Xlk0jkfgTbc", "revenant": "itDqXfMyfGE", "worldline": "ulJTtDONtyg", "heirloom": "tlSIFfug2jA", "lodestone": "n22IRfV4KMc", "ribbon": "wu08lpc90iI"}
+    _shorts = {"halo": "bAH7uLOnVtQ", "engram": "QfP8MCUKhRU", "revenant": "zrRJU-4WaDU", "worldline": "OMI1LRs6aaM", "heirloom": "ykkdjMlN-jk", "lodestone": "TRqorhfkN6A", "ribbon": "ldEYA1uA_7c"}
     _groups = [(k, g) for k, g in _sm.items() if isinstance(g, dict) and p["name"] in g.get("chain", "")]
     if _groups:
         k, g = _groups[0]
@@ -396,7 +396,7 @@ def plugin_page(p):
                  f'royalty-free 24-bit WAV.</p>')
     if s in _shorts:
         hear += f'\n  <p><a href="https://youtube.com/shorts/{_shorts[s]}">Watch {E(p["name"])} on YouTube</a>.</p>'
-    _explain = {"engram": ("LFMj6A6uk_M", "How Engram remembers")}
+    _explain = {"engram": ("6PDtEmiASgc", "How Engram remembers")}
     if s in _explain:
         _v, _t = _explain[s]
         hear += (f'\n  <h2>How it works</h2>\n  <iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px" '

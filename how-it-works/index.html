@@ -64,22 +64,22 @@
    "@type": "VideoObject",
    "name": "How Engram remembers: a reverb with an attention memory",
    "description": "Engram is a reverb that files what you play into grains with a fingerprint of notes, tone and rhythm, then uses softmax attention to recall the memories closest to the moment.",
-   "thumbnailUrl": "https://i.ytimg.com/vi/LFMj6A6uk_M/hqdefault.jpg",
+   "thumbnailUrl": "https://i.ytimg.com/vi/6PDtEmiASgc/hqdefault.jpg",
    "uploadDate": "2026-12-02",
    "duration": "PT1M9S",
-   "embedUrl": "https://www.youtube.com/embed/LFMj6A6uk_M",
-   "contentUrl": "https://www.youtube.com/watch?v=LFMj6A6uk_M",
+   "embedUrl": "https://www.youtube.com/embed/6PDtEmiASgc",
+   "contentUrl": "https://www.youtube.com/watch?v=6PDtEmiASgc",
    "transcript": "This is Engram, a reverb I built for Bloom. Most reverbs simulate a room. Your sound bounces around and fades away. Engram does that too: sixteen delay lines, mixed so that any shape you draw stays stable. But it also listens. While you play, it cuts what it hears into short grains, and files each one away with a fingerprint: which notes were sounding, what the tone was like, and the rhythm. When you stop, it asks a question. What did I hear earlier that sounds like this moment? It compares the moment with every memory, the way an attention layer in a language model weighs its context, and plays the closest ones back through the room. So the tail isn't just your last note fading out. It's an answer. Play a chord you played a minute ago, and Engram remembers what came with it. Focus sets how picky it is. Déjà sets how old a memory has to be before it can come back. Forget wipes the slate. That's what I mean by instruments hardware can't build. Engram is part of Bloom, the DAW I'm building. Early access and free samples are linked below."
   },
   {
    "@type": "VideoObject",
    "name": "Why the audio thread can never wait",
    "description": "The one rule every DAW lives by, and a real Bloom bug: a 34-track export that reached 25 GB on a 16 GB laptop, fixed by streaming renders to disk.",
-   "thumbnailUrl": "https://i.ytimg.com/vi/d7MwcIEAT6o/hqdefault.jpg",
+   "thumbnailUrl": "https://i.ytimg.com/vi/xZsa4uc6WBw/hqdefault.jpg",
    "uploadDate": "2026-12-02",
    "duration": "PT59S",
-   "embedUrl": "https://www.youtube.com/embed/d7MwcIEAT6o",
-   "contentUrl": "https://www.youtube.com/watch?v=d7MwcIEAT6o",
+   "embedUrl": "https://www.youtube.com/embed/xZsa4uc6WBw",
+   "contentUrl": "https://www.youtube.com/watch?v=xZsa4uc6WBw",
    "transcript": "Every DAW lives by one rule: the audio thread can never wait. Your sound card asks for a new block of audio every few milliseconds. Miss that deadline, even once, and you hear it: a click, a dropout. So nothing on that thread is allowed to block. No allocating memory, no locks, no reading from disk. Everything it needs is prepared ahead of time, and anything slow happens somewhere else. Here's a bug I hit building Bloom. Exporting a thirty-four track session held every recording in memory. About nine gigabytes per render. Two renders in a row reached twenty-five gigabytes, on a laptop with sixteen, and the whole machine froze. The fix was to stream. Renders now spool to disk as they go, so memory stays flat no matter how long the session is. That's most of the work of building a DAW: not features, but making sure the audio never waits. Bloom is in early access. Links are below."
   }
  ]
@@ -100,7 +100,7 @@
   <p class="answer">Short narrated videos on how the instruments and the engine inside Bloom work. Each has its full transcript below. All of them are on the <a href="https://www.youtube.com/@bitdepth_audio/videos">Bitdepth Audio YouTube channel</a>.</p>
   <h2 id="engram">How Engram remembers: a reverb with an attention memory</h2>
   <p>Engram is a reverb that files what you play into grains with a fingerprint of notes, tone and rhythm, then uses softmax attention to recall the memories closest to the moment. More about <a href="../plugins/engram/">Engram</a>.</p>
-  <iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px" src="https://www.youtube-nocookie.com/embed/LFMj6A6uk_M" title="How Engram remembers: a reverb with an attention memory" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  <iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px" src="https://www.youtube-nocookie.com/embed/6PDtEmiASgc" title="How Engram remembers: a reverb with an attention memory" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
   <details><summary>Transcript</summary>
     <p>This is Engram, a reverb I built for Bloom.</p>
     <p>Most reverbs simulate a room. Your sound bounces around and fades away. Engram does that too: sixteen delay lines, mixed so that any shape you draw stays stable.</p>
@@ -112,7 +112,7 @@
   </details>
   <h2 id="audio-thread">Why the audio thread can never wait</h2>
   <p>The one rule every DAW lives by, and a real Bloom bug: a 34-track export that reached 25 GB on a 16 GB laptop, fixed by streaming renders to disk.</p>
-  <iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px" src="https://www.youtube-nocookie.com/embed/d7MwcIEAT6o" title="Why the audio thread can never wait" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  <iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px" src="https://www.youtube-nocookie.com/embed/xZsa4uc6WBw" title="Why the audio thread can never wait" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
   <details><summary>Transcript</summary>
     <p>Every DAW lives by one rule: the audio thread can never wait.</p>
     <p>Your sound card asks for a new block of audio every few milliseconds. Miss that deadline, even once, and you hear it: a click, a dropout.</p>
@@ -128,7 +128,7 @@
   </section>
 </main>
 <footer class="wrap pages">
-  <nav aria-label="Bloom pages"><a href="../">Home</a><a href="../learn/">Learn</a><a href="../features/">Features</a><a href="../nam/">NAM</a><a href="../capture/">Capture</a><a href="../plugins/">Plugins</a><a href="../mcp/">MCP</a><a href="../samples/">Free samples</a><a href="../faq/">FAQ</a><a href="https://www.youtube.com/@bitdepth_audio">YouTube</a><a href="https://www.tiktok.com/@bitdepth.audio">TikTok</a><a href="https://github.com/bitdepth-audio/stave-plugins">★ Star the plugins on GitHub</a></nav>
+  <nav aria-label="Bloom pages"><a href="../">Home</a><a href="../learn/">Learn</a><a href="../features/">Features</a><a href="../nam/">NAM</a><a href="../capture/">Capture</a><a href="../plugins/">Plugins</a><a href="../mcp/">MCP</a><a href="../samples/">Free samples</a><a href="../faq/">FAQ</a><a href="https://www.youtube.com/@bitdepth_audio?sub_confirmation=1">YouTube</a><a href="https://www.tiktok.com/@bitdepth.audio">TikTok</a><a href="https://www.instagram.com/bitdepthaudio/">Instagram</a><a href="https://github.com/bitdepth-audio/stave-plugins">★ Star the plugins on GitHub</a></nav>
 </footer>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "984f8078410a4974a9859e4779ce409d"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
