@@ -394,7 +394,7 @@ def plugin_page(p):
     feats = "\n".join(f'    <li><span class="fn">{i + 1:02d}</span>{E(d)}</li>' for i, d in enumerate(p["does"]))
     body = f"""{stage(s, p['name'], m, '../../')}
   <p class="answer">{E(p['lede'])}</p>
-  <ul class="specs"><li>{E(p['kind'])}</li><li>{E(p['group'])}</li><li>VST3 and CLAP</li><li>Mac, Apple Silicon</li><li>Included with Bloom</li></ul>
+  <ul class="specs"><li>{E(p['kind'])}</li><li>{E(p['group'])}</li><li>VST3 and CLAP</li><li>Mac today, Windows and Linux coming</li><li>Included with Bloom</li></ul>
 {hear}
   <h2>What does {E(p['name'])} do?</h2>
   <ul class="feats">

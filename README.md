@@ -1,10 +1,10 @@
 <p align="center">
-  <a href="https://bitdepth.audio"><img src="img/og.png" alt="Bloom, the future of the DAW. A DAW for Mac by Bitdepth Audio." width="760"></a>
+  <a href="https://bitdepth.audio"><img src="img/og.png" alt="Bloom, the future of the DAW. A DAW by Bitdepth Audio." width="760"></a>
 </p>
 
 # bitdepth.audio
 
-The website for **Bloom**, a DAW for Apple Silicon Macs by Bitdepth Audio. Live at **[bitdepth.audio](https://bitdepth.audio)**.
+The website for **Bloom**, a DAW by Bitdepth Audio: Mac first, with Windows and Linux coming. Live at **[bitdepth.audio](https://bitdepth.audio)**.
 
 Bloom hosts VST3 and CLAP plugins, plays Neural Amp Modeler (`.nam`) files, captures your own amp or pedal as a model, includes the Bitdepth plugins, and ships an MCP server so Claude or any MCP client can build, arrange, mix and render tracks headless. It's in early access.
 

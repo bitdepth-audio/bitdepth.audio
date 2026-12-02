@@ -77,7 +77,7 @@ def page(*, slug, title, desc, h1, h1em, crumb, body, ld=(), root="../", og_titl
   <h1>{h1}{f" <em>{h1em}</em>" if h1em else ""}</h1>
 {body}
   <section class="buy" aria-label="Get Bloom">
-    <p><strong>Bloom is in early access.</strong> Founder pricing: buyers 2 to 10 pay $9.99, then the next 90 pay $29.99. Every update through v1 is included. macOS 11 or later, Apple Silicon.</p>
+    <p><strong>Bloom is in early access.</strong> Founder pricing: buyers 2 to 10 pay $9.99, then the next 90 pay $29.99. Every update through v1 is included. Runs on Apple Silicon Macs (macOS 11+) today; Windows and Linux are coming.</p>
     <a class="btn" href="{BUY}">Buy early access <span>from $9.99</span></a>
   </section>
 </main>

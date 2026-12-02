@@ -32,7 +32,7 @@ feat_qas = [
     ("What can I record and edit?",
      "You can record audio and MIDI, edit clips and notes, and draw automation. When the mix is done you can bounce, freeze tracks, and export a mixdown and stems with LUFS loudness."),
 ]
-feat_body = f"""  <p class="answer">Bloom is what the future of the DAW must look like: AI where you want it and no slop, instruments that blend physicality and familiarity with the surreal, and an engine built for modern Macs (ARM, multicore, GPU). No ads. Concretely, it is a low-latency DAW for Apple Silicon Macs that hosts VST3 and CLAP plugins and comes with 26 Bitdepth plugins. It also plays Neural Amp Modeler files, captures your own amp or pedal, and can be driven headless by Claude through MCP.</p>
+feat_body = f"""  <p class="answer">Bloom is what the future of the DAW must look like: AI where you want it and no slop, instruments that blend physicality and familiarity with the surreal, and an engine built for modern hardware (ARM, multicore, GPU), starting with Apple Silicon Macs. No ads. Concretely, it is a low-latency DAW, first released for Apple Silicon Macs (Windows and Linux are coming), that hosts VST3 and CLAP plugins and comes with 26 Bitdepth plugins. It also plays Neural Amp Modeler files, captures your own amp or pedal, and can be driven headless by Claude through MCP.</p>
   <p>It runs on macOS 11 or later and is in early access. Here is what it does today.</p>
 {qa_html(feat_qas)}
   <h2>Does Bloom work with Neural Amp Modeler?</h2>
@@ -45,8 +45,8 @@ feat_body = f"""  <p class="answer">Bloom is what the future of the DAW must loo
   <p>Bloom is being open-sourced under GPLv3, and the plugins and framework under MIT. The code is not public yet.</p>"""
 write("features", page(
     slug="features", crumb="Features",
-    title="Bloom features: the future of the DAW, for Mac (VST3, CLAP, NAM)",
-    desc="What Bloom does: a low-latency DAW for Apple Silicon Macs that hosts VST3 and CLAP, includes 26 Bitdepth plugins, plays NAM files, captures hardware, and has an MCP server.",
+    title="Bloom features: the future of the DAW (VST3, CLAP, NAM)",
+    desc="What Bloom does: a low-latency DAW, Mac first (Windows and Linux coming), that hosts VST3 and CLAP, includes 26 Bitdepth plugins, plays NAM files, captures hardware, and has an MCP server.",
     h1="Features", h1em="what Bloom does today", body=feat_body,
     ld=[faq_ld(feat_qas)]))
 
@@ -69,8 +69,8 @@ nam_qas = [
     ("Can I make my own .nam-style model?",
      "Bloom can capture your own amp or pedal: you run a 3-minute test signal through it and Bloom trains a model on your Mac."),
 ]
-nam_body = f"""  <p class="answer">Bloom is a Mac DAW with first-class Neural Amp Modeler support: drag a <code>.nam</code> file from Finder onto a track and play it. Drop a cab IR onto the same track to add a cabinet.</p>
-  <p>Bloom runs on Apple Silicon Macs with macOS 11 or later. The models play in Replica, a Bitdepth plugin that comes with Bloom.</p>
+nam_body = f"""  <p class="answer">Bloom is a DAW with first-class Neural Amp Modeler support, available now on Mac: drag a <code>.nam</code> file from Finder onto a track and play it. Drop a cab IR onto the same track to add a cabinet.</p>
+  <p>Bloom runs on Apple Silicon Macs with macOS 11 or later today; Windows and Linux versions are coming. The models play in Replica, a Bitdepth plugin that comes with Bloom.</p>
   <h2>How do I play a .nam file in Bloom?</h2>
 {steps_html(nam_steps)}
 {qa_html(nam_qas[:4])}
@@ -80,7 +80,7 @@ write("nam", page(
     slug="nam", crumb="Neural Amp Modeler",
     title="Neural Amp Modeler DAW for Mac: play .nam files in Bloom",
     og_title="Neural Amp Modeler on Mac: play .nam files in Bloom",
-    desc="Bloom is a Mac DAW with first-class Neural Amp Modeler support. Drag a .nam file from Finder onto a track to play it, drop a cab IR onto it, and browse models by gear, architecture, sample rate and ESR.",
+    desc="Bloom is a DAW with first-class Neural Amp Modeler support, available now on Mac. Drag a .nam file from Finder onto a track to play it, drop a cab IR onto it, and browse models by gear, architecture, sample rate and ESR.",
     h1="Neural Amp Modeler", h1em="play .nam files on your Mac", body=nam_body,
     ld=[howto("How to play a Neural Amp Modeler .nam file on a Mac in Bloom",
               "Load a .nam model onto a track in Bloom and add a cabinet IR.", nam_steps), faq_ld(nam_qas)]))
@@ -105,7 +105,7 @@ mcp_qas = [
 ]
 mcp_body = f"""  <p class="answer">Bloom ships an MCP server, <code>bloom-mcp</code>, with 44 tools, so Claude can build, arrange, mix and render tracks headless. Connect it to Claude Code with one command.</p>
   <pre><code>{E(MCP_CMD)}</code></pre>
-  <p>Bloom is a DAW for Apple Silicon Macs with macOS 11 or later. The server is inside the app, so there is nothing else to install.</p>
+  <p>Bloom runs on Apple Silicon Macs with macOS 11 or later today, with Windows and Linux coming. The server is inside the app, so there is nothing else to install.</p>
   <h2>How do I connect Claude to Bloom?</h2>
 {steps_html(mcp_steps)}
 {qa_html(mcp_qas)}"""
@@ -136,7 +136,7 @@ cap_qas = [
      "Yes. Bloom measures the round-trip latency of outboard hardware and compensates for it, so a real amp or pedal on an insert plays in time like a plugin."),
 ]
 cap_body = f"""  <p class="answer">Bloom can model your own amp or pedal: run a 3-minute test signal through it and Bloom trains a model on your Mac. You then play that model in the Replica plugin, like any other plugin.</p>
-  <p>Bloom is a DAW for Apple Silicon Macs with macOS 11 or later.</p>
+  <p>Bloom runs on Apple Silicon Macs with macOS 11 or later today, with Windows and Linux coming.</p>
   <h2>How do I capture my amp or pedal?</h2>
 {steps_html(cap_steps)}
 {qa_html(cap_qas)}
@@ -223,11 +223,11 @@ write("plugins", page(
 # ---------------------------------------------------------------- faq
 faq = [
     ("What is Bloom?",
-     "Bloom is a DAW (digital audio workstation) for Mac made by Bitdepth Audio. It hosts VST3 and CLAP plugins, includes 26 Bitdepth plugins, plays Neural Amp Modeler files and has an MCP server for AI assistants."),
-    ("Which Macs does Bloom run on?",
-     "Apple Silicon Macs running macOS 11 or later."),
+     "Bloom is a DAW (digital audio workstation) made by Bitdepth Audio. Mac is the first platform; Windows and Linux are coming. It hosts VST3 and CLAP plugins, includes 26 Bitdepth plugins, plays Neural Amp Modeler files and has an MCP server for AI assistants."),
+    ("What does Bloom run on?",
+     "Today, Apple Silicon Macs running macOS 11 or later. Mac is the first target, not the only one: Windows and Linux versions are coming."),
     ("Is Bloom available on Windows or Linux?",
-     "No. Bloom is a Mac DAW for Apple Silicon."),
+     "Not yet. Mac is the first target, and Windows and Linux versions are on the way."),
     ("How much does Bloom cost?",
      "Bloom is in early access with founder pricing: buyers 2 to 10 pay $9.99, then the next 90 pay $29.99. Every update through v1 is included."),
     ("Where do I buy Bloom?",
@@ -259,13 +259,13 @@ faq = [
     ("Who makes Bloom?",
      "One musician-engineer, under the name Bitdepth Audio."),
 ]
-faq_body = f"""  <p class="answer">Bloom is the future of the DAW: a low-latency DAW for Apple Silicon Macs with AI where you want it, surreal instruments and no ads, made by Bitdepth Audio and in early access from $9.99. Here are short answers to the common questions.</p>
+faq_body = f"""  <p class="answer">Bloom is the future of the DAW: a low-latency DAW with AI where you want it, surreal instruments and no ads, made by Bitdepth Audio and in early access from $9.99. Here are short answers to the common questions.</p>
 {qa_html(faq)}
   <p>More detail: <a href="../features/">features</a>, <a href="../nam/">Neural Amp Modeler</a>, <a href="../capture/">capture</a>, <a href="../plugins/">plugins</a> and <a href="../mcp/">MCP</a>.</p>"""
 write("faq", page(
     slug="faq", crumb="FAQ",
     title="Bloom FAQ: price, Mac support, plugins, NAM and MCP",
-    desc="Answers about Bloom, the Mac DAW by Bitdepth Audio: price, system requirements, VST3 and CLAP support, Neural Amp Modeler, hardware capture, MCP and open source.",
+    desc="Answers about Bloom, the DAW by Bitdepth Audio: price, system requirements, VST3 and CLAP support, Neural Amp Modeler, hardware capture, MCP and open source.",
     h1="FAQ", h1em="short answers about Bloom", body=faq_body,
     ld=[faq_ld(faq)]))
 for _extra in ("plugin_pages.py", "learn_pages.py", "samples_page.py"):

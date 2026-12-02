@@ -30,7 +30,7 @@ _faq = [
     ("What format are the samples?",
      "24-bit, 48 kHz stereo WAV files, about 10 to 20 seconds each, sorted into one folder per plugin."),
     ("How were they made?",
-     "Each sound was rendered through a Bitdepth plugin: Aeolian, Engram, Heirloom, Lodestone, Lucid, Revenant, Ribbon, Saga, Undertow and Worldline. The plugins are included with Bloom, a DAW for Apple Silicon Macs, and also run as VST3 and CLAP in other DAWs."),
+     "Each sound was rendered through a Bitdepth plugin: Aeolian, Engram, Heirloom, Lodestone, Lucid, Revenant, Ribbon, Saga, Undertow and Worldline. The plugins are included with Bloom, a DAW that runs on Mac today (Windows and Linux are coming), and also run as VST3 and CLAP in other DAWs."),
     ("Where do I share what I make with them?",
      "Post it in r/bitdepth_audio or the Bitdepth Discord. We'd love to hear it."),
 ]

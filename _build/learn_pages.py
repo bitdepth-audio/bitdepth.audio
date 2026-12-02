@@ -275,7 +275,7 @@ for i, l in enumerate(LESSONS):
         ld.append(vo)
     out = page(slug=f"learn/{l['slug']}", crumb=l["title"], root="../../", parents=[("Learn", "learn")],
                title=f"{l['title']} | Learn Bloom",
-               desc=f"{l['summary']} A step-by-step Bloom tutorial for Mac.",
+               desc=f"{l['summary']} A step-by-step Bloom tutorial.",
                h1=E(l["title"]), h1em=None, body=body, ld=ld)
     write(f"learn/{l['slug']}", with_css(out))
 
@@ -305,7 +305,7 @@ course = {"@type": "ItemList", "name": "Learn Bloom", "numberOfItems": len(LESSO
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/learn/{l['slug']}/", "name": l["title"]}
                               for i, l in enumerate(LESSONS)]}
 out = page(slug="learn", crumb="Learn", title="Learn Bloom: video tutorials and getting started",
-           desc="Learn Bloom, the Mac DAW: short video tutorials and written steps for setup, recording, MIDI, plugins, mixing, NAM amp models, hardware capture, export and MCP.",
+           desc="Learn Bloom, the DAW by Bitdepth Audio: short video tutorials and written steps for setup, recording, MIDI, plugins, mixing, NAM amp models, hardware capture, export and MCP.",
            h1="Learn", h1em="tutorials and getting started", body=hub_body, ld=[course])
 write("learn", with_css(out, wide=True))
 print(f"learn: hub + {len(LESSONS)} lessons written")
