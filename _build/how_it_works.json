@@ -1,9 +1,9 @@
 [
  {
   "key": "engram",
-  "vid": null,
+  "vid": "Ls4WTAsYXOI",
   "title": "How Engram remembers: a reverb with an attention memory",
-  "dur": "PT1M9S",
+  "dur": "PT1M16S",
   "desc": "Engram is a reverb that files what you play into grains with a fingerprint of notes, tone and rhythm, then uses softmax attention to recall the memories closest to the moment.",
   "plugin": "engram",
   "paras": [
@@ -18,9 +18,9 @@
  },
  {
   "key": "audio-thread",
-  "vid": null,
+  "vid": "5uVPR-vrITg",
   "title": "Why the audio thread can never wait",
-  "dur": "PT59S",
+  "dur": "PT1M7S",
   "desc": "The one rule every DAW lives by, and a real Bloom bug: a 34-track export that reached 25 GB on a 16 GB laptop, fixed by streaming renders to disk.",
   "plugin": null,
   "paras": [
@@ -30,6 +30,39 @@
    "Here's a bug I hit building Bloom. Exporting a thirty-four track session held every recording in memory. About nine gigabytes per render. Two renders in a row reached twenty-five gigabytes, on a laptop with sixteen, and the whole machine froze.",
    "The fix was to stream. Renders now spool to disk as they go, so memory stays flat no matter how long the session is.",
    "That's most of the work of building a DAW: not features, but making sure the audio never waits. Bloom is in early access. Links are below."
+  ]
+ },
+ {
+  "key": "revenant",
+  "vid": "dCaO3XQN_hE",
+  "title": "Revenant: an audio effect that learns how you play",
+  "plugin": "revenant",
+  "desc": "Revenant is a tiny reservoir computer, 96 neurons, that learns your playing as you play and keeps going after you stop.",
+  "dur": "PT1M13S",
+  "paras": [
+   "This is Revenant, an effect I built for Bloom that learns how you play.",
+   "Inside is a tiny brain: ninety-six artificial neurons wired at random, a kind of network called a reservoir. Your sound ripples through it, and every neuron echoes a slightly different piece of what you just played.",
+   "While you play, Revenant is always guessing what comes next. It learns online, sample by sample, and what you hear is its guess, a little ahead of you. The needle on the front is surprise: how wrong it was a moment ago.",
+   "Then stop playing, and turn on sleep. The loop closes. The network feeds its own predictions back in, and keeps going. It dreams in the shape of what you taught it, within a couple of percent of the pitch you were playing.",
+   "Chaos sets how wild the brain is allowed to get. Low, and it settles. High, and the dreams wander off somewhere new.",
+   "Revenant is one of the instruments in Bloom, the DAW I'm building. Early access and free samples are linked below."
+  ]
+ },
+ {
+  "key": "ring",
+  "vid": "MgdFN6gaiMk",
+  "title": "Circular buffers: the tiny data structure every sound passes through",
+  "plugin": null,
+  "desc": "How circular buffers work, why they never allocate, and how Bloom uses them to move audio between threads without waiting.",
+  "dur": "PT1M30S",
+  "paras": [
+   "Almost every sound in a DAW passes through the same tiny data structure: a circular buffer.",
+   "Picture a fixed block of memory bent into a ring. A write head records each new sample and moves forward. When it reaches the end, it wraps around and overwrites the oldest one. Nothing is allocated. Nothing grows.",
+   "Put a read head behind it, and the gap between the two is a delay. That's an echo. A tape echo is the same idea in hardware, and every delay line inside a reverb, like the sixteen in Engram, is a ring with one head chasing another.",
+   "Make the ring's size a power of two, and wrapping around is a single bit mask instead of a division. Cheap enough to do millions of times a second.",
+   "Rings also connect threads. In Bloom's engine, the interface sends commands to the audio thread through a ring with exactly one writer and one reader. Neither side ever waits, and neither allocates. They just compare two counters.",
+   "And when the audio thread is finished with something, it doesn't free it. It hands it back through another ring, and a collector thread frees it later. That's a big part of how the audio thread never waits.",
+   "A ring of memory and two counters. A lot of real-time audio is built on it. Bloom is in early access, and the links are below."
   ]
  }
 ]

@@ -25,7 +25,7 @@ Key facts:
 - [Bloom and Claude over MCP](https://bitdepth.audio/mcp/): build, arrange, mix and render tracks headless.
 - [Learn Bloom](https://bitdepth.audio/learn/): step-by-step tutorials, from setup and first recording to NAM, capture, export and MCP.
 - Each plugin has its own page at https://bitdepth.audio/plugins/<name>/ (for example [Anvil](https://bitdepth.audio/plugins/anvil/), [Replica](https://bitdepth.audio/plugins/replica/), [Ballast](https://bitdepth.audio/plugins/ballast/)), listing what it does and every control.
-- [How it works](https://bitdepth.audio/how-it-works/): written explainers: how the Engram reverb recalls what you played with softmax attention, how Revenant's 96-neuron reservoir computer learns and dreams, and why a DAW's audio thread can never wait.
+- [How it works](https://bitdepth.audio/how-it-works/): narrated explainer videos with full transcripts: how the Engram reverb recalls what you played with softmax attention, how Revenant's 96-neuron reservoir computer learns and dreams, and why a DAW's audio thread can never wait.
 - [Free samples](https://bitdepth.audio/samples/): 28 free, royalty-free 24-bit WAVs from a real song session in Bloom, rendered through the Bitdepth plugins; download per sound or all at once.
 - [FAQ](https://bitdepth.audio/faq/): price, requirements, formats and more.
 
@@ -39,6 +39,6 @@ Key facts:
 - [Bitdepth on GitHub](https://github.com/bitdepth-audio): the plugins, the Stave framework and this site.
 - [r/bitdepth_audio](https://www.reddit.com/r/bitdepth_audio/): the community subreddit.
 - [Discord](https://discord.com/invite/Pzs5bxfKk): the community server.
-- [YouTube](https://www.youtube.com/@bitdepth_audio): Shorts of the instruments.
+- [YouTube](https://www.youtube.com/@bitdepth_audio): Shorts and narrated explainers of the instruments.
 - [TikTok](https://www.tiktok.com/@bitdepth.audio): short clips of the Bitdepth instruments in Bloom.
 - [Instagram](https://www.instagram.com/bitdepthaudio/): Reels of the Bitdepth instruments in Bloom.
