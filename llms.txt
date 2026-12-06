@@ -5,7 +5,7 @@
 Key facts:
 
 - Platform: macOS 11 or later on Apple Silicon today (the first target); Windows and Linux are coming. Early access.
-- Price: founder pricing. Buyers 2 to 10 pay $9.99, the next 90 pay $29.99. Every update through v1 is included.
+- Price: Founder #1 pricing from $0.99 on Gumroad (then $9.99 and $29.99). Every update through v1 is included.
 - Plugin hosting: VST3 and CLAP, with plugin editors docked in the window. AU is not available yet.
 - Included: 26 Bitdepth plugins (including Anvil, Halo, Ballast and Replica) that also work in other VST3/CLAP DAWs such as Ableton Live, Bitwig, Reaper and Studio One.
 - Neural Amp Modeler: first-class support. Drag a .nam file from Finder onto a track to play it, and drop a cab IR onto it.
@@ -31,7 +31,7 @@ Key facts:
 
 ## Buy and support
 
-- [Buy Bloom early access](https://ryanbahan.gumroad.com/l/bloom): founder pricing from $9.99.
+- [Buy Bloom early access](https://ryanbahan.gumroad.com/l/bloom): founder pricing from $0.99.
 - [Sponsor Bitdepth](https://ryanbahan.gumroad.com/l/vtnywl): monthly, any amount.
 
 ## Optional

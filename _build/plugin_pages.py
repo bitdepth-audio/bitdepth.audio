@@ -437,7 +437,7 @@ def plugin_page(p):
            "publisher": {"@type": "Organization", "name": "Bitdepth Audio", "url": f"{SITE}/"},
            "isPartOf": {"@id": f"{SITE}/#bloom"}, "url": url,
            **({"image": f"{SITE}/img/plugins/{s}.webp", "screenshot": f"{SITE}/img/plugins/{s}.webp"} if m else {}),
-           "offers": {"@type": "Offer", "url": BUY, "price": "9.99", "priceCurrency": "USD",
+           "offers": {"@type": "Offer", "url": BUY, "price": "0.99", "priceCurrency": "USD",
                       "description": "Included with Bloom early access"}}
     out = page(slug=f"plugins/{s}", crumb=p["name"], root="../../",
                # Search shows ~60 characters of a title: name and kind first; the full line is the

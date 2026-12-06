@@ -229,7 +229,7 @@ faq = [
     ("Is Bloom available on Windows or Linux?",
      "Not yet. Mac is the first target, and Windows and Linux versions are on the way."),
     ("How much does Bloom cost?",
-     "Bloom is in early access with founder pricing: buyers 2 to 10 pay $9.99, then the next 90 pay $29.99. Every update through v1 is included."),
+     "Bloom is in early access with Founder #1 pricing from $0.99 on Gumroad (then $9.99 and $29.99). Every update through v1 is included."),
     ("Where do I buy Bloom?",
      "On Gumroad, at ryanbahan.gumroad.com/l/bloom."),
     ("Can I support development without buying?",
@@ -259,7 +259,7 @@ faq = [
     ("Who makes Bloom?",
      "One musician-engineer, under the name Bitdepth Audio."),
 ]
-faq_body = f"""  <p class="answer">Bloom is the future of the DAW: a low-latency DAW with AI where you want it, surreal instruments and no ads, made by Bitdepth Audio and in early access from $9.99. Here are short answers to the common questions.</p>
+faq_body = f"""  <p class="answer">Bloom is the future of the DAW: a low-latency DAW with AI where you want it, surreal instruments and no ads, made by Bitdepth Audio and in early access from $0.99. Here are short answers to the common questions.</p>
 {qa_html(faq)}
   <p>More detail: <a href="../features/">features</a>, <a href="../nam/">Neural Amp Modeler</a>, <a href="../capture/">capture</a>, <a href="../plugins/">plugins</a> and <a href="../mcp/">MCP</a>.</p>"""
 write("faq", page(
