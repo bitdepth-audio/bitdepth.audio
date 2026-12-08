@@ -1,0 +1,14 @@
+{
+  "name": "bloom-web",
+  "type": "module",
+  "description": "WASM bindings composing Bitdepth plugins through stave-web.",
+  "version": "0.1.0",
+  "files": [
+    "bloom_web_bg.wasm",
+    "bloom_web.js"
+  ],
+  "main": "bloom_web.js",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

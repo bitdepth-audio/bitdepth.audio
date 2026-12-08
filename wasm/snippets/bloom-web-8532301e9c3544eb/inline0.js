@@ -1,0 +1,1 @@
+export function log_panic(msg) { console.error('WASM PANIC:', msg); }
