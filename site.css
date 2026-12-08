@@ -24,9 +24,9 @@ a:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 .brand { display: flex; align-items: center; gap: 10px; font: 700 15px/1 var(--display); font-stretch: 120%; letter-spacing: .04em; color: var(--fg); text-decoration: none; }
 .brand svg { width: 24px; height: 24px; }
 .cta { display: flex; align-items: center; gap: 12px; }
-.ghost { color: var(--fg); text-decoration: none; font-weight: 600; font-size: 15px; padding: 9px 14px; border: 1px solid #2a3448; border-radius: 10px; }
+.ghost { display: inline-flex; align-items: center; color: var(--fg); text-decoration: none; font: 600 15px/1 var(--body); padding: 10px 14px; border: 1px solid #2a3448; border-radius: 10px; }
 .ghost:hover { border-color: var(--teal); color: var(--teal); }
-.btn { display: inline-flex; align-items: baseline; gap: 8px; border-radius: 7px; padding: 11px 16px; font: 600 15px/1 var(--body); text-decoration: none; background: var(--teal); color: #04110f; white-space: nowrap; box-shadow: 0 0 24px color-mix(in srgb, var(--teal) 35%, transparent); }
+.btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 7px; padding: 11px 16px; font: 600 15px/1 var(--body); text-decoration: none; background: var(--teal); color: #04110f; white-space: nowrap; box-shadow: 0 0 24px color-mix(in srgb, var(--teal) 35%, transparent); }
 .btn:hover { filter: brightness(1.08); }
 .crumbs { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: 40px 0 14px; }
 .crumbs a { color: var(--dim); text-decoration: none; }

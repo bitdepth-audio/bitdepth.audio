@@ -274,7 +274,7 @@ write("bloom", page(
     desc="Bloom is a low-latency DAW by Bitdepth Audio for Apple Silicon Macs (Windows & Linux coming), with VST3/CLAP hosting, Neural Amp Modeler (.nam), hardware capture, 26 plugins, and MCP.",
     h1="Bloom", h1em="the future of the DAW",
     body=f"""  <p class="answer">Bloom is a low-latency DAW built for modern hardware (ARM, multicore, GPU), with AI where you want it, surreal physical instruments, 26 included Bitdepth plugins, and no ads.</p>
-  <p style="display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 28px">
+  <p style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:20px 0 28px">
     <a class="btn" href="try/">Try Bloom in Browser →</a>
     <a class="ghost" href="{BUY}">Buy early access · $0.99+</a>
   </p>

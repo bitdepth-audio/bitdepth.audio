@@ -107,7 +107,7 @@ _faq = [
      "Post it in r/bitdepth_audio or the Bitdepth Discord. We'd love to hear it."),
 ]
 _body = f"""  <p class="answer">Full-wet plugin showcase stems from <em>Fault Glass</em> plus {_total} royalty-free 24-bit WAVs from a real session in Bloom. Toggle <b>Wet ↔ Dry</b> on any card to hear the plugin processing in real time, or download the full pack.</p>
-  <p style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 24px">
+  <p style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 24px">
     <a class="btn" href="{_REL}Bitdepth-Session-Pack-All.zip">Download all {_total} session WAVs <span>61 MB</span></a>
     <a class="ghost" href="../bloom/try/">Hear the full mix in Bloom →</a>
   </p>
