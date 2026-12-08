@@ -16,7 +16,9 @@ Key facts:
 
 ## Bloom
 
-- [Bloom home page](https://bitdepth.audio/): the product, with a playable demo session rendered by the real Bitdepth plugins.
+- [Bitdepth Audio home](https://bitdepth.audio/): Bloom DAW and the 26 Bitdepth Audio plugins.
+- [Bloom DAW](https://bitdepth.audio/bloom/): overview, specs, and features.
+- [Try Bloom Live](https://bitdepth.audio/bloom/try/): run the real Bloom DAW + multi-track session in WebAssembly in your browser.
 - [Full product facts](https://bitdepth.audio/llms-full.txt): everything above in more detail, in one file.
 - [Features](https://bitdepth.audio/features/): what Bloom does today.
 - [Neural Amp Modeler on Mac](https://bitdepth.audio/nam/): how to play .nam files in Bloom.
@@ -28,6 +30,8 @@ Key facts:
 - [How it works](https://bitdepth.audio/how-it-works/): narrated explainer videos with full transcripts: how the Engram reverb recalls what you played with softmax attention, how Revenant's 96-neuron reservoir computer learns and dreams, and why a DAW's audio thread can never wait.
 - [Free samples](https://bitdepth.audio/samples/): 28 free, royalty-free 24-bit WAVs from a real song session in Bloom, rendered through the Bitdepth plugins; download per sound or all at once.
 - [FAQ](https://bitdepth.audio/faq/): price, requirements, formats and more.
+- [Support & Specs](https://bitdepth.audio/support/): system requirements, licensing, VST3/CLAP/NAM support, and community help.
+- [Privacy Policy](https://bitdepth.audio/privacy/) and [Terms & License](https://bitdepth.audio/terms/).
 
 ## Buy and support
 

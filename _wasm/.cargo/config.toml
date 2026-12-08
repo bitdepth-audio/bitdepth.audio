@@ -1,0 +1,3 @@
+# WebAssembly shipping baseline: 128-bit SIMD (Chrome 91+, Firefox 89+, Safari 16.4+).
+[target.wasm32-unknown-unknown]
+rustflags = ["-C", "target-feature=+simd128"]

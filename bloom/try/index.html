@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Try Bloom DAW Live in Your Browser | Bitdepth Audio</title>
+<meta name="description" content="Try Bloom DAW live in your browser via WebAssembly: full multi-track session, transport, mixer, and real Bitdepth Audio plugins running in real time.">
+<link rel="canonical" href="https://bitdepth.audio/bloom/try/">
+<meta name="theme-color" content="#070a12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bitdepth Audio">
+<meta property="og:url" content="https://bitdepth.audio/bloom/try/">
+<meta property="og:title" content="Try Bloom DAW Live in Your Browser">
+<meta property="og:description" content="Play, mix, and edit a full multi-track session in Bloom DAW running in WebAssembly.">
+<meta property="og:image" content="https://bitdepth.audio/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Try Bloom DAW Live in Your Browser">
+<meta name="twitter:description" content="Play, mix, and edit a full multi-track session in Bloom DAW running in WebAssembly.">
+<meta name="twitter:image" content="https://bitdepth.audio/img/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%230e1320'/%3E%3Cpath d='M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2' fill='none' stroke='%2337e3cf' stroke-width='1.8'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Bloom DAW (Browser Demo)",
+  "url": "https://bitdepth.audio/bloom/try/",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Web Browser (WebAssembly + WebAudio)",
+  "browserRequirements": "Requires WebAssembly and WebGL",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "Bitdepth Audio", "url": "https://bitdepth.audio/" }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=block">
+<style>
+:root {
+  --ground: #070a12;
+  --panel: #0e1320;
+  --raise: #161d2d;
+  --line: #222b3e;
+  --fg: #e3e8f2;
+  --dim: #8a94ad;
+  --teal: #37e3cf;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; background: var(--ground); color: var(--fg); font: 15px/1.5 var(--body); -webkit-font-smoothing: antialiased; }
+.app { height: 100svh; display: grid; grid-template-rows: auto 1fr; padding: 12px max(16px, env(safe-area-inset-left, 0px)) 16px; gap: 10px; max-width: 1520px; margin: 0 auto; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 9px; font: 700 14px/1 var(--display); font-stretch: 120%; letter-spacing: .04em; color: var(--fg); text-decoration: none; }
+.brand svg { width: 22px; height: 22px; }
+.crumbs { font: 500 11.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); display: flex; align-items: center; gap: 8px; }
+.crumbs a { color: var(--dim); text-decoration: none; }
+.crumbs a:hover { color: var(--teal); }
+.live-pill { display: inline-flex; align-items: center; gap: 7px; font: 600 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--teal); padding: 5px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--teal) 40%, var(--line)); background: color-mix(in srgb, var(--teal) 8%, var(--panel)); }
+.live-pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 8px var(--teal); animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.8); } }
+.cta { display: flex; align-items: center; gap: 10px; }
+.ghost { color: var(--fg); text-decoration: none; font-weight: 600; font-size: 13.5px; padding: 8px 12px; border: 1px solid #2a3448; border-radius: 8px; }
+.ghost:hover { border-color: var(--teal); color: var(--teal); }
+.btn { display: inline-flex; align-items: center; gap: 6px; border-radius: 7px; padding: 9px 14px; font: 600 13.5px/1 var(--body); text-decoration: none; background: var(--teal); color: #04110f; white-space: nowrap; box-shadow: 0 0 22px color-mix(in srgb, var(--teal) 30%, transparent); }
+.btn:hover { filter: brightness(1.08); }
+.daw { position: relative; min-height: 0; height: 100%; border: 1px solid color-mix(in srgb, var(--teal) 26%, var(--line)); border-radius: 10px; overflow: hidden; background: var(--panel); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+#bloom-canvas { width: 100%; height: 100%; display: block; outline: none; cursor: pointer; opacity: 0; transition: opacity .3s ease; }
+#bloom-canvas.ready { opacity: 1; }
+.bloom-boot { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; font: 500 12.5px/1.5 var(--mono); color: var(--dim); background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--panel) 88%, #162036) 0%, var(--panel) 72%); pointer-events: none; transition: opacity .3s ease; }
+.bloom-boot.gone { opacity: 0; }
+.bloom-boot .spin { width: 15px; height: 15px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--teal) 18%, var(--line)); border-top-color: var(--teal); animation: bspin .8s linear infinite; }
+@keyframes bspin { to { transform: rotate(360deg); } }
+.bloom-hint { position: absolute; right: 12px; bottom: 12px; padding: 6px 11px; border-radius: 999px; font: 600 10.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #04110f; background: var(--teal); box-shadow: 0 4px 20px color-mix(in srgb, var(--teal) 45%, transparent); pointer-events: none; transition: opacity .2s ease; }
+.bloom-hint.gone { opacity: 0; }
+</style>
+<script>/* Visit counter */(function(){try{var b="https://abacus.jasoncameron.dev/hit/bitdepth-audio-site/",p=(location.pathname.replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"home").toLowerCase().slice(0,60);["total","page-"+p].forEach(function(x){fetch(b+x,{mode:"no-cors",keepalive:true}).catch(function(){})})}catch(e){}})();</script>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="left">
+      <a class="brand" href="../../"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#0e1320" stroke="#222b3e"/><path d="M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2" fill="none" stroke="#37e3cf" stroke-width="1.8"/></svg> BITDEPTH AUDIO</a>
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="../../">Home</a> / <a href="../">Bloom DAW</a> / <span>Try Live</span>
+      </nav>
+      <span class="live-pill"><i></i>Click Play or Space</span>
+    </div>
+    <nav class="cta">
+      <a class="ghost" href="../">Bloom Overview</a>
+      <a class="ghost" href="../../plugins/">26 Plugins</a>
+      <a class="btn" href="https://ryanbahan.gumroad.com/l/bloom">Buy early access · $0.99+</a>
+    </nav>
+  </header>
+
+  <main class="daw" aria-label="Interactive Bloom DAW">
+    <canvas id="bloom-canvas"></canvas>
+    <div class="bloom-boot" id="bloom-boot"><span class="spin" aria-hidden="true"></span><span>Loading Bloom DAW (WebAssembly)…</span></div>
+    <div class="bloom-hint" id="bloom-hint">Live DAW · click to interact</div>
+  </main>
+</div>
+
+<script type="module">
+(async function () {
+  const boot = document.getElementById("bloom-boot");
+  try {
+    const STEMS = [
+      "s1-gtr.wav",
+      "s1-bass.wav",
+      "s1-keys.wav",
+      "s1-drones.wav",
+      "s1-texture.wav",
+      "s1-vox.wav",
+      "s1-vox-fx.wav",
+      "s1-blur.wav",
+    ];
+    const [{ default: init, start_bloom, register_web_stem }, sessionResp, ...stemBufs] = await Promise.all([
+      import("../../bloom-wasm/bitdepth_daw.js"),
+      fetch("../../audio/fg-session.json?v=11", { cache: "no-store" }),
+      ...STEMS.map((f) => fetch(`../../audio/${f}?v=11`, { cache: "no-store" }).then((r) => r.arrayBuffer())),
+    ]);
+    await init({ module_or_path: "../../bloom-wasm/bitdepth_daw_bg.wasm" });
+    const decCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const LOOP = 32 * (60 / 92);
+    await Promise.all(STEMS.map(async (name, idx) => {
+      const ab = await decCtx.decodeAudioData(stemBufs[idx]);
+      const sr = ab.sampleRate;
+      const startSample = Math.max(0, Math.floor((ab.duration - LOOP) * sr));
+      const ch0 = ab.getChannelData(0).subarray(startSample);
+      const ch1 = (ab.numberOfChannels > 1 ? ab.getChannelData(1) : ab.getChannelData(0)).subarray(startSample);
+      register_web_stem(name, sr, ch0, ch1);
+    }));
+    decCtx.close().catch(() => {});
+    const sessionJson = sessionResp.ok ? await sessionResp.text() : undefined;
+    const canvas = document.getElementById("bloom-canvas");
+    const hint = document.getElementById("bloom-hint");
+    const hideHint = () => hint && hint.classList.add("gone");
+    canvas.addEventListener("pointerdown", hideHint, { once: true });
+    canvas.addEventListener("keydown", (e) => {
+      hideHint();
+      if (e.code === "Space") e.preventDefault();
+    });
+    await start_bloom("bloom-canvas", sessionJson);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      canvas.classList.add("ready");
+      boot.classList.add("gone");
+    }));
+  } catch (err) {
+    boot.textContent = "Bloom WebAssembly could not start: " + (err && err.message ? err.message : err);
+    console.error(err);
+  }
+})();
+</script>
+</body>
+</html>

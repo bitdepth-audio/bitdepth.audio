@@ -353,9 +353,283 @@ document.querySelectorAll('.hear').forEach(function (box) {
 </script>"""
 
 
+DEFAULT_CLIP = {
+    "halo": 0, "anvil": 0, "tolex": 0, "replica": 0,
+    "ballast": 1, "undertow": 1,
+    "dynamo": 2, "vault": 2, "multiband-comp": 2, "forge": 2, "contour": 2,
+    "engram": 3, "shiver": 3, "smear": 3, "meridian": 3, "revenant": 3, "ribbon": 3,
+    "saga": 3, "eddy": 3, "heirloom": 3, "worldline": 3, "lucid": 3, "lodestone": 3, "aeolian": 3,
+    "opal": 0, "chime": 0,
+}
+SYNTH_SLUGS = {"opal", "chime", "dynamo"}
+
+WASM_SLUGS = {
+    "aeolian", "anvil", "ballast", "chime", "contour", "dynamo", "eddy", "engram",
+    "forge", "halo", "heirloom", "lodestone", "lucid", "meridian", "multiband-comp",
+    "opal", "replica", "revenant", "ribbon", "saga", "shiver", "smear", "tolex",
+    "undertow", "vault", "worldline",
+}
+
+WASM_PLAYER = """<style>
+.live-plug { margin: 1.2rem 0 1.6rem; border: 1px solid #222b3e; border-radius: 10px; overflow: hidden; background: #0e1320; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+.live-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 9px 11px; background: #161d2d; border-bottom: 1px solid #222b3e; font: 500 11.5px/1 "JetBrains Mono", monospace; }
+.live-bar button, .live-bar select { background: #0e1320; color: #e3e8f2; border: 1px solid #2a3448; border-radius: 6px; padding: 6px 8px; font: inherit; cursor: pointer; white-space: nowrap; }
+.live-bar select { max-width: 118px; text-overflow: ellipsis; }
+.live-bar button.on { background: #37e3cf; border-color: #37e3cf; color: #04110f; font-weight: 700; }
+.live-bar button.byp.on { background: #ffb547; border-color: #ffb547; color: #120c00; }
+.live-bar .clips { display: flex; flex-wrap: wrap; gap: 5px; }
+.live-bar .clipbtn.on { background: #163038; border-color: #37e3cf; color: #37e3cf; }
+.live-bar .grow { flex: 1; }
+.live-stage { padding: 14px; background: #070a12; }
+.live-frame { position: relative; width: 100%; margin: 0 auto; border-radius: 6px; overflow: hidden; background: #0b101b; }
+.live-frame canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; opacity: 0; transition: opacity .28s ease; }
+.live-frame canvas.ready { opacity: 1; }
+.live-frame canvas:active { cursor: grabbing; }
+.live-frame img[data-fallback] { display: block; width: 100%; height: 100%; object-fit: contain; }
+.live-frame img[data-fallback][hidden] { display: none; }
+.live-boot { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; font: 500 12px/1.4 "JetBrains Mono", monospace; color: #8c96ad; background: radial-gradient(circle at 50% 45%, #121929 0%, #0b101b 70%); pointer-events: none; transition: opacity .28s ease; }
+.live-boot.gone { opacity: 0; }
+.live-boot .spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #263149; border-top-color: #37e3cf; animation: lspin .8s linear infinite; }
+@keyframes lspin { to { transform: rotate(360deg); } }
+</style>
+<script type="module">
+(async function () {
+  const host = document.getElementById("live-plug");
+  if (!host) return;
+  const slug = host.dataset.slug;
+  const isSynth = host.dataset.synth === "1";
+  const CLIPS = [
+    ["gtr", "Guitar DI", "../../audio/fg-gtr-dry.mp4"],
+    ["bass", "Bass DI", "../../audio/fg-bass-dry.mp4"],
+    ["drums", "Drums", "../../audio/fg-drums-dry.mp4"],
+    ["synth", "Opal + Chime", "../../audio/fg-synth-dry.mp4"],
+    ["lead", "Lead DI", "../../audio/fg-lead-dry.mp4"]
+  ];
+  const bar = host.querySelector(".live-bar");
+  const playBtn = bar.querySelector("[data-play]");
+  const bypBtn = bar.querySelector("[data-bypass]");
+  const presetSel = bar.querySelector("[data-preset]");
+  const clipsEl = bar.querySelector(".clips");
+  const canvas = host.querySelector("canvas");
+  const boot = host.querySelector("[data-boot]");
+  const fallback = host.querySelector("[data-fallback]");
+
+  let mod, api, plugin;
+  try {
+    const [wasmBuf, jsMod] = await Promise.all([
+      fetch("../../wasm/bloom_web_bg.wasm").then((r) => r.arrayBuffer()),
+      import("../../wasm/bloom_web.js"),
+    ]);
+    mod = await WebAssembly.compile(wasmBuf);
+    await jsMod.default({ module_or_path: mod });
+    api = jsMod;
+    plugin = new api.WebPlugin(slug);
+    if (!plugin.has_face()) throw new Error("no face");
+  } catch (e) {
+    if (boot) boot.classList.add("gone");
+    if (fallback) fallback.hidden = false;
+    return;
+  }
+
+  const pc = plugin.preset_count();
+  let initPreset = 0;
+  for (let i = 0; i < pc; i++) {
+    const nm = plugin.preset_name(i) || ("Preset " + (i + 1));
+    const opt = document.createElement("option");
+    opt.value = String(i);
+    opt.textContent = nm;
+    presetSel.appendChild(opt);
+    if (i === 0 && /^init$/i.test(nm.trim()) && pc > 1) initPreset = 1;
+  }
+  if (initPreset > 0) {
+    plugin.set_preset(initPreset);
+    presetSel.value = String(initPreset);
+  }
+  presetSel.style.visibility = pc ? "visible" : "hidden";
+  if (!pc) presetSel.style.display = "none";
+
+  const fw = plugin.face_width(), fh = plugin.face_height();
+  const scale = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+  const pw = Math.max(1, Math.ceil(fw * scale)), ph = Math.max(1, Math.ceil(fh * scale));
+  canvas.width = pw; canvas.height = ph;
+  const c2d = canvas.getContext("2d");
+  const rgba = new Uint8ClampedArray(pw * ph * 4);
+  const imgData = new ImageData(rgba, pw, ph);
+  const nParams = plugin.param_count();
+  const snap = new Float32Array(nParams);
+  for (let i = 0; i < nParams; i++) snap[i] = plugin.param_get(i);
+
+  let ctx = null, worklet = null, srcNode = null, midiTimer = null, lastNote = -1, step = 0, playing = false, bypass = false, activeClip = Number(host.dataset.clip || 0), buffers = {};
+  const LOOP = 32 * (60 / 92);
+  const ARP = [62, 69, 72, 76, 65, 69, 72, 76, 60, 67, 72, 74, 67, 71, 74, 79];
+
+  function pushChanged() {
+    for (let i = 0; i < nParams; i++) {
+      const v = plugin.param_get(i);
+      if (Math.abs(v - snap[i]) > 1e-5) {
+        snap[i] = v;
+        if (worklet) worklet.port.postMessage({ type: "param", slot: 0, idx: i, value: v });
+      }
+    }
+  }
+
+  async function ensureAudio() {
+    if (ctx) return;
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    await ctx.audioWorklet.addModule("../../wasm-worklet.js");
+    worklet = new AudioWorkletNode(ctx, "stave-rack-processor", { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
+    worklet.port.postMessage({ type: "init", module: mod, slugs: [slug] });
+    worklet.connect(ctx.destination);
+    if (initPreset > 0) worklet.port.postMessage({ type: "preset", slot: 0, preset: initPreset });
+    for (let i = 0; i < nParams; i++) worklet.port.postMessage({ type: "param", slot: 0, idx: i, value: snap[i] });
+    if (bypass) worklet.port.postMessage({ type: "bypass", slot: 0, bypass: true });
+  }
+
+  function stopSynth() {
+    if (midiTimer) { clearInterval(midiTimer); midiTimer = null; }
+    if (worklet && lastNote >= 0) {
+      worklet.port.postMessage({ type: "midi", slot: 0, status: 0x80, data1: lastNote, data2: 0 });
+      lastNote = -1;
+    }
+  }
+
+  async function startClip(idx) {
+    activeClip = idx;
+    clipsEl.querySelectorAll(".clipbtn").forEach((b, i) => b.classList.toggle("on", i === idx));
+    if (!playing) return;
+    await ensureAudio();
+    if (ctx.state === "suspended") await ctx.resume();
+    if (isSynth) {
+      stopSynth();
+      const tick = () => {
+        if (!playing || !worklet) return;
+        if (lastNote >= 0) worklet.port.postMessage({ type: "midi", slot: 0, status: 0x80, data1: lastNote, data2: 0 });
+        const n = ARP[step++ % ARP.length];
+        lastNote = n;
+        worklet.port.postMessage({ type: "midi", slot: 0, status: 0x90, data1: n, data2: 100 });
+      };
+      tick();
+      midiTimer = setInterval(tick, 326);
+      return;
+    }
+    if (srcNode) { try { srcNode.stop(); } catch (_) {} }
+    const [, , url] = CLIPS[idx];
+    if (!buffers[url]) {
+      const r = await fetch(url);
+      buffers[url] = await ctx.decodeAudioData(await r.arrayBuffer());
+    }
+    const b = buffers[url];
+    const s = ctx.createBufferSource();
+    s.buffer = b; s.loop = true;
+    const lead = Math.max(0, b.duration - LOOP);
+    s.loopStart = lead; s.loopEnd = lead + LOOP;
+    s.connect(worklet);
+    s.start(ctx.currentTime + 0.02, lead);
+    srcNode = s;
+  }
+
+  clipsEl.querySelectorAll(".clipbtn").forEach((b, idx) => {
+    b.addEventListener("click", () => startClip(idx));
+  });
+
+  playBtn.addEventListener("click", async () => {
+    playing = !playing;
+    playBtn.classList.toggle("on", playing);
+    playBtn.textContent = playing ? "■ Stop" : "▶ Play clip";
+    if (playing) { await startClip(activeClip); }
+    else {
+      stopSynth();
+      if (srcNode) { try { srcNode.stop(); } catch (_) {} srcNode = null; }
+    }
+  });
+
+  bypBtn.addEventListener("click", () => {
+    bypass = !bypass;
+    bypBtn.classList.toggle("on", bypass);
+    bypBtn.textContent = bypass ? "Dry (Bypass)" : "Wet";
+    if (worklet) worklet.port.postMessage({ type: "bypass", slot: 0, bypass });
+  });
+
+  presetSel.addEventListener("change", () => {
+    const idx = Number(presetSel.value);
+    plugin.set_preset(idx);
+    pushChanged();
+    if (worklet) worklet.port.postMessage({ type: "preset", slot: 0, preset: idx });
+  });
+
+  function coords(e) {
+    const r = canvas.getBoundingClientRect();
+    return [(e.clientX - r.left) * (fw / r.width), (e.clientY - r.top) * (fh / r.height)];
+  }
+  let dragging = false;
+  canvas.addEventListener("pointerdown", (e) => {
+    dragging = true; canvas.setPointerCapture(e.pointerId);
+    const [x, y] = coords(e);
+    plugin.pointer_down(x, y, e.shiftKey, e.detail || 1);
+    pushChanged();
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    const [x, y] = coords(e);
+    if (dragging) { plugin.pointer_drag(x, y, e.shiftKey); pushChanged(); }
+    else plugin.pointer_move(x, y);
+  });
+  canvas.addEventListener("pointerup", () => { dragging = false; plugin.pointer_up(); pushChanged(); });
+  canvas.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const [x, y] = coords(e);
+    plugin.wheel(x, y, -e.deltaY * 0.05, e.shiftKey);
+    pushChanged();
+  }, { passive: false });
+
+  let shown = false;
+  function draw(now) {
+    if (plugin.render_face(scale, now / 1000, rgba)) {
+      c2d.putImageData(imgData, 0, 0);
+      if (!shown) {
+        shown = true;
+        canvas.classList.add("ready");
+        if (boot) boot.classList.add("gone");
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>"""
+
+
 def stage(slug, name, m, root):
     if not m:
         return ""
+    if slug in WASM_SLUGS and root == "../../":
+        clip_idx = DEFAULT_CLIP.get(slug, 0)
+        is_synth = slug in SYNTH_SLUGS
+        if is_synth:
+            clips_html = '<button type="button" class="clipbtn on">MIDI Arp</button>'
+            play_label = "▶ Play synth"
+        else:
+            clip_names = ["Guitar DI", "Bass DI", "Drums", "Opal + Chime", "Lead DI"]
+            clips_html = "".join(
+                f'<button type="button" class="clipbtn{" on" if i == clip_idx else ""}">{lbl}</button>'
+                for i, lbl in enumerate(clip_names)
+            )
+            play_label = "▶ Play clip"
+        return (
+            f'  <div class="live-plug" id="live-plug" data-slug="{slug}" data-clip="{clip_idx}" data-synth="{"1" if is_synth else "0"}">'
+            f'<div class="live-bar">'
+            f'<button type="button" data-play>{play_label}</button>'
+            f'<div class="clips">{clips_html}</div>'
+            f'<span class="grow"></span>'
+            f'<select data-preset aria-label="Preset" style="visibility:hidden"></select>'
+            f'<button type="button" class="byp" data-bypass>Wet</button>'
+            f'</div>'
+            f'<div class="live-stage">'
+            f'<div class="live-frame" style="aspect-ratio: {m["w"]} / {m["h"]}">'
+            f'<canvas></canvas>'
+            f'<div class="live-boot" data-boot><span class="spin" aria-hidden="true"></span><span>Loading {E(name)}…</span></div>'
+            f'<img data-fallback hidden src="{root}img/plugins/{slug}.webp" width="{m["w"]}" height="{m["h"]}" alt="The {E(name)} plugin interface">'
+            f'</div></div></div>\n{WASM_PLAYER}'
+        )
     return (f'  <figure class="stage" style="--accent:{m["accent"]}"><img src="{root}img/plugins/{slug}.webp" '
             f'width="{m["w"]}" height="{m["h"]}" alt="The {E(name)} plugin interface" fetchpriority="high"></figure>')
 
@@ -385,6 +659,20 @@ def plugin_page(p):
                        f'<span class="ic" aria-hidden="true"></span>{E(d["label"])}</button>' for d in m["demos"])
         hear = (f'  <h2>Hear it</h2>\n  <p>Factory presets on a short loop, rendered by the plugin itself. Click one to play, and switch while it plays to compare.{(" <b>DRY</b> is the loop without " + E(p["name"]) + ".") if any(d["label"] == "DRY" for d in m["demos"]) else ""}</p>\n'
                 f'  <div class="hear" style="--accent:{m["accent"]}"><div class="presets">{btns}</div><audio preload="none"></audio></div>')
+    else:
+        fg_wets = sorted((REPO / "audio").glob(f"fg-*-{s}.mp4"))
+        if fg_wets and m:
+            stem = fg_wets[0].stem.split("-")[1]
+            dry_file = REPO / "audio" / f"fg-{stem}-dry.mp4"
+            items = []
+            if dry_file.exists():
+                items.append(("DRY", f"../../audio/{dry_file.name}"))
+            for wf in fg_wets:
+                lbl = f"WET · {wf.stem.split('-')[1].upper()} ({E(p['name'])})"
+                items.append((lbl, f"../../audio/{wf.name}"))
+            btns = "".join(f'<button type="button" data-src="{src}" aria-pressed="false"><span class="ic" aria-hidden="true"></span>{lbl}</button>' for lbl, src in items)
+            hear = (f'  <h2>Hear it</h2>\n  <p>Wet &amp; dry examples from the <em>Fault Glass</em> session, rendered through {E(p["name"])}. Switch while playing to compare.</p>\n'
+                    f'  <div class="hear" style="--accent:{m["accent"]}"><div class="presets">{btns}</div><audio preload="none"></audio></div>')
     # Free samples rendered through this plugin, and its YouTube Short, when they exist.
     _sm = json.loads((REPO / "samples" / "manifest.json").read_text()) if (REPO / "samples" / "manifest.json").exists() else {}
     _shorts = {"halo": "bAH7uLOnVtQ", "engram": "QfP8MCUKhRU", "revenant": "zrRJU-4WaDU", "worldline": "OMI1LRs6aaM", "heirloom": "ykkdjMlN-jk", "lodestone": "TRqorhfkN6A", "ribbon": "ldEYA1uA_7c"}

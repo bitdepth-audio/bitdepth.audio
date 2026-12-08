@@ -1,0 +1,206 @@
+{
+  "format": 2,
+  "next": 10,
+  "next_clip": 10,
+  "transport": {
+    "tempo": 92.0,
+    "num": 4,
+    "den": 4,
+    "grid": 0,
+    "metronome": false,
+    "loop": true,
+    "loop_start": 0.0,
+    "loop_len": 32.0,
+    "start": 0.0
+  },
+  "main_db": -8.15,
+  "tracks": [
+    {
+      "id": 1,
+      "name": "GTR BUS",
+      "kind": "audio",
+      "volume_db": 0.0,
+      "pan": 0.0,
+      "mute": false,
+      "solo": false,
+      "inserts": [
+        { "uid": 11, "plugin": "web:contour", "name": "Contour", "bypass": true }
+      ],
+      "clips": [
+        {
+          "id": 1,
+          "name": "Fault Glass · GTR BUS",
+          "file": "s1-gtr.wav",
+          "start": 0.0,
+          "offset": 0.0,
+          "length": 20.869565217391305,
+          "fade_in": 0.0,
+          "fade_out": 0.0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "BASS BUS",
+      "kind": "audio",
+      "volume_db": 0.0,
+      "pan": 0.0,
+      "mute": false,
+      "solo": false,
+      "inserts": [
+        { "uid": 21, "plugin": "web:ballast", "name": "Ballast", "bypass": true }
+      ],
+      "clips": [
+        {
+          "id": 2,
+          "name": "Fault Glass · BASS BUS",
+          "file": "s1-bass.wav",
+          "start": 0.0,
+          "offset": 0.0,
+          "length": 20.869565217391305,
+          "fade_in": 0.0,
+          "fade_out": 0.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "KEYS BUS",
+      "kind": "audio",
+      "volume_db": 0.0,
+      "pan": 0.0,
+      "mute": false,
+      "solo": false,
+      "inserts": [],
+      "clips": [
+        {
+          "id": 3,
+          "name": "Fault Glass · KEYS BUS",
+          "file": "s1-keys.wav",
+          "start": 0.0,
+          "offset": 0.0,
+          "length": 20.869565217391305,
+          "fade_in": 0.0,
+          "fade_out": 0.0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Drones",
+      "kind": "audio",
+      "volume_db": 0.0,
+      "pan": 0.0,
+      "mute": false,
+      "solo": false,
+      "inserts": [
+        { "uid": 41, "plugin": "web:worldline", "name": "Worldline", "bypass": true }
+      ],
+      "clips": [
+        {
+          "id": 4,
+          "name": "Fault Glass · Drones",
+          "file": "s1-drones.wav",
+          "start": 0.0,
+          "offset": 0.0,
+          "length": 20.869565217391305,
+          "fade_in": 0.0,
+          "fade_out": 0.0
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "TEXTURE BUS",
+      "kind": "audio",
+      "volume_db": 0.0,
+      "pan": 0.0,
+      "mute": false,
+      "solo": false,
+      "inserts": [
+        { "uid": 51, "plugin": "web:heirloom", "name": "Heirloom", "bypass": true }
+      ],
+      "clips": [
+        {
+          "id": 5,
+          "name": "Fault Glass · TEXTURE BUS",
+          "file": "s1-texture.wav",
+          "start": 0.0,
+          "offset": 0.0,
+          "length": 20.869565217391305,
+          "fade_in": 0.0,
+          "fade_out": 0.0
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "VOX BUS",
+      "kind": "audio",
+      "volume_db": 0.0,
+      "pan": 0.0,
+      "mute": false,
+      "solo": false,
+      "inserts": [
+        { "uid": 63, "plugin": "web:ribbon", "name": "Ribbon", "bypass": true },
+        { "uid": 65, "plugin": "web:engram", "name": "Engram", "bypass": true }
+      ],
+      "clips": [
+        {
+          "id": 6,
+          "name": "Fault Glass · VOX BUS",
+          "file": "s1-vox.wav",
+          "start": 0.0,
+          "offset": 0.0,
+          "length": 20.869565217391305,
+          "fade_in": 0.0,
+          "fade_out": 0.0
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Devious Vox FX",
+      "kind": "audio",
+      "volume_db": 0.0,
+      "pan": 0.0,
+      "mute": false,
+      "solo": false,
+      "inserts": [],
+      "clips": [
+        {
+          "id": 7,
+          "name": "Fault Glass · Devious Vox FX",
+          "file": "s1-vox-fx.wav",
+          "start": 0.0,
+          "offset": 0.0,
+          "length": 20.869565217391305,
+          "fade_in": 0.0,
+          "fade_out": 0.0
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Blur",
+      "kind": "audio",
+      "volume_db": 0.0,
+      "pan": 0.0,
+      "mute": false,
+      "solo": false,
+      "inserts": [],
+      "clips": [
+        {
+          "id": 8,
+          "name": "Fault Glass · Blur",
+          "file": "s1-blur.wav",
+          "start": 0.0,
+          "offset": 0.0,
+          "length": 20.869565217391305,
+          "fade_in": 0.0,
+          "fade_out": 0.0
+        }
+      ]
+    }
+  ]
+}

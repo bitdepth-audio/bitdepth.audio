@@ -71,15 +71,22 @@
       "publisher": { "@id": "https://bitdepth.audio/#org" },
       "author": { "@id": "https://bitdepth.audio/#org" },
       "offers": {
-        "@type": "AggregateOffer",
+        "@type": "Offer",
         "url": "https://ryanbahan.gumroad.com/l/bloom",
         "priceCurrency": "USD",
-        "lowPrice": "0.99",
-        "highPrice": "29.99",
-        "offerCount": "2",
+        "price": "0.99",
         "availability": "https://schema.org/InStock",
         "seller": { "@id": "https://bitdepth.audio/#org" }
       }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "What is Bloom DAW?", "acceptedAnswer": { "@type": "Answer", "text": "Bloom is a low-latency digital audio workstation by Bitdepth Audio for Apple Silicon Macs (Windows and Linux coming), featuring docked VST3/CLAP hosting, native Neural Amp Modeler (.nam) support, hardware amp/pedal capture, 26 included Bitdepth plugins, and an MCP server for AI-assisted workflows." } },
+        { "@type": "Question", "name": "Which plugins are included with Bloom?", "acceptedAnswer": { "@type": "Answer", "text": "Bloom includes 26 Bitdepth Audio plugins—including Halo, Anvil, Ballast, Engram, Revenant, Replica, Opal, Chime, Aeolian, Dynamo, Vault, and Worldline—which also run in VST3 and CLAP hosts like Ableton Live, Reaper, Bitwig, and Studio One." } },
+        { "@type": "Question", "name": "How much does Bloom cost?", "acceptedAnswer": { "@type": "Answer", "text": "Bloom early access starts at $0.99+ on Gumroad and includes every update through v1, with no subscription or iLok DRM." } },
+        { "@type": "Question", "name": "Does Bloom support Neural Amp Modeler and hardware capture?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Drag any .nam file and cab IR onto a track via Replica, or capture your own amp or pedal directly inside Bloom." } }
+      ]
     }
   ]
 }
@@ -117,9 +124,29 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--amber); outline
 .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .cta { display: flex; align-items: center; gap: 14px; }
 .top { flex-wrap: wrap; }
-.links { display: flex; gap: 4px 18px; flex-wrap: wrap; margin-right: auto; margin-left: clamp(16px, 3vw, 40px); }
-.links a { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); text-decoration: none; padding: 6px 0; }
-.links a:hover { color: var(--teal); }
+.links { display: flex; gap: 4px 20px; flex-wrap: wrap; align-items: center; margin-right: auto; margin-left: clamp(16px, 3vw, 40px); }
+.links > a, .navlink { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); text-decoration: none; padding: 10px 2px; display: inline-flex; align-items: center; }
+.navtog { font: inherit; color: var(--dim); background: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 10px 6px; min-width: 24px; min-height: 32px; }
+.links > a:hover, .navdrop:hover > .navlink, .navdrop:hover > .navtog, .navdrop.open > .navlink, .navdrop.open > .navtog, .navlink:focus-visible, .navtog:focus-visible { color: var(--teal); }
+.navdrop { position: relative; display: inline-flex; align-items: center; }
+.navtog svg { width: 9px; height: 9px; fill: none; stroke: currentColor; stroke-width: 1.8; transition: transform .15s; }
+.navdrop.open > .navtog svg { transform: rotate(180deg); }
+.navmenu { display: none; position: absolute; top: 100%; left: -8px; min-width: 184px; padding: 6px; border-radius: 8px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(0,0,0,.65); z-index: 40; flex-direction: column; gap: 2px; }
+.navdrop.open .navmenu, .navdrop:focus-within .navmenu { display: flex; }
+@media (hover: hover) { .navdrop:hover .navmenu { display: flex; } .navdrop:hover > .navtog svg { transform: rotate(180deg); } }
+.navmenu a { font: 500 11.5px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); text-decoration: none; padding: 9px 10px; border-radius: 5px; white-space: nowrap; }
+.navmenu a:hover, .navmenu a:focus-visible { background: var(--raise); color: var(--teal); outline: none; }
+.navsub { position: relative; }
+.navsub-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; font: 500 11.5px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); background: none; border: 0; padding: 9px 10px; border-radius: 5px; cursor: pointer; white-space: nowrap; text-align: left; }
+.navsub-btn svg { width: 8px; height: 8px; fill: none; stroke: currentColor; stroke-width: 1.8; transition: transform .15s; flex-shrink: 0; }
+.navsub:hover > .navsub-btn, .navsub.open > .navsub-btn, .navsub-btn:focus-visible { background: var(--raise); color: var(--teal); outline: none; }
+.navsubmenu { display: none; position: absolute; left: 100%; top: -6px; min-width: 176px; padding: 6px; border-radius: 8px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(0,0,0,.65); z-index: 45; flex-direction: column; gap: 2px; }
+.navsub.open > .navsubmenu, .navsub:focus-within > .navsubmenu { display: flex; }
+@media (hover: hover) { .navsub:hover > .navsubmenu { display: flex; } }
+@media (max-width: 720px) {
+  .navsubmenu { position: static; left: auto; top: auto; border: 0; border-left: 1px solid var(--line); border-radius: 0; box-shadow: none; padding: 2px 0 4px 10px; margin-left: 8px; background: transparent; }
+  .navsub.open > .navsub-btn svg { transform: rotate(90deg); }
+}
 .ghost { color: var(--fg, #e8edf6); text-decoration: none; font-weight: 600; font-size: 15px; padding: 10px 16px; border: 1px solid #2a3448; border-radius: 10px; }
 .ghost:hover { border-color: var(--teal); color: var(--teal); }
 .brand { display: flex; align-items: center; gap: 10px; font: 700 15px/1 var(--display); font-stretch: 120%; letter-spacing: .04em; }
@@ -127,57 +154,35 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--amber); outline
 .tag { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
 .btn { display: inline-flex; align-items: baseline; gap: 10px; border-radius: 7px; padding: 12px 18px; font: 600 15px/1 var(--body); text-decoration: none; background: var(--teal); color: #04110f; border: 0; cursor: pointer; box-shadow: 0 0 24px color-mix(in srgb, var(--teal) 35%, transparent); white-space: nowrap; }
 .btn:hover { filter: brightness(1.08); }
-.main { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: clamp(10px, 2vh, 18px); min-height: 0; }
-.pitch { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: clamp(20px, 4vw, 56px); row-gap: 8px; align-items: end; min-height: 0; }
-.pitch .tag { grid-column: 1 / -1; }
-.pitch .side { display: grid; gap: 10px; align-content: end; }
-h1 { margin: 0; font-family: var(--display); font-size: clamp(26px, min(3.6vw, 6vh), 56px); line-height: .95; font-weight: 800; font-stretch: 122%; letter-spacing: -.02em; text-wrap: balance; }
-h1 em { display: block; font-style: normal; font-weight: 300; color: transparent; -webkit-text-stroke: 1.2px var(--teal); text-shadow: 0 0 28px color-mix(in srgb, var(--teal) 30%, transparent); }
+.main { display: grid; grid-template-columns: minmax(280px, .82fr) minmax(0, 1.38fr); align-items: center; gap: clamp(20px, 3.5vw, 48px); min-height: 0; }
+.pitch { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-height: 0; }
+h1 { margin: 0; font-family: var(--display); font-size: clamp(30px, 3.6vw, 50px); line-height: 1.02; font-weight: 800; font-stretch: 118%; letter-spacing: -.025em; }
+h1 em { display: block; font-style: normal; font-weight: 300; margin-top: 6px; color: transparent; -webkit-text-stroke: 1.1px var(--teal); text-shadow: 0 0 22px color-mix(in srgb, var(--teal) 30%, transparent); }
+.live-pill { display: inline-flex; align-items: center; gap: 7px; font: 600 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--teal); padding: 5px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--teal) 40%, var(--line)); background: color-mix(in srgb, var(--teal) 8%, var(--panel)); white-space: nowrap; }
+.live-pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 8px var(--teal); animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.8); } }
 .lede { margin: 0; color: var(--dim); font-size: clamp(14px, min(1.2vw, 2vh), 17px); max-width: 44ch; }
 .proof { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .proof li { display: flex; gap: 8px; align-items: baseline; font-size: 13px; color: var(--dim); }
 .proof b { font: 700 16px/1 var(--display); font-stretch: 115%; color: var(--fg); font-variant-numeric: tabular-nums; }
 .fine { font: 11.5px/1.5 var(--mono); color: var(--dim); }
 
-/* The session */
-.daw { min-height: 0; height: 100%; font-size: 13px; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(55,227,207,.07); font-size: 12px; user-select: none; }
-.bar { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--line); }
-.bar .dots { display: flex; gap: 6px; margin-right: 6px; }
-.bar .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
-.chip { min-width: 9ch; text-align: center; font: 12px/1 var(--mono); padding: 5px 8px; border-radius: 4px; background: var(--raise); color: var(--dim); font-variant-numeric: tabular-nums; }
-.play { width: 34px; height: 26px; border-radius: 5px; border: 0; background: var(--raise); cursor: pointer; display: grid; place-items: center; }
-.play.on { background: var(--teal); }
-.play svg { width: 12px; height: 12px; fill: var(--fg); }
-.play.on svg { fill: #04110f; }
-.bar .grow { flex: 1; }
-.bar .title { font: 600 12px var(--body); color: var(--dim); }
-.ruler { display: grid; grid-template-columns: var(--head) minmax(0, 1fr); height: 24px; border-bottom: 1px solid var(--line); background: var(--ground); --head: clamp(130px, 14vw, 220px); }
-.ruler .marks { position: relative; }
-.ruler .marks span { position: absolute; top: 4px; font: 10px var(--mono); color: var(--dim); }
-.tracks { position: relative; min-height: 0; display: grid; grid-auto-rows: minmax(44px, 1fr); --head: clamp(130px, 14vw, 220px); }
-.track { display: grid; grid-template-columns: var(--head) minmax(0, 1fr); border-bottom: 1px solid var(--line); min-height: 0; }
-.head { display: flex; align-items: center; gap: 6px; padding: 0 8px 0 0; background: var(--panel); border-right: 1px solid var(--line); border-left: 3px solid var(--c); min-width: 0; }
-.head b { flex: 1; font: 600 14px/1.2 var(--body); padding-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sq { width: 20px; height: 16px; border-radius: 3px; border: 1px solid var(--line); background: var(--raise); font: 10px/1 var(--body); color: var(--dim); cursor: pointer; padding: 0; }
-.sq.m.on { background: var(--amber); border-color: var(--amber); color: #120c00; }
-.sq.s.on { background: #5684ff; border-color: #5684ff; color: #fff; }
-.lane { position: relative; background: var(--ground); overflow: hidden; }
-.clip { position: absolute; inset: 3px 0 3px 0; border-radius: 3px; background: color-mix(in srgb, var(--c) 16%, transparent); border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); overflow: hidden; }
-.clip canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.clip span { position: absolute; left: 6px; top: 2px; font: 10px var(--body); color: var(--fg); opacity: .9; }
-.playhead { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--amber); box-shadow: 0 0 8px var(--amber); pointer-events: none; left: var(--head); }
-.dock { border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 8px 10px; background: var(--panel); align-items: center; }
-.dock .label { font: 500 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); display: block; margin-bottom: 6px; }
-.choices { display: flex; flex-wrap: wrap; gap: 5px; }
-.choice { border: 1px solid var(--line); background: var(--raise); color: var(--fg); border-radius: 4px; padding: 6px 9px; font: 600 11.5px/1 var(--body); cursor: pointer; }
-.choice.on { background: var(--teal); border-color: var(--teal); color: #04110f; box-shadow: 0 0 14px color-mix(in srgb, var(--teal) 40%, transparent); }
-.choice[data-gear="ballast"].on { background: var(--amber); border-color: var(--amber); color: #120c00; box-shadow: 0 0 14px color-mix(in srgb, var(--amber) 40%, transparent); }
-.face { position: relative; width: clamp(160px, 22vw, 340px); aspect-ratio: 2.5/1; border-radius: 4px; background: #000; border: 1px solid var(--line); overflow: hidden; }
-.face img, .face span { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .15s; }
-.face span { display: grid; place-items: center; font: 11px var(--mono); color: var(--dim); }
-.face .on { opacity: 1; }
-.status { height: 22px; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: 10.5px/16px var(--mono); color: var(--dim); padding: 0 10px 6px; background: var(--panel); }
-
+.daw-preview { position: relative; display: block; border: 1px solid color-mix(in srgb, var(--teal) 26%, var(--line)); border-radius: 12px; overflow: hidden; background: var(--panel); box-shadow: 0 30px 80px rgba(0,0,0,.6); text-decoration: none; color: inherit; transition: border-color .15s, transform .15s, box-shadow .15s; }
+.daw-preview:hover { border-color: var(--teal); transform: translateY(-2px); box-shadow: 0 34px 90px rgba(0,0,0,.7), 0 0 32px color-mix(in srgb, var(--teal) 18%, transparent); }
+.daw-preview img { display: block; width: 100%; height: auto; aspect-ratio: 1408 / 824; object-fit: cover; object-position: top center; }
+.daw-launch { position: absolute; right: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 9px; padding: 11px 18px; border-radius: 999px; font: 700 13px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #04110f; background: var(--teal); box-shadow: 0 8px 28px color-mix(in srgb, var(--teal) 45%, transparent); }
+.hero-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.products { max-width: 1100px; margin: 44px auto 0; padding: 0 max(16px, env(safe-area-inset-left, 0px)); }
+.products-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.products-h h2 { margin: 0; font-family: var(--display); font-size: clamp(22px, 3vw, 32px); font-weight: 800; font-stretch: 116%; }
+.products-h a { font: 600 13px/1 var(--mono); color: var(--teal); text-decoration: none; letter-spacing: .06em; text-transform: uppercase; }
+.pstrip { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+.pitem { display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
+.pitem:hover { border-color: var(--teal); transform: translateY(-2px); }
+.pitem img { width: 100%; aspect-ratio: 16/10; object-fit: contain; border-radius: 6px; background: #070a12; padding: 6px; }
+.pitem b { font: 700 16px/1.2 var(--display); font-stretch: 112%; color: var(--fg); }
+.pitem span { font: 500 11px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+.pitem small { font-size: 13px; line-height: 1.4; color: var(--dim); }
 
 /* Below the demo: why Bloom, the founder tiers, the affiliate program. */
 .why { max-width: 1080px; margin: 0 auto; padding: clamp(48px, 9vh, 96px) max(20px, env(safe-area-inset-left, 0px)) 72px; display: grid; gap: clamp(28px, 5vh, 48px); }
@@ -208,10 +213,11 @@ h1 em { display: block; font-style: normal; font-weight: 300; color: transparent
 
 @media (max-width: 900px) {
   .links { order: 3; flex-basis: 100%; margin: 0; gap: 4px 14px; }
-  .pitch { grid-template-columns: 1fr; }
+  .main { grid-template-columns: 1fr; }
+  .pitch { align-items: flex-start; }
   .proof, .lede { display: none; }
   h1 { font-size: clamp(26px, 7.5vw, 40px); }
-  .face { display: none; }
+  .plugview, .scenes { display: none; }
   .dock { grid-template-columns: 1fr; }
 }
 @media (max-height: 700px) and (min-width: 901px) { .proof { display: none; } }
@@ -224,6 +230,19 @@ section.watch .short { margin: 0; }
 section.watch iframe { width: 100%; aspect-ratio: 9 / 16; border: 0; border-radius: 12px; background: #000; display: block; }
 section.watch figcaption { font-size: 14px; margin-top: 8px; opacity: .8; }
 section.watch .more { margin-top: 16px; }
+
+/* Company footer */
+.sitefoot { border-top: 1px solid var(--line); margin-top: 56px; padding: 44px max(20px, env(safe-area-inset-left, 0px)) 40px; background: color-mix(in srgb, var(--panel) 55%, var(--ground)); font-size: 13.5px; color: var(--dim); }
+.foot-inner { max-width: 1120px; margin: 0 auto; display: grid; gap: 28px; grid-template-columns: 1.5fr repeat(4, minmax(120px, 1fr)); }
+.foot-brand .brand { margin-bottom: 10px; display: inline-flex; align-items: center; gap: 10px; font: 700 15px/1 var(--display); font-stretch: 120%; letter-spacing: .04em; color: var(--fg); text-decoration: none; }
+.foot-brand .brand svg { width: 24px; height: 24px; }
+.foot-brand p { margin: 0 0 10px; font-size: 13px; line-height: 1.55; color: var(--dim); max-width: 30ch; }
+.foot-col h3 { margin: 0 0 10px; font: 600 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--fg); }
+.foot-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.foot-col a { color: var(--dim); text-decoration: none; font-size: 13.5px; }
+.foot-col a:hover { color: var(--teal); }
+.foot-base { max-width: 1120px; margin: 28px auto 0; padding-top: 18px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; font: 12px/1.5 var(--mono); color: var(--dim); }
+@media (max-width: 820px) { .foot-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); } .foot-brand { grid-column: 1 / -1; } }
 </style>
 <style>html,body{margin:0}img{max-width:100%}</style>
 <script>/* Visit counter: page views only, no cookies or personal data; counts total, per page and the referring site's category. */(function(){try{var b="https://abacus.jasoncameron.dev/hit/bitdepth-audio-site/",p=(location.pathname.replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"home").toLowerCase().slice(0,60),h="";try{h=document.referrer?new URL(document.referrer).hostname:""}catch(e){}var r="";if(h&&h!==location.hostname){var m=[["reddit","reddit"],["youtube","youtube"],["youtu.be","youtube"],["indiehackers","indiehackers"],["dev.to","devto"],["google","google"],["bing","bing"],["duckduckgo","duckduckgo"],["discord","discord"],["gumroad","gumroad"],["github","github"],["t.co","x"],["x.com","x"],["twitter","x"],["bsky","bluesky"],["news.ycombinator","hackernews"],["chatgpt","chatgpt"],["perplexity","perplexity"],["claude.ai","claude"]];r="other";for(var i=0;i<m.length;i++){if(h.indexOf(m[i][0])>=0){r=m[i][1];break}}}var k=["total","page-"+p];if(r)k.push("ref-"+r);k.forEach(function(x){fetch(b+x,{mode:"no-cors",keepalive:true}).catch(function(){})})}catch(e){}})();</script>
@@ -235,19 +254,98 @@ section.watch .more { margin-top: 16px; }
   <header class="top">
     <div class="brand">
       <svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#0e1320" stroke="#222b3e"/><path d="M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2" fill="none" stroke="#37e3cf" stroke-width="1.8"/></svg>
-      BLOOM
+      BITDEPTH AUDIO
     </div>
-    <nav class="links" aria-label="About Bloom">
+    <nav class="links" aria-label="Main navigation">
+      <div class="navdrop">
+        <a class="navlink" href="bloom/">Bloom</a>
+        <button type="button" class="navtog" aria-expanded="false" aria-haspopup="true" aria-label="Bloom submenu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+        <div class="navmenu">
+          <a href="bloom/try/">Try in Browser</a>
+          <a href="features/">Features</a>
+          <a href="nam/">NAM</a>
+          <a href="capture/">Capture</a>
+          <a href="mcp/">MCP</a>
+          <a href="faq/">FAQ</a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <a class="navlink" href="plugins/">Plugins</a>
+        <button type="button" class="navtog" aria-expanded="false" aria-haspopup="true" aria-label="Plugins submenu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+        <div class="navmenu">
+          <a href="plugins/">All 26 plugins</a>
+          <div class="navsub">
+            <button type="button" class="navsub-btn" aria-expanded="false" aria-haspopup="true"><span>Amps &amp; Drive</span><svg viewBox="0 0 6 10" aria-hidden="true"><path d="M1 1l4 4-4 4"/></svg></button>
+            <div class="navsubmenu">
+              <a href="plugins/anvil/">Anvil</a>
+              <a href="plugins/halo/">Halo</a>
+              <a href="plugins/replica/">Replica</a>
+              <a href="plugins/tolex/">Tolex</a>
+              <a href="plugins/forge/">Forge</a>
+              <a href="plugins/lodestone/">Lodestone</a>
+            </div>
+          </div>
+          <div class="navsub">
+            <button type="button" class="navsub-btn" aria-expanded="false" aria-haspopup="true"><span>Bass &amp; Low End</span><svg viewBox="0 0 6 10" aria-hidden="true"><path d="M1 1l4 4-4 4"/></svg></button>
+            <div class="navsubmenu">
+              <a href="plugins/ballast/">Ballast</a>
+              <a href="plugins/undertow/">Undertow</a>
+            </div>
+          </div>
+          <div class="navsub">
+            <button type="button" class="navsub-btn" aria-expanded="false" aria-haspopup="true"><span>Delay &amp; Time</span><svg viewBox="0 0 6 10" aria-hidden="true"><path d="M1 1l4 4-4 4"/></svg></button>
+            <div class="navsubmenu">
+              <a href="plugins/ribbon/">Ribbon</a>
+              <a href="plugins/eddy/">Eddy</a>
+              <a href="plugins/saga/">Saga</a>
+              <a href="plugins/heirloom/">Heirloom</a>
+              <a href="plugins/worldline/">Worldline</a>
+            </div>
+          </div>
+          <div class="navsub">
+            <button type="button" class="navsub-btn" aria-expanded="false" aria-haspopup="true"><span>Reverb &amp; Space</span><svg viewBox="0 0 6 10" aria-hidden="true"><path d="M1 1l4 4-4 4"/></svg></button>
+            <div class="navsubmenu">
+              <a href="plugins/vault/">Vault</a>
+              <a href="plugins/engram/">Engram</a>
+              <a href="plugins/aeolian/">Aeolian</a>
+              <a href="plugins/smear/">Smear</a>
+            </div>
+          </div>
+          <div class="navsub">
+            <button type="button" class="navsub-btn" aria-expanded="false" aria-haspopup="true"><span>Mixing &amp; Mastering</span><svg viewBox="0 0 6 10" aria-hidden="true"><path d="M1 1l4 4-4 4"/></svg></button>
+            <div class="navsubmenu">
+              <a href="plugins/lucid/">Lucid</a>
+              <a href="plugins/contour/">Contour</a>
+              <a href="plugins/multiband-comp/">Multiband</a>
+              <a href="plugins/meridian/">Meridian</a>
+              <a href="plugins/shiver/">Shiver</a>
+            </div>
+          </div>
+          <div class="navsub">
+            <button type="button" class="navsub-btn" aria-expanded="false" aria-haspopup="true"><span>Synths &amp; Generators</span><svg viewBox="0 0 6 10" aria-hidden="true"><path d="M1 1l4 4-4 4"/></svg></button>
+            <div class="navsubmenu">
+              <a href="plugins/chime/">Chime</a>
+              <a href="plugins/opal/">Opal</a>
+              <a href="plugins/dynamo/">Dynamo</a>
+              <a href="plugins/revenant/">Revenant</a>
+            </div>
+          </div>
+          <a href="samples/">Free samples</a>
+        </div>
+      </div>
       <a href="learn/">Learn</a>
-      <a href="features/">Features</a>
-      <a href="nam/">NAM</a>
-      <a href="capture/">Capture</a>
-      <a href="plugins/">Plugins</a>
-      <a href="mcp/">MCP</a>
-      <a href="samples/">Free samples</a><a href="https://github.com/bitdepth-audio/stave-plugins">★ GitHub</a><a href="faq/">FAQ</a>
-      <a href="https://www.youtube.com/@bitdepth_audio?sub_confirmation=1">YouTube</a>
-      <a href="https://www.tiktok.com/@bitdepth.audio">TikTok</a>
-      <a href="https://www.instagram.com/bitdepthaudio/">Instagram</a>
+      <div class="navdrop">
+        <a class="navlink" href="support/">Community</a>
+        <button type="button" class="navtog" aria-expanded="false" aria-haspopup="true" aria-label="Community submenu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+        <div class="navmenu">
+          <a href="support/">Support &amp; Specs</a>
+          <a href="https://www.youtube.com/@bitdepth_audio?sub_confirmation=1">YouTube</a>
+          <a href="https://www.tiktok.com/@bitdepth.audio">TikTok</a>
+          <a href="https://www.instagram.com/bitdepthaudio/">Instagram</a>
+          <a href="https://discord.com/invite/Pzs5bxfKk">Discord</a>
+          <a href="https://github.com/bitdepth-audio/stave-plugins">GitHub</a>
+        </div>
+      </div>
     </nav>
     <nav class="cta">
       <a class="ghost" href="https://ryanbahan.gumroad.com/l/vtnywl">Sponsor</a>
@@ -258,262 +356,186 @@ section.watch .more { margin-top: 16px; }
   <main class="main">
     <section class="pitch">
       <h1>Bloom <em>the future of the DAW</em></h1>
+      <p class="lede">Low-latency DAW for modern hardware, with 26 studio plugins, NAM &amp; capture, and no ads.</p>
+      <div class="hero-actions">
+        <a class="btn" href="bloom/try/">Try Bloom in Browser →</a>
+      </div>
     </section>
 
-    <section class="daw" aria-label="Playable demo session">
-      <div class="bar">
-        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <button class="play" id="play" aria-label="Play"><svg viewBox="0 0 12 12"><path id="glyph" d="M2 1l9 5-9 5z"/></svg></button>
-        <span class="chip" id="pos">1. 1. 1</span>
-        <span class="chip">96 BPM</span>
-        <span class="grow"></span>
-        <span class="title">Bloom · Demo session</span>
-      </div>
-      <div class="ruler"><span></span><div class="marks" id="marks"></div></div>
-      <div class="tracks" id="tracks">
-        <div class="playhead" id="ph" aria-hidden="true"></div>
-      </div>
-      <div class="dock">
-        <div>
-          <span class="label" id="docklabel">Guitar · amp</span>
-          <div class="choices" id="amps"></div>
-          <span class="label" style="margin-top:8px">Bass · Ballast</span>
-          <div class="choices" id="bassfx"></div>
-        </div>
-        <div class="face" id="face" aria-hidden="true"><img data-face="anvil" src="img/anvil.jpg" alt="" width="1000" height="401"><img data-face="halo" src="img/halo.jpg" alt="" width="800" height="491"><span data-face="none">no amp: dry DI</span></div>
-      </div>
-      <div class="status" id="status">Press play. Every sound here was rendered by the real Bitdepth plugins.</div>
-    </section>
+    <a class="daw-preview" href="bloom/try/" aria-label="Try Bloom DAW live in your browser">
+      <img src="img/bloom-preview.png" width="1408" height="824" alt="Bloom DAW running the Fault Glass multi-track session with Bitdepth Audio plugins">
+    </a>
   </main>
 </div>
 
+<section class="products" aria-labelledby="products-h">
+  <div class="products-h">
+    <h2 id="products-h">26 studio plugins. <em style="font-style:normal;color:var(--teal)">Included with Bloom, or standalone.</em></h2>
+    <a href="plugins/">View all 26 plugins →</a>
+  </div>
+  <div class="pstrip">
+    <a class="pitem" href="plugins/halo/"><img src="img/plugins/halo-card.webp" alt="Halo" loading="lazy"><span>Amp</span><b>Halo</b><small>High-headroom clean amp that blooms.</small></a>
+    <a class="pitem" href="plugins/engram/"><img src="img/plugins/engram-card.webp" alt="Engram" loading="lazy"><span>Reverb</span><b>Engram</b><small>Attention-memory reverb that answers.</small></a>
+    <a class="pitem" href="plugins/revenant/"><img src="img/plugins/revenant-card.webp" alt="Revenant" loading="lazy"><span>Neural FX</span><b>Revenant</b><small>Reservoir network that learns your playing.</small></a>
+    <a class="pitem" href="plugins/replica/"><img src="img/plugins/replica-card.webp" alt="Replica" loading="lazy"><span>NAM + IR</span><b>Replica</b><small>Neural Amp Modeler + cab IR loader.</small></a>
+    <a class="pitem" href="plugins/opal/"><img src="img/plugins/opal-card.webp" alt="Opal" loading="lazy"><span>FM Synth</span><b>Opal</b><small>4-operator FM synth with algorithm map.</small></a>
+    <a class="pitem" href="plugins/ballast/"><img src="img/plugins/ballast-card.webp" alt="Ballast" loading="lazy"><span>Bass</span><b>Ballast</b><small>Psychoacoustic bass harmonic enhancer.</small></a>
+  </div>
+</section>
+
 <section class="watch" id="watch" aria-labelledby="watch-h">
-  <h2 id="watch-h">Hear the instruments <em>in 30 seconds each.</em></h2>
+  <h2 id="watch-h">Explore <em>the instruments.</em></h2>
   <div class="shorts">
-    <figure class="short"><iframe src="https://www.youtube-nocookie.com/embed/xQ3DK68CS7U" title="I'm building a DAW. Alone." loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><figcaption>I'm building a DAW. Alone.</figcaption></figure>
-    <figure class="short"><iframe src="https://www.youtube-nocookie.com/embed/QfP8MCUKhRU" title="Engram: a reverb that remembers what you played" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><figcaption>Engram: a reverb that remembers what you played</figcaption></figure>
-    <figure class="short"><iframe src="https://www.youtube-nocookie.com/embed/zrRJU-4WaDU" title="Revenant: an effect with a brain" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><figcaption>Revenant: an effect with a brain</figcaption></figure>
-    <figure class="short"><iframe src="https://www.youtube-nocookie.com/embed/bAH7uLOnVtQ" title="Halo: a clean amp that blooms" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><figcaption>Halo: a clean amp that blooms</figcaption></figure>
+    <figure class="short"><iframe src="https://www.youtube-nocookie.com/embed/xQ3DK68CS7U" title="I'm building a DAW. Alone." loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></figure>
+    <figure class="short"><iframe src="https://www.youtube-nocookie.com/embed/QfP8MCUKhRU" title="Engram: a reverb that remembers what you played" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></figure>
+    <figure class="short"><iframe src="https://www.youtube-nocookie.com/embed/zrRJU-4WaDU" title="Revenant: an effect with a brain" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></figure>
+    <figure class="short"><iframe src="https://www.youtube-nocookie.com/embed/bAH7uLOnVtQ" title="Halo: a clean amp that blooms" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></figure>
   </div>
-  <h3 style="margin:2.2rem 0 .8rem;font-size:1.25rem"><a href="how-it-works/">How it works</a></h3>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
-    <figure style="margin:0"><iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px" src="https://www.youtube-nocookie.com/embed/Ls4WTAsYXOI" title="How Engram remembers: a reverb with an attention memory" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><figcaption>How Engram remembers: a reverb with an attention memory</figcaption></figure>
-    <figure style="margin:0"><iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px" src="https://www.youtube-nocookie.com/embed/5uVPR-vrITg" title="Why the audio thread can never wait" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><figcaption>Why the audio thread can never wait</figcaption></figure>
-    <figure style="margin:0"><iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px" src="https://www.youtube-nocookie.com/embed/dCaO3XQN_hE" title="Revenant: an audio effect that learns how you play" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><figcaption>Revenant: an audio effect that learns how you play</figcaption></figure>
-    <figure style="margin:0"><iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px" src="https://www.youtube-nocookie.com/embed/MgdFN6gaiMk" title="Circular buffers: the tiny data structure every sound passes through" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><figcaption>Circular buffers: the tiny data structure every sound passes through</figcaption></figure>
-  </div>
-  <p class="more"><a href="https://www.youtube.com/@bitdepth_audio/videos">All explainers</a> · <a href="https://www.youtube.com/@bitdepth_audio?sub_confirmation=1"><b>Subscribe on YouTube</b></a> · <a href="https://www.tiktok.com/@bitdepth.audio">Follow on TikTok</a> · <a href="https://www.instagram.com/bitdepthaudio/">Follow on Instagram</a> · <a href="samples/">Free samples from these plugins</a></p>
 </section>
 
 <section class="why" id="why" aria-labelledby="why-h">
-  <p class="tag">Why Bloom</p>
-  <h2 id="why-h">Bloom is what the future of the DAW <em>must look like.</em></h2>
-  <ul class="pillars">
-    <li><b>AI where you want it.</b>Assistants that can tune, set up channels, and enhance your creativity. No slop. Ever.</li>
-    <li><b>Instruments never seen before.</b>Instruments that blend physicality and familiarity with the surreal.</li>
-    <li><b>Built for the machine you own.</b>ARM, multicore, GPU acceleration. Plug in your hardware and the DAW runs better. Mac first; Windows and Linux are coming.</li>
-    <li><b>No ads. No bullshit.</b>Just your creativity.</li>
-  </ul>
-  <div class="early">
-    <blockquote>
-      <p>Please buy early. It supports my ability to invest in the hardware and software that can accelerate development on this product.</p>
-      <p>I have unyielding belief that Bloom will be the greatest DAW and creative tool of the next decade.</p>
-      <cite>Ryan, Bitdepth Audio</cite>
-    </blockquote>
+  <div class="early" style="border-top:0;padding-top:0">
     <div>
-      <ul class="tiers" aria-label="Founder pricing">
-        <li class="now"><span>Founder #1</span><b>$0.99+</b></li>
-        <li><span>Next tier</span><b>$9.99</b></li>
-        <li><span>After 100</span><b>$29.99</b></li>
+      <ul class="tiers" aria-label="Early access pricing">
+        <li class="now"><span>Early access</span><b>$0.99+</b></li>
       </ul>
       <div class="buyrow">
-        <a class="btn" href="https://ryanbahan.gumroad.com/l/bloom">Buy early access <span>from $0.99</span></a>
-        <span class="fine">Mac with Apple Silicon, macOS 11 or later.<br>Windows and Linux coming.<br>Every update through v1 included.</span>
+        <a class="btn" href="https://ryanbahan.gumroad.com/l/bloom">Buy early access <span>$0.99+</span></a>
+        <span class="fine">macOS 11+ (Apple Silicon) · Windows &amp; Linux coming · v1 included</span>
       </div>
     </div>
-  </div>
-  <div class="refer">
-    <p><b>Tell people about Bloom and keep half.</b> Affiliates earn 50% of every sale they refer, through Gumroad.</p>
-    <a class="ghost" href="https://ryanbahan.gumroad.com/affiliates">Become an affiliate</a>
+    <div class="refer">
+      <p><b>50% affiliate split</b> via Gumroad.</p>
+      <a class="ghost" href="https://ryanbahan.gumroad.com/affiliates">Affiliate</a>
+    </div>
   </div>
 </section>
 
+<footer class="sitefoot">
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <a class="brand" href="./"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#0e1320" stroke="#222b3e"/><path d="M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2" fill="none" stroke="#37e3cf" stroke-width="1.8"/></svg> BITDEPTH AUDIO</a>
+      <p>Independent audio software. Bloom DAW and 26 studio plugins, built for modern hardware with no ads.</p>
+    </div>
+    <div class="foot-col">
+      <h3>Products</h3>
+      <ul>
+        <li><a href="bloom/">Bloom DAW</a></li>
+        <li><a href="bloom/try/">Try Bloom Live</a></li>
+        <li><a href="plugins/">All 26 Plugins</a></li>
+        <li><a href="nam/">Neural Amp Modeler</a></li>
+        <li><a href="capture/">Hardware Capture</a></li>
+        <li><a href="samples/">Free Samples</a></li>
+        <li><a href="https://ryanbahan.gumroad.com/l/bloom">Early Access ($0.99+)</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h3>Learn</h3>
+      <ul>
+        <li><a href="learn/">Learn Bloom</a></li>
+        <li><a href="features/">Features</a></li>
+        <li><a href="how-it-works/">How It Works</a></li>
+        <li><a href="mcp/">Claude &amp; MCP</a></li>
+        <li><a href="faq/">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h3>Company</h3>
+      <ul>
+        <li><a href="support/">Support &amp; Specs</a></li>
+        <li><a href="privacy/">Privacy Policy</a></li>
+        <li><a href="terms/">Terms &amp; License</a></li>
+        <li><a href="https://ryanbahan.gumroad.com/affiliates">50% Affiliate Program</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h3>Community</h3>
+      <ul>
+        <li><a href="https://www.youtube.com/@bitdepth_audio?sub_confirmation=1">YouTube</a></li>
+        <li><a href="https://www.tiktok.com/@bitdepth.audio">TikTok</a></li>
+        <li><a href="https://www.instagram.com/bitdepthaudio/">Instagram</a></li>
+        <li><a href="https://discord.com/invite/Pzs5bxfKk">Discord</a></li>
+        <li><a href="https://www.reddit.com/r/bitdepth_audio/">Reddit</a></li>
+        <li><a href="https://github.com/bitdepth-audio/stave-plugins">GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-base">
+    <span>© 2026 Bitdepth Audio. All rights reserved.</span>
+    <span>macOS 11+ (Apple Silicon) · VST3 · CLAP · NAM</span>
+  </div>
+</footer>
+
 <script>
 (function () {
-  const LOOP = 10.1;
-  const tracks = [
-    { id: 'drums', name: 'Drums', color: '#5684ff', stems: { on: 'drums' }, gain: 0.8 },
-    { id: 'bass', name: 'Bass', color: '#ffb547', stems: { dry: 'bass-dry', ballast: 'bass-ballast' }, pick: 'ballast', gain: 0.85 },
-    { id: 'guitar', name: 'Guitar', color: '#37e3cf', stems: { di: 'gtr-di', anvil: 'gtr-anvil', collapse: 'gtr-collapse', drop: 'gtr-drop', halo: 'gtr-halo' }, pick: 'anvil', gain: 0.9 },
-  ];
-  const AMPS = [
-    ['di', 'DI (dry)', null], ['anvil', 'Anvil', 'img/anvil.jpg'], ['collapse', 'Anvil · Collapse', 'img/anvil.jpg'],
-    ['drop', 'Anvil · Drop −5', 'img/anvil.jpg'], ['halo', 'Halo', 'img/halo.jpg'],
-  ];
-  const $ = (id) => document.getElementById(id);
-  const tracksEl = $('tracks');
-
-  // Ruler: 4 bars.
-  for (let b = 0; b < 4; b++) {
-    const s = document.createElement('span');
-    s.style.left = (b * 25) + '%';
-    s.style.paddingLeft = '4px';
-    s.textContent = b + 1;
-    $('marks').appendChild(s);
-  }
-
-  // Track rows.
-  for (const t of tracks) {
-    const row = document.createElement('div');
-    row.className = 'track';
-    row.style.setProperty('--c', t.color);
-    row.innerHTML = `<div class="head"><b>${t.name}</b><button class="sq m" aria-pressed="false" title="Mute">M</button><button class="sq s" aria-pressed="false" title="Solo">S</button></div><div class="lane"><div class="clip"><canvas></canvas><span>${t.name}</span></div></div>`;
-    tracksEl.appendChild(row);
-    t.row = row;
-    t.canvas = row.querySelector('canvas');
-    row.querySelector('.m').addEventListener('click', (e) => { t.mute = !t.mute; e.currentTarget.classList.toggle('on', t.mute); e.currentTarget.setAttribute('aria-pressed', t.mute); mix(); });
-    row.querySelector('.s').addEventListener('click', (e) => { t.solo = !t.solo; e.currentTarget.classList.toggle('on', t.solo); e.currentTarget.setAttribute('aria-pressed', t.solo); mix(); });
-  }
-
-  // Plugin choices.
-  const guitar = tracks[2], bass = tracks[1];
-  function choiceButtons(el, list, track, gear) {
-    for (const [key, label] of list) {
-      const b = document.createElement('button');
-      b.className = 'choice' + (track.pick === key ? ' on' : '');
-      b.textContent = label;
-      if (gear) b.dataset.gear = gear;
-      b.addEventListener('click', () => {
-        track.pick = key;
-        for (const x of el.children) x.classList.toggle('on', x === b);
-        mix(); face();
-        drawWave(track);
-      });
-      el.appendChild(b);
-    }
-  }
-  choiceButtons($('amps'), AMPS, guitar);
-  choiceButtons($('bassfx'), [['dry', 'Off'], ['ballast', 'On · Bass Guitar']], bass, 'ballast');
-  function face() {
-    const amp = AMPS.find((a) => a[0] === guitar.pick);
-    const which = amp && amp[2] ? (amp[2].includes('halo') ? 'halo' : 'anvil') : 'none';
-    for (const el of $('face').children) el.classList.toggle('on', el.dataset.face === which);
-  }
-  face();
-
-  // Audio.
-  let ctx = null, buffers = {}, started = false, t0 = 0, playing = false, loading = null;
-  function bufferFor(name) { return buffers[name]; }
-  async function load() {
-    ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const names = [...new Set(tracks.flatMap((t) => Object.values(t.stems)))];
-    $('status').textContent = 'Loading the session…';
-    await Promise.all(names.map(async (n) => {
-      const r = await fetch(`audio/${n}.mp4`);
-      buffers[n] = await ctx.decodeAudioData(await r.arrayBuffer());
-    }));
-    for (const t of tracks) {
-      t.out = ctx.createGain();
-      t.out.connect(ctx.destination);
-      t.taps = {};
-      for (const [key, name] of Object.entries(t.stems)) {
-        const g = ctx.createGain();
-        g.gain.value = 0;
-        g.connect(t.out);
-        t.taps[key] = g;
+  const drops = [...document.querySelectorAll(".navdrop")];
+  const subs = [...document.querySelectorAll(".navsub")];
+  const closeSubs = () => subs.forEach((s) => { s.classList.remove("open"); s.querySelector(".navsub-btn").setAttribute("aria-expanded", "false"); });
+  const closeAll = () => { closeSubs(); drops.forEach((d) => { d.classList.remove("open"); d.querySelector(".navtog").setAttribute("aria-expanded", "false"); }); };
+  drops.forEach((d) => {
+    const btn = d.querySelector(".navtog");
+    const link = d.querySelector(".navlink");
+    const firstItem = d.querySelector(".navmenu > a, .navmenu > .navsub > .navsub-btn");
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const was = d.classList.contains("open");
+      closeAll();
+      if (!was) { d.classList.add("open"); btn.setAttribute("aria-expanded", "true"); }
+    });
+    const onArrowDown = (e) => {
+      if (e.key === "ArrowDown" && firstItem) {
+        e.preventDefault();
+        closeAll();
+        d.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+        firstItem.focus();
       }
-    }
-    mix();
-  }
-  function start() {
-    const when = ctx.currentTime + 0.05;
-    for (const t of tracks) {
-      t.sources = [];
-      for (const [key, name] of Object.entries(t.stems)) {
-        const b = bufferFor(name);
-        const s = ctx.createBufferSource();
-        s.buffer = b;
-        s.loop = true;
-        // Encoder priming, if a browser kept it: loop the last LOOP seconds.
-        const lead = Math.max(0, b.duration - LOOP);
-        s.loopStart = lead;
-        s.loopEnd = lead + LOOP;
-        s.connect(t.taps[key]);
-        s.start(when, lead);
-        t.sources.push(s);
-      }
-    }
-    t0 = when;
-  }
-  function stop() { for (const t of tracks) for (const s of t.sources || []) s.stop(); }
-  function mix() {
-    if (!ctx) return;
-    const solo = tracks.some((t) => t.solo);
-    for (const t of tracks) {
-      const audible = !t.mute && (!solo || t.solo);
-      t.out.gain.setTargetAtTime(audible ? t.gain : 0, ctx.currentTime, 0.015);
-      const keys = Object.keys(t.stems);
-      for (const k of keys) {
-        const on = keys.length === 1 || k === t.pick;
-        t.taps[k].gain.setTargetAtTime(on ? 1 : 0, ctx.currentTime, 0.02);
-      }
-    }
-  }
-
-  // Clip waveforms from the selected stem.
-  // Waveform peaks, precomputed from the same stems (one character per column).
-  const PEAKS = {"drums": "w^TPJFDB@><OHA=91000000oePKA>;86543ncWQMHFCA?><sj]PJHEC@?=<OC=:81000000o[MEA;976443PMJFEB@>=<;9zbVSMJGEBA>OJA=91000000oeTKA>;86543neZQMHFCA?><sj]UJHEC@?><OC=:81_UQMJGzk]RNFB?=;:3PMJFEB@>=<;9zbVSMJGEBA>GOA=91000000ohTKA>;96543neZQMHFCA?><sj]WJHECA?><OC=;81000000o\\MEA=976443PMJFEB@?=<;9zbVSMJGEBA?=OA=91000000ohTKA>;96543neZQMHFCA@><ms]WJHFCA?><OE=;81_VRMJHzk]RNFC?>;:3PMJFEB@?=<;988665544333220000000", "bass-dry": "pPE?=;98765443222221110^uNEB?<:9860hhF@<9765540nnID><;98665543332222110lQJFA@=<;910oND@=:987600zRIC?<:8765544333222110TsWJDA?=<:70bhC?<9765440tePDA?<;:976654433322220ibFA<:876510jRJDA>;:8710qTFC?=<:977655444333220ToOKGA?<;960jWD<86554330phIC@<:97654433322222110kPC?<;987620fIDA>=;:9820pgQKFB?<:97654333222220PrSJEA?=<:90jlD=:9765430ifQG@<;98765444332222210mkGB=;:76530r[F@>;87652000000000000000000000", "bass-ballast": "tRE?<:98765544332222110YoMDA><98760thD>;9876550nkOG>;987655444333222210oTHD?=:98610gRF@>;:88630o_GC@=;:876544332222210WqWHC@=;9870oeG@<9875540koSECA?<;:98766544433320kgHC><:87610lXPGD?;:8720qQGCA=;9876654433322220SoPHDB><:981c^F?;9765440vaOE@>;98766544333222210oNEA><:87640tHB>=;:98720phOJEA>;987654333222210OzYQLIFDB@>1onFA>:976540epMIEC@>=<99876554433310mlEA<9865430rWJFA?<;972000000000000000000000", "gtr-di": "u\\OJEDA@>=<Z^IEA?=<:988f`LGB?=<:987WMDA><VLB?=;t\\KDA><:9876554443332222_IB@><;:9876TGA><;:98776pRJEB><;:87765544LMA><;bgME@><;:987766554443333twbSMHDA?>=<;:9887665554443333222222111111111111zfZRLFDB@?=KaMDA?><;987adKEA>=;:987YUA=:9WQD?<:l_SMIFBA><;:987665544333^PD=:8766544ZE?<98765443kD<98765544333322HOB=;9cgLFB?=;:987665544333322t\\MGB?<;:98876655444333322222211111111111110000000000000000000000000", "gtr-anvil": "ntonllklljihifgbccddefffmrokjklnpprrljkkimjjomjcbbdgkoolkkkkihgecabbaaa`ZY[^_`^^\\ZZ_pnmkihgedffeghhggggfdddc`_^]]hqnlnolnnlljhghgfdbeeedcb`_^]]lkmnmlliklkjhfcaaaaaaaaaabbbbba`_^][\\^^_`aabccdijggjkkkjkkkc`^]\\^`bccbboyzyxzyvtpnljmnlkpoxxvvwaaadb`_^`abba__aacdcb`abglnonmmlhffeehhgdcaaabce^ejmmmmllkkjjjjjjjb`___a`^]][ZWWVVVUTSSSSTTTTT`dghklkkiiiijiklkjkkkjigfeeddccb`_^^]]]]\\\\[[ZZYYX3100000000000000000", "gtr-collapse": "ehb````^]^_`a\\^^abb`__^]gqkhklmosruylmnjihbcfeicf^``b`^_bkaebdg`dn\\jjbb_`ae`ge_`c\\b]ekbaejakdjghjjmjtomgeedb`jedcnrpshmcepcfe``[`ec__]`cacbbafbgamhbe_hb]c^``dfd`i^_^b`][\\]cb\\c\\aYbpi^gi_b\\d`Ychjkcnfedgcf_g_[_b]aa_dc]iadffbef^bailnjmmcnpproa_b`^`b^bcbgbj``cjed`fcbihimoekidcdahfc`ea\\Y\\^cfjkcmhpozrutiusijnbb]]XY_b^][[YXZ[WXX^\\^ZXYWWWW^hehpmolnltmpknouxoofnikcijda_\\a[X\\ZZUW\\SVSSRRSUJ@?BBDBAA<;<BBJNFBDJ", "gtr-drop": "_nojmgneifmvn\\c_a^ZaX[Y[glkiblnoldncb_]_Zegekfncfuqopljcgia_]h[a\\ZZUWUY\\otstpnppmkecnlmffbbdgc__^[dY`]_a]_bfWj]_jj`ihe]ab^_^`\\ZZaXgfZahb[[[]]Y_`gmrjjnedjgcd_``d[a\\Z^W_Y]W`WZZY\\Z]ZYZX]U[ZZUaV]]j_bXlg^ada]ee_[g^d`bk^_pvytztrxqoqbXdZZZbd\\d_[fkfkfceab^a^^Z[b]bV[_aaYghkjgfgac_^`ne^dge^Y_[X`a^[]_YUUUWWXVVUYZ[`[\\WZ\\]ba^Z_XY`X^XW\\XZ_\\\\c^_Z^hgcbdgedd_`\\[Z[^\\[Z\\\\\\Y\\_b`^\\\\_^^[[ZXXZZZYYWVST7521100000000000000", "gtr-halo": "lf[RKEA>;:9V`OH@=976543YbVKD?<:9765SRKC?<TUFA<9`ULD>;976543322221111111WOD<97654332JD>;87544433k_UJC>;9876544332CL@<:8P]TIA=986554433322222111gqdWOGB><:87654433322222211111111111000000000000to`RKGC@><:<`TIC=:86543][PDA=;97665NRIB<9T[OE?<YYMEA>;:8765543332222111WOD>86443322OH?;75433222VF=85432221111111:G:754az^ND?;86544332221111111hdRF?;97654332221111111111100000000000000000000000000000000000000000"};
-  function drawWave(t) {
-    const name = Object.keys(t.stems).length === 1 ? Object.values(t.stems)[0] : t.stems[t.pick];
-    const peaks = PEAKS[name];
-    const c = t.canvas;
-    const r = c.getBoundingClientRect();
-    const d = devicePixelRatio || 1;
-    c.width = Math.max(1, Math.round(r.width * d)); c.height = Math.max(1, Math.round(r.height * d));
-    const g = c.getContext('2d');
-    g.clearRect(0, 0, c.width, c.height);
-    if (!peaks) return;
-    const cols = peaks.length, w = c.width / cols;
-    g.fillStyle = t.color;
-    for (let i = 0; i < cols; i++) {
-      const v = (peaks.charCodeAt(i) - 48) / 74;
-      const h = Math.max(0.5 * d, v * c.height * 0.4);
-      g.fillRect(i * w, c.height / 2 - h, Math.max(1, w - d * 0.5), h * 2);
-    }
-  }
-  addEventListener('resize', () => tracks.forEach(drawWave));
-  // Show the page once the fonts are in, so nothing reflows after it appears.
-  const ready = document.fonts ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]) : Promise.resolve();
-  ready.then(() => requestAnimationFrame(() => {
-    tracks.forEach(drawWave);
-    document.documentElement.classList.remove('wait');
-  }));
-
-  // Transport.
-  const BEAT = 60 / 96;
-  function tick() {
-    if (!playing) return;
-    const t = ((ctx.currentTime - t0) % LOOP + LOOP) % LOOP;
-    const lane = tracksEl.querySelector('.lane').getBoundingClientRect();
-    const host = tracksEl.getBoundingClientRect();
-    $('ph').style.left = (lane.left - host.left + t / LOOP * lane.width) + 'px';
-    const beats = t / BEAT;
-    $('pos').textContent = `${Math.floor(beats / 4) + 1}. ${Math.floor(beats % 4) + 1}. ${Math.floor((beats % 1) * 4) + 1}`;
-    requestAnimationFrame(tick);
-  }
-  $('play').addEventListener('click', async () => {
-    if (!ctx) {
-      loading = loading || load().catch((e) => { $('status').textContent = 'The demo could not load its audio: ' + e.message; throw e; });
-      await loading;
-    }
-    if (ctx.state === 'suspended') await ctx.resume();
-    playing = !playing;
-    $('play').classList.toggle('on', playing);
-    $('play').setAttribute('aria-label', playing ? 'Stop' : 'Play');
-    $('glyph').setAttribute('d', playing ? 'M2 2h8v8H2z' : 'M2 1l9 5-9 5z');
-    if (playing) { start(); $('status').textContent = 'Swap the amp while it plays. Mute and solo work too.'; requestAnimationFrame(tick); }
-    else { stop(); }
+    };
+    btn.addEventListener("keydown", onArrowDown);
+    link.addEventListener("keydown", onArrowDown);
   });
+  subs.forEach((s) => {
+    const sb = s.querySelector(".navsub-btn");
+    const subFirst = s.querySelector(".navsubmenu a");
+    const subMenu = s.querySelector(".navsubmenu");
+    sb.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const was = s.classList.contains("open");
+      closeSubs();
+      if (!was) { s.classList.add("open"); sb.setAttribute("aria-expanded", "true"); }
+    });
+    sb.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" && subFirst) {
+        e.preventDefault();
+        closeSubs();
+        s.classList.add("open");
+        sb.setAttribute("aria-expanded", "true");
+        subFirst.focus();
+      }
+    });
+    subMenu.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        closeSubs();
+        sb.focus();
+      }
+    });
+  });
+  document.addEventListener("click", closeAll);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      const openDrop = drops.find((d) => d.classList.contains("open") || d.contains(document.activeElement));
+      closeAll();
+      if (openDrop) openDrop.querySelector(".navtog").focus();
+    }
+  });
+})();
+</script>
+<script>
+(async function () {
+  const ready = document.fonts ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]) : Promise.resolve();
+  await ready;
+  document.documentElement.classList.remove("wait");
 })();
 </script>
 

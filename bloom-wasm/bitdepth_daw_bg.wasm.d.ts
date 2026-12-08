@@ -1,0 +1,17 @@
+/* tslint:disable */
+/* eslint-disable */
+export const memory: WebAssembly.Memory;
+export const register_web_stem: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => void;
+export const start_bloom: (a: number, b: number, c: number, d: number) => number;
+export const __wasm_bindgen_func_elem_5289: (a: number, b: number, c: number, d: number) => void;
+export const __wasm_bindgen_func_elem_5308: (a: number, b: number, c: number, d: number) => void;
+export const __wasm_bindgen_func_elem_1473: (a: number, b: number, c: number) => void;
+export const __wasm_bindgen_func_elem_3592: (a: number, b: number, c: number) => void;
+export const __wasm_bindgen_func_elem_3594: (a: number, b: number, c: number) => void;
+export const __wasm_bindgen_func_elem_3596: (a: number, b: number) => void;
+export const __wbindgen_export: (a: number, b: number) => number;
+export const __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
+export const __wbindgen_export3: (a: number) => void;
+export const __wbindgen_export4: (a: number, b: number, c: number) => void;
+export const __wbindgen_export5: (a: number, b: number) => void;
+export const __wbindgen_add_to_stack_pointer: (a: number) => number;

@@ -1,0 +1,40 @@
+[package]
+name = "bloom-web"
+version = "0.1.0"
+edition = "2021"
+description = "WASM bindings composing Bitdepth plugins through stave-web."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+stave-web = { path = "../stave-web" }
+wasm-bindgen = "0.2"
+js-sys = "0.3"
+
+stave-aeolian-vst3 = { path = "/Users/ryanbahan/projects/stave-plugins/plugins/aeolian" }
+stave-anvil-vst3 = { path = "/Users/ryanbahan/projects/stave-plugins/plugins/anvil" }
+stave-ballast-vst3 = { path = "/Users/ryanbahan/projects/stave-plugins/plugins/ballast" }
+stave-chime-vst3 = { path = "/Users/ryanbahan/projects/stave-plugins/plugins/chime" }
+stave-contour-vst3 = { path = "/Users/ryanbahan/projects/stave-plugins/plugins/contour" }
+stave-dynamo-vst3 = { path = "/Users/ryanbahan/projects/stave-plugins/plugins/dynamo" }
+stave-eddy-vst3 = { path = "/Users/ryanbahan/projects/stave-plugins/plugins/eddy" }
+stave-engram-vst3 = { path = "/Users/ryanbahan/projects/stave-plugins/plugins/engram" }
+stave-forge-vst3 = { path = "/Users/ryanbahan/projects/stave-plugins/plugins/forge" }
+stave-halo-vst3 = { path = "/Users/ryanbahan/projects/stave-plugins/plugins/halo" }
+stave-heirloom-vst3 = { path = "/Users/ryanbahan/projects/stave-plugins/plugins/heirloom" }
+stave-lodestone-vst3 = { path = "/Users/ryanbahan/projects/stave-plugins/plugins/lodestone" }
+stave-lucid-vst3 = { path = "/Users/ryanbahan/projects/stave-plugins/plugins/lucid" }
+stave-meridian-vst3 = { path = "/Users/ryanbahan/projects/stave-plugins/plugins/meridian" }
+stave-multiband-comp-vst3 = { path = "/Users/ryanbahan/projects/stave-plugins/plugins/multiband-comp" }
+stave-opal-vst3 = { path = "/Users/ryanbahan/projects/stave-plugins/plugins/opal" }
+stave-replica-vst3 = { path = "/Users/ryanbahan/projects/stave-plugins/plugins/replica" }
+stave-revenant-vst3 = { path = "/Users/ryanbahan/projects/stave-plugins/plugins/revenant" }
+stave-ribbon-vst3 = { path = "/Users/ryanbahan/projects/stave-plugins/plugins/ribbon" }
+stave-saga-vst3 = { path = "/Users/ryanbahan/projects/stave-plugins/plugins/saga" }
+stave-shiver-vst3 = { path = "/Users/ryanbahan/projects/stave-plugins/plugins/shiver" }
+stave-smear-vst3 = { path = "/Users/ryanbahan/projects/stave-plugins/plugins/smear" }
+stave-tolex-vst3 = { path = "/Users/ryanbahan/projects/stave-plugins/plugins/tolex" }
+stave-undertow-vst3 = { path = "/Users/ryanbahan/projects/stave-plugins/plugins/undertow" }
+stave-vault-vst3 = { path = "/Users/ryanbahan/projects/stave-plugins/plugins/vault" }
+stave-worldline-vst3 = { path = "/Users/ryanbahan/projects/stave-plugins/plugins/worldline" }

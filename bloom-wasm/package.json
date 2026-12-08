@@ -1,0 +1,17 @@
+{
+  "name": "bitdepth-daw",
+  "type": "module",
+  "description": "Bitdepth DAW: an audio engine with a CLI and MCP front door (proto).",
+  "version": "0.0.1",
+  "license": "GPL-3.0-or-later",
+  "files": [
+    "bitdepth_daw_bg.wasm",
+    "bitdepth_daw.js",
+    "bitdepth_daw.d.ts"
+  ],
+  "main": "bitdepth_daw.js",
+  "types": "bitdepth_daw.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}
