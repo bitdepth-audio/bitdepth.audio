@@ -178,6 +178,18 @@
   <figure class="stage" style="--accent:#b78cff"><img src="../img/halflife.webp" width="1960" height="1490" alt="The Halflife app: source and output waveforms, stretch, decay and tape controls"></figure>
   <p><a class="btn" href="https://ryan-bahans-store.myshopify.com/products/halflife">Buy Halflife <span>$9.99</span></a></p>
   <p>It uses the same hardware-style panel as the Bitdepth plugins: the source waveform on one screen, the render on the other, and every tape effect on its own switch. Renders are 24-bit WAV files you can drop into Bloom or any DAW.</p>
+  <h2>What does Halflife sound like?</h2>
+  <p>Five short pieces of the Bitdepth song <em>Brass Tacks</em>, each run through one of Halflife's factory presets with nothing else added. Press BEFORE for the original few seconds and AFTER for the render. Renders are trimmed to 40 seconds here; the full ones run up to five minutes.</p>
+  <p class="hl-demo"><strong>Keys</strong>, 6 s → Pure Drone, 40×</p>
+  <div class="hear" style="--accent:#b78cff"><div class="presets"><button type="button" data-src="../audio/halflife/keys-drone-source.mp3" aria-pressed="false"><span class="ic" aria-hidden="true"></span>BEFORE</button><button type="button" data-src="../audio/halflife/keys-drone.mp3" aria-pressed="false"><span class="ic" aria-hidden="true"></span>AFTER · PURE DRONE</button></div><audio preload="none"></audio></div>
+  <p class="hl-demo"><strong>Horns</strong>, 5 s → Glacier, 60×</p>
+  <div class="hear" style="--accent:#b78cff"><div class="presets"><button type="button" data-src="../audio/halflife/horns-glacier-source.mp3" aria-pressed="false"><span class="ic" aria-hidden="true"></span>BEFORE</button><button type="button" data-src="../audio/halflife/horns-glacier.mp3" aria-pressed="false"><span class="ic" aria-hidden="true"></span>AFTER · GLACIER</button></div><audio preload="none"></audio></div>
+  <p class="hl-demo"><strong>Full mix</strong>, 6 s → Last Transmission, 24×</p>
+  <div class="hear" style="--accent:#b78cff"><div class="presets"><button type="button" data-src="../audio/halflife/mix-transmission-source.mp3" aria-pressed="false"><span class="ic" aria-hidden="true"></span>BEFORE</button><button type="button" data-src="../audio/halflife/mix-transmission.mp3" aria-pressed="false"><span class="ic" aria-hidden="true"></span>AFTER · LAST TRANSMISSION</button></div><audio preload="none"></audio></div>
+  <p class="hl-demo"><strong>Clav</strong>, 6 s → Slow Bloom, 16×</p>
+  <div class="hear" style="--accent:#b78cff"><div class="presets"><button type="button" data-src="../audio/halflife/clav-bloom-source.mp3" aria-pressed="false"><span class="ic" aria-hidden="true"></span>BEFORE</button><button type="button" data-src="../audio/halflife/clav-bloom.mp3" aria-pressed="false"><span class="ic" aria-hidden="true"></span>AFTER · SLOW BLOOM</button></div><audio preload="none"></audio></div>
+  <p class="hl-demo"><strong>Drum break</strong>, 5 s → Worn Loop, 4×</p>
+  <div class="hear" style="--accent:#b78cff"><div class="presets"><button type="button" data-src="../audio/halflife/break-worn-source.mp3" aria-pressed="false"><span class="ic" aria-hidden="true"></span>BEFORE</button><button type="button" data-src="../audio/halflife/break-worn.mp3" aria-pressed="false"><span class="ic" aria-hidden="true"></span>AFTER · WORN LOOP</button></div><audio preload="none"></audio></div>
   <h2>How do I stretch a sound with Halflife?</h2>
   <ol>
     <li><strong>Drop in a sound.</strong> Drag any audio file onto Halflife, press LOAD, or press RECORD to capture from your mic or interface.</li>
@@ -195,6 +207,23 @@
   <p>macOS 11 or later on Apple Silicon Macs.</p>
   <h2>How much is it?</h2>
   <p>$9.99, one time.</p>
+<script>
+document.querySelectorAll('.hear').forEach(function (box) {
+  var audio = box.querySelector('audio'), buttons = box.querySelectorAll('button');
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var same = audio.dataset.src === b.dataset.src;
+      document.querySelectorAll('.hear audio').forEach(function (a) { if (a !== audio) a.pause(); });
+      document.querySelectorAll('.hear button').forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+      if (same && !audio.paused) { audio.pause(); return; }
+      if (!same) { audio.src = b.dataset.src; audio.dataset.src = b.dataset.src; }
+      audio.play();
+      b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
+    });
+  });
+  audio.addEventListener('ended', function () { buttons.forEach(function (x) { x.classList.remove('on'); }); });
+});
+</script>
   <section class="buy" aria-label="Get Bloom">
     <p><strong>Bloom is in early access.</strong> $0.99+ on Gumroad or the Bitdepth shop, with every update through v1 included. Runs on Apple Silicon Macs (macOS 11+) today; Windows and Linux are coming.</p>
     <a class="btn" href="https://ryanbahan.gumroad.com/l/bloom">Buy early access <span>from $0.99</span></a>
