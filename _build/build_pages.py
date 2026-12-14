@@ -9,6 +9,7 @@ FONTS = "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300
 ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%230e1320'/%3E%3Cpath d='M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2' fill='none' stroke='%2337e3cf' stroke-width='1.8'/%3E%3C/svg%3E"
 LOGO = '<svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#0e1320" stroke="#222b3e"/><path d="M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2" fill="none" stroke="#37e3cf" stroke-width="1.8"/></svg>'
 BUY = "https://ryanbahan.gumroad.com/l/bloom"
+SHOP_BLOOM = "https://ryan-bahans-store.myshopify.com/products/bloom"
 SPONSOR = "https://ryanbahan.gumroad.com/l/vtnywl"
 
 NAV = [("learn", "Learn"), ("features", "Features"), ("nam", "NAM"), ("capture", "Capture"), ("plugins", "Plugins"), ("mcp", "MCP"), ("samples", "Free samples"), ("faq", "FAQ")]
@@ -77,8 +78,9 @@ def page(*, slug, title, desc, h1, h1em, crumb, body, ld=(), root="../", og_titl
   <h1>{h1}{f" <em>{h1em}</em>" if h1em else ""}</h1>
 {body}
   <section class="buy" aria-label="Get Bloom">
-    <p><strong>Bloom is in early access.</strong> $0.99+ on Gumroad, with every update through v1 included. Runs on Apple Silicon Macs (macOS 11+) today; Windows and Linux are coming.</p>
+    <p><strong>Bloom is in early access.</strong> $0.99+ on Gumroad or the Bitdepth shop, with every update through v1 included. Runs on Apple Silicon Macs (macOS 11+) today; Windows and Linux are coming.</p>
     <a class="btn" href="{BUY}">Buy early access <span>from $0.99</span></a>
+    <a class="ghost" href="{SHOP_BLOOM}">Buy with Shop Pay</a>
   </section>
 </main>
 <footer class="sitefoot">

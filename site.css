@@ -147,3 +147,4 @@ section.watch .more { margin-top: 16px; }
 .wet-actions button.ab.dry { background: var(--amber); border-color: var(--amber); color: #120c00; font-weight: 700; }
 .wet-actions a.dl { margin-left: auto; font: 500 11px/1 var(--mono); color: var(--dim); text-decoration: none; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; }
 .wet-actions a.dl:hover { color: var(--teal); border-color: var(--teal); }
+.buy .ghost, .buyrow .ghost { margin-left: 8px; }
