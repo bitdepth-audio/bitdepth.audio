@@ -96,6 +96,7 @@ def page(*, slug, title, desc, h1, h1em, crumb, body, ld=(), root="../", og_titl
         <li><a href="{root}nam/">Neural Amp Modeler</a></li>
         <li><a href="{root}capture/">Hardware Capture</a></li>
         <li><a href="{root}samples/">Free Samples</a></li>
+        <li><a href="{root}halflife/">Halflife ($9.99)</a></li>
         <li><a href="{BUY}">Early Access ($0.99+)</a></li>
       </ul>
     </div>

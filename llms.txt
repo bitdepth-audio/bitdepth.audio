@@ -29,6 +29,7 @@ Key facts:
 - Each plugin has its own page at https://bitdepth.audio/plugins/<name>/ (for example [Anvil](https://bitdepth.audio/plugins/anvil/), [Replica](https://bitdepth.audio/plugins/replica/), [Ballast](https://bitdepth.audio/plugins/ballast/)), listing what it does and every control.
 - [How it works](https://bitdepth.audio/how-it-works/): narrated explainer videos with full transcripts: how the Engram reverb recalls what you played with softmax attention, how Revenant's 96-neuron reservoir computer learns and dreams, and why a DAW's audio thread can never wait.
 - [Free samples](https://bitdepth.audio/samples/): 28 free, royalty-free 24-bit WAVs from a real song session in Bloom, rendered through the Bitdepth plugins; download per sound or all at once.
+- [Halflife](https://bitdepth.audio/halflife/): a $9.99 Mac app that stretches any sound up to 100× with paulstretch and decays it like old tape; seven switchable tape effects, presets, mic recording, 24-bit WAV renders.
 - [FAQ](https://bitdepth.audio/faq/): price, requirements, formats and more.
 - [Support & Specs](https://bitdepth.audio/support/): system requirements, licensing, VST3/CLAP/NAM support, and community help.
 - [Privacy Policy](https://bitdepth.audio/privacy/) and [Terms & License](https://bitdepth.audio/terms/).

@@ -304,6 +304,49 @@ write("bloom", page(
         "offers": {"@type": "Offer", "url": BUY, "priceCurrency": "USD", "price": "0.99", "availability": "https://schema.org/InStock"},
     }]))
 
+# ---------------------------------------------------------------- halflife
+HALFLIFE_BUY = "https://ryan-bahans-store.myshopify.com/products/halflife"
+hl_steps = [
+    ("Drop in a sound", "Drag any audio file onto Halflife, press LOAD, or press RECORD to capture from your mic or interface."),
+    ("Set the stretch", "Turn STRETCH from 1× to 100×. WINDOW sets how smeared the result is; SEED picks a different take of the same settings."),
+    ("Let it decay", "In DECAY, set how worn the start and the end are. Light the tape effects you want: saturate, dull, wow, flutter, hiss, hum, dropouts."),
+    ("Render", "Press RENDER. Halflife writes a 24-bit WAV to Music/Halflife; press PLAY to hear it and REVEAL to find the file."),
+]
+hl_qas = [
+    ("What is paulstretch?",
+     "Paulstretch is an extreme time-stretching method by Paul Nasca. It slices sound into overlapping windows and randomizes their phase, so a few seconds can become minutes of smooth, shimmering texture without the warble of ordinary stretching."),
+    ("How long can a render be?",
+     "Up to 100 times the source. A 10-second clip at 100× is about 17 minutes."),
+    ("Can I switch a tape effect off without losing its setting?",
+     "Yes. Every tape effect has its own lamp: click it to switch that effect off, and the knob keeps its position for when you switch it back on."),
+    ("What does it run on?",
+     "macOS 11 or later on Apple Silicon Macs."),
+    ("How much is it?",
+     "$9.99, one time."),
+]
+hl_body = f"""  <p class="answer">Halflife is a small Mac app that stretches any sound up to 100 times longer with paulstretch and lets it slowly come apart like old tape. $9.99, one time.</p>
+  <figure class="stage" style="--accent:#b78cff"><img src="../img/halflife.webp" width="1960" height="1490" alt="The Halflife app: source and output waveforms, stretch, decay and tape controls"></figure>
+  <p><a class="btn" href="{HALFLIFE_BUY}">Buy Halflife <span>$9.99</span></a></p>
+  <p>It uses the same hardware-style panel as the Bitdepth plugins: the source waveform on one screen, the render on the other, and every tape effect on its own switch. Renders are 24-bit WAV files you can drop into Bloom or any DAW.</p>
+  <h2>How do I stretch a sound with Halflife?</h2>
+{steps_html(hl_steps)}
+{qa_html(hl_qas)}"""
+write("halflife", page(
+    slug="halflife", crumb="Halflife",
+    title="Halflife: paulstretch and tape decay for Mac, $9.99",
+    og_title="Halflife — stretch any sound 100× and let it decay like tape",
+    desc="Halflife stretches any sound up to 100× with paulstretch and decays it like old tape: seven switchable tape effects, presets, mic recording, 24-bit WAV renders. Mac, $9.99.",
+    h1="Halflife", h1em="paulstretch and tape decay, for sounds that refuse to end", body=hl_body,
+    ld=[{
+        "@type": "SoftwareApplication", "@id": f"{SITE}/#halflife",
+        "name": "Halflife", "url": f"{SITE}/halflife/", "applicationCategory": "MultimediaApplication",
+        "applicationSubCategory": "Audio time-stretching",
+        "operatingSystem": "macOS 11 or later (Apple Silicon)",
+        "image": f"{SITE}/img/halflife.webp",
+        "offers": {"@type": "Offer", "url": HALFLIFE_BUY, "priceCurrency": "USD", "price": "9.99", "availability": "https://schema.org/InStock"},
+    }, howto("How to stretch a sound with paulstretch in Halflife",
+             "Load a sound, set the stretch and decay, and render a 24-bit WAV.", hl_steps), faq_ld(hl_qas)]))
+
 support_qas = [
     ("What are the system requirements for Bloom?",
      "Apple Silicon Mac (M1 or newer) running macOS 11 or later. Windows and Linux builds are in development."),
