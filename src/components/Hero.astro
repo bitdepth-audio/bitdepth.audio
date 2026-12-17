@@ -14,18 +14,18 @@ const ripples = [
   { delay: -3.9, color: 'rgba(55,227,207,.4)' },
 ];
 ---
-<section class="hero">
+<section class="hero" data-hero>
   <div class="viz" aria-hidden="true">
-    <div class="band">
+    <div class="band" data-band>
       {band.map(([h, dur, delay]) => (
         <div class="bar" style={`height:${h}px;animation-duration:${dur}s;animation-delay:-${delay}s`} />
       ))}
     </div>
-    <div class="core" />
+    <div class="core" data-core />
     {ripples.map((r) => (
       <div class="ripple" style={`border-color:${r.color};animation-delay:${r.delay}s`} />
     ))}
-    <div class="ring">
+    <div class="ring" data-ring>
       {ring.map(([angle, h, color, opacity, dur, delay]) => (
         <div class="spoke" style={`transform:rotate(${angle}deg)`}>
           <div
@@ -50,6 +50,10 @@ const ripples = [
       <a class="btn btn-primary btn-lg glow" href={links.tryInBrowser}>Start creating in your browser <Arrow /></a>
       <a class="btn btn-lg outline" href={links.gumroad}>Own Bloom from $0.99</a>
     </div>
+    <button type="button" class="listen" data-listen aria-pressed="false">
+      <span class="listen-icon" aria-hidden="true"></span>
+      <span class="listen-label" data-listen-label>Hear Bloom: play the Fault Glass session</span>
+    </button>
   </div>
 </section>
 
@@ -197,6 +201,50 @@ const ripples = [
     .intro { font-size: 17px; }
   }
 
+
+  .listen {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+    min-height: 44px;
+    padding: 0 16px 0 12px;
+    border: 1px solid rgba(255,181,71,.45);
+    border-radius: 999px;
+    background: rgba(7,10,18,.85);
+    color: #ffc46b;
+    font: 600 14px/1 var(--font-mono);
+    letter-spacing: .04em;
+    cursor: pointer;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .listen:hover { border-color: var(--amber); box-shadow: 0 0 22px rgba(255,181,71,.3); }
+  .listen-icon {
+    width: 0;
+    height: 0;
+    border-left: 10px solid var(--amber);
+    border-block: 6px solid transparent;
+  }
+  .listen[aria-pressed='true'] .listen-icon {
+    width: 10px;
+    height: 12px;
+    border: 0;
+    border-inline: 3px solid var(--amber);
+  }
+  .listen[data-state='loading'] .listen-icon {
+    width: 12px;
+    height: 12px;
+    border: 2px solid rgba(255,181,71,.3);
+    border-top-color: var(--amber);
+    border-radius: 50%;
+    animation: bl-spin .8s linear infinite;
+  }
+  @keyframes bl-spin { to { transform: rotate(360deg); } }
+
+  /* While the session plays, the script drives each bar from the spectrum. */
+  .hero.live .bar { animation: none; transition: transform 60ms linear; }
+  .hero.live .core { animation: none; }
+
   @keyframes bl-bar { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
   @keyframes bl-ripple {
     from { transform: translate(-50%, -50%) scale(.3); opacity: .8; }
@@ -212,3 +260,142 @@ const ripples = [
     .bar, .ring, .ripple, .core { animation: none; }
   }
 </style>
+
+<script>
+  // Plays a loop of the Fault Glass session (the same mix as Bloom in the
+  // browser) and maps its frequency spectrum onto the hero's bars, using the
+  // Web Audio API's built-in FFT. Everything runs in the browser, so it works
+  // on static hosting. Audio only starts when the visitor presses the button.
+  const LOOP_SECONDS = 32 * (60 / 92); // 8 bars at 92 bpm
+  const SRC = '/audio/fault-glass-loop.m4a';
+
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const button = hero?.querySelector<HTMLButtonElement>('[data-listen]');
+  const label = hero?.querySelector<HTMLElement>('[data-listen-label]');
+  if (hero && button && label) {
+    const bandBars = Array.from(hero.querySelectorAll<HTMLElement>('[data-band] .bar'));
+    const ringBars = Array.from(hero.querySelectorAll<HTMLElement>('[data-ring] .bar'));
+    const core = hero.querySelector<HTMLElement>('[data-core]');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    let ctx: AudioContext | null = null;
+    let analyser: AnalyserNode;
+    let gain: GainNode;
+    let buffer: AudioBuffer | null = null;
+    let source: AudioBufferSourceNode | null = null;
+    let bins: Uint8Array;
+    let frame = 0;
+    let playing = false;
+
+    // For n bars, the span of FFT bins each one covers, spaced on a log scale
+    // from 40 Hz to 14 kHz so the low end is not squashed into one bar.
+    // Spans are fractional: a bar narrower than one bin is interpolated.
+    const ranges = (n: number, sampleRate: number, binCount: number) => {
+      const hzPerBin = sampleRate / 2 / binCount;
+      const lo = Math.log(40), hi = Math.log(14000);
+      return Array.from({ length: n }, (_, i) => {
+        const a = Math.exp(lo + ((hi - lo) * i) / n) / hzPerBin;
+        const b = Math.exp(lo + ((hi - lo) * (i + 1)) / n) / hzPerBin;
+        return [a, b] as const;
+      });
+    };
+    let bandMap: (readonly [number, number])[] = [];
+    let ringMap: (readonly [number, number])[] = [];
+
+    const level = ([a, b]: readonly [number, number]) => {
+      if (b - a < 1) {
+        const x = (a + b) / 2;
+        const i = Math.floor(x), t = x - i;
+        return ((bins[i] ?? 0) * (1 - t) + (bins[i + 1] ?? 0) * t) / 255;
+      }
+      let max = 0;
+      for (let i = Math.floor(a); i < Math.ceil(b) && i < bins.length; i++) if (bins[i] > max) max = bins[i];
+      return max / 255;
+    };
+
+    // The band is mirrored around the centre (lows in the middle, highs at
+    // the edges); the ring is mirrored left and right (lows at the top).
+    const draw = () => {
+      analyser.getByteFrequencyData(bins);
+      const half = Math.ceil(bandBars.length / 2);
+      bandBars.forEach((el, i) => {
+        const k = i < half ? half - 1 - i : i - half;
+        el.style.transform = `scaleY(${(0.12 + 0.88 * level(bandMap[k])).toFixed(3)})`;
+      });
+      const ringHalf = ringBars.length / 2;
+      ringBars.forEach((el, i) => {
+        const k = i < ringHalf ? i : ringBars.length - 1 - i;
+        el.style.transform = `scaleY(${(0.08 + 0.92 * level(ringMap[k])).toFixed(3)})`;
+      });
+      if (core) {
+        const bass = (level(bandMap[0]) + level(bandMap[1]) + level(bandMap[2])) / 3;
+        core.style.transform = `translate(-50%, -50%) scale(${(0.85 + 0.4 * bass).toFixed(3)})`;
+        core.style.opacity = (0.45 + 0.55 * bass).toFixed(3);
+      }
+      frame = requestAnimationFrame(draw);
+    };
+
+    const setState = (state: 'idle' | 'loading' | 'playing') => {
+      button.dataset.state = state;
+      button.setAttribute('aria-pressed', String(state === 'playing'));
+      label.textContent =
+        state === 'loading' ? 'Loading the session…' : state === 'playing' ? 'Pause Fault Glass' : 'Hear Bloom: play the Fault Glass session';
+    };
+
+    const start = async () => {
+      if (!ctx) {
+        ctx = new AudioContext();
+        analyser = ctx.createAnalyser();
+        analyser.fftSize = 2048;
+        analyser.smoothingTimeConstant = 0.78;
+        analyser.minDecibels = -85;
+        analyser.maxDecibels = -22;
+        gain = ctx.createGain();
+        gain.gain.value = 0.9;
+        analyser.connect(gain).connect(ctx.destination);
+        bins = new Uint8Array(analyser.frequencyBinCount);
+        bandMap = ranges(Math.ceil(bandBars.length / 2), ctx.sampleRate, analyser.frequencyBinCount);
+        ringMap = ranges(ringBars.length / 2, ctx.sampleRate, analyser.frequencyBinCount);
+      }
+      await ctx.resume();
+      if (!buffer) {
+        setState('loading');
+        const data = await fetch(SRC).then((r) => r.arrayBuffer());
+        buffer = await ctx.decodeAudioData(data);
+      }
+      source = ctx.createBufferSource();
+      source.buffer = buffer;
+      source.loop = true;
+      source.loopEnd = Math.min(LOOP_SECONDS, buffer.duration);
+      source.connect(analyser);
+      source.start();
+      playing = true;
+      setState('playing');
+      if (!still.matches) {
+        hero.classList.add('live');
+        frame = requestAnimationFrame(draw);
+      }
+    };
+
+    const stop = () => {
+      source?.stop();
+      source?.disconnect();
+      source = null;
+      playing = false;
+      cancelAnimationFrame(frame);
+      hero.classList.remove('live');
+      [...bandBars, ...ringBars].forEach((el) => (el.style.transform = ''));
+      if (core) {
+        core.style.transform = '';
+        core.style.opacity = '';
+      }
+      setState('idle');
+    };
+
+    button.addEventListener('click', () => {
+      if (button.dataset.state === 'loading') return;
+      if (playing) stop();
+      else start().catch(() => stop());
+    });
+  }
+</script>
