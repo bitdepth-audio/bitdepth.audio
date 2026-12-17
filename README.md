@@ -54,7 +54,7 @@ The site is static, so GitHub Pages hosts it as before. The difference is that P
 
 1. In the repository that serves bitdepth.audio, open **Settings → Pages** and set **Source** to **GitHub Actions**. If it stays on "Deploy from a branch", Pages serves the raw Astro source and the site breaks.
 2. Keep the custom domain on that repository only. `public/CNAME` (bitdepth.audio) ships in every build, and GitHub lets only one repository claim a domain, so don't turn on Pages for a fork with this CNAME.
-3. Leave **Enforce HTTPS** on, as it is today.
+3. Keep **Enforce HTTPS** turned on.
 
 **After that:**
 
