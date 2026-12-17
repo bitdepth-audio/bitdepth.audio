@@ -18,7 +18,7 @@ Bloom is a DAW built by Bitdepth Audio. It runs on Apple Silicon Macs with macOS
 
 ## What does Bloom cost?
 
-Bloom uses founder pricing: Founder #1 starts at $0.99+ on Gumroad, then $9.99 and $29.99. Every update through version 1 is included. Buy at https://ryanbahan.gumroad.com/l/bloom.
+Bloom is in early access at a pay-what-you-want price from $0.99 on Gumroad or the Bitdepth shop (Shop Pay). Every update through version 1 is included. Buy at https://ryanbahan.gumroad.com/l/bloom.
 
 Anyone can apply to be a Bloom affiliate and earn 50% of every sale they refer, paid through Gumroad: https://ryanbahan.gumroad.com/affiliates.
 
@@ -73,7 +73,7 @@ claude mcp add bloom -- /Applications/Bloom.app/Contents/MacOS/bloom-mcp
 
 ## Is Bloom open source?
 
-Bloom is being open-sourced under GPLv3. The Bitdepth plugins and the plugin framework are being open-sourced under MIT. The code is not public yet.
+Bloom is being open-sourced under GPLv3; its code is not public yet. The Bitdepth plugins and the stave plugin framework are already open source under MIT: https://github.com/bitdepth-audio/stave-plugins and https://github.com/stave-dsp/stave.
 
 ## Who makes Bloom?
 

@@ -5,12 +5,12 @@
 Key facts:
 
 - Platform: macOS 11 or later on Apple Silicon today (the first target); Windows and Linux are coming. Early access.
-- Price: Founder #1 pricing from $0.99 on Gumroad (then $9.99 and $29.99). Every update through v1 is included.
+- Price: early access, pay what you want from $0.99 on Gumroad or the Bitdepth shop. Every update through v1 is included.
 - Plugin hosting: VST3 and CLAP, with plugin editors docked in the window. AU is not available yet.
 - Included: 26 Bitdepth plugins (including Anvil, Halo, Ballast and Replica) that also work in other VST3/CLAP DAWs such as Ableton Live, Bitwig, Reaper and Studio One.
 - Neural Amp Modeler: first-class support. Drag a .nam file from Finder onto a track to play it, and drop a cab IR onto it.
 - MCP: `bloom-mcp`, inside the app, exposes 44 tools. Connect it with `claude mcp add bloom -- /Applications/Bloom.app/Contents/MacOS/bloom-mcp`.
-- Open source: Bloom is being open-sourced under GPLv3, and the plugins and framework under MIT.
+- Open source: Bloom is being open-sourced under GPLv3 (code not public yet). The plugins and the stave framework are open source under MIT: https://github.com/bitdepth-audio/stave-plugins
 - Made by one musician-engineer.
 - Affiliates: anyone can apply to earn 50% of every Bloom sale they refer, through Gumroad: https://ryanbahan.gumroad.com/affiliates
 
