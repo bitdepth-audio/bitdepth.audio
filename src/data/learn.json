@@ -1,0 +1,573 @@
+{
+  "sections": [
+    {
+      "id": "start",
+      "title": "Getting started",
+      "description": "Install Bloom, set up your audio interface and make your first recording."
+    },
+    {
+      "id": "make",
+      "title": "Making music",
+      "description": "Record, edit clips, write MIDI, use plugins and mix."
+    },
+    {
+      "id": "guitar",
+      "title": "Guitar and hardware",
+      "description": "Amp models, outboard gear and capturing your own rig."
+    },
+    {
+      "id": "finish",
+      "title": "Finishing",
+      "description": "Export, bounce, freeze and keep your projects safe."
+    },
+    {
+      "id": "ai",
+      "title": "AI and automation",
+      "description": "Let Claude or a script drive Bloom."
+    }
+  ],
+  "lessons": [
+    {
+      "slug": "install",
+      "section": "start",
+      "title": "Install Bloom and open it for the first time",
+      "summary": "Download Bloom, move it to Applications and open it.",
+      "minutes": 2,
+      "steps": [
+        [
+          "Download",
+          "After buying on Gumroad, download the Bloom .dmg file from your receipt or your Gumroad library."
+        ],
+        [
+          "Install",
+          "Open the .dmg and drag Bloom into the Applications folder."
+        ],
+        [
+          "Open it the first time",
+          "In Applications, right-click Bloom and choose Open, then Open again. You only need to do this once, while the Apple-notarized build is on its way."
+        ],
+        [
+          "Allow the microphone",
+          "When macOS asks, allow microphone access. Bloom needs it to record from your audio interface."
+        ],
+        [
+          "Plugins are installed for you",
+          "On launch, Bloom installs the 26 Bitdepth plugins into your Plug-Ins folder, so they also show up in your other DAWs."
+        ]
+      ],
+      "keys": [],
+      "video": null,
+      "duration": null
+    },
+    {
+      "slug": "audio-setup",
+      "section": "start",
+      "title": "Set up your audio interface",
+      "summary": "Choose your device and buffer size, and let Bloom find what is plugged in.",
+      "minutes": 3,
+      "steps": [
+        [
+          "Open Audio Settings",
+          "Press ⌘, to open Audio Settings. Bloom starts on your default audio device at a 64-sample buffer."
+        ],
+        [
+          "Pick your interface",
+          "Choose your audio interface as the device."
+        ],
+        [
+          "Pick a buffer size",
+          "Lower buffers mean lower latency while you play; raise it if you hear clicks on a big session."
+        ],
+        [
+          "Detect connections",
+          "On first run Bloom listens to every input and sends a quiet test tone out of each line output. Inputs with something plugged in become ports and tracks, and outboard gear patched output to input becomes a hardware insert with its latency measured."
+        ],
+        [
+          "Run it again any time",
+          "Changed your cables? Run Detect Connections again from Audio Settings."
+        ]
+      ],
+      "keys": [
+        [
+          "⌘,",
+          "Audio Settings"
+        ]
+      ],
+      "video": null,
+      "duration": null
+    },
+    {
+      "slug": "first-recording",
+      "section": "start",
+      "title": "Make your first recording",
+      "summary": "Add a track, arm it and record.",
+      "minutes": 3,
+      "steps": [
+        [
+          "Add a track",
+          "Press ⌘T for a new audio track, or ⇧⌘T for a MIDI track."
+        ],
+        [
+          "Pick the input",
+          "Set the track's input to the port your instrument or mic is plugged into."
+        ],
+        [
+          "Arm it",
+          "Click the track's red dot to arm it."
+        ],
+        [
+          "Record",
+          "Press R or the record button, play, then press Space to stop."
+        ],
+        [
+          "Play it back",
+          "Press Space to play from the start of the selection."
+        ]
+      ],
+      "keys": [
+        [
+          "⌘T",
+          "New audio track"
+        ],
+        [
+          "⇧⌘T",
+          "New MIDI track"
+        ],
+        [
+          "R",
+          "Record"
+        ],
+        [
+          "Space",
+          "Play and stop"
+        ]
+      ],
+      "video": null,
+      "duration": null
+    },
+    {
+      "slug": "clips",
+      "section": "make",
+      "title": "Edit clips: move, trim, fade and crossfade",
+      "summary": "The arrangement's editing moves, from trimming to crossfades.",
+      "minutes": 4,
+      "steps": [
+        [
+          "Move and trim",
+          "Drag a clip to move it. Drag its edges to trim it."
+        ],
+        [
+          "Fades",
+          "Drag the top corners of a clip to set its fade in and fade out."
+        ],
+        [
+          "Split and duplicate",
+          "Press ⌘E to split at the playhead and ⌘D to duplicate. Copy and paste with ⌘C and ⌘V."
+        ],
+        [
+          "Crossfade",
+          "Press ⌥⌘F to crossfade a clip into the next one."
+        ],
+        [
+          "Colour and tidy up",
+          "Right-click a track header to set its colour."
+        ]
+      ],
+      "keys": [
+        [
+          "⌘E",
+          "Split"
+        ],
+        [
+          "⌘D",
+          "Duplicate"
+        ],
+        [
+          "⌥⌘F",
+          "Crossfade into next clip"
+        ]
+      ],
+      "video": null,
+      "duration": null
+    },
+    {
+      "slug": "midi",
+      "section": "make",
+      "title": "Write MIDI in the piano roll",
+      "summary": "Make a MIDI clip, draw notes and set velocity.",
+      "minutes": 4,
+      "steps": [
+        [
+          "Make a clip",
+          "Double-click a MIDI track's lane to create a clip."
+        ],
+        [
+          "Open the piano roll",
+          "Double-click the clip."
+        ],
+        [
+          "Draw notes",
+          "Click to add a note. Drag to move it or drag its end to resize it."
+        ],
+        [
+          "Velocity",
+          "Use the lane under the notes to set each note's velocity."
+        ],
+        [
+          "Quantize",
+          "Press ⌘U to quantize the selected notes."
+        ],
+        [
+          "Play from a controller",
+          "A connected MIDI controller plays the track when it is armed or selected."
+        ]
+      ],
+      "keys": [
+        [
+          "⌘U",
+          "Quantize"
+        ]
+      ],
+      "video": null,
+      "duration": null
+    },
+    {
+      "slug": "plugins",
+      "section": "make",
+      "title": "Add plugins and open them large",
+      "summary": "Inserts, the docked plugin view and the expanded editor.",
+      "minutes": 3,
+      "steps": [
+        [
+          "Add a plugin",
+          "In a mixer strip's Inserts, click + and pick a plugin. Bitdepth plugins are listed first."
+        ],
+        [
+          "See it docked",
+          "Devices shows the track's plugins docked in the window, not floating."
+        ],
+        [
+          "Make it bigger",
+          "Double-click an insert's name, or use the expand button on its header, to give that plugin the whole panel. Do it again to go back."
+        ],
+        [
+          "Automate it",
+          "Any plugin parameter can be automated from the track's lanes."
+        ],
+        [
+          "Safe mode",
+          "If a plugin crashes Bloom while loading, Bloom turns it off at the next launch. Click it in Inserts to try it again."
+        ]
+      ],
+      "keys": [],
+      "video": null,
+      "duration": null
+    },
+    {
+      "slug": "mixing",
+      "section": "make",
+      "title": "Mix with sends, returns and automation",
+      "summary": "Returns, pre- and post-fader sends, solo and automation.",
+      "minutes": 4,
+      "steps": [
+        [
+          "Add a return",
+          "Press ⌥⌘T for a return track and put a reverb or delay on it."
+        ],
+        [
+          "Send to it",
+          "Turn up a track's send to that return, pre or post fader."
+        ],
+        [
+          "Solo in place",
+          "Solo keeps returns audible, so you hear the track with its effects."
+        ],
+        [
+          "Record automation",
+          "Turn on Automation Arm, then move any control while playing."
+        ],
+        [
+          "Edit automation",
+          "Open the track's lanes to draw and edit it."
+        ]
+      ],
+      "keys": [
+        [
+          "⌥⌘T",
+          "New return track"
+        ]
+      ],
+      "video": null,
+      "duration": null
+    },
+    {
+      "slug": "import",
+      "section": "make",
+      "title": "Import audio and use the Browser",
+      "summary": "Bring in samples and loops from Finder or the Browser.",
+      "minutes": 2,
+      "steps": [
+        [
+          "Drag from Finder",
+          "Drop audio files onto a track. Bloom reads WAV, AIFF, FLAC, MP3 and M4A."
+        ],
+        [
+          "Open the Browser",
+          "Press ⌥⌘B to browse your folders inside Bloom."
+        ],
+        [
+          "Preview and drop",
+          "Preview a file in the Browser, then drag it onto a track."
+        ]
+      ],
+      "keys": [
+        [
+          "⌥⌘B",
+          "Browser"
+        ]
+      ],
+      "video": null,
+      "duration": null
+    },
+    {
+      "slug": "nam",
+      "section": "guitar",
+      "title": "Play a Neural Amp Modeler (.nam) model",
+      "summary": "Drop a .nam file on a track and add a cabinet IR.",
+      "minutes": 3,
+      "steps": [
+        [
+          "Make a guitar track",
+          "Add an audio track with your guitar's input, and arm it so you can hear yourself."
+        ],
+        [
+          "Drop the model",
+          "Drag a .nam file from Finder onto the track. Bloom loads it into Replica."
+        ],
+        [
+          "Add a cabinet",
+          "Load a cab impulse response in Replica's IR slot, and set IR MIX."
+        ],
+        [
+          "Browse models",
+          "The Amp models browser lists your models with their gear, architecture, sample rate and ESR."
+        ],
+        [
+          "Use it elsewhere",
+          "Replica is a VST3 and CLAP plugin, so the same model plays in your other DAWs."
+        ]
+      ],
+      "keys": [],
+      "video": null,
+      "duration": null
+    },
+    {
+      "slug": "hardware-inserts",
+      "section": "guitar",
+      "title": "Use outboard gear as an insert",
+      "summary": "Run a return through hardware and keep it in time.",
+      "minutes": 4,
+      "steps": [
+        [
+          "Patch it",
+          "Connect an interface output to the gear's input, and the gear's output to an interface input."
+        ],
+        [
+          "Detect it",
+          "Run Detect Connections in Audio Settings. Bloom finds the loop and measures its round trip."
+        ],
+        [
+          "Use it on a return",
+          "Set a return track to run through the hardware insert, and send tracks to it."
+        ],
+        [
+          "Stay in time",
+          "Bloom compensates for the hardware's latency along with plugin delay, so it lands on the grid."
+        ]
+      ],
+      "keys": [],
+      "video": null,
+      "duration": null
+    },
+    {
+      "slug": "capture",
+      "section": "guitar",
+      "title": "Capture your own amp or pedal",
+      "summary": "Record a test signal through your gear and train a model of it.",
+      "minutes": 6,
+      "steps": [
+        [
+          "Open Capture Hardware",
+          "Press ⇧⌘K."
+        ],
+        [
+          "Choose what to capture",
+          "An impulse response (a mic'd cab, a reverb, a room) or a device (an amp, preamp or pedal) to model."
+        ],
+        [
+          "Run the test signal",
+          "Bloom plays its test signal through the gear and records what comes back. A device capture takes about three minutes."
+        ],
+        [
+          "Train",
+          "For a device, Bloom trains a model of it on your Mac."
+        ],
+        [
+          "Play it",
+          "Load the capture or model in Replica, in Bloom or any VST3 or CLAP host."
+        ]
+      ],
+      "keys": [
+        [
+          "⇧⌘K",
+          "Capture Hardware"
+        ]
+      ],
+      "video": null,
+      "duration": null
+    },
+    {
+      "slug": "export",
+      "section": "finish",
+      "title": "Export a mixdown and stems",
+      "summary": "Render WAV files with loudness and true-peak readings.",
+      "minutes": 2,
+      "steps": [
+        [
+          "Open Export",
+          "Press ⇧⌘R."
+        ],
+        [
+          "Choose what to render",
+          "The mixdown, stems, or both, as 24-bit or 32-bit float WAV."
+        ],
+        [
+          "Normalize if you want",
+          "Optionally normalize to −1 dBTP."
+        ],
+        [
+          "Read the numbers",
+          "When it finishes, Bloom shows each file's loudness (LUFS) and true peak."
+        ]
+      ],
+      "keys": [
+        [
+          "⇧⌘R",
+          "Export"
+        ]
+      ],
+      "video": null,
+      "duration": null
+    },
+    {
+      "slug": "bounce-freeze",
+      "section": "finish",
+      "title": "Bounce and freeze heavy tracks",
+      "summary": "Turn CPU-heavy tracks into audio.",
+      "minutes": 2,
+      "steps": [
+        [
+          "Bounce in place",
+          "Press ⌘B to render a track's plugins into a new audio clip."
+        ],
+        [
+          "Freeze",
+          "Press ⇧⌘F to freeze a track: it plays as audio until you unfreeze it to edit."
+        ],
+        [
+          "From the header",
+          "Both are also in the track header's right-click menu."
+        ]
+      ],
+      "keys": [
+        [
+          "⌘B",
+          "Bounce in place"
+        ],
+        [
+          "⇧⌘F",
+          "Freeze"
+        ]
+      ],
+      "video": null,
+      "duration": null
+    },
+    {
+      "slug": "projects",
+      "section": "finish",
+      "title": "Projects, backups and crash recovery",
+      "summary": "Templates, saving, backups and getting work back after a crash.",
+      "minutes": 2,
+      "steps": [
+        [
+          "New from a template",
+          "Press ⌘N and pick a template."
+        ],
+        [
+          "Save",
+          "⌘S saves, ⇧⌘S saves as. Every save keeps a backup in the project's Backup folder."
+        ],
+        [
+          "Recover",
+          "Unsaved work is journalled continuously. After a crash, Bloom offers to recover it."
+        ],
+        [
+          "Send a report",
+          "After a crash, the next launch offers a crash report you can send."
+        ]
+      ],
+      "keys": [
+        [
+          "⌘N",
+          "New project"
+        ],
+        [
+          "⌘O",
+          "Open"
+        ],
+        [
+          "⌘S",
+          "Save"
+        ],
+        [
+          "⇧⌘S",
+          "Save as"
+        ]
+      ],
+      "video": null,
+      "duration": null
+    },
+    {
+      "slug": "claude-mcp",
+      "section": "ai",
+      "title": "Make music with Claude through MCP",
+      "summary": "Connect Claude Code to Bloom and let it build a track.",
+      "minutes": 4,
+      "steps": [
+        [
+          "Connect it",
+          "In a terminal, run: claude mcp add bloom -- /Applications/Bloom.app/Contents/MacOS/bloom-mcp"
+        ],
+        [
+          "Ask for something",
+          "Ask Claude to make a project, add tracks and plugins, write notes, arrange and mix."
+        ],
+        [
+          "Watch or go headless",
+          "With Bloom open you see it happen. If Bloom is closed, the server starts it headless and renders offline."
+        ],
+        [
+          "Get the files",
+          "Ask for a render: Claude returns the mixdown and stems with their loudness and true peak."
+        ],
+        [
+          "Script it yourself",
+          "The same things are available from Bloom's local HTTP API on port 7350."
+        ]
+      ],
+      "keys": [],
+      "video": null,
+      "duration": null
+    }
+  ]
+}

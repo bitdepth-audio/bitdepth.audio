@@ -1,0 +1,49 @@
+---
+// A row of buttons that play short renders, one at a time. Switching while
+// playing keeps the position, so presets (or before and after) can be compared.
+interface Props {
+  accent?: string;
+  items: { label: string; src: string }[];
+}
+const { accent, items } = Astro.props;
+---
+<div class="hear" style={accent ? `--accent:${accent}` : undefined}>
+  <div class="presets">
+    {items.map((it) => (
+      <button type="button" data-src={it.src} aria-pressed="false"><span class="ic" aria-hidden="true"></span>{it.label}</button>
+    ))}
+  </div>
+  <audio preload="none"></audio>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.hear').forEach((box) => {
+    if (box.dataset.ready) return;
+    box.dataset.ready = '1';
+    const audio = box.querySelector('audio')!;
+    const buttons = box.querySelectorAll<HTMLButtonElement>('button');
+    buttons.forEach((b) => {
+      b.addEventListener('click', () => {
+        const same = audio.dataset.src === b.dataset.src;
+        buttons.forEach((x) => {
+          x.classList.remove('on');
+          x.setAttribute('aria-pressed', 'false');
+        });
+        if (same && !audio.paused) {
+          audio.pause();
+          return;
+        }
+        const t = same ? audio.currentTime : 0;
+        if (!same) {
+          audio.src = b.dataset.src!;
+          audio.dataset.src = b.dataset.src;
+        }
+        audio.currentTime = t;
+        audio.play();
+        b.classList.add('on');
+        b.setAttribute('aria-pressed', 'true');
+      });
+    });
+    audio.addEventListener('ended', () => buttons.forEach((x) => x.classList.remove('on')));
+  });
+</script>

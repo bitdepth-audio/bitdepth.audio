@@ -1,0 +1,85 @@
+---
+import Page from '../layouts/Page.astro';
+import QAList from '../components/QAList.astro';
+import { faqLd, type QA } from '../lib/ld';
+
+const qas: QA[] = [
+  [
+    "How long does a capture take?",
+    "The test signal that runs through your amp or pedal is 3 minutes long. Training then happens on your Mac."
+  ],
+  [
+    "Where does training happen?",
+    "On your Mac. Bloom trains the model locally."
+  ],
+  [
+    "How do I play the captured model?",
+    "In Replica, one of the 26 Bitdepth plugins included with Bloom. Replica also plays Neural Amp Modeler .nam files and impulse responses."
+  ],
+  [
+    "Can I keep my hardware in the mix instead?",
+    "Yes. Bloom measures the round-trip latency of outboard hardware and compensates for it, so a real amp or pedal on an insert plays in time like a plugin."
+  ]
+];
+
+const ld = [
+  {
+    "@type": "HowTo",
+    "name": "How to model your own amp or pedal in Bloom",
+    "description": "Capture an amp or pedal with a 3-minute test signal and play the trained model in Replica.",
+    "tool": [
+      {
+        "@type": "HowToTool",
+        "name": "Bloom for Mac"
+      }
+    ],
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Connect your gear",
+        "text": "Connect your amp or pedal to your audio interface so Bloom can play into it and record what comes out."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Play the test signal",
+        "text": "Bloom plays a 3-minute test signal through your amp or pedal."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Let Bloom train",
+        "text": "Bloom trains a model of your gear on your Mac."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 4,
+        "name": "Play it in Replica",
+        "text": "Load the model in Replica, the Bitdepth plugin for captured models, and play."
+      }
+    ]
+  },
+  faqLd(qas)
+];
+---
+<Page
+  title={"Model your own amp or pedal on a Mac with Bloom"}
+  description={"Capture your own amp or pedal in Bloom: run a 3-minute test signal through it, Bloom trains a model on your Mac, and you play it in the Replica plugin."}
+  crumb={"Capture"}
+  h1={"Capture"}
+  h1em={"model your own amp or pedal"}
+  ld={ld}
+>
+  <p class="answer">Bloom can model your own amp or pedal: run a 3-minute test signal through it and Bloom trains a model on your Mac. You then play that model in the Replica plugin, like any other plugin.</p>
+  <p>Bloom runs on Apple Silicon Macs with macOS 11 or later today, with Windows and Linux coming.</p>
+  <h2>How do I capture my amp or pedal?</h2>
+  <ol>
+    <li><strong>Connect your gear.</strong> Connect your amp or pedal to your audio interface so Bloom can play into it and record what comes out.</li>
+    <li><strong>Play the test signal.</strong> Bloom plays a 3-minute test signal through your amp or pedal.</li>
+    <li><strong>Let Bloom train.</strong> Bloom trains a model of your gear on your Mac.</li>
+    <li><strong>Play it in Replica.</strong> Load the model in Replica, the Bitdepth plugin for captured models, and play.</li>
+  </ol>
+  <QAList qas={qas} />
+  <p>Already have models? <a href="/nam/">Play Neural Amp Modeler .nam files in Bloom</a>.</p>
+</Page>

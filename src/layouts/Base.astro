@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import VisitCounter from '../components/VisitCounter.astro';
 
 interface Props {
   title: string;
@@ -9,6 +10,8 @@ interface Props {
   ogImage?: string;
   ogImageAlt?: string;
   jsonLd?: unknown;
+  /** Pages that should not be indexed (the 404 page) get noindex and no canonical. */
+  noindex?: boolean;
 }
 
 const {
@@ -19,6 +22,7 @@ const {
   ogImage = '/img/og.png',
   ogImageAlt = 'Bloom, the future of the DAW. A DAW by Bitdepth Audio.',
   jsonLd,
+  noindex = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -33,7 +37,7 @@ const favicon =
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content="#070a12" />
     <meta name="author" content="Bitdepth Audio" />
     <meta property="og:type" content="website" />
@@ -60,7 +64,9 @@ const favicon =
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
     />
+    <VisitCounter />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <slot name="head" />
   </head>
   <body>
     <a class="sr-only" href="#main">Skip to content</a>

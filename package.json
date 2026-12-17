@@ -9,8 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
-    "pages": "python3 _build/build_pages.py public pages && python3 _build/build_pages.py public 404"
+    "preview": "astro preview"
   },
   "dependencies": {
     "astro": "^7.5.2"

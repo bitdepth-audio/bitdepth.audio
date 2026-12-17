@@ -14,25 +14,21 @@ Bloom hosts VST3 and CLAP plugins, plays Neural Amp Modeler (`.nam`) files, capt
 
 ## What's in this repo
 
-An [Astro](https://astro.build) site, built by GitHub Actions and deployed to GitHub Pages (custom domain in `public/CNAME`).
-
-The home page is built from Astro components. Every other page is still the static HTML the Python generator writes; it lives in `public/` and Astro copies it into the build unchanged, so all existing URLs keep working while pages move to Astro one at a time.
+An [Astro](https://astro.build) site, built by GitHub Actions and deployed to GitHub Pages (custom domain in `public/CNAME`). Every page is built from `src/`; `public/` holds only static files (images, audio, the WebAssembly builds, `llms.txt`, the sitemap).
 
 | Path | What it is |
 |---|---|
-| `src/pages/index.astro` | The home page |
-| `src/components/` | Home page sections (hero, pricing, plugins, MCP, header, footer) |
-| `src/layouts/Base.astro` | Shared `<head>`: meta tags, Open Graph, fonts, analytics |
-| `src/styles/global.css` | Brand tokens (colors, fonts) and shared button styles |
-| `src/data/` | Links, plugin list and categories, structured data |
-| `public/features/`, `nam/`, `capture/`, `mcp/`, `faq/` | Product pages (generated) |
-| `public/plugins/` | One page per Bitdepth plugin (generated) |
-| `public/learn/` | Step-by-step tutorials (generated) |
-| `public/bloom/try/`, `public/wasm/` | Bloom running in the browser |
-| `public/llms.txt`, `llms-full.txt` | Product facts for AI assistants and search ([llmstxt.org](https://llmstxt.org)) |
-| `public/sitemap.xml`, `robots.txt` | For search engines |
-| `public/img/`, `public/audio/` | Images and audio demos |
-| `_build/` | The page generator for the reading pages |
+| `src/pages/index.astro` | The home page, built from `src/components/` |
+| `src/pages/plugins/` | The plugins index and one page per plugin, all from `src/data/plugins.json` |
+| `src/pages/learn/` | The Learn hub and one page per lesson, from `src/data/learn.json` |
+| `src/pages/*.astro` | Product and legal pages: Bloom, Features, How it works, NAM, Capture, MCP, FAQ, Halflife, Samples, Support, Privacy, Terms, 404 |
+| `src/pages/bloom/try.astro` | Bloom running in the browser (WebAssembly, full window) |
+| `src/layouts/` | `Base.astro` (the `<head>`) and `Page.astro` (header, breadcrumb, H1, "Get Bloom" box, footer for reading pages) |
+| `src/components/` | Home page sections, header, footer, plugin card, live plugin, audio preview player, Q&A list |
+| `src/styles/` | `global.css` (brand tokens), `content.css` (reading pages), `learn.css` |
+| `src/lib/` | Typed access to the data, and structured-data (JSON-LD) helpers |
+| `public/` | Images, audio, `wasm/` and `bloom-wasm/`, `llms.txt`, `sitemap.xml`, `robots.txt`, `CNAME` |
+| `_build/prep_media.py` | Prepares plugin images and audio demos from stave-plugins and updates `plugins.json` |
 | `.github/workflows/` | Build check on pull requests, deploy to Pages on `main` |
 
 ## Working on it
@@ -46,11 +42,9 @@ npm run build     # static site in dist/
 npm run preview   # serve dist/
 ```
 
-Most reading pages are generated into `public/`:
-
-```sh
-npm run pages     # runs python3 _build/build_pages.py public pages, then 404
-```
+- **Add or edit a plugin:** edit its entry in `src/data/plugins.json`. Its page, card, the plugins index and the home page counts update from there.
+- **Publish a lesson video:** in `src/data/learn.json`, set the lesson's `video` to `"yt:<id>"` (or an mp4 URL) and `duration` to e.g. `"PT3M"`.
+- **Edit a product page:** edit `src/pages/<page>.astro`. Pages with a FAQ keep their questions in a `qas` list at the top, which feeds both the page and its structured data.
 
 Pushing to `main` builds and publishes through the "Deploy site to GitHub Pages" workflow. In the repository's Settings → Pages, the source must be set to **GitHub Actions**.
 

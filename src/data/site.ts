@@ -1,4 +1,5 @@
 // Links and product facts shared by the home page components.
+import { pluginGroups } from '../lib/plugins';
 
 export const links = {
   gumroad: 'https://ryanbahan.gumroad.com/l/bloom',
@@ -48,13 +49,19 @@ export const featuredPlugins: PluginTile[] = [
   { name: 'Ballast', kind: 'Bass', slug: 'ballast', width: 640, height: 346 },
 ];
 
-export const pluginCategories = [
-  { label: 'Amps & Drive', count: 6 },
-  { label: 'Bass & Low End', count: 2 },
-  { label: 'Delay & Time', count: 5 },
-  { label: 'Reverb & Space', count: 4 },
-  { label: 'Mixing & Mastering', count: 5 },
-  { label: 'Synths & Generators', count: 4 },
-];
+// Home page category chips: short labels for the plugin groups in plugins.json.
+const categoryLabels: Record<string, string> = {
+  'Amps and drive': 'Amps & Drive',
+  'Bass and low end': 'Bass & Low End',
+  'Delay, echo and time': 'Delay & Time',
+  'Reverb and space': 'Reverb & Space',
+  'Mixing and mastering': 'Mixing & Mastering',
+  'Synths and generators': 'Synths & Generators',
+};
 
-export const pluginCount = pluginCategories.reduce((n, c) => n + c.count, 0);
+export const pluginCategories = pluginGroups.map((g) => ({
+  label: categoryLabels[g.name] ?? g.name,
+  count: g.plugins.length,
+}));
+
+export const pluginCount = pluginGroups.reduce((n, g) => n + g.plugins.length, 0);

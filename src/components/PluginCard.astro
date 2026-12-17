@@ -1,0 +1,16 @@
+---
+import { pluginsBySlug } from '../lib/plugins';
+interface Props {
+  slug: string;
+}
+const p = pluginsBySlug[Astro.props.slug];
+if (!p) throw new Error(`Unknown plugin: ${Astro.props.slug}`);
+---
+<a class="pcard" href={`/plugins/${p.slug}/`}>
+  {p.media && (
+    <span class="pthumb" style={`--accent:${p.media.accent}`}>
+      <img src={`/img/plugins/${p.slug}-card.webp`} width={p.media.cardW} height={p.media.cardH} alt="" loading="lazy" />
+    </span>
+  )}
+  <span class="pn">{p.name}</span><span class="pk">{p.kind}</span><span class="pl2">{p.line}</span>
+</a>

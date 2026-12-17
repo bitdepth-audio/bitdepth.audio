@@ -1,0 +1,83 @@
+---
+import Page from '../../layouts/Page.astro';
+import LessonThumb from '../../components/LessonThumb.astro';
+import { howToLd } from '../../lib/ld';
+import { lessons, sectionById, type Lesson } from '../../lib/learn';
+import '../../styles/learn.css';
+
+export function getStaticPaths() {
+  return lessons.map((lesson, i) => ({
+    params: { slug: lesson.slug },
+    props: { lesson, index: i, prev: lessons[i - 1], next: lessons[i + 1] },
+  }));
+}
+
+interface Props {
+  lesson: Lesson;
+  index: number;
+  prev?: Lesson;
+  next?: Lesson;
+}
+
+const { lesson: l, index, prev, next } = Astro.props;
+const section = sectionById[l.section];
+const youtube = l.video?.startsWith('yt:') ? l.video.slice(3) : null;
+
+const ld: object[] = [howToLd(l.title, l.summary, l.steps)];
+if (l.video) {
+  ld.push({
+    '@type': 'VideoObject',
+    name: l.title,
+    description: l.summary,
+    contentUrl: youtube ? `https://www.youtube.com/watch?v=${youtube}` : l.video,
+    thumbnailUrl: 'https://bitdepth.audio/img/og.png',
+    uploadDate: '2026-12-01',
+    ...(l.duration ? { duration: l.duration } : {}),
+  });
+}
+---
+<Page
+  title={`${l.title} | Learn Bloom`}
+  description={`${l.summary} A step-by-step Bloom tutorial.`}
+  crumb={l.title}
+  parents={[{ name: 'Learn', path: '/learn/' }]}
+  h1={l.title}
+  {ld}
+>
+  <div class="player">
+    {youtube ? (
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${youtube}`}
+        title={l.title}
+        allow="accelerometer; encrypted-media; picture-in-picture"
+        allowfullscreen
+        loading="lazy"></iframe>
+    ) : l.video ? (
+      <video controls preload="metadata" src={l.video}></video>
+    ) : (
+      <>
+        <LessonThumb lesson={l} />
+        <p class="notice">The video for this lesson is coming soon. <a href="#steps">Follow the written steps</a>.</p>
+      </>
+    )}
+  </div>
+  <p class="lmeta">Lesson {index + 1} of {lessons.length} · {section.title} · {l.minutes} min</p>
+  <p class="answer">{l.summary}</p>
+  <h2 id="steps">Steps</h2>
+  <ol class="steps">
+    {l.steps.map(([name, text]) => <li><strong>{name}.</strong> {text}</li>)}
+  </ol>
+  {l.keys.length > 0 && (
+    <>
+      <h2>Shortcuts</h2>
+      <div class="keys">
+        {l.keys.map(([k, d]) => <><kbd>{k}</kbd><span>{d}</span></>)}
+      </div>
+    </>
+  )}
+  <nav class="pager" aria-label="Lessons">
+    {prev && <a href={`/learn/${prev.slug}/`}><small>Previous</small>{prev.title}</a>}
+    {next && <a class="next" href={`/learn/${next.slug}/`}><small>Next</small>{next.title}</a>}
+  </nav>
+  <p><a href="/learn/">All lessons</a></p>
+</Page>

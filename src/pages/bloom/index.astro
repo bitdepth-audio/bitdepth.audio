@@ -1,0 +1,54 @@
+---
+import Page from '../../layouts/Page.astro';
+
+const ld = [
+  {
+    "@type": "SoftwareApplication",
+    "@id": "https://bitdepth.audio/#bloom",
+    "name": "Bloom",
+    "alternateName": "Bloom DAW",
+    "url": "https://bitdepth.audio/bloom/",
+    "applicationCategory": "MultimediaApplication",
+    "applicationSubCategory": "Digital audio workstation",
+    "operatingSystem": "macOS 11 or later (Apple Silicon)",
+    "offers": {
+      "@type": "Offer",
+      "url": "https://ryanbahan.gumroad.com/l/bloom",
+      "priceCurrency": "USD",
+      "price": "0.99",
+      "availability": "https://schema.org/InStock"
+    }
+  }
+];
+---
+<Page
+  title={"Bloom DAW: The Future of the DAW | Bitdepth Audio"}
+  description={"Bloom is a low-latency DAW by Bitdepth Audio for Apple Silicon Macs (Windows & Linux coming), with VST3/CLAP hosting, Neural Amp Modeler (.nam), hardware capture, 26 plugins, and MCP."}
+  crumb={"Bloom DAW"}
+  h1={"Bloom"}
+  h1em={"the future of the DAW"}
+  ld={ld}
+>
+  <p class="answer">Bloom is a low-latency DAW built for modern hardware (ARM, multicore, GPU), with AI where you want it, surreal physical instruments, 26 included Bitdepth plugins, and no ads.</p>
+  <p style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:20px 0 28px">
+    <a class="btn" href="/bloom/try/">Try Bloom in Browser →</a>
+    <a class="ghost" href="https://ryanbahan.gumroad.com/l/bloom">Buy early access · $0.99+</a>
+  </p>
+  <ul class="specs">
+    <li>macOS 11+ (Apple Silicon)</li>
+    <li>Windows &amp; Linux coming</li>
+    <li>VST3 &amp; CLAP host</li>
+    <li>Neural Amp Modeler (.nam)</li>
+    <li>26 Bitdepth plugins included</li>
+    <li>MCP server (44 tools)</li>
+  </ul>
+  <h2>What makes Bloom different</h2>
+  <ul class="grid">
+    <li><b>Try it live right now</b>Run the real Bloom DAW + 6-track <em>Fault Glass</em> session in WebAssembly. <a href="/bloom/try/">Launch Bloom in Browser</a>.</li>
+    <li><b>VST3, CLAP &amp; NAM</b>Dock third-party plugin editors inside the window and drop <code>.nam</code> + IR files straight onto tracks. <a href="/nam/">NAM in Bloom</a>.</li>
+    <li><b>Hardware Capture</b>Model your own amp or pedal directly on your Mac. <a href="/capture/">Capture guide</a>.</li>
+    <li><b>26 Studio Plugins</b>Every Bitdepth plugin is included in Bloom and also runs in Ableton, Reaper, Bitwig, and Studio One. <a href="/plugins/">Explore all 26 plugins</a>.</li>
+    <li><b>Claude &amp; MCP</b>44 tools via <code>bloom-mcp</code> to arrange, mix, and render headless. <a href="/mcp/">MCP docs</a>.</li>
+    <li><b>All Features</b>Low-latency audio, round-trip hardware latency compensation, automation, LUFS export. <a href="/features/">Full feature list</a>.</li>
+  </ul>
+</Page>

@@ -1,0 +1,77 @@
+---
+// Layout for every reading page: product pages, plugins, Learn, legal.
+// Same <head> as the home page, the new header and footer, then a breadcrumb,
+// the H1, the page's content and (by default) the "Get Bloom" box.
+import Base from './Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import BuyBox from '../components/BuyBox.astro';
+import '../styles/content.css';
+
+export interface Crumb {
+  name: string;
+  /** Site path, e.g. "/plugins/". */
+  path: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  ogTitle?: string;
+  /** Breadcrumb label for this page. */
+  crumb: string;
+  /** Pages between Bloom (home) and this one. */
+  parents?: Crumb[];
+  h1: string;
+  h1em?: string;
+  /** Extra structured data, added to the page's WebPage and BreadcrumbList. */
+  ld?: object[];
+  buy?: boolean;
+  /** Wider column, for grids such as the Learn hub. */
+  wide?: boolean;
+  noindex?: boolean;
+}
+
+const { title, description, ogTitle, crumb, parents = [], h1, h1em, ld = [], buy = true, wide = false, noindex = false } =
+  Astro.props;
+
+const site = 'https://bitdepth.audio';
+const url = `${site}${Astro.url.pathname}`;
+const graph = noindex
+  ? []
+  : [
+      {
+        '@type': 'WebPage',
+        '@id': url,
+        url,
+        name: title,
+        description,
+        isPartOf: { '@id': `${site}/#website` },
+        about: { '@id': `${site}/#bloom` },
+        inLanguage: 'en',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Bloom', item: `${site}/` },
+          ...parents.map((p, i) => ({ '@type': 'ListItem', position: i + 2, name: p.name, item: `${site}${p.path}` })),
+          { '@type': 'ListItem', position: parents.length + 2, name: crumb, item: url },
+        ],
+      },
+      ...ld,
+    ];
+const jsonLd = graph.length ? { '@context': 'https://schema.org', '@graph': graph } : undefined;
+---
+<Base {title} {description} {ogTitle} {jsonLd} {noindex}>
+  <slot name="head" slot="head" />
+  <SiteHeader />
+  <main id="main" class:list={['page', { wide }]}>
+    <p class="crumbs">
+      <a href="/">Bloom</a> / {parents.map((p) => (<><a href={p.path}>{p.name}</a> / </>))}{crumb}
+    </p>
+    <h1>{h1}{h1em && <> <em>{h1em}</em></>}</h1>
+    <slot />
+    {buy && <BuyBox />}
+  </main>
+  <SiteFooter />
+</Base>

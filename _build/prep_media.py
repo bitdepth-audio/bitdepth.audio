@@ -6,7 +6,8 @@ FACES_DIR holds <slug>.png renders of each plugin's face at 2x (the faceshots
 tool renders them headlessly from stave-plugins); LISTEN_DIR is stave-plugins'
 build/listen (<slug>-<preset>.wav from each plugin's listen bench, synthesized
 material only). Writes img/plugins/<slug>.webp (+ -card.webp), audio/plugins/
-<slug>-<preset>.m4a and _build/plugin_media.json, which plugin_pages.py reads.
+<slug>-<preset>.m4a under public/, and updates each plugin's media and demos in
+src/data/plugins.json, which the Astro plugin pages read.
 """
 import colorsys, json, pathlib, subprocess, sys
 
@@ -14,7 +15,7 @@ from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FACES, LISTEN = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
-IMG, AUD = ROOT / "img" / "plugins", ROOT / "audio" / "plugins"
+IMG, AUD = ROOT / "public" / "img" / "plugins", ROOT / "public" / "audio" / "plugins"
 IMG.mkdir(parents=True, exist_ok=True)
 AUD.mkdir(parents=True, exist_ok=True)
 # Demos per plugin: only benches built from synthesized material, a few presets each.
@@ -95,5 +96,14 @@ for slug, n in DEMOS.items():
     # Dry first, so the comparison starts from the source.
     media[slug]["demos"] = demos[-1:] + demos[:-1] if dry else demos
 
-(ROOT / "_build" / "plugin_media.json").write_text(json.dumps(media, indent=1))
+data_file = ROOT / "src" / "data" / "plugins.json"
+plugins = json.loads(data_file.read_text())
+for p in plugins:
+    m = media.get(p["slug"])
+    if not m:
+        continue
+    p["media"] = {"accent": m["accent"], "w": m["w"], "h": m["h"], "cardW": m["cw"], "cardH": m["ch"]}
+    if m.get("demos"):
+        p["hear"] = {"kind": "presets", "items": [{"label": d["label"], "src": f"/audio/plugins/{d['file']}"} for d in m["demos"]]}
+data_file.write_text(json.dumps(plugins, indent=2, ensure_ascii=False) + "\n")
 print(f"{len(media)} faces, {sum(1 for m in media.values() if 'demos' in m)} with demos")
