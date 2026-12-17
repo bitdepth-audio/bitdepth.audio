@@ -1,0 +1,103 @@
+---
+import { links } from '../data/site';
+---
+<section class="wrap make" id="buy">
+  <h2>Make it yours.</h2>
+  <h3>Pay what you want.</h3>
+  <p class="lede">
+    Early access from $0.99, v1 included, no ads and no subscriptions. macOS 11+ on Apple Silicon today, Windows and
+    Linux coming.
+  </p>
+
+  <div class="stage">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="window">
+      <div class="chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="screen">
+        <img
+          src="/img/bloom-preview.png"
+          width="1406"
+          height="823"
+          loading="lazy"
+          decoding="async"
+          alt="A Bloom session playing: five tracks in the arrangement with the mixer below"
+        />
+        <div class="playhead" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="buy">
+    <a class="btn btn-primary btn-lg" href={links.gumroad}>Buy on Gumroad</a>
+    <a class="btn btn-ghost btn-lg" href={links.shopPay}>Shop Pay</a>
+  </div>
+  <p class="aff">
+    Share Bloom with other artists and keep 50% of every sale through the <a href={links.affiliates}>affiliate program</a>.
+  </p>
+</section>
+
+<style>
+  .make { padding-top: 96px; text-align: center; }
+  h2 {
+    margin: 0;
+    font: 800 clamp(40px, 6vw, 72px)/1 var(--font-display);
+    font-stretch: 120%;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+  }
+  h3 {
+    margin: 12px 0 0;
+    font: 600 clamp(26px, 3.4vw, 40px)/1.1 var(--font-display);
+    font-stretch: 112%;
+    letter-spacing: -.01em;
+    color: var(--teal);
+  }
+  .lede { margin: 18px auto 0; max-width: 560px; font-size: 18px; color: #a9b3c8; }
+
+  .stage { position: relative; max-width: 1080px; margin: 48px auto 0; }
+  .glow {
+    position: absolute;
+    inset: 12% 8% -6%;
+    background: var(--teal);
+    opacity: .14;
+    filter: blur(80px);
+    border-radius: 50%;
+    animation: bl-glow 3s ease-in-out infinite;
+  }
+  .window {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--panel);
+    box-shadow: 0 40px 80px rgba(0,0,0,.55);
+    animation: bl-float 6s ease-in-out infinite;
+  }
+  .chrome { display: flex; gap: 7px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .chrome span { width: 11px; height: 11px; border-radius: 50%; background: var(--line-strong); }
+  .screen { position: relative; }
+  .screen img { display: block; width: 100%; height: auto; }
+  /* The playhead sweeps across the arrangement area of the screenshot. */
+  .playhead {
+    position: absolute;
+    top: 3.6%;
+    height: 54.5%;
+    left: 13.4%;
+    width: 2px;
+    background: var(--amber);
+    box-shadow: 0 0 12px var(--amber), 0 0 2px var(--amber);
+    animation: bl-play 6s linear infinite;
+  }
+
+  .buy { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
+  .buy .btn { font-weight: 600; }
+  .aff { margin: 22px 0 0; color: var(--dim); font-size: 14px; }
+
+  @keyframes bl-play { from { left: 13.4%; } to { left: 56.7%; } }
+  @keyframes bl-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes bl-glow { 0%, 100% { opacity: .14; } 50% { opacity: .26; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .glow, .window, .playhead { animation: none; }
+  }
+</style>

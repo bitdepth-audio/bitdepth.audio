@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Hero from '../components/Hero.astro';
+import MakeItYours from '../components/MakeItYours.astro';
+import PowerGrid from '../components/PowerGrid.astro';
+import TwoWaysIn from '../components/TwoWaysIn.astro';
+import PluginsSection from '../components/PluginsSection.astro';
+import McpSection from '../components/McpSection.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import jsonLd from '../data/home-ld.json';
+---
+<Base
+  title="Bloom: the future of the DAW | Bitdepth Audio"
+  description="Bloom is the future of the DAW, built for the people who make the music. Buy it and own every tool, or build on the open source plugins. Hosts VST3, CLAP and Neural Amp Modeler, 26 Bitdepth plugins included, MCP server for Claude. Early access from $0.99."
+  ogTitle="Bloom: the future of the DAW"
+  ogDescription="A DAW built for the people who make the music. VST3, CLAP and NAM, 26 open source Bitdepth plugins included, and an MCP server so Claude can create with you. Early access from $0.99."
+  jsonLd={jsonLd}
+>
+  <SiteHeader />
+  <main id="main">
+    <Hero />
+    <MakeItYours />
+    <PowerGrid />
+    <TwoWaysIn />
+    <PluginsSection />
+    <McpSection />
+  </main>
+  <SiteFooter />
+</Base>

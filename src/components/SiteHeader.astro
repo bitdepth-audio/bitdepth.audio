@@ -1,0 +1,51 @@
+---
+import { links, nav } from '../data/site';
+---
+<header class="wrap site-header">
+  <a class="brand" href="/">
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="#37e3cf" stroke-width="2" stroke-linecap="round"><path d="M3 13h3M8 8v10M12 4v18M16 9v8M20 6v14M23 13h0" /></g></svg>
+    BITDEPTH
+  </a>
+  <nav aria-label="Main">
+    {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+  </nav>
+  <div class="actions">
+    <a class="btn btn-ghost" href={links.tryInBrowser}>Try in browser</a>
+    <a class="btn btn-primary" href={links.gumroad}>Early access · $0.99+</a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding-block: 22px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    text-decoration: none;
+    font: 700 16px/1 var(--font-display);
+    font-stretch: 120%;
+    letter-spacing: .04em;
+  }
+  nav {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    font-size: 15px;
+  }
+  nav a { color: var(--ink-soft); text-decoration: none; }
+  nav a:hover { color: var(--teal); }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .actions .btn { min-height: 44px; padding: 0 16px; font-weight: 600; font-size: 15px; }
+  @media (max-width: 900px) {
+    nav { order: 3; width: 100%; gap: 20px; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+    nav a { white-space: nowrap; }
+  }
+</style>

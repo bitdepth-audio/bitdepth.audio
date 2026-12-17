@@ -14,28 +14,44 @@ Bloom hosts VST3 and CLAP plugins, plays Neural Amp Modeler (`.nam`) files, capt
 
 ## What's in this repo
 
-A static site served by GitHub Pages from `main` (custom domain in `CNAME`; `.nojekyll`, so files are served as they are).
+An [Astro](https://astro.build) site, built by GitHub Actions and deployed to GitHub Pages (custom domain in `public/CNAME`).
+
+The home page is built from Astro components. Every other page is still the static HTML the Python generator writes; it lives in `public/` and Astro copies it into the build unchanged, so all existing URLs keep working while pages move to Astro one at a time.
 
 | Path | What it is |
 |---|---|
-| `index.html`, `site.css` | The home page, with a playable demo session rendered by the real plugins |
-| `features/`, `nam/`, `capture/`, `mcp/`, `faq/` | Product pages |
-| `plugins/` | One page per Bitdepth plugin, listing what it does and every control |
-| `learn/` | Step-by-step tutorials |
-| `llms.txt`, `llms-full.txt` | Product facts for AI assistants and search ([llmstxt.org](https://llmstxt.org)) |
-| `sitemap.xml`, `robots.txt` | For search engines |
-| `img/`, `audio/` | Images and audio demos |
-| `_build/` | The page generator (not published: Pages skips folders starting with `_`) |
+| `src/pages/index.astro` | The home page |
+| `src/components/` | Home page sections (hero, pricing, plugins, MCP, header, footer) |
+| `src/layouts/Base.astro` | Shared `<head>`: meta tags, Open Graph, fonts, analytics |
+| `src/styles/global.css` | Brand tokens (colors, fonts) and shared button styles |
+| `src/data/` | Links, plugin list and categories, structured data |
+| `public/features/`, `nam/`, `capture/`, `mcp/`, `faq/` | Product pages (generated) |
+| `public/plugins/` | One page per Bitdepth plugin (generated) |
+| `public/learn/` | Step-by-step tutorials (generated) |
+| `public/bloom/try/`, `public/wasm/` | Bloom running in the browser |
+| `public/llms.txt`, `llms-full.txt` | Product facts for AI assistants and search ([llmstxt.org](https://llmstxt.org)) |
+| `public/sitemap.xml`, `robots.txt` | For search engines |
+| `public/img/`, `public/audio/` | Images and audio demos |
+| `_build/` | The page generator for the reading pages |
+| `.github/workflows/` | Build check on pull requests, deploy to Pages on `main` |
 
 ## Working on it
 
-Most reading pages are generated:
+Needs Node 22.23.4 or later.
 
 ```sh
-python3 _build/build_pages.py . pages   # features, nam, capture, plugins, learn, mcp, faq
-python3 _build/build_pages.py . 404
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # static site in dist/
+npm run preview   # serve dist/
 ```
 
-Preview locally with any static server, for example `python3 -m http.server`, then open http://localhost:8000. Pushing to `main` publishes.
+Most reading pages are generated into `public/`:
+
+```sh
+npm run pages     # runs python3 _build/build_pages.py public pages, then 404
+```
+
+Pushing to `main` builds and publishes through the "Deploy site to GitHub Pages" workflow. In the repository's Settings → Pages, the source must be set to **GitHub Actions**.
 
 Found something wrong on the site? [Open an issue](https://github.com/bitdepth-audio/bitdepth.audio/issues).
