@@ -1,0 +1,94 @@
+---
+import Arrow from './Arrow.astro';
+import { links, pluginCount } from '../data/site';
+
+const cards = [
+  {
+    title: 'VST3 · CLAP',
+    tag: 'Your Plugins Welcome',
+    body: 'Bring the tools you already own. Bloom fits around how you work, not the other way round.',
+    icon: '<path d="M12 3 3 8l9 5 9-5zM3 13l9 5 9-5"/>',
+    href: '/features/',
+  },
+  {
+    title: '.NAM',
+    tag: 'Your Tone, Captured',
+    body: "Capture your own amp or pedal as a Neural Amp Model, or load the community's. Your tone travels with you.",
+    icon: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><circle cx="16" cy="12" r="2.5"/>',
+    href: '/nam/',
+  },
+  {
+    title: 'MCP',
+    tag: 'AI On Your Terms',
+    body: 'Claude can build, arrange, mix and render when you invite it. No slop, and it never takes the pen from you.',
+    icon: '<path d="M4 6h16v10H8l-4 4z"/><path d="M9 11h.01M15 11h.01"/>',
+    href: '/mcp/',
+  },
+  {
+    title: 'ARM · GPU',
+    tag: 'Built For Your Machine',
+    body: 'Tuned for Apple Silicon, every core and the GPU, so the gear you have is enough to make big records.',
+    icon: '<rect x="7" y="7" width="10" height="10" rx="1"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>',
+    href: '/how-it-works/',
+  },
+];
+---
+<section class="wrap section">
+  <div class="head">
+    <div>
+      <p class="eyebrow">Power In Your Hands</p>
+      <h2>{pluginCount} Plugins Included</h2>
+      <p class="sub">Everything you need to finish a track, from the first session. Nothing essential locked behind another paywall.</p>
+    </div>
+  </div>
+  <div class="grid">
+    {cards.map((c) => (
+      <a class="card" href={c.href}>
+        <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#37e3cf" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={c.icon} />
+        <span class="title">{c.title}</span>
+        <span class="tag">{c.tag}</span>
+        <span class="body">{c.body}</span>
+      </a>
+    ))}
+  </div>
+  <div class="cta">
+    <a class="btn btn-primary try" href={links.tryInBrowser}>Try Bloom in your browser <Arrow /></a>
+  </div>
+</section>
+
+<style>
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+  h2 { margin: 0; font: 800 44px/1.05 var(--font-display); font-stretch: 116%; letter-spacing: -.02em; }
+  .sub { margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: var(--muted); }
+  .cta { display: flex; justify-content: center; margin-top: 32px; }
+  .try { min-height: 50px; padding: 0 24px; border-radius: 12px; box-shadow: 0 0 30px rgba(55,227,207,.3); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .card {
+    background: var(--panel-deep);
+    padding: 26px 24px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-decoration: none;
+    transition: background .15s;
+  }
+  .card:hover { background: var(--panel); }
+  .title { font: 800 27px/1.1 var(--font-display); font-stretch: 108%; color: var(--ink-strong); white-space: nowrap; }
+  .tag { font: 700 15px/1.3 var(--font-body); color: var(--amber); }
+  .body { font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+</style>

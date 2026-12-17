@@ -1,0 +1,80 @@
+---
+import { links } from '../data/site';
+const year = new Date().getFullYear();
+const columns = [
+  {
+    title: 'Products',
+    items: [
+      { label: 'Bloom DAW', href: '/bloom/' },
+      { label: 'Try Bloom live', href: links.tryInBrowser },
+      { label: `All 26 plugins`, href: links.plugins },
+      { label: 'Halflife ($9.99)', href: links.halflife },
+      { label: 'Free samples', href: '/samples/' },
+    ],
+  },
+  {
+    title: 'Learn',
+    items: [
+      { label: 'Learn Bloom', href: links.learn },
+      { label: 'Features', href: '/features/' },
+      { label: 'How it works', href: '/how-it-works/' },
+      { label: 'Claude & MCP', href: links.mcp },
+      { label: 'FAQ', href: links.faq },
+    ],
+  },
+  {
+    title: 'Community',
+    items: [
+      { label: 'Discord', href: links.discord },
+      { label: 'YouTube', href: links.youtube },
+      { label: 'Reddit', href: links.reddit },
+      { label: 'Instagram', href: links.instagram },
+      { label: 'GitHub', href: links.github },
+    ],
+  },
+];
+---
+<footer class="site-footer">
+  <div class="wrap grid">
+    <div>
+      <div class="name">BITDEPTH AUDIO</div>
+      <p>Independent audio software, made for and with artists. © {year}</p>
+    </div>
+    {columns.map((col) => (
+      <div class="col">
+        <strong>{col.title}</strong>
+        {col.items.map((item) => <a href={item.href}>{item.label}</a>)}
+      </div>
+    ))}
+  </div>
+  <div class="wrap legal">
+    <a href="/support/">Support &amp; specs</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="/terms/">Terms</a>
+    <a href={links.sponsor}>Sponsor</a>
+  </div>
+</footer>
+
+<style>
+  .site-footer { border-top: 1px solid var(--line); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 32px;
+    padding-block: 48px 32px;
+    font-size: 14px;
+  }
+  .name { font: 700 15px/1 var(--font-display); font-stretch: 120%; letter-spacing: .04em; }
+  p { margin: 12px 0 0; color: var(--dim); }
+  .col { display: flex; flex-direction: column; gap: 8px; }
+  .col strong { color: var(--ink); }
+  a { color: var(--dim); text-decoration: none; }
+  a:hover { color: var(--teal); }
+  .legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-block: 0 40px;
+    font-size: 13px;
+  }
+</style>

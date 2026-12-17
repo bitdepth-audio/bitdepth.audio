@@ -1,0 +1,45 @@
+---
+import Page from '../layouts/Page.astro';
+import QAList from '../components/QAList.astro';
+import { faqLd, type QA } from '../lib/ld';
+
+const qas: QA[] = [
+  [
+    "What are the system requirements for Bloom?",
+    "Apple Silicon Mac (M1 or newer) running macOS 11 or later. Windows and Linux builds are in development."
+  ],
+  [
+    "What plugin formats does Bloom host and ship?",
+    "Bloom hosts VST3 and CLAP plugins and Neural Amp Modeler (.nam) files. The 26 included Bitdepth plugins also ship as VST3 and CLAP for Ableton Live, Reaper, Bitwig, and Studio One."
+  ],
+  [
+    "How do updates and licensing work?",
+    "Early access starts at $0.99+ on Gumroad and includes every update through v1. No subscription, no iLok, and no always-online DRM."
+  ],
+  [
+    "Where do I get help or report a bug?",
+    "Join the Bitdepth Audio Discord (discord.com/invite/Pzs5bxfKk) or open an issue on GitHub (github.com/bitdepth-audio/stave-plugins)."
+  ]
+];
+
+const ld = [
+  faqLd(qas)
+];
+---
+<Page
+  title={"Support & System Requirements | Bitdepth Audio"}
+  description={"System requirements, plugin formats (VST3, CLAP, NAM), licensing, updates, and community support for Bloom DAW and Bitdepth Audio plugins."}
+  crumb={"Support"}
+  h1={"Support"}
+  h1em={"system specs & help"}
+  ld={ld}
+>
+  <p class="answer">Bloom runs natively on Apple Silicon Macs (macOS 11+), includes 26 VST3/CLAP plugins, and requires no iLok or subscription.</p>
+  <QAList qas={qas} />
+  <h2>Community &amp; bug reports</h2>
+  <ul>
+    <li><a href="https://discord.com/invite/Pzs5bxfKk">Bitdepth Audio Discord</a> — direct support, feedback, and nightly discussion.</li>
+    <li><a href="https://github.com/bitdepth-audio/stave-plugins">GitHub</a> — plugin source and issue tracking.</li>
+    <li><a href="https://www.reddit.com/r/bitdepth_audio/">r/bitdepth_audio</a> — community showcase and tips.</li>
+  </ul>
+</Page>

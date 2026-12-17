@@ -14,28 +14,54 @@ Bloom hosts VST3 and CLAP plugins, plays Neural Amp Modeler (`.nam`) files, capt
 
 ## What's in this repo
 
-A static site served by GitHub Pages from `main` (custom domain in `CNAME`; `.nojekyll`, so files are served as they are).
+An [Astro](https://astro.build) site, built by GitHub Actions and deployed to GitHub Pages (custom domain in `public/CNAME`). Every page is built from `src/`; `public/` holds only static files (images, audio, the WebAssembly builds, `llms.txt`, the sitemap).
 
 | Path | What it is |
 |---|---|
-| `index.html`, `site.css` | The home page, with a playable demo session rendered by the real plugins |
-| `features/`, `nam/`, `capture/`, `mcp/`, `faq/` | Product pages |
-| `plugins/` | One page per Bitdepth plugin, listing what it does and every control |
-| `learn/` | Step-by-step tutorials |
-| `llms.txt`, `llms-full.txt` | Product facts for AI assistants and search ([llmstxt.org](https://llmstxt.org)) |
-| `sitemap.xml`, `robots.txt` | For search engines |
-| `img/`, `audio/` | Images and audio demos |
-| `_build/` | The page generator (not published: Pages skips folders starting with `_`) |
+| `src/pages/index.astro` | The home page, built from `src/components/` |
+| `src/pages/plugins/` | The plugins index and one page per plugin, all from `src/data/plugins.json` |
+| `src/pages/learn/` | The Learn hub and one page per lesson, from `src/data/learn.json` |
+| `src/pages/*.astro` | Product and legal pages: Bloom, Features, How it works, NAM, Capture, MCP, FAQ, Halflife, Samples, Support, Privacy, Terms, 404 |
+| `src/pages/bloom/try.astro` | Bloom running in the browser (WebAssembly, full window) |
+| `src/layouts/` | `Base.astro` (the `<head>`) and `Page.astro` (header, breadcrumb, H1, "Get Bloom" box, footer for reading pages) |
+| `src/components/` | Home page sections, header, footer, plugin card, live plugin, audio preview player, Q&A list |
+| `src/styles/` | `global.css` (brand tokens), `content.css` (reading pages), `learn.css` |
+| `src/lib/` | Typed access to the data, and structured-data (JSON-LD) helpers |
+| `public/` | Images, audio, `wasm/` and `bloom-wasm/`, `llms.txt`, `sitemap.xml`, `robots.txt`, `CNAME` |
+| `_build/prep_media.py` | Prepares plugin images and audio demos from stave-plugins and updates `plugins.json` |
+| `.github/workflows/` | Build check on pull requests, deploy to Pages on `main` |
 
 ## Working on it
 
-Most reading pages are generated:
+Needs Node 22.23.4 or later.
 
 ```sh
-python3 _build/build_pages.py . pages   # features, nam, capture, plugins, learn, mcp, faq
-python3 _build/build_pages.py . 404
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # static site in dist/
+npm run preview   # serve dist/
 ```
 
-Preview locally with any static server, for example `python3 -m http.server`, then open http://localhost:8000. Pushing to `main` publishes.
+- **Add or edit a plugin:** edit its entry in `src/data/plugins.json`. Its page, card, the plugins index and the home page counts update from there.
+- **Publish a lesson video:** in `src/data/learn.json`, set the lesson's `video` to `"yt:<id>"` (or an mp4 URL) and `duration` to e.g. `"PT3M"`.
+- **Edit a product page:** edit `src/pages/<page>.astro`. Pages with a FAQ keep their questions in a `qas` list at the top, which feeds both the page and its structured data.
+
+## Deploying to GitHub Pages
+
+The site is static, so GitHub Pages hosts it as before. The difference is that Pages now publishes the Astro build (`dist/`) from a GitHub Actions workflow, instead of serving files straight from `main`.
+
+**One-time setup, before the first Astro merge to `main`:**
+
+1. In the repository that serves bitdepth.audio, open **Settings → Pages** and set **Source** to **GitHub Actions**. If it stays on "Deploy from a branch", Pages serves the raw Astro source and the site breaks.
+2. Keep the custom domain on that repository only. `public/CNAME` (bitdepth.audio) ships in every build, and GitHub lets only one repository claim a domain, so don't turn on Pages for a fork with this CNAME.
+3. Keep **Enforce HTTPS** turned on.
+
+**After that:**
+
+- Every push to `main` runs "Deploy site to GitHub Pages" (`.github/workflows/deploy.yml`), which builds and publishes in about a minute. Watch it under the Actions tab.
+- Pull requests only run "Build check" (`.github/workflows/build.yml`). Nothing is published until a merge to `main`.
+- Changes from a fork reach the live site through a PR into `bitdepth-audio/bitdepth.audio:main`.
+- No server headers are needed. The WebAssembly demos (`/bloom/try/` and the live plugins) run on plain Pages hosting, and `404.html` is served for unknown URLs.
+- Limits: the build is about 120 MB, well under Pages' 1 GB site limit. Keep single files under 100 MB, or put them in a GitHub release the way the Halflife and sample downloads are.
 
 Found something wrong on the site? [Open an issue](https://github.com/bitdepth-audio/bitdepth.audio/issues).

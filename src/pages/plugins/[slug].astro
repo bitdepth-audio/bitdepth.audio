@@ -1,0 +1,161 @@
+---
+import Page from '../../layouts/Page.astro';
+import LivePlugin from '../../components/LivePlugin.astro';
+import HearPlayer from '../../components/HearPlayer.astro';
+import PluginCard from '../../components/PluginCard.astro';
+import QAList from '../../components/QAList.astro';
+import { faqLd, type QA } from '../../lib/ld';
+import { lowerFirst, plugins, type Plugin } from '../../lib/plugins';
+import { links } from '../../data/site';
+
+export function getStaticPaths() {
+  return plugins.map((plugin) => ({ params: { slug: plugin.slug }, props: { plugin } }));
+}
+
+interface Props {
+  plugin: Plugin;
+}
+
+const { plugin: p } = Astro.props;
+const site = 'https://bitdepth.audio';
+const url = `${site}/plugins/${p.slug}/`;
+const kind = lowerFirst(p.kind);
+const line = p.line.replace(/\.$/, '');
+const hasDry = p.hear?.items.some((i) => i.label === 'DRY');
+
+const qas: QA[] = [
+  [
+    `Does ${p.name} work in other DAWs?`,
+    `Yes. ${p.name} runs as a VST3 and CLAP plugin in Ableton Live, Bitwig, Reaper, Studio One and other VST3 or CLAP hosts. It is not available as an Audio Unit yet, so Logic Pro cannot load it.`,
+  ],
+  [
+    `How do I get ${p.name}?`,
+    `${p.name} is one of the 26 Bitdepth plugins included with Bloom early access. Buying Bloom gets you the DAW and all 26 plugins, with every update through v1.`,
+  ],
+];
+
+const app = {
+  '@type': 'SoftwareApplication',
+  '@id': `${url}#app`,
+  name: `Bitdepth ${p.name}`,
+  applicationCategory: 'MultimediaApplication',
+  applicationSubCategory: `Audio plugin (${p.kind})`,
+  operatingSystem: 'macOS 11 or later (Apple Silicon)',
+  description: p.line,
+  publisher: { '@type': 'Organization', name: 'Bitdepth Audio', url: `${site}/` },
+  isPartOf: { '@id': `${site}/#bloom` },
+  url,
+  ...(p.media ? { image: `${site}/img/plugins/${p.slug}.webp`, screenshot: `${site}/img/plugins/${p.slug}.webp` } : {}),
+  offers: {
+    '@type': 'Offer',
+    url: links.gumroad,
+    price: '0.99',
+    priceCurrency: 'USD',
+    description: 'Included with Bloom early access',
+  },
+};
+---
+<Page
+  title={`${p.name}, ${kind} plugin for Mac | Bitdepth`}
+  ogTitle={`${p.name}: ${line}`}
+  description={`${p.line} A ${kind} for Mac (VST3, CLAP), included with the Bloom DAW.`}
+  crumb={p.name}
+  parents={[{ name: 'Plugins', path: '/plugins/' }]}
+  h1={p.name}
+  h1em={line}
+  ld={[app, faqLd(qas)]}
+>
+  {p.media && p.live && (
+    <LivePlugin
+      slug={p.slug}
+      name={p.name}
+      width={p.media.w}
+      height={p.media.h}
+      clip={p.live.clip}
+      synth={p.live.synth}
+      transpose={p.slug === 'opal' ? -12 : 0}
+      velocity={p.slug === 'opal' ? 68 : 100}
+    />
+  )}
+  {p.media && !p.live && (
+    <figure class="stage" style={`--accent:${p.media.accent}`}>
+      <img src={`/img/plugins/${p.slug}.webp`} width={p.media.w} height={p.media.h} alt={`The ${p.name} plugin interface`} fetchpriority="high" />
+    </figure>
+  )}
+
+  <section class="pdp-buy" aria-label="Product details and purchase">
+    <div class="pdp-buy-info">
+      <span class="pdp-badge">VST3 · CLAP · macOS Apple Silicon</span>
+      <h2 class="pdp-title">{p.name} + All 26 Plugins + Bloom DAW</h2>
+      <p class="pdp-sub">
+        Pay once on Gumroad (<span class="pdp-price">$0.99+ for everything</span>) — includes {p.name}, all 26 studio plugins,
+        Bloom DAW, and every update through v1.
+      </p>
+    </div>
+    <div class="pdp-actions">
+      <a class="btn" href={links.gumroad}>Buy Everything · $0.99+ on Gumroad</a>
+      <a class="ghost" href={links.tryInBrowser}>Try in Bloom DAW</a>
+    </div>
+  </section>
+
+  <p class="answer">{p.lede}</p>
+  <ul class="specs">
+    <li>{p.kind}</li><li>{p.group}</li><li>VST3 and CLAP</li><li>Mac today, Windows and Linux coming</li><li>Included with Bloom</li>
+  </ul>
+
+  {p.hear && (
+    <>
+      <h2>Hear it</h2>
+      {p.hear.kind === 'presets' ? (
+        <p>
+          Factory presets on a short loop, rendered by the plugin itself. Click one to play, and switch while it plays to
+          compare.{hasDry && <> <b>DRY</b> is the loop without {p.name}.</>}
+        </p>
+      ) : (
+        <p>Wet &amp; dry examples from the <em>Fault Glass</em> session, rendered through {p.name}. Switch while playing to compare.</p>
+      )}
+      <HearPlayer accent={p.media?.accent} items={p.hear.items} />
+    </>
+  )}
+  {p.samples && (
+    <p>
+      <a href={`/samples/#${p.samples.anchor}`}>Free samples: {p.samples.count} sounds from a real session, through {p.name}</a>,
+      royalty-free 24-bit WAV.
+    </p>
+  )}
+  {p.short && <p><a href={`https://youtube.com/shorts/${p.short}`}>Watch {p.name} on YouTube</a>.</p>}
+  {p.explainer && (
+    <>
+      <h2>How it works</h2>
+      <iframe
+        style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"
+        src={`https://www.youtube-nocookie.com/embed/${p.explainer.id}`}
+        title={p.explainer.title}
+        loading="lazy"
+        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen></iframe>
+    </>
+  )}
+
+  <h2>What does {p.name} do?</h2>
+  <ul class="feats">
+    {p.does.map((d, i) => <li><span class="fn">{String(i + 1).padStart(2, '0')}</span>{d}</li>)}
+  </ul>
+
+  <h2>What is it good for?</h2>
+  <ul class="uses">{p.uses.map((u) => <li>{u}</li>)}</ul>
+
+  <h2>Controls</h2>
+  <ul class="controls">
+    {p.controls.map((c) => <li><b>{c.group}</b>{c.params.map((x) => <><code>{x}</code> </>)}</li>)}
+  </ul>
+  {p.note && <p>{p.note.text}{p.note.links.map((l) => <> <a href={l.href}>{l.label}</a>.</>)}</p>}
+
+  <QAList qas={qas} />
+
+  <h2>Related plugins</h2>
+  <div class="pgrid small">
+    {p.related.map((slug) => <PluginCard slug={slug} />)}
+  </div>
+  <p><a href="/plugins/">All 26 Bitdepth plugins</a></p>
+</Page>

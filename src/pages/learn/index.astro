@@ -1,0 +1,62 @@
+---
+import Page from '../../layouts/Page.astro';
+import LessonThumb from '../../components/LessonThumb.astro';
+import { lessons, sections } from '../../lib/learn';
+import '../../styles/learn.css';
+
+const site = 'https://bitdepth.audio';
+const first = lessons[0];
+const startMinutes = lessons.filter((l) => l.section === 'start').reduce((n, l) => n + l.minutes, 0);
+const course = {
+  '@type': 'ItemList',
+  name: 'Learn Bloom',
+  numberOfItems: lessons.length,
+  itemListElement: lessons.map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site}/learn/${l.slug}/`, name: l.title })),
+};
+---
+<Page
+  title="Learn Bloom: video tutorials and getting started"
+  description="Learn Bloom, the DAW by Bitdepth Audio: short video tutorials and written steps for setup, recording, MIDI, plugins, mixing, NAM amp models, hardware capture, export and MCP."
+  crumb="Learn"
+  h1="Learn"
+  h1em="tutorials and getting started"
+  ld={[course]}
+  wide
+>
+  <p class="answer">
+    Short lessons for Bloom, from installing it to capturing your amp and making music with Claude. Every lesson has
+    written steps; videos are on the way.
+  </p>
+  <div class="featured">
+    <a class="lesson" href={`/learn/${first.slug}/`}><LessonThumb lesson={first} /></a>
+    <div>
+      <span class="kicker">Start here</span>
+      <h2>{first.title}</h2>
+      <p>{first.summary} Then work down the list: about {startMinutes} minutes to your first recording.</p>
+      <a class="btn" href={`/learn/${first.slug}/`}>Start lesson 1</a>
+    </div>
+  </div>
+  <ul class="sections">
+    {sections.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}
+  </ul>
+  {sections.map((s) => (
+    <>
+      <div class="sec-head"><h2 id={s.id}>{s.title}</h2><p>{s.description}</p></div>
+      <ul class="lessons">
+        {lessons.filter((l) => l.section === s.id).map((l) => (
+          <li>
+            <a class="lesson" href={`/learn/${l.slug}/`}>
+              <LessonThumb lesson={l} /><span class="lt">{l.title}</span><span class="ls">{l.summary}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
+  ))}
+  <h2>Reference</h2>
+  <ul>
+    <li><a href="/faq/">Bloom FAQ</a></li>
+    <li><a href="/plugins/">The 26 Bitdepth plugins</a></li>
+    <li><a href="/mcp/">The MCP server and its tools</a></li>
+  </ul>
+</Page>

@@ -1,0 +1,96 @@
+---
+import Page from '../layouts/Page.astro';
+import QAList from '../components/QAList.astro';
+import { faqLd, type QA } from '../lib/ld';
+
+const qas: QA[] = [
+  [
+    "What is Bloom?",
+    "Bloom is a DAW (digital audio workstation) made by Bitdepth Audio. Mac is the first platform; Windows and Linux are coming. It hosts VST3 and CLAP plugins, includes 26 Bitdepth plugins, plays Neural Amp Modeler files and has an MCP server for AI assistants."
+  ],
+  [
+    "What does Bloom run on?",
+    "Today, Apple Silicon Macs running macOS 11 or later. Mac is the first target, not the only one: Windows and Linux versions are coming."
+  ],
+  [
+    "Is Bloom available on Windows or Linux?",
+    "Not yet. Mac is the first target, and Windows and Linux versions are on the way."
+  ],
+  [
+    "How much does Bloom cost?",
+    "Bloom is in early access, and you pay what you want from $0.99 on Gumroad or the Bitdepth shop. Every update through v1 is included."
+  ],
+  [
+    "Where do I buy Bloom?",
+    "On Gumroad, at ryanbahan.gumroad.com/l/bloom."
+  ],
+  [
+    "Can I support development without buying?",
+    "Yes. You can sponsor Bitdepth monthly at any amount, at ryanbahan.gumroad.com/l/vtnywl."
+  ],
+  [
+    "Does Bloom support VST3, CLAP and AU plugins?",
+    "Bloom hosts VST3 and CLAP plugins, with their editors docked in the window. AU is not available yet."
+  ],
+  [
+    "Does Bloom play Neural Amp Modeler (.nam) files?",
+    "Yes. Drag a .nam file from Finder onto a track to play it, and drop a cab IR onto it. An Amp models browser shows each model's gear, architecture, sample rate and ESR."
+  ],
+  [
+    "Can I capture my own amp or pedal?",
+    "Yes. Run a 3-minute test signal through it; Bloom trains a model on your Mac, and you play it in the Replica plugin."
+  ],
+  [
+    "Can I use outboard gear?",
+    "Yes. Bloom measures round-trip latency and compensates for it, so outboard hardware plays in time like a plugin."
+  ],
+  [
+    "How low is the latency?",
+    "Bloom was benchmarked at a 32-sample buffer recording 100 tracks while playing 100 more, with no dropouts."
+  ],
+  [
+    "Can I export stems?",
+    "Yes. Bloom exports a mixdown and stems with LUFS loudness, and can bounce and freeze tracks."
+  ],
+  [
+    "Can Claude make music in Bloom?",
+    "Yes. Bloom ships an MCP server, bloom-mcp, with 44 tools. Connect it with: claude mcp add bloom -- /Applications/Bloom.app/Contents/MacOS/bloom-mcp"
+  ],
+  [
+    "Does Bloom have an API?",
+    "Yes. A local HTTP API, a headless mode and offline rendering."
+  ],
+  [
+    "Is Bloom open source?",
+    "Bloom itself is being open-sourced under GPLv3; its code is not public yet. The Bitdepth plugins and the stave framework they are built on are already open source under the MIT license, on GitHub at github.com/bitdepth-audio/stave-plugins and github.com/stave-dsp/stave."
+  ],
+  [
+    "Does Bloom have ads, upsells or AI slop?",
+    "No. There are no ads and no bullshit. AI in Bloom is there only where you want it: assistants that can tune, set up channels and help you create, never generated filler."
+  ],
+  [
+    "Can I earn money recommending Bloom?",
+    "Yes. Anyone can apply to be a Bloom affiliate through Gumroad and earn 50% of every sale they refer: https://ryanbahan.gumroad.com/affiliates"
+  ],
+  [
+    "Who makes Bloom?",
+    "One musician-engineer, under the name Bitdepth Audio."
+  ]
+];
+
+const ld = [
+  faqLd(qas)
+];
+---
+<Page
+  title={"Bloom FAQ: price, Mac support, plugins, NAM and MCP"}
+  description={"Answers about Bloom, the DAW by Bitdepth Audio: price, system requirements, VST3 and CLAP support, Neural Amp Modeler, hardware capture, MCP and open source."}
+  crumb={"FAQ"}
+  h1={"FAQ"}
+  h1em={"short answers about Bloom"}
+  ld={ld}
+>
+  <p class="answer">Bloom is the future of the DAW: a low-latency DAW with AI where you want it, surreal instruments and no ads, made by Bitdepth Audio and in early access from $0.99. Here are short answers to the common questions.</p>
+  <QAList qas={qas} />
+  <p>More detail: <a href="/features/">features</a>, <a href="/nam/">Neural Amp Modeler</a>, <a href="/capture/">capture</a>, <a href="/plugins/">plugins</a> and <a href="/mcp/">MCP</a>.</p>
+</Page>

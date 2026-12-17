@@ -1,0 +1,122 @@
+---
+import { links } from '../data/site';
+
+const steps = [
+  { lead: 'Install Bloom.', text: 'The MCP server, bloom-mcp, ships inside the app. Nothing else to set up.' },
+  { lead: 'Connect Claude.', text: 'One command adds Bloom to Claude Code, or point any MCP client at it.' },
+  { lead: 'Create together.', text: 'Ask for a beat, an arrangement, a mix or a render. You direct, edit and keep every decision.' },
+];
+const pills = ['44 tools', 'Runs on your Mac', 'Any MCP client', 'Local HTTP API + headless mode'];
+---
+<section class="wrap section mcp-section">
+  <div class="panel">
+    <div class="copy">
+      <p class="eyebrow">Bloom + Claude, over MCP</p>
+      <h2>Create with AI.<br /><span>Stay the artist.</span></h2>
+      <p class="lede">
+        Bloom ships its own MCP server, so Claude or any MCP client can build, arrange, mix and render tracks with you.
+        It's there when you invite it and quiet when you don't.
+      </p>
+      <ol>
+        {steps.map((s, i) => (
+          <li>
+            <span class="num" aria-hidden="true">{i + 1}</span>
+            <span><strong>{s.lead}</strong> {s.text}</span>
+          </li>
+        ))}
+      </ol>
+      <ul class="pills">
+        {pills.map((p) => <li>{p}</li>)}
+      </ul>
+      <div><a class="btn btn-primary" href={links.learnMcp}>Read the MCP guide</a></div>
+    </div>
+    <figure class="terminal">
+      <div class="chrome" aria-hidden="true"><span></span><span></span><span></span><em>Terminal</em></div>
+      <pre><span class="c"># connect once</span>
+<span class="t">$</span> claude mcp add bloom -- /Applications/Bloom.app/Contents/MacOS/bloom-mcp
+
+<span class="c"># then just ask</span>
+<span class="a">you</span>  Build a 92 bpm groove: drums, bass and a guitar
+     through Halo. Add Engram on the guitar and
+     render a WAV I can keep working on.
+
+<span class="t">claude</span> creates 3 tracks · writes 8 bars · inserts Halo
+       + Engram · balances levels · renders groove.wav
+<span class="c">[example prompt; Claude works through Bloom's 44 tools]</span></pre>
+      <figcaption class="sr-only">Connecting Bloom to Claude Code, with an example prompt.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .mcp-section { padding-bottom: 120px; }
+  .panel {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 48px;
+  }
+  .copy { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+  .copy .eyebrow { margin: 0; }
+  h2 { margin: 0; font: 800 44px/1.04 var(--font-display); font-stretch: 116%; letter-spacing: -.02em; text-wrap: balance; }
+  h2 span { color: var(--dim); font-weight: 600; }
+  .lede { margin: 0; font-size: 17px; line-height: 1.65; color: var(--muted); }
+  ol { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  li { display: flex; gap: 14px; align-items: flex-start; font-size: 15.5px; line-height: 1.55; color: var(--ink-soft); }
+  li strong { color: var(--ink-strong); }
+  .num {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--teal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font: 700 13px/1 var(--font-mono);
+    color: var(--teal);
+  }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
+  .pills li {
+    padding: 9px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .copy > div { margin-top: 8px; }
+
+  .terminal {
+    flex: 1 1 480px;
+    min-width: 0;
+    margin: 0;
+    background: var(--ground);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .chrome { display: flex; gap: 7px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .chrome span { width: 11px; height: 11px; border-radius: 50%; background: var(--line-strong); }
+  .chrome em { margin-left: 8px; font: normal 500 12px/1 var(--font-mono); color: var(--dim); }
+  pre {
+    margin: 0;
+    padding: 22px 22px 26px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font: 400 13.5px/1.8 var(--font-mono);
+    color: var(--ink-soft);
+  }
+  .c { color: var(--dim); }
+  .t { color: var(--teal); }
+  .a { color: var(--amber); }
+
+  @media (max-width: 640px) {
+    .panel { padding: 28px 20px; gap: 32px; }
+    h2 { font-size: 34px; }
+  }
+</style>

@@ -1,0 +1,15 @@
+---
+// Questions and answers rendered as H2 + paragraph, the same list that feeds
+// the page's FAQPage structured data.
+import type { QA } from '../lib/ld';
+interface Props {
+  qas: QA[];
+}
+const { qas } = Astro.props;
+---
+{qas.map(([q, a]) => (
+  <>
+    <h2>{q}</h2>
+    <p>{a}</p>
+  </>
+))}

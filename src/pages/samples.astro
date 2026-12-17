@@ -1,0 +1,609 @@
+---
+import Page from '../layouts/Page.astro';
+import QAList from '../components/QAList.astro';
+import { faqLd, type QA } from '../lib/ld';
+
+const qas: QA[] = [
+  [
+    "Are these samples free for commercial use?",
+    "Yes. Use them in any music you make, commercial or not, with no credit required. The only rule: don't resell or redistribute the samples themselves as samples."
+  ],
+  [
+    "What format are the samples?",
+    "24-bit, 48 kHz stereo WAV files in the Session Pack plus full-wet Fault Glass stems, named with the plugin chain that made each sound."
+  ],
+  [
+    "How were they made?",
+    "Recorded and rendered inside Bloom DAW through Bitdepth plugins: Halo, Anvil, Ballast, Undertow, Dynamo, Heirloom, Vault, Eddy, Engram, Worldline, Ribbon, Revenant, Saga, Shiver, Chime, Opal, Smear and Meridian."
+  ],
+  [
+    "Where do I share what I make with them?",
+    "Post it in r/bitdepth_audio or the Bitdepth Discord. We'd love to hear it."
+  ]
+];
+
+const ld = [
+  faqLd(qas),
+  {
+    "@type": "ItemList",
+    "name": "Bitdepth Free Sound Pack",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@type": "AudioObject",
+          "name": "Bitdepth Chorus Stack 01 (Halo + Tolex guitars, Chime pad + sub)",
+          "contentUrl": "https://bitdepth.audio/samples/preview/session-chorus-stack-01.mp3",
+          "encodingFormat": "audio/mpeg",
+          "license": "https://bitdepth.audio/samples/#license"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "item": {
+          "@type": "AudioObject",
+          "name": "Bitdepth Chorus Stack 02 (Halo + Tolex guitars, Chime pad + sub)",
+          "contentUrl": "https://bitdepth.audio/samples/preview/session-chorus-stack-02.mp3",
+          "encodingFormat": "audio/mpeg",
+          "license": "https://bitdepth.audio/samples/#license"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@type": "AudioObject",
+          "name": "Bitdepth Heavy Trem Guitar 01 (Halo, Tolex, Eddy, Vault)",
+          "contentUrl": "https://bitdepth.audio/samples/preview/session-heavy-trem-guitar-01.mp3",
+          "encodingFormat": "audio/mpeg",
+          "license": "https://bitdepth.audio/samples/#license"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "item": {
+          "@type": "AudioObject",
+          "name": "Bitdepth Heavy Trem Guitar 02 (Halo, Tolex, Eddy, Vault)",
+          "contentUrl": "https://bitdepth.audio/samples/preview/session-heavy-trem-guitar-02.mp3",
+          "encodingFormat": "audio/mpeg",
+          "license": "https://bitdepth.audio/samples/#license"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "item": {
+          "@type": "AudioObject",
+          "name": "Bitdepth Heavy Trem Guitar 03 (Halo, Tolex, Eddy, Vault)",
+          "contentUrl": "https://bitdepth.audio/samples/preview/session-heavy-trem-guitar-03.mp3",
+          "encodingFormat": "audio/mpeg",
+          "license": "https://bitdepth.audio/samples/#license"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "item": {
+          "@type": "AudioObject",
+          "name": "Bitdepth Heavy Trem Guitar 04 (Halo, Tolex, Eddy, Vault)",
+          "contentUrl": "https://bitdepth.audio/samples/preview/session-heavy-trem-guitar-04.mp3",
+          "encodingFormat": "audio/mpeg",
+          "license": "https://bitdepth.audio/samples/#license"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "item": {
+          "@type": "AudioObject",
+          "name": "Bitdepth Lead Pad 01 (Chime, Vault, Meridian)",
+          "contentUrl": "https://bitdepth.audio/samples/preview/session-lead-pad-01.mp3",
+          "encodingFormat": "audio/mpeg",
+          "license": "https://bitdepth.audio/samples/#license"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "item": {
+          "@type": "AudioObject",
+          "name": "Bitdepth Lead Pad 02 (Chime, Vault, Meridian)",
+          "contentUrl": "https://bitdepth.audio/samples/preview/session-lead-pad-02.mp3",
+          "encodingFormat": "audio/mpeg",
+          "license": "https://bitdepth.audio/samples/#license"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 9,
+        "item": {
+          "@type": "AudioObject",
+          "name": "Bitdepth Lead Pad 03 (Chime, Vault, Meridian)",
+          "contentUrl": "https://bitdepth.audio/samples/preview/session-lead-pad-03.mp3",
+          "encodingFormat": "audio/mpeg",
+          "license": "https://bitdepth.audio/samples/#license"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 10,
+        "item": {
+          "@type": "AudioObject",
+          "name": "Bitdepth Pulse 01 (Opal, Eddy)",
+          "contentUrl": "https://bitdepth.audio/samples/preview/session-pulse-01.mp3",
+          "encodingFormat": "audio/mpeg",
+          "license": "https://bitdepth.audio/samples/#license"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 11,
+        "item": {
+          "@type": "AudioObject",
+          "name": "Bitdepth Pulse 02 (Opal, Eddy)",
+          "contentUrl": "https://bitdepth.audio/samples/preview/session-pulse-02.mp3",
+          "encodingFormat": "audio/mpeg",
+          "license": "https://bitdepth.audio/samples/#license"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 12,
+        "item": {
+          "@type": "AudioObject",
+          "name": "Bitdepth Pulse 03 (Opal, Eddy)",
+          "contentUrl": "https://bitdepth.audio/samples/preview/session-pulse-03.mp3",
+          "encodingFormat": "audio/mpeg",
+          "license": "https://bitdepth.audio/samples/#license"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 13,
+        "item": {
+          "@type": "AudioObject",
+          "name": "Bitdepth Opal Bells 01 (Opal, Engram, Vault, Smear)",
+          "contentUrl": "https://bitdepth.audio/samples/preview/session-opal-bells-01.mp3",
+          "encodingFormat": "audio/mpeg",
+          "license": "https://bitdepth.audio/samples/#license"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 14,
+        "item": {
+          "@type": "AudioObject",
+          "name": "Bitdepth Opal Bells 02 (Opal, Engram, Vault, Smear)",
+          "contentUrl": "https://bitdepth.audio/samples/preview/session-opal-bells-02.mp3",
+          "encodingFormat": "audio/mpeg",
+          "license": "https://bitdepth.audio/samples/#license"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 15,
+        "item": {
+          "@type": "AudioObject",
+          "name": "Bitdepth Opal Bells 03 (Opal, Engram, Vault, Smear)",
+          "contentUrl": "https://bitdepth.audio/samples/preview/session-opal-bells-03.mp3",
+          "encodingFormat": "audio/mpeg",
+          "license": "https://bitdepth.audio/samples/#license"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 16,
+        "item": {
+          "@type": "AudioObject",
+          "name": "Bitdepth Opal Bells 04 (Opal, Engram, Vault, Smear)",
+          "contentUrl": "https://bitdepth.audio/samples/preview/session-opal-bells-04.mp3",
+          "encodingFormat": "audio/mpeg",
+          "license": "https://bitdepth.audio/samples/#license"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 17,
+        "item": {
+          "@type": "AudioObject",
+          "name": "Bitdepth Ghost Music Box 01 (Opal, Worldline, Ribbon, Smear)",
+          "contentUrl": "https://bitdepth.audio/samples/preview/session-ghost-music-box-01.mp3",
+          "encodingFormat": "audio/mpeg",
+          "license": "https://bitdepth.audio/samples/#license"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 18,
+        "item": {
+          "@type": "AudioObject",
+          "name": "Bitdepth Ghost Music Box 02 (Opal, Worldline, Ribbon, Smear)",
+          "contentUrl": "https://bitdepth.audio/samples/preview/session-ghost-music-box-02.mp3",
+          "encodingFormat": "audio/mpeg",
+          "license": "https://bitdepth.audio/samples/#license"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 19,
+        "item": {
+          "@type": "AudioObject",
+          "name": "Bitdepth Ghost Music Box 03 (Opal, Worldline, Ribbon, Smear)",
+          "contentUrl": "https://bitdepth.audio/samples/preview/session-ghost-music-box-03.mp3",
+          "encodingFormat": "audio/mpeg",
+          "license": "https://bitdepth.audio/samples/#license"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 20,
+        "item": {
+          "@type": "AudioObject",
+          "name": "Bitdepth Ghost Music Box 04 (Opal, Worldline, Ribbon, Smear)",
+          "contentUrl": "https://bitdepth.audio/samples/preview/session-ghost-music-box-04.mp3",
+          "encodingFormat": "audio/mpeg",
+          "license": "https://bitdepth.audio/samples/#license"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 21,
+        "item": {
+          "@type": "AudioObject",
+          "name": "Bitdepth Clockwork 01 (Opal, Heirloom, Eddy, Smear)",
+          "contentUrl": "https://bitdepth.audio/samples/preview/session-clockwork-01.mp3",
+          "encodingFormat": "audio/mpeg",
+          "license": "https://bitdepth.audio/samples/#license"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 22,
+        "item": {
+          "@type": "AudioObject",
+          "name": "Bitdepth Clockwork 02 (Opal, Heirloom, Eddy, Smear)",
+          "contentUrl": "https://bitdepth.audio/samples/preview/session-clockwork-02.mp3",
+          "encodingFormat": "audio/mpeg",
+          "license": "https://bitdepth.audio/samples/#license"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 23,
+        "item": {
+          "@type": "AudioObject",
+          "name": "Bitdepth Clockwork 03 (Opal, Heirloom, Eddy, Smear)",
+          "contentUrl": "https://bitdepth.audio/samples/preview/session-clockwork-03.mp3",
+          "encodingFormat": "audio/mpeg",
+          "license": "https://bitdepth.audio/samples/#license"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 24,
+        "item": {
+          "@type": "AudioObject",
+          "name": "Bitdepth Clockwork 04 (Opal, Heirloom, Eddy, Smear)",
+          "contentUrl": "https://bitdepth.audio/samples/preview/session-clockwork-04.mp3",
+          "encodingFormat": "audio/mpeg",
+          "license": "https://bitdepth.audio/samples/#license"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 25,
+        "item": {
+          "@type": "AudioObject",
+          "name": "Bitdepth Sub Roots 01 (Chime, Lodestone)",
+          "contentUrl": "https://bitdepth.audio/samples/preview/session-sub-roots-01.mp3",
+          "encodingFormat": "audio/mpeg",
+          "license": "https://bitdepth.audio/samples/#license"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 26,
+        "item": {
+          "@type": "AudioObject",
+          "name": "Bitdepth Sub Roots 02 (Chime, Lodestone)",
+          "contentUrl": "https://bitdepth.audio/samples/preview/session-sub-roots-02.mp3",
+          "encodingFormat": "audio/mpeg",
+          "license": "https://bitdepth.audio/samples/#license"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 27,
+        "item": {
+          "@type": "AudioObject",
+          "name": "Bitdepth Sub Roots 03 (Chime, Lodestone)",
+          "contentUrl": "https://bitdepth.audio/samples/preview/session-sub-roots-03.mp3",
+          "encodingFormat": "audio/mpeg",
+          "license": "https://bitdepth.audio/samples/#license"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 28,
+        "item": {
+          "@type": "AudioObject",
+          "name": "Bitdepth Sub Roots 04 (Chime, Lodestone)",
+          "contentUrl": "https://bitdepth.audio/samples/preview/session-sub-roots-04.mp3",
+          "encodingFormat": "audio/mpeg",
+          "license": "https://bitdepth.audio/samples/#license"
+        }
+      }
+    ]
+  }
+];
+---
+<Page
+  title={"Free samples: Full-wet plugin stems & 28 royalty-free WAVs | Bitdepth Audio"}
+  description={"Audition 16 full-wet Bitdepth plugin stems with instant Wet/Dry A/B plus 28 royalty-free 24-bit WAVs from Bloom DAW."}
+  ogTitle={"Bitdepth Free Sound Pack: Full-Wet Stems & Session Clips"}
+  crumb={"Free samples"}
+  h1={"Free samples"}
+  h1em={"full-wet stems & session WAVs"}
+  ld={ld}
+>
+  <p class="answer">Full-wet plugin showcase stems from <em>Fault Glass</em> plus 28 royalty-free 24-bit WAVs from a real session in Bloom. Toggle <b>Wet ↔ Dry</b> on any card to hear the plugin processing in real time, or download the full pack.</p>
+  <p style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 24px">
+    <a class="btn" href="https://github.com/bitdepth-audio/bitdepth.audio/releases/download/samples-session-vol1/Bitdepth-Session-Pack-All.zip">Download all 28 session WAVs <span>61 MB</span></a>
+    <a class="ghost" href="/bloom/try/">Hear the full mix in Bloom →</a>
+  </p>
+  <h2>Full-wet plugin showcase (16 stems · Wet / Dry A/B)</h2>
+  <div class="wet-grid">
+    <article class="wet-card" data-wet="../audio/fg-gtr-halo.mp4" data-dry="../audio/fg-gtr-dry.mp4">
+      <div class="wet-head"><b>Guitar · Bloom Clean</b><a class="wet-plug" href="/plugins/halo/">Halo</a></div>
+      <p class="wet-desc">High-headroom clean amp that blooms as notes sustain.</p>
+      <div class="wet-actions">
+        <button type="button" data-wplay>▶ Play</button>
+        <button type="button" class="ab" data-wab>Wet</button>
+        <a class="dl" href="/audio/fg-gtr-halo.mp4" download>Save</a>
+      </div>
+    </article>
+    <article class="wet-card" data-wet="../audio/fg-gtr-anvil.mp4" data-dry="../audio/fg-gtr-dry.mp4">
+      <div class="wet-head"><b>Guitar · Shatter Drive</b><a class="wet-plug" href="/plugins/anvil/">Anvil</a></div>
+      <p class="wet-desc">Dual-triode distortion pushing transients into harmonic grit.</p>
+      <div class="wet-actions">
+        <button type="button" data-wplay>▶ Play</button>
+        <button type="button" class="ab" data-wab>Wet</button>
+        <a class="dl" href="/audio/fg-gtr-anvil.mp4" download>Save</a>
+      </div>
+    </article>
+    <article class="wet-card" data-wet="../audio/fg-gtr-engram.mp4" data-dry="../audio/fg-gtr-dry.mp4">
+      <div class="wet-head"><b>Guitar · Memory Cloud</b><a class="wet-plug" href="/plugins/engram/">Engram</a></div>
+      <p class="wet-desc">Attention-memory reverb recalling chords and answering back.</p>
+      <div class="wet-actions">
+        <button type="button" data-wplay>▶ Play</button>
+        <button type="button" class="ab" data-wab>Wet</button>
+        <a class="dl" href="/audio/fg-gtr-engram.mp4" download>Save</a>
+      </div>
+    </article>
+    <article class="wet-card" data-wet="../audio/fg-gtr-worldline.mp4" data-dry="../audio/fg-gtr-dry.mp4">
+      <div class="wet-head"><b>Guitar · Time Fracture</b><a class="wet-plug" href="/plugins/worldline/">Worldline</a></div>
+      <p class="wet-desc">Micro-looping pitch &amp; time grain shifter.</p>
+      <div class="wet-actions">
+        <button type="button" data-wplay>▶ Play</button>
+        <button type="button" class="ab" data-wab>Wet</button>
+        <a class="dl" href="/audio/fg-gtr-worldline.mp4" download>Save</a>
+      </div>
+    </article>
+    <article class="wet-card" data-wet="../audio/fg-bass-ballast.mp4" data-dry="../audio/fg-bass-dry.mp4">
+      <div class="wet-head"><b>Bass · Sub Harmonics</b><a class="wet-plug" href="/plugins/ballast/">Ballast</a></div>
+      <p class="wet-desc">Psychoacoustic 2nd–5th harmonics so bass translates on small speakers.</p>
+      <div class="wet-actions">
+        <button type="button" data-wplay>▶ Play</button>
+        <button type="button" class="ab" data-wab>Wet</button>
+        <a class="dl" href="/audio/fg-bass-ballast.mp4" download>Save</a>
+      </div>
+    </article>
+    <article class="wet-card" data-wet="../audio/fg-bass-undertow.mp4" data-dry="../audio/fg-bass-dry.mp4">
+      <div class="wet-head"><b>Bass · Low-End Anchor</b><a class="wet-plug" href="/plugins/undertow/">Undertow</a></div>
+      <p class="wet-desc">Locked-in sub weight and midrange bite.</p>
+      <div class="wet-actions">
+        <button type="button" data-wplay>▶ Play</button>
+        <button type="button" class="ab" data-wab>Wet</button>
+        <a class="dl" href="/audio/fg-bass-undertow.mp4" download>Save</a>
+      </div>
+    </article>
+    <article class="wet-card" data-wet="../audio/fg-bass-anvil.mp4" data-dry="../audio/fg-bass-dry.mp4">
+      <div class="wet-head"><b>Bass · Fuzz Saturation</b><a class="wet-plug" href="/plugins/anvil/">Anvil</a></div>
+      <p class="wet-desc">Driven bass DI with thick odd-order saturation.</p>
+      <div class="wet-actions">
+        <button type="button" data-wplay>▶ Play</button>
+        <button type="button" class="ab" data-wab>Wet</button>
+        <a class="dl" href="/audio/fg-bass-anvil.mp4" download>Save</a>
+      </div>
+    </article>
+    <article class="wet-card" data-wet="../audio/fg-drums-dynamo.mp4" data-dry="../audio/fg-drums-dry.mp4">
+      <div class="wet-head"><b>Drums · Kinetic Punch</b><a class="wet-plug" href="/plugins/dynamo/">Dynamo</a></div>
+      <p class="wet-desc">Transient-shaping drum energy and room slam.</p>
+      <div class="wet-actions">
+        <button type="button" data-wplay>▶ Play</button>
+        <button type="button" class="ab" data-wab>Wet</button>
+        <a class="dl" href="/audio/fg-drums-dynamo.mp4" download>Save</a>
+      </div>
+    </article>
+    <article class="wet-card" data-wet="../audio/fg-drums-heirloom.mp4" data-dry="../audio/fg-drums-dry.mp4">
+      <div class="wet-head"><b>Drums · Tape Decay</b><a class="wet-plug" href="/plugins/heirloom/">Heirloom</a></div>
+      <p class="wet-desc">Aged oxide flutter, dropouts, and warm mechanical wear.</p>
+      <div class="wet-actions">
+        <button type="button" data-wplay>▶ Play</button>
+        <button type="button" class="ab" data-wab>Wet</button>
+        <a class="dl" href="/audio/fg-drums-heirloom.mp4" download>Save</a>
+      </div>
+    </article>
+    <article class="wet-card" data-wet="../audio/fg-drums-vault.mp4" data-dry="../audio/fg-drums-dry.mp4">
+      <div class="wet-head"><b>Drums · Stone Chamber</b><a class="wet-plug" href="/plugins/vault/">Vault</a></div>
+      <p class="wet-desc">Dense physical room reverb sculpting snare and kit depth.</p>
+      <div class="wet-actions">
+        <button type="button" data-wplay>▶ Play</button>
+        <button type="button" class="ab" data-wab>Wet</button>
+        <a class="dl" href="/audio/fg-drums-vault.mp4" download>Save</a>
+      </div>
+    </article>
+    <article class="wet-card" data-wet="../audio/fg-lead-eddy.mp4" data-dry="../audio/fg-lead-dry.mp4">
+      <div class="wet-head"><b>Lead · Liquid Phase</b><a class="wet-plug" href="/plugins/eddy/">Eddy</a></div>
+      <p class="wet-desc">Swirling fluid modulation and stereo movement.</p>
+      <div class="wet-actions">
+        <button type="button" data-wplay>▶ Play</button>
+        <button type="button" class="ab" data-wab>Wet</button>
+        <a class="dl" href="/audio/fg-lead-eddy.mp4" download>Save</a>
+      </div>
+    </article>
+    <article class="wet-card" data-wet="../audio/fg-lead-engram.mp4" data-dry="../audio/fg-lead-dry.mp4">
+      <div class="wet-head"><b>Lead · Memory Tail</b><a class="wet-plug" href="/plugins/engram/">Engram</a></div>
+      <p class="wet-desc">Melodic lead echoed through Engram&#x27;s harmonic memory.</p>
+      <div class="wet-actions">
+        <button type="button" data-wplay>▶ Play</button>
+        <button type="button" class="ab" data-wab>Wet</button>
+        <a class="dl" href="/audio/fg-lead-engram.mp4" download>Save</a>
+      </div>
+    </article>
+    <article class="wet-card" data-wet="../audio/fg-lead-ribbon.mp4" data-dry="../audio/fg-lead-dry.mp4">
+      <div class="wet-head"><b>Lead · Magnetic Delay</b><a class="wet-plug" href="/plugins/ribbon/">Ribbon</a></div>
+      <p class="wet-desc">BBD &amp; tape-style echoes with organic wow and saturation.</p>
+      <div class="wet-actions">
+        <button type="button" data-wplay>▶ Play</button>
+        <button type="button" class="ab" data-wab>Wet</button>
+        <a class="dl" href="/audio/fg-lead-ribbon.mp4" download>Save</a>
+      </div>
+    </article>
+    <article class="wet-card" data-wet="../audio/fg-synth-revenant.mp4" data-dry="../audio/fg-synth-dry.mp4">
+      <div class="wet-head"><b>Synth · Neural Ghost</b><a class="wet-plug" href="/plugins/revenant/">Revenant</a></div>
+      <p class="wet-desc">96-neuron reservoir network predicting and dreaming over Opal + Chime.</p>
+      <div class="wet-actions">
+        <button type="button" data-wplay>▶ Play</button>
+        <button type="button" class="ab" data-wab>Wet</button>
+        <a class="dl" href="/audio/fg-synth-revenant.mp4" download>Save</a>
+      </div>
+    </article>
+    <article class="wet-card" data-wet="../audio/fg-synth-saga.mp4" data-dry="../audio/fg-synth-dry.mp4">
+      <div class="wet-head"><b>Synth · Harmonic Swarm</b><a class="wet-plug" href="/plugins/saga/">Saga</a></div>
+      <p class="wet-desc">Lush multi-voice shimmer and resonant motion.</p>
+      <div class="wet-actions">
+        <button type="button" data-wplay>▶ Play</button>
+        <button type="button" class="ab" data-wab>Wet</button>
+        <a class="dl" href="/audio/fg-synth-saga.mp4" download>Save</a>
+      </div>
+    </article>
+    <article class="wet-card" data-wet="../audio/fg-synth-shiver.mp4" data-dry="../audio/fg-synth-dry.mp4">
+      <div class="wet-head"><b>Synth · Pitch Sparkle</b><a class="wet-plug" href="/plugins/shiver/">Shiver</a></div>
+      <p class="wet-desc">Crystalline pitch-shifted reflections and air.</p>
+      <div class="wet-actions">
+        <button type="button" data-wplay>▶ Play</button>
+        <button type="button" class="ab" data-wab>Wet</button>
+        <a class="dl" href="/audio/fg-synth-shiver.mp4" download>Save</a>
+      </div>
+    </article>
+  </div>
+<script is:inline>
+(function () {
+  const audio = new Audio();
+  audio.loop = true;
+  let activeCard = null, isDry = false;
+  function resetAll() {
+    document.querySelectorAll(".wet-card").forEach((c) => {
+      c.querySelector("[data-wplay]").classList.remove("on");
+      c.querySelector("[data-wplay]").textContent = "▶ Play";
+    });
+  }
+  document.querySelectorAll(".wet-card").forEach((card) => {
+    const playBtn = card.querySelector("[data-wplay]");
+    const abBtn = card.querySelector("[data-wab]");
+    playBtn.addEventListener("click", () => {
+      const same = activeCard === card && !audio.paused;
+      resetAll();
+      if (same) { audio.pause(); activeCard = null; return; }
+      activeCard = card;
+      audio.src = isDry ? card.dataset.dry : card.dataset.wet;
+      audio.currentTime = 0;
+      audio.play().catch(() => {});
+      playBtn.classList.add("on");
+      playBtn.textContent = "■ Stop";
+    });
+    abBtn.addEventListener("click", () => {
+      isDry = !isDry;
+      document.querySelectorAll("[data-wab]").forEach((b) => {
+        b.classList.toggle("dry", isDry);
+        b.textContent = isDry ? "Dry" : "Wet";
+      });
+      if (activeCard === card && !audio.paused) {
+        const t = audio.currentTime;
+        audio.src = isDry ? card.dataset.dry : card.dataset.wet;
+        audio.currentTime = t;
+        audio.play().catch(() => {});
+      }
+    });
+  });
+})();
+</script>
+  <h2>Session Pack (28 sounds · 24-bit / 48 kHz WAV)</h2>
+  <h2 id="chorus-stack">Chorus Stack: 2 sounds</h2>
+  <p>Through Halo + Tolex guitars, Chime pad + sub. <a href="https://github.com/bitdepth-audio/bitdepth.audio/releases/download/samples-session-vol1/Bitdepth-Session-Pack-chorus-stack.zip">Download (WAV, zip)</a>.</p>
+  <ul class="samples">
+      <li><span>Chorus Stack 01</span> <audio controls preload="none" src="/samples/preview/session-chorus-stack-01.mp3"></audio></li>
+      <li><span>Chorus Stack 02</span> <audio controls preload="none" src="/samples/preview/session-chorus-stack-02.mp3"></audio></li>
+  </ul>
+  <h2 id="heavy-trem-guitar">Heavy Trem Guitar: 4 sounds</h2>
+  <p>Through Halo, Tolex, Eddy, Vault. <a href="https://github.com/bitdepth-audio/bitdepth.audio/releases/download/samples-session-vol1/Bitdepth-Session-Pack-heavy-trem-guitar.zip">Download (WAV, zip)</a>.</p>
+  <ul class="samples">
+      <li><span>Heavy Trem Guitar 01</span> <audio controls preload="none" src="/samples/preview/session-heavy-trem-guitar-01.mp3"></audio></li>
+      <li><span>Heavy Trem Guitar 02</span> <audio controls preload="none" src="/samples/preview/session-heavy-trem-guitar-02.mp3"></audio></li>
+      <li><span>Heavy Trem Guitar 03</span> <audio controls preload="none" src="/samples/preview/session-heavy-trem-guitar-03.mp3"></audio></li>
+      <li><span>Heavy Trem Guitar 04</span> <audio controls preload="none" src="/samples/preview/session-heavy-trem-guitar-04.mp3"></audio></li>
+  </ul>
+  <h2 id="lead-pad">Lead Pad: 3 sounds</h2>
+  <p>Through Chime, Vault, Meridian. <a href="https://github.com/bitdepth-audio/bitdepth.audio/releases/download/samples-session-vol1/Bitdepth-Session-Pack-lead-pad.zip">Download (WAV, zip)</a>.</p>
+  <ul class="samples">
+      <li><span>Lead Pad 01</span> <audio controls preload="none" src="/samples/preview/session-lead-pad-01.mp3"></audio></li>
+      <li><span>Lead Pad 02</span> <audio controls preload="none" src="/samples/preview/session-lead-pad-02.mp3"></audio></li>
+      <li><span>Lead Pad 03</span> <audio controls preload="none" src="/samples/preview/session-lead-pad-03.mp3"></audio></li>
+  </ul>
+  <h2 id="pulse">Pulse: 3 sounds</h2>
+  <p>Through Opal, Eddy. <a href="https://github.com/bitdepth-audio/bitdepth.audio/releases/download/samples-session-vol1/Bitdepth-Session-Pack-pulse.zip">Download (WAV, zip)</a>.</p>
+  <ul class="samples">
+      <li><span>Pulse 01</span> <audio controls preload="none" src="/samples/preview/session-pulse-01.mp3"></audio></li>
+      <li><span>Pulse 02</span> <audio controls preload="none" src="/samples/preview/session-pulse-02.mp3"></audio></li>
+      <li><span>Pulse 03</span> <audio controls preload="none" src="/samples/preview/session-pulse-03.mp3"></audio></li>
+  </ul>
+  <h2 id="opal-bells">Opal Bells: 4 sounds</h2>
+  <p>Through Opal, Engram, Vault, Smear. <a href="https://github.com/bitdepth-audio/bitdepth.audio/releases/download/samples-session-vol1/Bitdepth-Session-Pack-opal-bells.zip">Download (WAV, zip)</a>.</p>
+  <ul class="samples">
+      <li><span>Opal Bells 01</span> <audio controls preload="none" src="/samples/preview/session-opal-bells-01.mp3"></audio></li>
+      <li><span>Opal Bells 02</span> <audio controls preload="none" src="/samples/preview/session-opal-bells-02.mp3"></audio></li>
+      <li><span>Opal Bells 03</span> <audio controls preload="none" src="/samples/preview/session-opal-bells-03.mp3"></audio></li>
+      <li><span>Opal Bells 04</span> <audio controls preload="none" src="/samples/preview/session-opal-bells-04.mp3"></audio></li>
+  </ul>
+  <h2 id="ghost-music-box">Ghost Music Box: 4 sounds</h2>
+  <p>Through Opal, Worldline, Ribbon, Smear. <a href="https://github.com/bitdepth-audio/bitdepth.audio/releases/download/samples-session-vol1/Bitdepth-Session-Pack-ghost-music-box.zip">Download (WAV, zip)</a>.</p>
+  <ul class="samples">
+      <li><span>Ghost Music Box 01</span> <audio controls preload="none" src="/samples/preview/session-ghost-music-box-01.mp3"></audio></li>
+      <li><span>Ghost Music Box 02</span> <audio controls preload="none" src="/samples/preview/session-ghost-music-box-02.mp3"></audio></li>
+      <li><span>Ghost Music Box 03</span> <audio controls preload="none" src="/samples/preview/session-ghost-music-box-03.mp3"></audio></li>
+      <li><span>Ghost Music Box 04</span> <audio controls preload="none" src="/samples/preview/session-ghost-music-box-04.mp3"></audio></li>
+  </ul>
+  <h2 id="clockwork">Clockwork: 4 sounds</h2>
+  <p>Through Opal, Heirloom, Eddy, Smear. <a href="https://github.com/bitdepth-audio/bitdepth.audio/releases/download/samples-session-vol1/Bitdepth-Session-Pack-clockwork.zip">Download (WAV, zip)</a>.</p>
+  <ul class="samples">
+      <li><span>Clockwork 01</span> <audio controls preload="none" src="/samples/preview/session-clockwork-01.mp3"></audio></li>
+      <li><span>Clockwork 02</span> <audio controls preload="none" src="/samples/preview/session-clockwork-02.mp3"></audio></li>
+      <li><span>Clockwork 03</span> <audio controls preload="none" src="/samples/preview/session-clockwork-03.mp3"></audio></li>
+      <li><span>Clockwork 04</span> <audio controls preload="none" src="/samples/preview/session-clockwork-04.mp3"></audio></li>
+  </ul>
+  <h2 id="sub-roots">Sub Roots: 4 sounds</h2>
+  <p>Through Chime, Lodestone. <a href="https://github.com/bitdepth-audio/bitdepth.audio/releases/download/samples-session-vol1/Bitdepth-Session-Pack-sub-roots.zip">Download (WAV, zip)</a>.</p>
+  <ul class="samples">
+      <li><span>Sub Roots 01</span> <audio controls preload="none" src="/samples/preview/session-sub-roots-01.mp3"></audio></li>
+      <li><span>Sub Roots 02</span> <audio controls preload="none" src="/samples/preview/session-sub-roots-02.mp3"></audio></li>
+      <li><span>Sub Roots 03</span> <audio controls preload="none" src="/samples/preview/session-sub-roots-03.mp3"></audio></li>
+      <li><span>Sub Roots 04</span> <audio controls preload="none" src="/samples/preview/session-sub-roots-04.mp3"></audio></li>
+  </ul>
+  <h2 id="license">License</h2>
+  <p>Free to use in any music, commercial or not, with no credit required. Please don't resell or redistribute the samples themselves as samples or in a sample pack.</p>
+  <QAList qas={qas} />
+</Page>

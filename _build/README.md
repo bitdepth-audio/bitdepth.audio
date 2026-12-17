@@ -1,11 +1,9 @@
-# Page generator
+# Media prep
 
-The reading pages (features, nam, capture, plugins and each plugin's page, learn and each lesson, mcp, faq, 404) are generated:
+The pages are built by Astro from `src/`. This folder only holds the script that
+prepares plugin visuals and audio demos from stave-plugins:
 
-    python3 _build/build_pages.py . pages
-    python3 _build/build_pages.py . 404
+    python3 _build/prep_media.py FACES_DIR LISTEN_DIR
 
-- `plugin_pages.py`: one entry per Bitdepth plugin. Controls come from each plugin's `params.rs` in stave-plugins.
-- `learn_pages.py`: the lessons. To publish a video, set `video="yt:<id>"` (or an mp4 URL) and `duration="PT3M"` on the lesson and rebuild.
-
-GitHub Pages does not publish folders that start with `_`.
+It writes `public/img/plugins/<slug>.webp` (and `-card.webp`), `public/audio/plugins/<slug>-<preset>.m4a`,
+and updates each plugin's `media` and `hear` entries in `src/data/plugins.json`.

@@ -1,2 +1,5 @@
 __pycache__/
 _wasm/target/
+node_modules/
+dist/
+.astro/
