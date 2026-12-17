@@ -46,6 +46,22 @@ npm run preview   # serve dist/
 - **Publish a lesson video:** in `src/data/learn.json`, set the lesson's `video` to `"yt:<id>"` (or an mp4 URL) and `duration` to e.g. `"PT3M"`.
 - **Edit a product page:** edit `src/pages/<page>.astro`. Pages with a FAQ keep their questions in a `qas` list at the top, which feeds both the page and its structured data.
 
-Pushing to `main` builds and publishes through the "Deploy site to GitHub Pages" workflow. In the repository's Settings → Pages, the source must be set to **GitHub Actions**.
+## Deploying to GitHub Pages
+
+The site is static, so GitHub Pages hosts it as before. The difference is that Pages now publishes the Astro build (`dist/`) from a GitHub Actions workflow, instead of serving files straight from `main`.
+
+**One-time setup, before the first Astro merge to `main`:**
+
+1. In the repository that serves bitdepth.audio, open **Settings → Pages** and set **Source** to **GitHub Actions**. If it stays on "Deploy from a branch", Pages serves the raw Astro source and the site breaks.
+2. Keep the custom domain on that repository only. `public/CNAME` (bitdepth.audio) ships in every build, and GitHub lets only one repository claim a domain, so don't turn on Pages for a fork with this CNAME.
+3. Leave **Enforce HTTPS** on, as it is today.
+
+**After that:**
+
+- Every push to `main` runs "Deploy site to GitHub Pages" (`.github/workflows/deploy.yml`), which builds and publishes in about a minute. Watch it under the Actions tab.
+- Pull requests only run "Build check" (`.github/workflows/build.yml`). Nothing is published until a merge to `main`.
+- Changes from a fork reach the live site through a PR into `bitdepth-audio/bitdepth.audio:main`.
+- No server headers are needed. The WebAssembly demos (`/bloom/try/` and the live plugins) run on plain Pages hosting, and `404.html` is served for unknown URLs.
+- Limits: the build is about 120 MB, well under Pages' 1 GB site limit. Keep single files under 100 MB, or put them in a GitHub release the way the Halflife and sample downloads are.
 
 Found something wrong on the site? [Open an issue](https://github.com/bitdepth-audio/bitdepth.audio/issues).
