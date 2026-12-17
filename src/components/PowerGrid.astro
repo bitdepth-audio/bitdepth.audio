@@ -40,7 +40,6 @@ const cards = [
       <h2>{pluginCount} Plugins Included</h2>
       <p class="sub">Everything you need to finish a track, from the first session. Nothing essential locked behind another paywall.</p>
     </div>
-    <a class="btn btn-primary try" href={links.tryInBrowser}>Try Bloom in your browser <Arrow /></a>
   </div>
   <div class="grid">
     {cards.map((c) => (
@@ -51,6 +50,9 @@ const cards = [
         <span class="body">{c.body}</span>
       </a>
     ))}
+  </div>
+  <div class="cta">
+    <a class="btn btn-primary try" href={links.tryInBrowser}>Try Bloom in your browser <Arrow /></a>
   </div>
 </section>
 
@@ -65,6 +67,7 @@ const cards = [
   }
   h2 { margin: 0; font: 800 44px/1.05 var(--font-display); font-stretch: 116%; letter-spacing: -.02em; }
   .sub { margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: var(--muted); }
+  .cta { display: flex; justify-content: center; margin-top: 32px; }
   .try { min-height: 50px; padding: 0 24px; border-radius: 12px; box-shadow: 0 0 30px rgba(55,227,207,.3); }
   .grid {
     display: grid;
