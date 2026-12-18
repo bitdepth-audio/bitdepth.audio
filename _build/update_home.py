@@ -227,17 +227,14 @@ def update_index(dm, pm, shopify, master):
 
     new_top_cta = f"""    <nav class="cta">
       <a class="ghost" href="dashboard/">Downloads</a>
-      <a class="ghost" href="{BUY_COMPLETE}">Complete Studio · $39</a>
-      <a class="btn" id="buy" href="{SHOP}/cart/{bloom_vid}:1?payment=shop_pay">Bloom + 31 Plugins <span>· $19</span></a>
+      <a class="btn" id="buy" href="{SHOP}/cart/{bloom_vid}:1?payment=shop_pay">Get Bloom <span>· $19</span></a>
     </nav>"""
     txt = re.sub(r'    <nav class="cta">.*?</nav>', new_top_cta, txt, count=1, flags=re.S)
 
-    # 3. Hero CTAs
+    # 3. Hero CTAs (concise 2-button ad/storefront conversion row)
     new_hero_actions = f"""      <div class="hero-actions" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
-        <a class="btn" href="{SHOP}/cart/{bloom_vid}:1?payment=shop_pay">Bloom + 31 Plugins · $19</a>
-        <a class="ghost" href="{BUY_COMPLETE}">Complete Studio · $39</a>
-        <a class="ghost" href="bloom/try/">Try Live in Browser →</a>
-        <a class="ghost" href="samples/">Free Samples</a>
+        <a class="btn" href="{SHOP}/cart/{bloom_vid}:1?payment=shop_pay">Get Bloom + 31 Plugins · $19</a>
+        <a class="ghost" href="bloom/try/" data-try-funnel>Try Live Free →</a>
       </div>"""
     txt = re.sub(
         r'      <div class="hero-actions"[^>]*>.*?</div>',
@@ -440,11 +437,11 @@ def update_index(dm, pm, shopify, master):
       <div class="offer-cta"><a class="ghost" href="{SHOP}/cart/{hl_vid}:1?payment=shop_pay">Buy Halflife · $9.99</a><a class="ghost" href="halflife/">Hear Demos</a></div>
     </article>
     <article class="offer-card">
-      <span class="offer-tag">Free · No Signup</span>
+      <span class="offer-tag">Free Account · Instant Access</span>
       <h3>Try Live &amp; Free WAVs</h3>
       <div class="offer-price">$0</div>
       <p>Run Bloom DAW &amp; all 31 plugins in WebAssembly or download {total_wavs} vetted, royalty-free 24-bit WAV renders.</p>
-      <div class="offer-cta"><a class="ghost" href="bloom/try/">Try DAW</a><a class="ghost" href="samples/">Free WAVs</a></div>
+      <div class="offer-cta"><a class="ghost" href="bloom/try/" data-try-funnel>Try DAW</a><a class="ghost" href="samples/">Free WAVs</a></div>
     </article>
   </div>
 
