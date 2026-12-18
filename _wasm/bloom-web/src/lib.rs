@@ -18,6 +18,7 @@ fn install_panic_hook() {
 fn create_node(slug: &str) -> Option<Box<dyn WebNode>> {
     match slug {
         "aeolian" => Some(Box::new(PluginAdapter::<stave_aeolian_vst3::Aeolian>::new())),
+        "alnico" => Some(Box::new(PluginAdapter::<stave_alnico_vst3::Alnico>::new())),
         "anvil" => Some(Box::new(PluginAdapter::<stave_anvil_vst3::Anvil>::new())),
         "ballast" => Some(Box::new(PluginAdapter::<stave_ballast_vst3::Ballast>::new())),
         "chime" => Some(Box::new(PluginAdapter::<stave_chime_vst3::Chime>::new())),
@@ -26,6 +27,7 @@ fn create_node(slug: &str) -> Option<Box<dyn WebNode>> {
         "eddy" => Some(Box::new(PluginAdapter::<stave_eddy_vst3::Eddy>::new())),
         "engram" => Some(Box::new(PluginAdapter::<stave_engram_vst3::Engram>::new())),
         "forge" => Some(Box::new(PluginAdapter::<stave_forge_vst3::Forge>::new())),
+        "fracture" => Some(Box::new(PluginAdapter::<stave_fracture_vst3::Fracture>::new())),
         "halo" => Some(Box::new(PluginAdapter::<stave_halo_vst3::Halo>::new())),
         "heirloom" => Some(Box::new(PluginAdapter::<stave_heirloom_vst3::Heirloom>::new())),
         "lodestone" => Some(Box::new(PluginAdapter::<stave_lodestone_vst3::Lodestone>::new())),
@@ -39,6 +41,8 @@ fn create_node(slug: &str) -> Option<Box<dyn WebNode>> {
         "saga" => Some(Box::new(PluginAdapter::<stave_saga_vst3::Saga>::new())),
         "shiver" => Some(Box::new(PluginAdapter::<stave_shiver_vst3::Shiver>::new())),
         "smear" => Some(Box::new(PluginAdapter::<stave_smear_vst3::Smear>::new())),
+        "strata" => Some(Box::new(PluginAdapter::<stave_strata_vst3::Strata>::new())),
+        "streak" => Some(Box::new(PluginAdapter::<stave_streak_vst3::Streak>::new())),
         "tolex" => Some(Box::new(PluginAdapter::<stave_tolex_vst3::Tolex>::new())),
         "undertow" => Some(Box::new(PluginAdapter::<stave_undertow_vst3::Undertow>::new())),
         "vault" => Some(Box::new(PluginAdapter::<stave_vault_vst3::Vault>::new())),

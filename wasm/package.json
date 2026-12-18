@@ -5,9 +5,11 @@
   "version": "0.1.0",
   "files": [
     "bloom_web_bg.wasm",
-    "bloom_web.js"
+    "bloom_web.js",
+    "bloom_web.d.ts"
   ],
   "main": "bloom_web.js",
+  "types": "bloom_web.d.ts",
   "sideEffects": [
     "./snippets/*"
   ]

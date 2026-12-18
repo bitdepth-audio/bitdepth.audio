@@ -8,9 +8,7 @@ SITE = "https://bitdepth.audio"
 FONTS = "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
 ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%230e1320'/%3E%3Cpath d='M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2' fill='none' stroke='%2337e3cf' stroke-width='1.8'/%3E%3C/svg%3E"
 LOGO = '<svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#0e1320" stroke="#222b3e"/><path d="M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2" fill="none" stroke="#37e3cf" stroke-width="1.8"/></svg>'
-BUY = "https://ryanbahan.gumroad.com/l/bloom"
-SHOP_BLOOM = "https://ryan-bahans-store.myshopify.com/products/bloom"
-SPONSOR = "https://ryanbahan.gumroad.com/l/vtnywl"
+BUY = "https://shop.bitdepth.audio/products/bloom"
 
 NAV = [("learn", "Learn"), ("features", "Features"), ("nam", "NAM"), ("capture", "Capture"), ("plugins", "Plugins"), ("mcp", "MCP"), ("samples", "Free samples"), ("faq", "FAQ")]
 
@@ -69,7 +67,6 @@ def page(*, slug, title, desc, h1, h1em, crumb, body, ld=(), root="../", og_titl
 <header class="top">
   <a class="brand" href="{root}">{LOGO} BITDEPTH AUDIO</a>
   <nav class="cta" aria-label="Buy">
-    <a class="ghost" href="{SPONSOR}">Sponsor</a>
     <a class="btn" href="{BUY}">Buy early access <span>from $0.99</span></a>
   </nav>
 </header>
@@ -78,28 +75,27 @@ def page(*, slug, title, desc, h1, h1em, crumb, body, ld=(), root="../", og_titl
   <h1>{h1}{f" <em>{h1em}</em>" if h1em else ""}</h1>
 {body}
   <section class="buy" aria-label="Get Bloom">
-    <p><strong>Bloom is in early access.</strong> $0.99+ on Gumroad or the Bitdepth shop, with every update through v1 included. Runs on Apple Silicon Macs (macOS 11+) today; Windows and Linux are coming.</p>
+    <p><strong>Bloom is in early access.</strong> $0.99 on the Bitdepth shop, with every update through v1 included. Runs on Apple Silicon Macs (macOS 11+), with early Windows and Linux builds included.</p>
     <a class="btn" href="{BUY}">Buy early access <span>from $0.99</span></a>
-    <a class="ghost" href="{SHOP_BLOOM}">Buy with Shop Pay</a>
   </section>
 </main>
 <footer class="sitefoot">
   <div class="foot-inner">
     <div class="foot-brand">
       <a class="brand" href="{root}">{LOGO} BITDEPTH AUDIO</a>
-      <p>Independent audio software. Bloom DAW and 26 studio plugins, built for modern hardware with no ads.</p>
+      <p>Independent audio software. Bloom DAW and 31 studio plugins, built for modern hardware with no ads.</p>
     </div>
     <div class="foot-col">
       <h3>Products</h3>
       <ul>
         <li><a href="{root}bloom/">Bloom DAW</a></li>
         <li><a href="{root}bloom/try/">Try Bloom Live</a></li>
-        <li><a href="{root}plugins/">All 26 Plugins</a></li>
+        <li><a href="{root}plugins/">All 31 Plugins</a></li>
         <li><a href="{root}nam/">Neural Amp Modeler</a></li>
         <li><a href="{root}capture/">Hardware Capture</a></li>
         <li><a href="{root}samples/">Free Samples</a></li>
         <li><a href="{root}halflife/">Halflife ($9.99)</a></li>
-        <li><a href="{BUY}">Early Access ($0.99+)</a></li>
+        <li><a href="{BUY}">Early Access ($0.99)</a></li>
       </ul>
     </div>
     <div class="foot-col">
@@ -118,7 +114,6 @@ def page(*, slug, title, desc, h1, h1em, crumb, body, ld=(), root="../", og_titl
         <li><a href="{root}support/">Support &amp; Specs</a></li>
         <li><a href="{root}privacy/">Privacy Policy</a></li>
         <li><a href="{root}terms/">Terms &amp; License</a></li>
-        <li><a href="https://ryanbahan.gumroad.com/affiliates">50% Affiliate Program</a></li>
       </ul>
     </div>
     <div class="foot-col">
@@ -135,7 +130,7 @@ def page(*, slug, title, desc, h1, h1em, crumb, body, ld=(), root="../", og_titl
   </div>
   <div class="foot-base">
     <span>© 2026 Bitdepth Audio. All rights reserved.</span>
-    <span>macOS 11+ (Apple Silicon) · VST3 · CLAP · NAM</span>
+    <span>macOS 11+ (Apple Silicon) · Windows · Linux · VST3 · CLAP · NAM</span>
   </div>
 </footer>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "984f8078410a4974a9859e4779ce409d"}}'></script><!-- End Cloudflare Web Analytics -->

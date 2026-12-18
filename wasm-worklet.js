@@ -1,5 +1,5 @@
 import "./worklet-polyfill.js";
-import { initSync, WebRack } from "./wasm/bloom_web.js";
+import { initSync, WebRack } from "./wasm/bloom_web.js?v=002";
 
 class StaveRackProcessor extends AudioWorkletProcessor {
   constructor() {

@@ -1,0 +1,16 @@
+{
+  "name": "splinter-web",
+  "type": "module",
+  "description": "WASM bindings for Bitdepth Splinter through stave-web.",
+  "version": "0.1.0",
+  "files": [
+    "splinter_web_bg.wasm",
+    "splinter_web.js",
+    "splinter_web.d.ts"
+  ],
+  "main": "splinter_web.js",
+  "types": "splinter_web.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

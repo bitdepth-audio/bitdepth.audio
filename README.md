@@ -4,11 +4,11 @@
 
 # bitdepth.audio
 
-The website for **Bloom**, a DAW by Bitdepth Audio: Mac first, with Windows and Linux coming. Live at **[bitdepth.audio](https://bitdepth.audio)**.
+The website for **Bloom**, a DAW by Bitdepth Audio: Apple Silicon macOS (notarized) with early Windows and Linux builds included. Live at **[bitdepth.audio](https://bitdepth.audio)**.
 
-Bloom hosts VST3 and CLAP plugins, plays Neural Amp Modeler (`.nam`) files, captures your own amp or pedal as a model, includes the Bitdepth plugins, and ships an MCP server so Claude or any MCP client can build, arrange, mix and render tracks headless. It's in early access.
+Bloom hosts VST3 and CLAP plugins, plays Neural Amp Modeler (`.nam`) files, captures your own amp or pedal as a model, includes 31 Bitdepth plugins (26 on Windows &amp; Linux), and ships an MCP server so Claude or any MCP client can build, arrange, mix and render tracks headless. It's in early access.
 
-- **Try it:** [early access on Gumroad](https://ryanbahan.gumroad.com/l/bloom)
+- **Try it:** [early access on the Bitdepth shop](https://shop.bitdepth.audio/products/bloom)
 - **Community:** [Discord](https://discord.com/invite/Pzs5bxfKk) · [r/bitdepth_audio](https://www.reddit.com/r/bitdepth_audio/) · [YouTube](https://www.youtube.com/@bitdepth_audio)
 - **The plugins:** [bitdepth-audio/stave-plugins](https://github.com/bitdepth-audio/stave-plugins)
 

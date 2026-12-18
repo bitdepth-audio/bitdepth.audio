@@ -21,11 +21,11 @@ def lesson(slug, section, title, summary, minutes, steps, keys=(), video=None, d
 # ---------------------------------------------------------------- getting started
 lesson("install", "start", "Install Bloom and open it for the first time",
     "Download Bloom, move it to Applications and open it.", 2,
-    [("Download", "After buying on Gumroad, download the Bloom .dmg file from your receipt or your Gumroad library."),
+    [("Download", "After buying on the Bitdepth shop, download the Bloom .dmg file directly from your thank-you page or order status page."),
      ("Install", "Open the .dmg and drag Bloom into the Applications folder."),
-     ("Open it the first time", "In Applications, right-click Bloom and choose Open, then Open again. You only need to do this once, while the Apple-notarized build is on its way."),
+     ("Open it", "Open Bloom from Applications. The macOS build is signed and notarized by Apple."),
      ("Allow the microphone", "When macOS asks, allow microphone access. Bloom needs it to record from your audio interface."),
-     ("Plugins are installed for you", "On launch, Bloom installs the 26 Bitdepth plugins into your Plug-Ins folder, so they also show up in your other DAWs.")])
+     ("Plugins are installed for you", "On launch, Bloom installs the 31 Bitdepth plugins into your Plug-Ins folder, so they also show up in your other DAWs.")])
 
 lesson("audio-setup", "start", "Set up your audio interface",
     "Choose your device and buffer size, and let Bloom find what is plugged in.", 3,
@@ -298,7 +298,7 @@ hub_body = f"""  <p class="answer">Short lessons for Bloom, from installing it t
   <h2>Reference</h2>
   <ul>
     <li><a href="../faq/">Bloom FAQ</a></li>
-    <li><a href="../plugins/">The 26 Bitdepth plugins</a></li>
+    <li><a href="../plugins/">The 31 Bitdepth plugins</a></li>
     <li><a href="../mcp/">The MCP server and its tools</a></li>
   </ul>"""
 course = {"@type": "ItemList", "name": "Learn Bloom", "numberOfItems": len(LESSONS),

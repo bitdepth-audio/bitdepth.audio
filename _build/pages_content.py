@@ -24,7 +24,7 @@ feat_qas = [
     ("Which plugin formats does Bloom host?",
      "Bloom hosts VST3 and CLAP plugins, and their editors are embedded and docked in the Bloom window. Audio Units (AU) are not available yet."),
     ("Does Bloom come with plugins?",
-     "Yes. Bloom includes 26 Bitdepth plugins: amps, a bass enhancer, a tape echo, reverbs, a looper, synths and more. They also work in other VST3 and CLAP DAWs such as Ableton Live, Bitwig, Reaper and Studio One."),
+     "Yes. Bloom includes 31 Bitdepth plugins: amps, a bass enhancer, a tape echo, reverbs, a looper, synths and more. They also work in other VST3 and CLAP DAWs such as Ableton Live, Bitwig, Reaper and Studio One."),
     ("How low is Bloom's latency?",
      "Bloom was benchmarked at a 32-sample buffer recording 100 tracks while playing 100 more, with no dropouts. Plugins sleep when they are silent."),
     ("Can I use outboard hardware?",
@@ -32,7 +32,7 @@ feat_qas = [
     ("What can I record and edit?",
      "You can record audio and MIDI, edit clips and notes, and draw automation. When the mix is done you can bounce, freeze tracks, and export a mixdown and stems with LUFS loudness."),
 ]
-feat_body = f"""  <p class="answer">Bloom is what the future of the DAW must look like: AI where you want it and no slop, instruments that blend physicality and familiarity with the surreal, and an engine built for modern hardware (ARM, multicore, GPU), starting with Apple Silicon Macs. No ads. Concretely, it is a low-latency DAW, first released for Apple Silicon Macs (Windows and Linux are coming), that hosts VST3 and CLAP plugins and comes with 26 Bitdepth plugins. It also plays Neural Amp Modeler files, captures your own amp or pedal, and can be driven headless by Claude through MCP.</p>
+feat_body = f"""  <p class="answer">Bloom is what the future of the DAW must look like: AI where you want it and no slop, instruments that blend physicality and familiarity with the surreal, and an engine built for modern hardware (ARM, multicore, GPU), starting with Apple Silicon Macs. No ads. Concretely, it is a low-latency DAW, first released for Apple Silicon Macs (Windows and Linux are coming), that hosts VST3 and CLAP plugins and comes with 31 Bitdepth plugins. It also plays Neural Amp Modeler files, captures your own amp or pedal, and can be driven headless by Claude through MCP.</p>
   <p>It runs on macOS 11 or later and is in early access. Here is what it does today.</p>
 {qa_html(feat_qas)}
   <h2>Does Bloom work with Neural Amp Modeler?</h2>
@@ -42,11 +42,11 @@ feat_body = f"""  <p class="answer">Bloom is what the future of the DAW must loo
   <h2>Can an AI assistant make music in Bloom?</h2>
   <p>Yes. Bloom has a local HTTP API, a headless mode, offline rendering, and an MCP server with 44 tools, so Claude or any MCP client can build, arrange, mix and render tracks. <a href="../mcp/">Using Bloom with Claude</a>.</p>
   <h2>Is Bloom open source?</h2>
-  <p>Bloom is being open-sourced under GPLv3, and the plugins and framework under MIT. The code is not public yet.</p>"""
+  <p>The Stave framework (github.com/bitdepth-audio/stave) and Bitdepth plugins (github.com/bitdepth-audio/stave-plugins) are public on GitHub under MIT. Bloom DAW is being prepared for GPLv3 release.</p>"""
 write("features", page(
     slug="features", crumb="Features",
     title="Bloom features: the future of the DAW (VST3, CLAP, NAM)",
-    desc="What Bloom does: a low-latency DAW, Mac first (Windows and Linux coming), that hosts VST3 and CLAP, includes 26 Bitdepth plugins, plays NAM files, captures hardware, and has an MCP server.",
+    desc="What Bloom does: a low-latency DAW, Mac first (Windows and Linux coming), that hosts VST3 and CLAP, includes 31 Bitdepth plugins, plays NAM files, captures hardware, and has an MCP server.",
     h1="Features", h1em="what Bloom does today", body=feat_body,
     ld=[faq_ld(feat_qas)]))
 
@@ -61,7 +61,7 @@ nam_qas = [
     ("What is a .nam file?",
      "A .nam file is a model made with Neural Amp Modeler (NAM), an open-source project that captures the sound of an amp, preamp or pedal as a neural network."),
     ("Which plugin plays NAM models in Bloom?",
-     "Replica, one of the 26 Bitdepth plugins included with Bloom. It plays captured models, .nam files and impulse responses."),
+     "Replica, one of the 31 Bitdepth plugins included with Bloom. It plays captured models, .nam files and impulse responses."),
     ("What does the Amp models browser show?",
      "It reads the metadata stored in each .nam file: the gear it was captured from, the network architecture, the sample rate and the ESR (error-to-signal ratio, a measure of how closely the model matches the original)."),
     ("Can I use Replica in another DAW?",
@@ -70,7 +70,7 @@ nam_qas = [
      "Bloom can capture your own amp or pedal: you run a 3-minute test signal through it and Bloom trains a model on your Mac."),
 ]
 nam_body = f"""  <p class="answer">Bloom is a DAW with first-class Neural Amp Modeler support, available now on Mac: drag a <code>.nam</code> file from Finder onto a track and play it. Drop a cab IR onto the same track to add a cabinet.</p>
-  <p>Bloom runs on Apple Silicon Macs with macOS 11 or later today; Windows and Linux versions are coming. The models play in Replica, a Bitdepth plugin that comes with Bloom.</p>
+  <p>Bloom runs on Apple Silicon Macs with macOS 11 or later today; early Windows and Linux builds are included. The models play in Replica, a Bitdepth plugin that comes with Bloom.</p>
   <h2>How do I play a .nam file in Bloom?</h2>
 {steps_html(nam_steps)}
 {qa_html(nam_qas[:4])}
@@ -131,7 +131,7 @@ cap_qas = [
     ("Where does training happen?",
      "On your Mac. Bloom trains the model locally."),
     ("How do I play the captured model?",
-     "In Replica, one of the 26 Bitdepth plugins included with Bloom. Replica also plays Neural Amp Modeler .nam files and impulse responses."),
+     "In Replica, one of the 31 Bitdepth plugins included with Bloom. Replica also plays Neural Amp Modeler .nam files and impulse responses."),
     ("Can I keep my hardware in the mix instead?",
      "Yes. Bloom measures the round-trip latency of outboard hardware and compensates for it, so a real amp or pedal on an insert plays in time like a plugin."),
 ]
@@ -197,15 +197,15 @@ plug_groups = "\n".join(
     for g, items in PLUGINS)
 plug_qas = [
     ("Do the Bitdepth plugins work in other DAWs?",
-     "Yes. All 26 run as VST3 and CLAP plugins in other DAWs, including Ableton Live, Bitwig, Reaper and Studio One."),
+     "Yes. All 31 run as VST3 and CLAP plugins in other DAWs, including Ableton Live, Bitwig, Reaper and Studio One."),
     ("Are the plugins available as Audio Units (AU)?",
      "Not yet. Today they are VST3 and CLAP only, so Logic Pro and GarageBand cannot load them."),
     ("How do I get the plugins?",
-     "They are included with Bloom. Buying Bloom early access gets you the DAW and all 26 plugins, with every update through v1."),
+     "They are included with Bloom. Buying Bloom early access gets you the DAW and all 31 plugins, with every update through v1."),
     ("Will the plugins be open source?",
-     "The plugins and the framework they are built on are being open-sourced under the MIT license. The code is not public yet."),
+     "The Stave plugin framework (github.com/bitdepth-audio/stave) and the Bitdepth plugins (github.com/bitdepth-audio/stave-plugins) are public under the MIT license."),
 ]
-plug_body = f"""  <p class="answer">Bloom includes 26 Bitdepth plugins: amps, a bass enhancer, delays, reverbs, mixing tools and synths. They also work as VST3 and CLAP plugins in Ableton Live, Bitwig, Reaper, Studio One and other DAWs.</p>
+plug_body = f"""  <p class="answer">Bloom includes 31 Bitdepth plugins: amps, a bass enhancer, delays, reverbs, mixing tools and synths. They also work as VST3 and CLAP plugins in Ableton Live, Bitwig, Reaper, Studio One and other DAWs.</p>
   <p>Audio Units (AU) are not available yet.</p>
   <h2>Which plugins are included?</h2>
 {plug_groups}
@@ -215,25 +215,25 @@ item_list = {"@type": "ItemList", "name": "Bitdepth plugins included with Bloom"
                                  for i, (n, d) in enumerate(x for _, g in PLUGINS for x in g)]}
 write("plugins", page(
     slug="plugins", crumb="Plugins",
-    title="26 Bitdepth plugins: VST3 and CLAP amps, delays, reverbs and synths",
-    desc="The 26 Bitdepth plugins included with Bloom, including the Anvil and Halo amps, Ballast bass enhancer and Replica NAM player. They also run as VST3 and CLAP in Ableton Live, Bitwig, Reaper and Studio One.",
-    h1="Plugins", h1em="26 Bitdepth plugins, included", body=plug_body,
+    title="31 Bitdepth plugins: VST3 and CLAP amps, delays, reverbs and synths",
+    desc="The 31 Bitdepth plugins included with Bloom, including the Anvil and Halo amps, Ballast bass enhancer and Replica NAM player. They also run as VST3 and CLAP in Ableton Live, Bitwig, Reaper and Studio One.",
+    h1="Plugins", h1em="31 Bitdepth plugins, included", body=plug_body,
     ld=[item_list, faq_ld(plug_qas)]))
 
 # ---------------------------------------------------------------- faq
 faq = [
     ("What is Bloom?",
-     "Bloom is a DAW (digital audio workstation) made by Bitdepth Audio. Mac is the first platform; Windows and Linux are coming. It hosts VST3 and CLAP plugins, includes 26 Bitdepth plugins, plays Neural Amp Modeler files and has an MCP server for AI assistants."),
+     "Bloom is a DAW (digital audio workstation) made by Bitdepth Audio. Mac is the first platform; Windows and Linux are coming. It hosts VST3 and CLAP plugins, includes 31 Bitdepth plugins, plays Neural Amp Modeler files and has an MCP server for AI assistants."),
     ("What does Bloom run on?",
-     "Today, Apple Silicon Macs running macOS 11 or later. Mac is the first target, not the only one: Windows and Linux versions are coming."),
+     "Today, Apple Silicon Macs running macOS 11 or later. Mac is the first target, not the only one: early Windows and Linux builds are included."),
     ("Is Bloom available on Windows or Linux?",
-     "Not yet. Mac is the first target, and Windows and Linux versions are on the way."),
+     "Not yet. Mac is the first target, and Early x86_64 builds for Windows and Linux are included."),
     ("How much does Bloom cost?",
-     "Bloom is in early access with Founder #1 pricing from $0.99 on Gumroad (then $9.99 and $29.99). Every update through v1 is included."),
+     "Bloom is in early access with Founder #1 pricing at $0.99 on the Bitdepth shop (then $9.99 and $29.99). Every update through v1 is included."),
     ("Where do I buy Bloom?",
-     "On Gumroad, at ryanbahan.gumroad.com/l/bloom."),
+     "On the Bitdepth shop, at shop.bitdepth.audio/products/bloom."),
     ("Can I support development without buying?",
-     "Yes. You can sponsor Bitdepth monthly at any amount, at ryanbahan.gumroad.com/l/vtnywl."),
+     "Reach out at info@bitdepth.audio or join the Bitdepth Audio Discord."),
     ("Does Bloom support VST3, CLAP and AU plugins?",
      "Bloom hosts VST3 and CLAP plugins, with their editors docked in the window. AU is not available yet."),
     ("Does Bloom play Neural Amp Modeler (.nam) files?",
@@ -251,11 +251,11 @@ faq = [
     ("Does Bloom have an API?",
      "Yes. A local HTTP API, a headless mode and offline rendering."),
     ("Is Bloom open source?",
-     "Bloom is being open-sourced under GPLv3, and the plugins and framework under MIT. The code is not public yet."),
+     "The Stave framework (github.com/bitdepth-audio/stave) and Bitdepth plugins (github.com/bitdepth-audio/stave-plugins) are public on GitHub under MIT. Bloom DAW is being prepared for GPLv3 release."),
     ("Does Bloom have ads, upsells or AI slop?",
      "No. There are no ads and no bullshit. AI in Bloom is there only where you want it: assistants that can tune, set up channels and help you create, never generated filler."),
     ("Can I earn money recommending Bloom?",
-     "Yes. Anyone can apply to be a Bloom affiliate through Gumroad and earn 50% of every sale they refer: https://ryanbahan.gumroad.com/affiliates"),
+     "For creator partnerships and affiliate inquiries, email info@bitdepth.audio."),
     ("Who makes Bloom?",
      "One musician-engineer, under the name Bitdepth Audio."),
 ]
@@ -273,17 +273,17 @@ write("bloom", page(
     title="Bloom DAW: The Future of the DAW | Bitdepth Audio",
     desc="Bloom is a low-latency DAW by Bitdepth Audio for Apple Silicon Macs (Windows & Linux coming), with VST3/CLAP hosting, Neural Amp Modeler (.nam), hardware capture, 26 plugins, and MCP.",
     h1="Bloom", h1em="the future of the DAW",
-    body=f"""  <p class="answer">Bloom is a low-latency DAW built for modern hardware (ARM, multicore, GPU), with AI where you want it, surreal physical instruments, 26 included Bitdepth plugins, and no ads.</p>
+    body=f"""  <p class="answer">Bloom is a low-latency DAW built for modern hardware (ARM, multicore, GPU), with AI where you want it, surreal physical instruments, 31 included Bitdepth plugins, and no ads.</p>
   <p style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:20px 0 28px">
     <a class="btn" href="try/">Try Bloom in Browser →</a>
     <a class="ghost" href="{BUY}">Buy early access · $0.99+</a>
   </p>
   <ul class="specs">
     <li>macOS 11+ (Apple Silicon)</li>
-    <li>Windows &amp; Linux coming</li>
+    <li>Early Windows &amp; Linux builds included</li>
     <li>VST3 &amp; CLAP host</li>
     <li>Neural Amp Modeler (.nam)</li>
-    <li>26 Bitdepth plugins included</li>
+    <li>31 Bitdepth plugins included</li>
     <li>MCP server (44 tools)</li>
   </ul>
   <h2>What makes Bloom different</h2>
@@ -291,7 +291,7 @@ write("bloom", page(
     <li><b>Try it live right now</b>Run the real Bloom DAW + 6-track <em>Fault Glass</em> session in WebAssembly. <a href="try/">Launch Bloom in Browser</a>.</li>
     <li><b>VST3, CLAP &amp; NAM</b>Dock third-party plugin editors inside the window and drop <code>.nam</code> + IR files straight onto tracks. <a href="../nam/">NAM in Bloom</a>.</li>
     <li><b>Hardware Capture</b>Model your own amp or pedal directly on your Mac. <a href="../capture/">Capture guide</a>.</li>
-    <li><b>26 Studio Plugins</b>Every Bitdepth plugin is included in Bloom and also runs in Ableton, Reaper, Bitwig, and Studio One. <a href="../plugins/">Explore all 26 plugins</a>.</li>
+    <li><b>31 Studio Plugins</b>Every Bitdepth plugin is included in Bloom and also runs in Ableton, Reaper, Bitwig, and Studio One. <a href="../plugins/">Explore all 31 plugins</a>.</li>
     <li><b>Claude &amp; MCP</b>44 tools via <code>bloom-mcp</code> to arrange, mix, and render headless. <a href="../mcp/">MCP docs</a>.</li>
     <li><b>All Features</b>Low-latency audio, round-trip hardware latency compensation, automation, LUFS export. <a href="../features/">Full feature list</a>.</li>
   </ul>""",
@@ -305,7 +305,7 @@ write("bloom", page(
     }]))
 
 # ---------------------------------------------------------------- halflife
-HALFLIFE_BUY = "https://ryan-bahans-store.myshopify.com/products/halflife"
+HALFLIFE_BUY = "https://shop.bitdepth.audio/products/halflife"
 hl_steps = [
     ("Drop in a sound", "Drag any audio file onto Halflife, press LOAD, or press RECORD to capture from your mic or interface."),
     ("Set the stretch", "Turn STRETCH from 1× to 100×. WINDOW sets how smeared the result is; SEED picks a different take of the same settings."),
@@ -349,13 +349,13 @@ write("halflife", page(
 
 support_qas = [
     ("What are the system requirements for Bloom?",
-     "Apple Silicon Mac (M1 or newer) running macOS 11 or later. Windows and Linux builds are in development."),
+     "Apple Silicon Mac (M1 or newer) running macOS 11 or later. early x86_64 builds for Windows and Linux are included."),
     ("What plugin formats does Bloom host and ship?",
-     "Bloom hosts VST3 and CLAP plugins and Neural Amp Modeler (.nam) files. The 26 included Bitdepth plugins also ship as VST3 and CLAP for Ableton Live, Reaper, Bitwig, and Studio One."),
+     "Bloom hosts VST3 and CLAP plugins and Neural Amp Modeler (.nam) files. The 31 included Bitdepth plugins also ship as VST3 and CLAP for Ableton Live, Reaper, Bitwig, and Studio One."),
     ("How do updates and licensing work?",
-     "Early access starts at $0.99+ on Gumroad and includes every update through v1. No subscription, no iLok, and no always-online DRM."),
+     "Early access is $0.99 on the Bitdepth shop (shop.bitdepth.audio) and includes every update through v1. No subscription, no iLok, and no always-online DRM."),
     ("Where do I get help or report a bug?",
-     "Join the Bitdepth Audio Discord (discord.com/invite/Pzs5bxfKk) or open an issue on GitHub (github.com/bitdepth-audio/stave-plugins)."),
+     "Email info@bitdepth.audio, join the Bitdepth Audio Discord (discord.com/invite/Pzs5bxfKk), or open an issue on GitHub (github.com/bitdepth-audio/stave-plugins)."),
 ]
 write("support", page(
     slug="support", crumb="Support",
@@ -366,6 +366,7 @@ write("support", page(
 {qa_html(support_qas)}
   <h2>Community &amp; bug reports</h2>
   <ul>
+    <li><a href="mailto:info@bitdepth.audio">info@bitdepth.audio</a> — order help, licensing, and direct support.</li>
     <li><a href="https://discord.com/invite/Pzs5bxfKk">Bitdepth Audio Discord</a> — direct support, feedback, and nightly discussion.</li>
     <li><a href="https://github.com/bitdepth-audio/stave-plugins">GitHub</a> — plugin source and issue tracking.</li>
     <li><a href="https://www.reddit.com/r/bitdepth_audio/">r/bitdepth_audio</a> — community showcase and tips.</li>
@@ -381,22 +382,22 @@ write("privacy", page(
   <h2>Website</h2>
   <p>bitdepth.audio is a static website. It uses Cloudflare Web Analytics and a cookie-free page-view counter without personal identifiers or cross-site tracking.</p>
   <h2>Purchases</h2>
-  <p>Early access purchases and affiliate payouts are processed by Gumroad under Gumroad's privacy policy. Bitdepth Audio receives only the order details needed to deliver builds and updates.</p>
+  <p>Purchases are processed by Shopify under Shopify's privacy policy. Bitdepth Audio receives only the order details needed to deliver builds, updates, and order support via <a href="mailto:info@bitdepth.audio">info@bitdepth.audio</a>.</p>
   <h2>Bloom DAW &amp; Plugins</h2>
-  <p>Bloom and the 26 Bitdepth plugins run locally on your machine with no telemetry, no adware, and no always-online license checks. Optional MCP connections run locally between Bloom and your chosen client.</p>"""))
+  <p>Bloom and the 31 Bitdepth plugins run locally on your machine with no telemetry, no adware, and no always-online license checks. Optional MCP connections run locally between Bloom and your chosen client.</p>"""))
 
 write("terms", page(
     slug="terms", crumb="Terms & License",
     title="Terms & License | Bitdepth Audio",
-    desc="License terms for Bloom DAW, the 26 Bitdepth Audio plugins, and royalty-free samples.",
+    desc="License terms for Bloom DAW, the 31 Bitdepth Audio plugins, and royalty-free samples.",
     h1="Terms & License", h1em="simple, perpetual terms",
-    body="""  <p class="answer">Your early access purchase on Gumroad covers Bloom DAW and all updates through v1, with no subscription or per-machine activation limits.</p>
+    body="""  <p class="answer">Your early access purchase on the Bitdepth shop covers Bloom DAW and all updates through v1, with no subscription or per-machine activation limits.</p>
   <h2>Software</h2>
   <p>Bloom is in active early access and is provided as-is during pre-1.0 development. Bloom is being open-sourced under GPLv3, and the Bitdepth plugins and stave framework under MIT.</p>
   <h2>Samples &amp; Audio</h2>
   <p>All audio samples on bitdepth.audio/samples/ are 100% royalty-free for commercial and non-commercial music production. Do not redistribute the raw sample packs as standalone sound libraries.</p>
-  <h2>Affiliates</h2>
-  <p>Approved Gumroad affiliates earn 50% on referred Bloom sales under Gumroad's affiliate terms.</p>"""))
+  <h2>Affiliates &amp; Creator Partnerships</h2>
+  <p>For creator partnerships and affiliate inquiries, contact <a href="mailto:info@bitdepth.audio">info@bitdepth.audio</a>.</p>"""))
 
 for _extra in ("plugin_pages.py", "learn_pages.py", "samples_page.py", "how_it_works.py"):
     exec(open(pathlib.Path(__file__).with_name(_extra)).read())

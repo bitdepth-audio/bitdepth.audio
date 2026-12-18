@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 
-export function register_web_stem(name: string, rate: number, left: Float32Array, right: Float32Array): void;
+export function register_web_stem(name: string, rate: number, left: Float32Array | number[], right: Float32Array | number[]): void;
 
 export function start_bloom(canvas_id: string, session_json?: string | null): Promise<void>;
 
@@ -10,19 +10,22 @@ export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembl
 export interface InitOutput {
     readonly memory: WebAssembly.Memory;
     readonly register_web_stem: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => void;
-    readonly start_bloom: (a: number, b: number, c: number, d: number) => number;
-    readonly __wasm_bindgen_func_elem_5289: (a: number, b: number, c: number, d: number) => void;
-    readonly __wasm_bindgen_func_elem_5308: (a: number, b: number, c: number, d: number) => void;
-    readonly __wasm_bindgen_func_elem_1473: (a: number, b: number, c: number) => void;
-    readonly __wasm_bindgen_func_elem_3592: (a: number, b: number, c: number) => void;
-    readonly __wasm_bindgen_func_elem_3594: (a: number, b: number, c: number) => void;
-    readonly __wasm_bindgen_func_elem_3596: (a: number, b: number) => void;
-    readonly __wbindgen_export: (a: number, b: number) => number;
-    readonly __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
-    readonly __wbindgen_export3: (a: number) => void;
-    readonly __wbindgen_export4: (a: number, b: number, c: number) => void;
-    readonly __wbindgen_export5: (a: number, b: number) => void;
-    readonly __wbindgen_add_to_stack_pointer: (a: number) => number;
+    readonly start_bloom: (a: number, b: number, c: number, d: number) => any;
+    readonly wasm_bindgen_642e95931e59e244___convert__closures_____invoke___js_sys_bd5ec165d6302fe1___Function_fn_wasm_bindgen_642e95931e59e244___JsValue_____wasm_bindgen_642e95931e59e244___sys__Undefined___js_sys_bd5ec165d6302fe1___Function_fn_wasm_bindgen_642e95931e59e244___JsValue_____wasm_bindgen_642e95931e59e244___sys__Undefined_______true_: (a: number, b: number, c: any, d: any) => void;
+    readonly wasm_bindgen_642e95931e59e244___convert__closures_____invoke___wasm_bindgen_642e95931e59e244___JsValue__core_6a51abefd5362b2___result__Result_____wasm_bindgen_642e95931e59e244___JsError___true_: (a: number, b: number, c: any) => [number, number];
+    readonly wasm_bindgen_642e95931e59e244___convert__closures_____invoke___core_6a51abefd5362b2___result__Result_____wasm_bindgen_642e95931e59e244___JsValue___true_: (a: number, b: number) => [number, number];
+    readonly wasm_bindgen_642e95931e59e244___convert__closures_____invoke___web_sys_f656fcbd53fb7ed3___features__gen_AudioProcessingEvent__AudioProcessingEvent______true_: (a: number, b: number, c: any) => void;
+    readonly wasm_bindgen_642e95931e59e244___convert__closures_____invoke___web_sys_f656fcbd53fb7ed3___features__gen_Event__Event______true_: (a: number, b: number, c: any) => void;
+    readonly wasm_bindgen_642e95931e59e244___convert__closures_____invoke_______true_: (a: number, b: number) => void;
+    readonly __wbindgen_malloc: (a: number, b: number) => number;
+    readonly __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
+    readonly __wbindgen_free: (a: number, b: number, c: number) => void;
+    readonly __wbindgen_exn_store: (a: number) => void;
+    readonly __externref_table_alloc: () => number;
+    readonly __wbindgen_externrefs: WebAssembly.Table;
+    readonly __wbindgen_destroy_closure: (a: number, b: number) => void;
+    readonly __externref_table_dealloc: (a: number) => void;
+    readonly __wbindgen_start: () => void;
 }
 
 export type SyncInitInput = BufferSource | WebAssembly.Module;

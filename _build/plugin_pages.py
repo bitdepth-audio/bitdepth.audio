@@ -10,7 +10,7 @@ def plugin(slug, name, group, kind, line, lede, does, uses, controls, related, n
 
 # ------------------------------------------------------------------ amps and drive
 plugin("anvil", "Anvil", "Amps and drive", "Amp head",
-    "A modern high-gain amp head with a drop-tune pedal and Collapse.",
+    "A modern high-gain amp head with Drop &amp; Collapse pedals and CAB.",
     "Anvil is a modern high-gain amp head, modelled from the circuit up. It holds two complete rigs, one honest tube path and one where the low end cannot muddy the pick attack, and its FOCUS knob crossfades between them. A built-in drop pedal tunes you down, and Collapse turns each pick into a decaying loop.",
     ["FOCUS sets how separately the lows and highs saturate: at 0 one tube path, at 1 a tight squash where the chug never smears the top.",
      "SUB adds the octave below a power chord from the chord's own intermodulation, in tune with no pitch tracking.",
@@ -23,7 +23,7 @@ plugin("anvil", "Anvil", "Amps and drive", "Amp head",
     ["tolex", "halo", "replica", "forge"])
 
 plugin("halo", "Halo", "Amps and drive", "Amp head",
-    "A high-headroom clean amp that blooms.",
+    "A high-headroom clean amp that blooms, with Still, Drift &amp; CAB.",
     "Halo is a clean amp head with a lot of headroom. Its attack can stay cleaner than its sustain, so a hard pick stays clear and the note blooms as it rings. Its power reserves are split, so heavy bass does not use up the sparkle on top.",
     ["HEADROOM sets how much it takes before the amp starts to work.",
      "BLOOM sets how much the note swells after the attack.",
@@ -694,12 +694,12 @@ def plugin_page(p):
         (f"Does {p['name']} work in other DAWs?",
          f"Yes. {p['name']} runs as a VST3 and CLAP plugin in Ableton Live, Bitwig, Reaper, Studio One and other VST3 or CLAP hosts. It is not available as an Audio Unit yet, so Logic Pro cannot load it."),
         (f"How do I get {p['name']}?",
-         f"{p['name']} is one of the 26 Bitdepth plugins included with Bloom early access. Buying Bloom gets you the DAW and all 26 plugins, with every update through v1."),
+         f"{p['name']} is one of the 31 Bitdepth plugins included with Bloom early access. Buying Bloom gets you the DAW and all 31 plugins, with every update through v1."),
     ]
     feats = "\n".join(f'    <li><span class="fn">{i + 1:02d}</span>{E(d)}</li>' for i, d in enumerate(p["does"]))
     body = f"""{stage(s, p['name'], m, '../../')}
   <p class="answer">{E(p['lede'])}</p>
-  <ul class="specs"><li>{E(p['kind'])}</li><li>{E(p['group'])}</li><li>VST3 and CLAP</li><li>Mac today, Windows and Linux coming</li><li>Included with Bloom</li></ul>
+  <ul class="specs"><li>{E(p['kind'])}</li><li>{E(p['group'])}</li><li>VST3 and CLAP</li><li>macOS, Windows &amp; Linux (VST3 &amp; CLAP)</li><li>Included with Bloom</li></ul>
 {hear}
   <h2>What does {E(p['name'])} do?</h2>
   <ul class="feats">
@@ -716,7 +716,7 @@ def plugin_page(p):
   <div class="pgrid small">
 {rel}
   </div>
-  <p><a href="../">All 26 Bitdepth plugins</a></p>
+  <p><a href="../">All 31 Bitdepth plugins</a></p>
 {PLAYER_JS if hear else ""}"""
     url = f"{SITE}/plugins/{s}/"
     app = {"@type": "SoftwareApplication", "@id": url + "#app", "name": f"Bitdepth {p['name']}",

@@ -5,10 +5,10 @@ edition = "2021"
 description = "Composable browser/WASM adapter for stave plugins (audio + stave-raster UI)."
 
 [dependencies]
-stave = { path = "/Users/ryanbahan/projects/stave/crates/stave" }
-stave-core = { path = "/Users/ryanbahan/projects/stave/crates/stave-core" }
-stave-face = { path = "/Users/ryanbahan/projects/stave/crates/stave-face" }
-stave-font = { path = "/Users/ryanbahan/projects/stave/crates/stave-font" }
-stave-raster = { path = "/Users/ryanbahan/projects/stave/crates/stave-raster" }
-stave-ui = { path = "/Users/ryanbahan/projects/stave/crates/stave-ui" }
+stave = { path = "../../../stave/crates/stave" }
+stave-core = { path = "../../../stave/crates/stave-core" }
+stave-face = { path = "../../../stave/crates/stave-face" }
+stave-font = { path = "../../../stave/crates/stave-font" }
+stave-raster = { path = "../../../stave/crates/stave-raster" }
+stave-ui = { path = "../../../stave/crates/stave-ui" }
 wasm-bindgen = "0.2"

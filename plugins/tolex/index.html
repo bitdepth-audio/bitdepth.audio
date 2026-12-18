@@ -87,7 +87,7 @@
    "screenshot": "https://bitdepth.audio/img/plugins/tolex.webp",
    "offers": {
     "@type": "Offer",
-    "url": "https://ryanbahan.gumroad.com/l/bloom",
+    "url": "https://shop.bitdepth.audio/products/bloom",
     "price": "0.99",
     "priceCurrency": "USD",
     "description": "Included with Bloom early access"
@@ -109,7 +109,7 @@
      "name": "How do I get Tolex?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Tolex is one of the 26 Bitdepth plugins included with Bloom early access. Buying Bloom gets you the DAW and all 26 plugins, with every update through v1."
+      "text": "Tolex is one of the 31 Bitdepth plugins included with Bloom early access. Buying Bloom gets you the DAW and all 31 plugins, with every update through v1."
      }
     }
    ]
@@ -122,8 +122,7 @@
 <header class="top">
   <a class="brand" href="../../"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#0e1320" stroke="#222b3e"/><path d="M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2" fill="none" stroke="#37e3cf" stroke-width="1.8"/></svg> BITDEPTH AUDIO</a>
   <nav class="cta" aria-label="Buy">
-    <a class="ghost" href="https://ryanbahan.gumroad.com/l/vtnywl">Sponsor</a>
-    <a class="btn" href="https://ryanbahan.gumroad.com/l/bloom">Buy early access <span>from $0.99</span></a>
+    <a class="btn" href="https://shop.bitdepth.audio/products/bloom">Buy early access <span>from $0.99</span></a>
   </nav>
 </header>
 <main class="wrap">
@@ -179,8 +178,8 @@
   let mod, api, plugin;
   try {
     const [wasmBuf, jsMod] = await Promise.all([
-      fetch("../../wasm/bloom_web_bg.wasm").then((r) => r.arrayBuffer()),
-      import("../../wasm/bloom_web.js"),
+      fetch("../../wasm/bloom_web_bg.wasm?v=002").then((r) => r.arrayBuffer()),
+      import("../../wasm/bloom_web.js?v=002"),
     ]);
     mod = await WebAssembly.compile(wasmBuf);
     await jsMod.default({ module_or_path: mod });
@@ -247,7 +246,7 @@
   async function ensureAudio() {
     if (ctx) return;
     ctx = new (window.AudioContext || window.webkitAudioContext)();
-    await ctx.audioWorklet.addModule("../../wasm-worklet.js");
+    await ctx.audioWorklet.addModule("../../wasm-worklet.js?v=002");
     worklet = new AudioWorkletNode(ctx, "stave-rack-processor", { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
     worklet.port.onmessage = (ev) => {
       const m = ev.data;
@@ -378,17 +377,17 @@
 </script>
   <section class="pdp-buy" aria-label="Product details and purchase">
     <div class="pdp-buy-info">
-      <span class="pdp-badge">VST3 · CLAP · macOS Apple Silicon</span>
-      <h2 class="pdp-title">Tolex + All 26 Plugins + Bloom DAW</h2>
-      <p class="pdp-sub">Pay once on Gumroad (<span class="pdp-price">$0.99+ for everything</span>) — includes Tolex, all 26 studio plugins, Bloom DAW, and every update through v1.</p>
+      <span class="pdp-badge">VST3 · CLAP · macOS · Windows · Linux</span>
+      <h2 class="pdp-title">Tolex + All 31 Plugins + Bloom DAW</h2>
+      <p class="pdp-sub">Pay once on the Bitdepth shop (<span class="pdp-price">$0.99 for everything</span>) — includes Tolex, all 31 studio plugins, Bloom DAW, and every update through v1.</p>
     </div>
     <div class="pdp-actions">
-      <a class="btn" href="https://ryanbahan.gumroad.com/l/bloom">Buy Everything · $0.99+ on Gumroad</a>
+      <a class="btn" href="https://shop.bitdepth.audio/products/bloom">Buy Everything · $0.99</a>
       <a class="ghost" href="../../bloom/try/">Try in Bloom DAW</a>
     </div>
   </section>
   <p class="answer">Tolex is a guitar speaker cabinet modelled physically: the box, the speakers&#x27; cones and their breakup, the back, and the microphone and where it sits. Because it is built rather than sampled, you can change what a real cab would never let you, like the cone&#x27;s mass or the box&#x27;s size, and hear the result on its live response screen.</p>
-  <ul class="specs"><li>Guitar cabinet</li><li>Amps and drive</li><li>VST3 and CLAP</li><li>Mac today, Windows and Linux coming</li><li>Included with Bloom</li></ul>
+  <ul class="specs"><li>Guitar cabinet</li><li>Amps and drive</li><li>VST3 and CLAP</li><li>macOS, Windows &amp; Linux (VST3 &amp; CLAP)</li><li>Included with Bloom</li></ul>
 
   <p><a href="../../samples/#chorus-stack">Free samples: 6 sounds from a real session, through Tolex</a>, royalty-free 24-bit WAV.</p>
   <h2>What does Tolex do?</h2>
@@ -410,14 +409,14 @@
   <h2>Does Tolex work in other DAWs?</h2>
   <p>Yes. Tolex runs as a VST3 and CLAP plugin in Ableton Live, Bitwig, Reaper, Studio One and other VST3 or CLAP hosts. It is not available as an Audio Unit yet, so Logic Pro cannot load it.</p>
   <h2>How do I get Tolex?</h2>
-  <p>Tolex is one of the 26 Bitdepth plugins included with Bloom early access. Buying Bloom gets you the DAW and all 26 plugins, with every update through v1.</p>
+  <p>Tolex is one of the 31 Bitdepth plugins included with Bloom early access. Buying Bloom gets you the DAW and all 31 plugins, with every update through v1.</p>
   <h2>Related plugins</h2>
   <div class="pgrid small">
-    <a class="pcard" href="../../plugins/anvil/"><span class="pthumb" style="--accent:#37e3cf"><img src="../../img/plugins/anvil-card.webp" width="320" height="132" alt="" loading="lazy"></span><span class="pn">Anvil</span><span class="pk">Amp head</span><span class="pl2">A modern high-gain amp head with a drop-tune pedal and Collapse.</span></a>
-    <a class="pcard" href="../../plugins/halo/"><span class="pthumb" style="--accent:#f0d79a"><img src="../../img/plugins/halo-card.webp" width="313" height="200" alt="" loading="lazy"></span><span class="pn">Halo</span><span class="pk">Amp head</span><span class="pl2">A high-headroom clean amp that blooms.</span></a>
-    <a class="pcard" href="../../plugins/replica/"><span class="pthumb" style="--accent:#37e3cf"><img src="../../img/plugins/replica-card.webp" width="320" height="109" alt="" loading="lazy"></span><span class="pn">Replica</span><span class="pk">Model and IR player</span><span class="pl2">Your hardware, captured: NAM models, Bloom captures and impulse responses.</span></a>
+    <a class="pcard" href="../../plugins/anvil/"><span class="pthumb" style="--accent:#37e3cf"><img src=\"../../img/plugins/anvil-card.webp\" width=\"320\" height=\"140\" alt="" loading="lazy"></span><span class="pn">Anvil</span><span class="pk">Amp head</span><span class="pl2">A modern high-gain amp head with Drop &amp; Collapse pedals and CAB.</span></a>
+    <a class="pcard" href="../../plugins/halo/"><span class="pthumb" style="--accent:#f0d79a"><img src=\"../../img/plugins/halo-card.webp\" width=\"320\" height=\"142\" alt="" loading="lazy"></span><span class="pn">Halo</span><span class="pk">Amp head</span><span class="pl2">A high-headroom clean amp that blooms, with Still, Drift &amp; CAB.</span></a>
+    <a class="pcard" href="../../plugins/replica/"><span class="pthumb" style="--accent:#37e3cf"><img src=\"../../img/plugins/replica-card.webp\" width=\"320\" height=\"110\" alt="" loading="lazy"></span><span class="pn">Replica</span><span class="pk">Model and IR player</span><span class="pl2">Your hardware, captured: NAM models, Bloom captures and impulse responses.</span></a>
   </div>
-  <p><a href="../">All 26 Bitdepth plugins</a></p>
+  <p><a href="../">All 31 Bitdepth plugins</a></p>
 <script>
 document.querySelectorAll('.hear').forEach(function (box) {
   var audio = box.querySelector('audio'), buttons = box.querySelectorAll('button');
@@ -436,28 +435,27 @@ document.querySelectorAll('.hear').forEach(function (box) {
 });
 </script>
   <section class="buy" aria-label="Get Bloom">
-    <p><strong>Bloom is in early access.</strong> $0.99+ on Gumroad or the Bitdepth shop, with every update through v1 included. Runs on Apple Silicon Macs (macOS 11+) today; Windows and Linux are coming.</p>
-    <a class="btn" href="https://ryanbahan.gumroad.com/l/bloom">Buy early access <span>from $0.99</span></a>
-    <a class="ghost" href="https://ryan-bahans-store.myshopify.com/products/bloom">Buy with Shop Pay</a>
+    <p><strong>Bloom is in early access.</strong> $0.99 on the Bitdepth shop, with every update through v1 included. Runs on Apple Silicon Macs (macOS 11+), with early Windows and Linux builds included.</p>
+    <a class="btn" href="https://shop.bitdepth.audio/products/bloom">Buy early access <span>from $0.99</span></a>
   </section>
 </main>
 <footer class="sitefoot">
   <div class="foot-inner">
     <div class="foot-brand">
       <a class="brand" href="../../"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#0e1320" stroke="#222b3e"/><path d="M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2" fill="none" stroke="#37e3cf" stroke-width="1.8"/></svg> BITDEPTH AUDIO</a>
-      <p>Independent audio software. Bloom DAW and 26 studio plugins, built for modern hardware with no ads.</p>
+      <p>Independent audio software. Bloom DAW and 31 studio plugins, built for modern hardware with no ads.</p>
     </div>
     <div class="foot-col">
       <h3>Products</h3>
       <ul>
         <li><a href="../../bloom/">Bloom DAW</a></li>
         <li><a href="../../bloom/try/">Try Bloom Live</a></li>
-        <li><a href="../../plugins/">All 26 Plugins</a></li>
+        <li><a href="../../plugins/">All 31 Plugins</a></li>
         <li><a href="../../nam/">Neural Amp Modeler</a></li>
         <li><a href="../../capture/">Hardware Capture</a></li>
         <li><a href="../../samples/">Free Samples</a></li>
         <li><a href="../../halflife/">Halflife ($9.99)</a></li>
-        <li><a href="https://ryanbahan.gumroad.com/l/bloom">Early Access ($0.99+)</a></li>
+        <li><a href="https://shop.bitdepth.audio/products/bloom">Early Access ($0.99)</a></li>
       </ul>
     </div>
     <div class="foot-col">
@@ -476,7 +474,6 @@ document.querySelectorAll('.hear').forEach(function (box) {
         <li><a href="../../support/">Support &amp; Specs</a></li>
         <li><a href="../../privacy/">Privacy Policy</a></li>
         <li><a href="../../terms/">Terms &amp; License</a></li>
-        <li><a href="https://ryanbahan.gumroad.com/affiliates">50% Affiliate Program</a></li>
       </ul>
     </div>
     <div class="foot-col">
@@ -493,7 +490,7 @@ document.querySelectorAll('.hear').forEach(function (box) {
   </div>
   <div class="foot-base">
     <span>© 2026 Bitdepth Audio. All rights reserved.</span>
-    <span>macOS 11+ (Apple Silicon) · VST3 · CLAP · NAM</span>
+    <span>macOS 11+ (Apple Silicon) · Windows · Linux · VST3 · CLAP · NAM</span>
   </div>
 </footer>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "984f8078410a4974a9859e4779ce409d"}'></script><!-- End Cloudflare Web Analytics -->

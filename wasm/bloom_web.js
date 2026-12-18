@@ -1,3 +1,4 @@
+/* @ts-self-types="./bloom_web.d.ts" */
 import { log_panic } from './snippets/bloom-web-8532301e9c3544eb/inline0.js';
 
 

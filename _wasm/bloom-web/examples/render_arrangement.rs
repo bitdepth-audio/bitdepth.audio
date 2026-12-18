@@ -136,7 +136,7 @@ fn write_wav(path: &Path, l: &[f32], r: &[f32]) -> std::io::Result<()> {
 }
 
 fn main() {
-    let out_dir = Path::new("/Users/ryanbahan/projects/bitdepth.audio/audio");
+    let out_dir = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../audio");
 
     // Chord progression (8 bars = 32 beats, B minor / D major):
     // Bars 1-2 (0..8):   Bm9

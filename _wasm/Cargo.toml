@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["stave-web", "bloom-web"]
+members = ["stave-web", "bloom-web", "splinter-web"]
 
 [profile.release]
 opt-level = 3
@@ -8,8 +8,9 @@ lto = true
 codegen-units = 1
 
 [patch."https://github.com/stave-dsp/stave"]
-stave = { path = "/Users/ryanbahan/projects/stave/crates/stave" }
-stave-dsp = { path = "/Users/ryanbahan/projects/stave/crates/stave-dsp" }
-stave-host = { path = "/Users/ryanbahan/projects/stave/crates/stave-host" }
-stave-measure = { path = "/Users/ryanbahan/projects/stave/crates/stave-measure" }
-stave-test = { path = "/Users/ryanbahan/projects/stave/crates/stave-test" }
+stave = { path = "../../stave/crates/stave" }
+stave-dsp = { path = "../../stave/crates/stave-dsp" }
+stave-host = { path = "../../stave/crates/stave-host" }
+stave-measure = { path = "../../stave/crates/stave-measure" }
+stave-test = { path = "../../stave/crates/stave-test" }
+stave-wav = { path = "../../stave/crates/stave-wav" }

@@ -10,6 +10,7 @@ export class WebPlugin {
     face_height(): number;
     face_width(): number;
     has_face(): boolean;
+    last_preset(): number;
     name(): string;
     constructor(slug: string);
     param_count(): number;
@@ -32,6 +33,7 @@ export class WebPlugin {
     render_face(scale: number, time: number, out_rgba: Uint8Array): boolean;
     reset(): void;
     set_preset(idx: number): boolean;
+    set_tap(name: string, value: number): void;
     wheel(x: number, y: number, dy: number, shift: boolean): void;
 }
 
@@ -51,6 +53,9 @@ export class WebRack {
     slot_midi(slot: number, status: number, data1: number, data2: number): void;
     slot_param_set(slot: number, param_idx: number, norm: number): void;
     slot_set_preset(slot: number, preset_idx: number): boolean;
+    slot_tap_count(slot: number): number;
+    slot_tap_name(slot: number, idx: number): string | undefined;
+    slot_tap_value(slot: number, idx: number): number;
 }
 
 export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembly.Module;
@@ -62,6 +67,7 @@ export interface InitOutput {
     readonly webplugin_face_height: (a: number) => number;
     readonly webplugin_face_width: (a: number) => number;
     readonly webplugin_has_face: (a: number) => number;
+    readonly webplugin_last_preset: (a: number) => number;
     readonly webplugin_name: (a: number) => [number, number];
     readonly webplugin_new: (a: number, b: number) => [number, number, number];
     readonly webplugin_param_count: (a: number) => number;
@@ -80,6 +86,7 @@ export interface InitOutput {
     readonly webplugin_render_face: (a: number, b: number, c: number, d: number, e: number, f: any) => number;
     readonly webplugin_reset: (a: number) => void;
     readonly webplugin_set_preset: (a: number, b: number) => number;
+    readonly webplugin_set_tap: (a: number, b: number, c: number, d: number) => void;
     readonly webplugin_wheel: (a: number, b: number, c: number, d: number, e: number) => void;
     readonly webrack_clear: (a: number) => void;
     readonly webrack_new: () => number;
@@ -91,6 +98,9 @@ export interface InitOutput {
     readonly webrack_slot_midi: (a: number, b: number, c: number, d: number, e: number) => void;
     readonly webrack_slot_param_set: (a: number, b: number, c: number, d: number) => void;
     readonly webrack_slot_set_preset: (a: number, b: number, c: number) => number;
+    readonly webrack_slot_tap_count: (a: number, b: number) => number;
+    readonly webrack_slot_tap_name: (a: number, b: number, c: number) => [number, number];
+    readonly webrack_slot_tap_value: (a: number, b: number, c: number) => number;
     readonly __externref_table_alloc: () => number;
     readonly __wbindgen_externrefs: WebAssembly.Table;
     readonly __wbindgen_free: (a: number, b: number, c: number) => void;

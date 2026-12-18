@@ -1,7 +1,7 @@
 {
-  "name": "bitdepth-daw",
+  "name": "bloom-web",
   "type": "module",
-  "description": "Bitdepth DAW: an audio engine with a CLI and MCP front door (proto).",
+  "description": "Bloom for the browser: the app with Bitdepth's plugins linked in.",
   "version": "0.0.1",
   "license": "GPL-3.0-or-later",
   "files": [

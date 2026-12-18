@@ -23,6 +23,7 @@ version = "0.1.0"
 dependencies = [
  "js-sys",
  "stave-aeolian-vst3",
+ "stave-alnico-vst3",
  "stave-anvil-vst3",
  "stave-ballast-vst3",
  "stave-chime-vst3",
@@ -31,6 +32,7 @@ dependencies = [
  "stave-eddy-vst3",
  "stave-engram-vst3",
  "stave-forge-vst3",
+ "stave-fracture-vst3",
  "stave-halo-vst3",
  "stave-heirloom-vst3",
  "stave-lodestone-vst3",
@@ -44,6 +46,8 @@ dependencies = [
  "stave-saga-vst3",
  "stave-shiver-vst3",
  "stave-smear-vst3",
+ "stave-strata-vst3",
+ "stave-streak-vst3",
  "stave-tolex-vst3",
  "stave-undertow-vst3",
  "stave-vault-vst3",
@@ -79,6 +83,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "cab"
+version = "0.0.1"
+dependencies = [
+ "exchange",
+ "stave",
+ "stave-wav",
+]
+
+[[package]]
 name = "cfg-if"
 version = "1.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -93,6 +106,10 @@ dependencies = [
  "libc",
  "windows-sys",
 ]
+
+[[package]]
+name = "exchange"
+version = "0.0.1"
 
 [[package]]
 name = "font-types"
@@ -279,6 +296,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
 
 [[package]]
+name = "rig-face"
+version = "0.0.1"
+dependencies = [
+ "stave",
+]
+
+[[package]]
 name = "rustix"
 version = "1.1.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -296,6 +320,14 @@ name = "rustversion"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
+
+[[package]]
+name = "samplecore"
+version = "0.0.1"
+dependencies = [
+ "libc",
+ "stave-dsp",
+]
 
 [[package]]
 name = "scoped-tls"
@@ -335,6 +367,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59"
 
 [[package]]
+name = "splinter-web"
+version = "0.1.0"
+dependencies = [
+ "js-sys",
+ "stave-splinter-vst3",
+ "stave-web",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "stave"
 version = "0.5.0"
 dependencies = [
@@ -355,9 +397,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "stave-alnico-vst3"
+version = "0.0.1"
+dependencies = [
+ "stave",
+]
+
+[[package]]
 name = "stave-anvil-vst3"
 version = "0.0.1"
 dependencies = [
+ "cab",
+ "rig-face",
  "stave",
 ]
 
@@ -426,6 +477,9 @@ dependencies = [
 [[package]]
 name = "stave-dsp"
 version = "0.5.0"
+dependencies = [
+ "stave-simd",
+]
 
 [[package]]
 name = "stave-dynamo-vst3"
@@ -475,9 +529,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "stave-fracture-vst3"
+version = "0.0.1"
+dependencies = [
+ "stave",
+]
+
+[[package]]
 name = "stave-halo-vst3"
 version = "0.0.1"
 dependencies = [
+ "cab",
+ "rig-face",
  "stave",
 ]
 
@@ -486,6 +549,7 @@ name = "stave-heirloom-vst3"
 version = "0.0.1"
 dependencies = [
  "stave",
+ "tape-delay-core",
 ]
 
 [[package]]
@@ -543,6 +607,7 @@ dependencies = [
 name = "stave-replica-vst3"
 version = "0.0.1"
 dependencies = [
+ "exchange",
  "stave",
 ]
 
@@ -565,6 +630,7 @@ name = "stave-saga-vst3"
 version = "0.0.1"
 dependencies = [
  "stave",
+ "tape-delay-core",
 ]
 
 [[package]]
@@ -575,8 +641,37 @@ dependencies = [
 ]
 
 [[package]]
+name = "stave-simd"
+version = "0.5.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
 name = "stave-smear-vst3"
 version = "2.0.0"
+dependencies = [
+ "stave",
+]
+
+[[package]]
+name = "stave-splinter-vst3"
+version = "0.0.1"
+dependencies = [
+ "samplecore",
+ "stave",
+]
+
+[[package]]
+name = "stave-strata-vst3"
+version = "0.0.1"
+dependencies = [
+ "stave",
+]
+
+[[package]]
+name = "stave-streak-vst3"
+version = "0.0.1"
 dependencies = [
  "stave",
 ]
@@ -672,6 +767,10 @@ name = "stave-vst3-sys"
 version = "0.5.0"
 
 [[package]]
+name = "stave-wav"
+version = "0.5.0"
+
+[[package]]
 name = "stave-web"
 version = "0.1.0"
 dependencies = [
@@ -711,6 +810,13 @@ dependencies = [
  "proc-macro2",
  "quote",
  "unicode-ident",
+]
+
+[[package]]
+name = "tape-delay-core"
+version = "0.0.1"
+dependencies = [
+ "stave",
 ]
 
 [[package]]
