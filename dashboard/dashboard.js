@@ -230,6 +230,10 @@ function renderSignIn() {
           </p>
         ` : ''}
 
+        <p class="muted" style="margin:6px 0 0;font-size:13px">
+          Need a license? <a href="https://shop.bitdepth.audio/">Visit the Bitdepth Shop →</a>
+        </p>
+
         <details style="margin-top:6px">
           <summary class="muted" style="cursor:pointer">Backend connection settings</summary>
           <form id="form-api-base" class="form-grid" style="margin-top:10px">
@@ -321,6 +325,11 @@ function renderDownloadsTab() {
     : `<div class="card">
         <h3>No entitled downloads yet</h3>
         <p class="muted">Purchases made with <strong>${esc(state.me.user.email)}</strong> sync automatically when Shopify is connected, or an org admin can grant access.</p>
+        <div class="row-actions" style="margin-top:12px">
+          <a class="btn sm" href="https://shop.bitdepth.audio/">Browse Bitdepth Shop</a>
+          <a class="ghost sm" href="https://shop.bitdepth.audio/products/bloom">Bloom + 31 Plugins · $0.99</a>
+          <a class="ghost sm" href="https://shop.bitdepth.audio/products/halflife">Halflife · $9.99</a>
+        </div>
       </div>`;
 
   return `
@@ -328,7 +337,10 @@ function renderDownloadsTab() {
       <div class="toolbar-left">
         <h2 style="margin:0">My Downloads &amp; Licenses</h2>
       </div>
-      <div class="row-actions">${shopifyNote}</div>
+      <div class="row-actions">
+        <a class="ghost sm" href="https://shop.bitdepth.audio/">Bitdepth Shop →</a>
+        ${shopifyNote}
+      </div>
     </div>
     ${cards}
   `;

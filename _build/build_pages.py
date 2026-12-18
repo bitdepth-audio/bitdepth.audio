@@ -67,7 +67,7 @@ def page(*, slug, title, desc, h1, h1em, crumb, body, ld=(), root="../", og_titl
 <header class="top">
   <a class="brand" href="{root}">{LOGO} BITDEPTH AUDIO</a>
   <nav class="cta" aria-label="Buy">
-    <a class="btn" href="{BUY}">Buy Bloom + 31 Plugins · $0.99</a> <a class="ghost" href="https://shop.bitdepth.audio/products/halflife">Halflife · $9.99</a> <a class="ghost" href="{root}samples/">Free Samples</a>
+    <a class="btn" href="{BUY}">Buy Bloom + 31 Plugins · $0.99</a> <a class="ghost" href="https://shop.bitdepth.audio/">Shop</a> <a class="ghost" href="{root}dashboard/">Downloads</a>
   </nav>
 </header>
 <main class="wrap">
@@ -96,6 +96,7 @@ def page(*, slug, title, desc, h1, h1em, crumb, body, ld=(), root="../", og_titl
         <li><a href="{root}samples/">Free Samples</a></li>
         <li><a href="{root}halflife/">Halflife ($9.99)</a></li>
         <li><a href="{BUY}">Early Access ($0.99)</a></li>
+        <li><a href="https://shop.bitdepth.audio/">Bitdepth Shop</a></li>
       </ul>
     </div>
     <div class="foot-col">
@@ -111,6 +112,8 @@ def page(*, slug, title, desc, h1, h1em, crumb, body, ld=(), root="../", og_titl
     <div class="foot-col">
       <h3>Company</h3>
       <ul>
+        <li><a href="https://shop.bitdepth.audio/">Storefront</a></li>
+        <li><a href="{root}dashboard/">Downloads &amp; Account</a></li>
         <li><a href="{root}support/">Support &amp; Specs</a></li>
         <li><a href="{root}privacy/">Privacy Policy</a></li>
         <li><a href="{root}terms/">Terms &amp; License</a></li>
