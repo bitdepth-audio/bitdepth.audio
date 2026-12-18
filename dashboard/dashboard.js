@@ -15,6 +15,9 @@ const state = {
   editingUserId: null,
   lookupQuery: '',
   lookupResult: null,
+  providersData: null,
+  providerFilter: 'all',
+  providerSearch: '',
   activeTab: 'downloads',
   banner: null,
 };
@@ -111,7 +114,7 @@ async function resolveApiBase() {
     const candidate = 'https://api.bitdepth.audio';
     try {
       const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 2500);
+      const timer = setTimeout(() => ctrl.abort(), 1500);
       const res = await fetch(`${candidate}/api/v1/status`, {
         signal: ctrl.signal,
         credentials: 'include',
@@ -119,9 +122,9 @@ async function resolveApiBase() {
       clearTimeout(timer);
       if (res.ok) return candidate;
     } catch {
-      // DNS/tunnel may not be active yet
+      // api.bitdepth.audio CNAME pending — fall back to Fly endpoint
     }
-    return candidate;
+    return 'https://bitdepth-api.fly.dev';
   }
 
   return '';
@@ -621,11 +624,116 @@ function renderLookupTab() {
   `;
 }
 
+function renderProvidersTab() {
+  const data = state.providersData;
+  if (!data) return `<div class="card"><p class="muted">Loading providers from cmd-ctrl…</p></div>`;
+
+  if (!data.connected) {
+    return `
+      <div class="card">
+        <h2>cmd-ctrl Providers &amp; Google Ads</h2>
+        <p class="muted">Set <code>CTRL_API_TOKEN</code> on <code>bitdepth-api</code> to display live Google Ads, Analytics, Business Profile, Cloud, Payments, and OIDC providers managed in cmd-ctrl.</p>
+      </div>
+    `;
+  }
+
+  const s = data.summary || {};
+  const q = state.providerSearch.trim().toLowerCase();
+  const cat = state.providerFilter;
+
+  const filtered = (data.providers || []).filter((p) => {
+    const cats = p.categories || [];
+    const hasConn = (p.dependencies || []).some((d) => (d.connections || []).length > 0);
+    if (cat === 'google' && p.ref !== 'ctrl:provider/google' && p.ref !== 'ctrl:provider/youtube') return false;
+    if (cat === 'connected' && !hasConn) return false;
+    if (cat !== 'all' && cat !== 'google' && cat !== 'connected' && !cats.includes(cat)) return false;
+    if (q) {
+      const hay = `${p.displayName} ${p.summary} ${(p.dependencies || []).map((d) => `${d.name} ${d.summary}`).join(' ')}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const filters = [
+    ['all', 'All'],
+    ['google', 'Google & YouTube'],
+    ['marketing', 'Marketing'],
+    ['workspace', 'Workspace'],
+    ['identity', 'Identity'],
+    ['ai', 'AI'],
+    ['connected', 'Connected'],
+  ];
+
+  const cards = filtered.map((p) => {
+    const catBadges = (p.categories || []).map((c) => `<span class="badge">${esc(c)}</span>`).join(' ');
+    const depsHtml = (p.dependencies || []).map((d) => {
+      const conns = d.connections || [];
+      const connBadges = conns.length
+        ? conns.map((c) => `<span class="badge ${c.health === 'ok' ? 'teal' : 'amber'}">${esc(c.ref.replace('ctrl:connection/', ''))}: ${esc(c.health)}</span>`).join(' ')
+        : `<span class="badge">no connection yet</span>`;
+      const driverBadge = d.driver ? `<span class="badge">${esc(d.driver)}</span>` : '';
+      return `
+        <tr>
+          <td><strong>${esc(d.name)}</strong><div class="muted">${esc(d.summary)}</div></td>
+          <td>${driverBadge}</td>
+          <td><div class="pill-list">${connBadges}</div></td>
+        </tr>
+      `;
+    }).join('');
+
+    return `
+      <div class="card">
+        <div class="toolbar">
+          <div>
+            <h2 style="margin:0 0 6px">${esc(p.displayName)}</h2>
+            <p class="muted" style="margin:0">${esc(p.summary)}</p>
+          </div>
+          <div class="pill-list">${catBadges}</div>
+        </div>
+        ${depsHtml ? `
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Service / Integration</th><th>Driver</th><th>Connections &amp; Health</th></tr></thead>
+              <tbody>${depsHtml}</tbody>
+            </table>
+          </div>
+        ` : `<p class="muted" style="margin:0">Provider registered (${esc(p.ref)}). <a href="${esc(p.website)}" target="_blank" rel="noopener">Docs</a></p>`}
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Providers</div><div class="kpi-value">${esc(s.providers ?? 0)}</div></div>
+      <div class="kpi"><div class="kpi-label">Integrations</div><div class="kpi-value">${esc(s.dependencies ?? 0)}</div></div>
+      <div class="kpi"><div class="kpi-label">Connections</div><div class="kpi-value">${esc(s.connections ?? 0)}</div></div>
+      <div class="kpi"><div class="kpi-label">Healthy</div><div class="kpi-value">${esc(s.healthyConnections ?? 0)}</div></div>
+    </div>
+
+    <div class="card">
+      <div class="toolbar">
+        <div class="pill-list">
+          ${filters.map(([id, label]) => `
+            <button class="tab ${cat === id ? 'active' : ''}" type="button" data-pfilter="${esc(id)}">${esc(label)}</button>
+          `).join('')}
+        </div>
+        <div class="row-actions">
+          <input id="p-search" type="text" placeholder="Filter google-ads, stripe…" value="${esc(state.providerSearch)}" style="width:210px">
+          <button id="btn-refresh-providers" class="ghost sm" type="button">Refresh from cmd-ctrl</button>
+          <a class="btn sm" href="${esc(data.consoleUrl || 'https://app.cmd-ctrl.run')}" target="_blank" rel="noopener">Open cmd-ctrl</a>
+        </div>
+      </div>
+    </div>
+    ${cards || '<div class="card"><p class="muted">No matching providers.</p></div>'}
+  `;
+}
+
 function renderDashboard() {
   updateTopNav();
   const caps = state.me.capabilities;
   const tabs = [{ id: 'downloads', label: 'My Downloads' }];
   if (caps.isStaff) tabs.push({ id: 'overview', label: 'Org Overview' });
+  if (caps.isStaff) tabs.push({ id: 'providers', label: 'Providers & Ads' });
   if (caps.isStaff) tabs.push({ id: 'users', label: 'Users & Org Team' });
   if (caps.isAdmin) tabs.push({ id: 'grants', label: 'Grants & Gumroad' });
   if (caps.isStaff) tabs.push({ id: 'lookup', label: 'Order Lookup' });
@@ -637,6 +745,7 @@ function renderDashboard() {
   let body = '';
   if (state.activeTab === 'downloads') body = renderDownloadsTab();
   else if (state.activeTab === 'overview') body = renderOverviewTab();
+  else if (state.activeTab === 'providers') body = renderProvidersTab();
   else if (state.activeTab === 'users') body = renderUsersTab();
   else if (state.activeTab === 'grants') body = renderGrantsTab();
   else if (state.activeTab === 'lookup') body = renderLookupTab();
@@ -665,9 +774,39 @@ function bindAuthenticatedHandlers() {
     btn.addEventListener('click', async () => {
       state.activeTab = btn.getAttribute('data-tab');
       if (state.activeTab === 'overview' && !state.overview) await loadOverview();
+      if (state.activeTab === 'providers' && !state.providersData) await loadProviders();
       if (state.activeTab === 'users') await loadUsers();
       renderDashboard();
     });
+  });
+
+  document.querySelectorAll('[data-pfilter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.providerFilter = btn.getAttribute('data-pfilter');
+      renderDashboard();
+    });
+  });
+
+  document.getElementById('p-search')?.addEventListener('input', (ev) => {
+    state.providerSearch = ev.target.value;
+    renderDashboard();
+    const el = document.getElementById('p-search');
+    if (el) {
+      el.focus();
+      el.setSelectionRange(el.value.length, el.value.length);
+    }
+  });
+
+  document.getElementById('btn-refresh-providers')?.addEventListener('click', async (ev) => {
+    ev.target.disabled = true;
+    try {
+      state.providersData = await apiFetch('/api/v1/admin/providers/refresh', { method: 'POST', body: {} });
+      setBanner('info', 'Refreshed live provider catalog from cmd-ctrl.');
+      renderDashboard();
+    } catch (err) {
+      setBanner('err', err.message);
+      ev.target.disabled = false;
+    }
   });
 
   document.getElementById('btn-sync-orders')?.addEventListener('click', async (ev) => {
@@ -851,6 +990,10 @@ async function loadDownloads() {
 
 async function loadOverview() {
   state.overview = await apiFetch('/api/v1/admin/overview');
+}
+
+async function loadProviders() {
+  state.providersData = await apiFetch('/api/v1/admin/providers');
 }
 
 async function loadUsers() {
