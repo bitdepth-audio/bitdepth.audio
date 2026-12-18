@@ -7,20 +7,20 @@
   "accent": "#3fb8a8",
   "demos": [
    {
-    "file": "aeolian-aeolian_wind.m4a",
-    "label": "AEOLIAN WIND"
+    "file": "dry-spider-harp.m4a",
+    "label": "DRY"
+   },
+   {
+    "file": "aeolian-aeolian_wind_full_wet.m4a",
+    "label": "AEOLIAN WIND (FULL WET)"
+   },
+   {
+    "file": "aeolian-glacier_full_wet.m4a",
+    "label": "GLACIER (FULL WET)"
    },
    {
     "file": "aeolian-cello_bed.m4a",
     "label": "CELLO BED"
-   },
-   {
-    "file": "aeolian-glacier.m4a",
-    "label": "GLACIER"
-   },
-   {
-    "file": "aeolian-glass.m4a",
-    "label": "GLASS"
    }
   ]
  },
@@ -32,19 +32,23 @@
   "accent": "#37e3cf",
   "demos": [
    {
-    "file": "gtr-di.m4a",
+    "file": "dry-metal-chugs.m4a",
     "label": "DRY"
    },
    {
-    "file": "gtr-anvil.m4a",
-    "label": "ANVIL"
+    "file": "anvil-rhythm_drop_c.m4a",
+    "label": "RHYTHM (DROP-C)"
    },
    {
-    "file": "gtr-drop.m4a",
-    "label": "DROP PEDAL"
+    "file": "anvil-classic.m4a",
+    "label": "CLASSIC"
    },
    {
-    "file": "gtr-collapse.m4a",
+    "file": "anvil-sludge.m4a",
+    "label": "SLUDGE"
+   },
+   {
+    "file": "anvil-collapse.m4a",
     "label": "COLLAPSE"
    }
   ]
@@ -54,35 +58,109 @@
   "h": 559,
   "cw": 320,
   "ch": 173,
-  "accent": "#c8564e"
+  "accent": "#c8564e",
+  "demos": [
+   {
+    "file": "dry-spider-growl.m4a",
+    "label": "DRY"
+   },
+   {
+    "file": "ballast-808_weight_full.m4a",
+    "label": "808 WEIGHT (FULL)"
+   },
+   {
+    "file": "ballast-bass_guitar.m4a",
+    "label": "BASS GUITAR"
+   },
+   {
+    "file": "ballast-laptop_speakers.m4a",
+    "label": "LAPTOP SPEAKERS"
+   }
+  ]
  },
  "chime": {
   "w": 946,
   "h": 655,
   "cw": 289,
   "ch": 200,
-  "accent": "#e8cf9a"
+  "accent": "#e8cf9a",
+  "demos": [
+   {
+    "file": "chime-bell_chorus.m4a",
+    "label": "BELL CHORUS"
+   },
+   {
+    "file": "chime-saw_detune.m4a",
+    "label": "SAW DETUNE"
+   }
+  ]
  },
  "contour": {
   "w": 1040,
   "h": 625,
   "cw": 320,
   "ch": 192,
-  "accent": "#5b86ff"
+  "accent": "#5b86ff",
+  "demos": [
+   {
+    "file": "dry-gtr-chords.m4a",
+    "label": "DRY"
+   },
+   {
+    "file": "contour-resonance_delta.m4a",
+    "label": "RESONANCE DELTA"
+   },
+   {
+    "file": "contour-guitar_de_harsh.m4a",
+    "label": "GUITAR DE-HARSH"
+   }
+  ]
  },
  "dynamo": {
   "w": 966,
   "h": 719,
   "cw": 268,
   "ch": 200,
-  "accent": "#a3b48c"
+  "accent": "#a3b48c",
+  "demos": [
+   {
+    "file": "dynamo-bowed_wires.m4a",
+    "label": "BOWED WIRES"
+   },
+   {
+    "file": "dynamo-strike_ratchet.m4a",
+    "label": "STRIKE RATCHET"
+   },
+   {
+    "file": "dynamo-grind_swarm.m4a",
+    "label": "GRIND SWARM"
+   }
+  ]
  },
  "eddy": {
   "w": 920,
   "h": 681,
   "cw": 270,
   "ch": 200,
-  "accent": "#e0a632"
+  "accent": "#e0a632",
+  "demos": [
+   {
+    "file": "dry-spider-musicbox.m4a",
+    "label": "DRY"
+   },
+   {
+    "file": "eddy-shimmer_hall_full_wet.m4a",
+    "label": "SHIMMER HALL (FULL WET)"
+   },
+   {
+    "file": "eddy-dub_station_full_wet.m4a",
+    "label": "DUB STATION (FULL WET)"
+   },
+   {
+    "file": "eddy-tape_loop.m4a",
+    "label": "TAPE LOOP"
+   }
+  ]
  },
  "engram": {
   "w": 968,
@@ -92,20 +170,20 @@
   "accent": "#8b7bff",
   "demos": [
    {
-    "file": "engram-call_&_response.m4a",
-    "label": "CALL & RESPONSE"
+    "file": "dry-spider-harp.m4a",
+    "label": "DRY"
    },
    {
-    "file": "engram-cloud_memory.m4a",
-    "label": "CLOUD MEMORY"
+    "file": "engram-call_response_full_wet.m4a",
+    "label": "CALL & RESPONSE (FULL WET)"
    },
    {
-    "file": "engram-collective.m4a",
-    "label": "COLLECTIVE"
+    "file": "engram-cloud_memory_full_wet.m4a",
+    "label": "CLOUD MEMORY (FULL WET)"
    },
    {
-    "file": "engram-drum_ghosts.m4a",
-    "label": "DRUM GHOSTS"
+    "file": "engram-halo_of_chords.m4a",
+    "label": "HALO OF CHORDS"
    }
   ]
  },
@@ -114,7 +192,25 @@
   "h": 711,
   "cw": 263,
   "ch": 200,
-  "accent": "#c98b5a"
+  "accent": "#c98b5a",
+  "demos": [
+   {
+    "file": "dry-gtr-riff.m4a",
+    "label": "DRY"
+   },
+   {
+    "file": "forge-scooped_stack_full_wet.m4a",
+    "label": "SCOOPED STACK (FULL WET)"
+   },
+   {
+    "file": "forge-green_ring_full_wet.m4a",
+    "label": "GREEN RING (FULL WET)"
+   },
+   {
+    "file": "forge-velvet_bus.m4a",
+    "label": "VELVET BUS"
+   }
+  ]
  },
  "halo": {
   "w": 876,
@@ -124,12 +220,20 @@
   "accent": "#f0d79a",
   "demos": [
    {
-    "file": "gtr-di.m4a",
+    "file": "dry-gtr-chords.m4a",
     "label": "DRY"
    },
    {
-    "file": "gtr-halo.m4a",
-    "label": "HALO"
+    "file": "halo-bloom.m4a",
+    "label": "BLOOM"
+   },
+   {
+    "file": "halo-glass.m4a",
+    "label": "GLASS"
+   },
+   {
+    "file": "halo-open.m4a",
+    "label": "OPEN"
    }
   ]
  },
@@ -141,20 +245,20 @@
   "accent": "#f08a4b",
   "demos": [
    {
-    "file": "heirloom-attic_lp.m4a",
-    "label": "ATTIC LP"
+    "file": "dry-spider-drums.m4a",
+    "label": "DRY"
    },
    {
-    "file": "heirloom-dying_deck.m4a",
-    "label": "DYING DECK"
+    "file": "heirloom-dying_deck_full_wet.m4a",
+    "label": "DYING DECK (FULL WET)"
    },
    {
-    "file": "heirloom-eternal.m4a",
-    "label": "ETERNAL"
+    "file": "heirloom-attic_lp_full_wet.m4a",
+    "label": "ATTIC LP (FULL WET)"
    },
    {
-    "file": "heirloom-home_movie.m4a",
-    "label": "HOME MOVIE"
+    "file": "heirloom-seasick.m4a",
+    "label": "SEASICK"
    }
   ]
  },
@@ -166,24 +270,20 @@
   "accent": "#37e3cf",
   "demos": [
    {
-    "file": "lodestone-dry.m4a",
+    "file": "dry-gtr-riff.m4a",
     "label": "DRY"
    },
    {
-    "file": "lodestone-compass_gate.m4a",
-    "label": "COMPASS GATE"
+    "file": "lodestone-ringing_slips_full_wet.m4a",
+    "label": "RINGING SLIPS (FULL WET)"
    },
    {
-    "file": "lodestone-iron_filings.m4a",
-    "label": "IRON FILINGS"
+    "file": "lodestone-iron_filings_full_wet.m4a",
+    "label": "IRON FILINGS (FULL WET)"
    },
    {
-    "file": "lodestone-pole_shift.m4a",
-    "label": "POLE SHIFT"
-   },
-   {
-    "file": "lodestone-ringing_slips.m4a",
-    "label": "RINGING SLIPS"
+    "file": "lodestone-staircase.m4a",
+    "label": "STAIRCASE"
    }
   ]
  },
@@ -195,24 +295,20 @@
   "accent": "#37e3cf",
   "demos": [
    {
-    "file": "lucid-dry.m4a",
+    "file": "dry-spider-mix.m4a",
     "label": "DRY"
-   },
-   {
-    "file": "lucid-dark___warm.m4a",
-    "label": "DARK & WARM"
    },
    {
     "file": "lucid-full_clarity.m4a",
     "label": "FULL CLARITY"
    },
    {
-    "file": "lucid-gentle_master.m4a",
-    "label": "GENTLE MASTER"
-   },
-   {
     "file": "lucid-mix_glue.m4a",
     "label": "MIX GLUE"
+   },
+   {
+    "file": "lucid-dark_warm.m4a",
+    "label": "DARK & WARM"
    }
   ]
  },
@@ -221,28 +317,92 @@
   "h": 831,
   "cw": 250,
   "ch": 200,
-  "accent": "#7d8bff"
+  "accent": "#7d8bff",
+  "demos": [
+   {
+    "file": "dry-spider-pads.m4a",
+    "label": "DRY"
+   },
+   {
+    "file": "meridian-haas_right_full.m4a",
+    "label": "HAAS RIGHT (FULL)"
+   },
+   {
+    "file": "meridian-wide_pad.m4a",
+    "label": "WIDE PAD"
+   },
+   {
+    "file": "meridian-mono_check.m4a",
+    "label": "MONO CHECK"
+   }
+  ]
  },
  "multiband-comp": {
   "w": 946,
   "h": 696,
   "cw": 272,
   "ch": 200,
-  "accent": "#37e3cf"
+  "accent": "#37e3cf",
+  "demos": [
+   {
+    "file": "dry-spider-mix.m4a",
+    "label": "DRY"
+   },
+   {
+    "file": "multiband-comp-drum_smash_tape.m4a",
+    "label": "DRUM SMASH + TAPE"
+   },
+   {
+    "file": "multiband-comp-pumping_glue.m4a",
+    "label": "PUMPING GLUE"
+   }
+  ]
  },
  "opal": {
   "w": 946,
   "h": 583,
   "cw": 320,
   "ch": 197,
-  "accent": "#9a7bd8"
+  "accent": "#9a7bd8",
+  "demos": [
+   {
+    "file": "opal-glass_bell.m4a",
+    "label": "GLASS BELL"
+   },
+   {
+    "file": "opal-e_piano.m4a",
+    "label": "E PIANO"
+   },
+   {
+    "file": "opal-sympathy_bells.m4a",
+    "label": "SYMPATHY BELLS"
+   },
+   {
+    "file": "opal-fm_bass.m4a",
+    "label": "FM BASS"
+   }
+  ]
  },
  "replica": {
   "w": 1040,
   "h": 356,
   "cw": 320,
   "ch": 109,
-  "accent": "#37e3cf"
+  "accent": "#37e3cf",
+  "demos": [
+   {
+    "file": "dry-gtr-riff.m4a",
+    "label": "DRY"
+   },
+   {
+    "file": "replica-pushed.m4a",
+    "label": "PUSHED"
+   },
+   {
+    "file": "replica-as_captured.m4a",
+    "label": "AS CAPTURED"
+   }
+  ]
  },
  "revenant": {
   "w": 744,
@@ -252,20 +412,20 @@
   "accent": "#7aa3c8",
   "demos": [
    {
-    "file": "revenant-daydream.m4a",
-    "label": "DAYDREAM"
+    "file": "dry-spider-musicbox.m4a",
+    "label": "DRY"
    },
    {
-    "file": "revenant-edge.m4a",
-    "label": "EDGE"
+    "file": "revenant-prophet_full_wet.m4a",
+    "label": "PROPHET (FULL WET)"
+   },
+   {
+    "file": "revenant-daydream_full_wet.m4a",
+    "label": "DAYDREAM (FULL WET)"
    },
    {
     "file": "revenant-haunting.m4a",
     "label": "HAUNTING"
-   },
-   {
-    "file": "revenant-prophet.m4a",
-    "label": "PROPHET"
    }
   ]
  },
@@ -277,20 +437,20 @@
   "accent": "#d0524f",
   "demos": [
    {
-    "file": "ribbon-archive.m4a",
-    "label": "ARCHIVE"
+    "file": "dry-spider-musicbox.m4a",
+    "label": "DRY"
    },
    {
-    "file": "ribbon-dub_siren.m4a",
-    "label": "DUB SIREN"
+    "file": "ribbon-dub_siren_full_wet.m4a",
+    "label": "DUB SIREN (FULL WET)"
+   },
+   {
+    "file": "ribbon-archive_full_wet.m4a",
+    "label": "ARCHIVE (FULL WET)"
    },
    {
     "file": "ribbon-gallop.m4a",
     "label": "GALLOP"
-   },
-   {
-    "file": "ribbon-loop_of_years.m4a",
-    "label": "LOOP OF YEARS"
    }
   ]
  },
@@ -302,20 +462,20 @@
   "accent": "#c49a8a",
   "demos": [
    {
-    "file": "saga-factory-blue.m4a",
+    "file": "dry-spider-pads.m4a",
+    "label": "DRY"
+   },
+   {
+    "file": "saga-iii_undertow_full_wet.m4a",
+    "label": "III / UNDERTOW (FULL WET)"
+   },
+   {
+    "file": "saga-factory_red_full_wet.m4a",
+    "label": "FACTORY / RED (FULL WET)"
+   },
+   {
+    "file": "saga-factory_blue.m4a",
     "label": "FACTORY / BLUE"
-   },
-   {
-    "file": "saga-factory-green.m4a",
-    "label": "FACTORY / GREEN"
-   },
-   {
-    "file": "saga-factory-red.m4a",
-    "label": "FACTORY / RED"
-   },
-   {
-    "file": "saga-ii-veil.m4a",
-    "label": "II / VEIL"
    }
   ]
  },
@@ -324,21 +484,71 @@
   "h": 829,
   "cw": 251,
   "ch": 200,
-  "accent": "#37e3cf"
+  "accent": "#37e3cf",
+  "demos": [
+   {
+    "file": "dry-spider-pads.m4a",
+    "label": "DRY"
+   },
+   {
+    "file": "shiver-glass_pulse_full_wet.m4a",
+    "label": "GLASS PULSE (FULL WET)"
+   },
+   {
+    "file": "shiver-valve_breath_full_wet.m4a",
+    "label": "VALVE BREATH (FULL WET)"
+   },
+   {
+    "file": "shiver-square_eighths.m4a",
+    "label": "SQUARE EIGHTHS"
+   }
+  ]
  },
  "smear": {
   "w": 848,
   "h": 651,
   "cw": 260,
   "ch": 200,
-  "accent": "#c25aa8"
+  "accent": "#c25aa8",
+  "demos": [
+   {
+    "file": "dry-spider-harp.m4a",
+    "label": "DRY"
+   },
+   {
+    "file": "smear-resonator_bloom_full_wet.m4a",
+    "label": "RESONATOR BLOOM (FULL WET)"
+   },
+   {
+    "file": "smear-shimmer_garden_full_wet.m4a",
+    "label": "SHIMMER GARDEN (FULL WET)"
+   }
+  ]
  },
  "tolex": {
   "w": 972,
   "h": 713,
   "cw": 272,
   "ch": 200,
-  "accent": "#d8b35a"
+  "accent": "#d8b35a",
+  "demos": [
+   {
+    "file": "dry-amp-nocab.m4a",
+    "label": "DRY"
+   },
+   {
+    "file": "tolex-breakdown_4x12_cab.m4a",
+    "label": "BREAKDOWN (4x12 CAB)"
+   },
+   {
+    "file": "tolex-tweed_bloom.m4a",
+    "label": "TWEED BLOOM"
+   },
+   {
+    "file": "tolex-plexi_shred.m4a",
+    "label": "PLEXI SHRED"
+   }
+  ]
  },
  "undertow": {
   "w": 1040,
@@ -348,24 +558,20 @@
   "accent": "#37e3cf",
   "demos": [
    {
-    "file": "undertow-dry.m4a",
+    "file": "dry-bass-pick.m4a",
     "label": "DRY"
+   },
+   {
+    "file": "undertow-octave_under_full_wet.m4a",
+    "label": "OCTAVE UNDER (FULL WET)"
+   },
+   {
+    "file": "undertow-subterranean_full_wet.m4a",
+    "label": "SUBTERRANEAN (FULL WET)"
    },
    {
     "file": "undertow-drop_floor.m4a",
     "label": "DROP FLOOR"
-   },
-   {
-    "file": "undertow-fundamental.m4a",
-    "label": "FUNDAMENTAL"
-   },
-   {
-    "file": "undertow-octave_ghost.m4a",
-    "label": "OCTAVE GHOST"
-   },
-   {
-    "file": "undertow-octave_under.m4a",
-    "label": "OCTAVE UNDER"
    }
   ]
  },
@@ -374,7 +580,25 @@
   "h": 669,
   "cw": 275,
   "ch": 200,
-  "accent": "#9b6bd6"
+  "accent": "#9b6bd6",
+  "demos": [
+   {
+    "file": "dry-spider-harp.m4a",
+    "label": "DRY"
+   },
+   {
+    "file": "vault-frozen_choir_full_wet.m4a",
+    "label": "FROZEN CHOIR (FULL WET)"
+   },
+   {
+    "file": "vault-stone_cathedral_full_wet.m4a",
+    "label": "STONE CATHEDRAL (FULL WET)"
+   },
+   {
+    "file": "vault-bright_plate.m4a",
+    "label": "BRIGHT PLATE"
+   }
+  ]
  },
  "worldline": {
   "w": 1040,
@@ -384,28 +608,137 @@
   "accent": "#f0a640",
   "demos": [
    {
-    "file": "worldline-dry.m4a",
+    "file": "dry-spider-musicbox.m4a",
     "label": "DRY"
    },
    {
-    "file": "worldline-event_horizon.m4a",
-    "label": "EVENT HORIZON"
+    "file": "worldline-reverse_full_wet.m4a",
+    "label": "REVERSE (FULL WET)"
    },
    {
-    "file": "worldline-folded_echo.m4a",
-    "label": "FOLDED ECHO"
+    "file": "worldline-event_horizon_full_wet.m4a",
+    "label": "EVENT HORIZON (FULL WET)"
    },
    {
-    "file": "worldline-freeze_frame.m4a",
-    "label": "FREEZE FRAME"
-   },
-   {
-    "file": "worldline-half-time.m4a",
+    "file": "worldline-half_time.m4a",
     "label": "HALF-TIME"
+   }
+  ]
+ },
+ "alnico": {
+  "w": 970,
+  "h": 659,
+  "cw": 294,
+  "ch": 200,
+  "accent": "#37e3cf",
+  "demos": [
+   {
+    "file": "alnico-neck_single_coil.m4a",
+    "label": "NECK SINGLE COIL"
    },
    {
-    "file": "worldline-reverse.m4a",
-    "label": "REVERSE"
+    "file": "alnico-clean_chords.m4a",
+    "label": "CLEAN CHORDS"
+   },
+   {
+    "file": "alnico-drop_c_chugs.m4a",
+    "label": "DROP-C CHUGS"
+   },
+   {
+    "file": "alnico-picked_bass.m4a",
+    "label": "PICKED BASS"
+   }
+  ]
+ },
+ "fracture": {
+  "w": 972,
+  "h": 501,
+  "cw": 320,
+  "ch": 165,
+  "accent": "#c653c6",
+  "demos": [
+   {
+    "file": "fracture-glitch_choir.m4a",
+    "label": "GLITCH CHOIR"
+   },
+   {
+    "file": "fracture-cathedral.m4a",
+    "label": "CATHEDRAL"
+   },
+   {
+    "file": "fracture-shatter.m4a",
+    "label": "SHATTER"
+   },
+   {
+    "file": "fracture-glass_vowel.m4a",
+    "label": "GLASS VOWEL"
+   }
+  ]
+ },
+ "splinter": {
+  "w": 1042,
+  "h": 552,
+  "cw": 320,
+  "ch": 169,
+  "accent": "#5353c6",
+  "demos": [
+   {
+    "file": "splinter-close_room.m4a",
+    "label": "CLOSE ROOM"
+   },
+   {
+    "file": "splinter-bright_shells.m4a",
+    "label": "BRIGHT SHELLS"
+   }
+  ]
+ },
+ "strata": {
+  "w": 968,
+  "h": 795,
+  "cw": 244,
+  "ch": 200,
+  "accent": "#37e3cf",
+  "demos": [
+   {
+    "file": "dry-gtr-riff.m4a",
+    "label": "DRY"
+   },
+   {
+    "file": "strata-germanium_bloom_full_wet.m4a",
+    "label": "GERMANIUM BLOOM (FULL WET)"
+   },
+   {
+    "file": "strata-dead_battery_full_wet.m4a",
+    "label": "DEAD BATTERY (FULL WET)"
+   },
+   {
+    "file": "strata-riot_18v.m4a",
+    "label": "RIOT 18V"
+   }
+  ]
+ },
+ "streak": {
+  "w": 912,
+  "h": 889,
+  "cw": 205,
+  "ch": 200,
+  "accent": "#5353c6",
+  "demos": [
+   {
+    "file": "dry-spider-drums.m4a",
+    "label": "DRY"
+   },
+   {
+    "file": "streak-drum_sweep_full_wet.m4a",
+    "label": "DRUM SWEEP (FULL WET)"
+   },
+   {
+    "file": "streak-scatter_full_wet.m4a",
+    "label": "SCATTER (FULL WET)"
+   },
+   {
+    "file": "streak-noise_to_tone.m4a",
+    "label": "NOISE TO TONE"
    }
   ]
  }

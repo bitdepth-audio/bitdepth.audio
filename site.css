@@ -148,3 +148,34 @@ section.watch .more { margin-top: 16px; }
 .wet-actions a.dl { margin-left: auto; font: 500 11px/1 var(--mono); color: var(--dim); text-decoration: none; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; }
 .wet-actions a.dl:hover { color: var(--teal); border-color: var(--teal); }
 .buy .ghost, .buyrow .ghost { margin-left: 8px; }
+
+/* Visual Dry/Wet A/B showcase cards with dual-layer waveform bars */
+.ab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; margin: 16px 0 32px; }
+.ab-card { --accent: var(--teal); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; transition: border-color .15s; }
+.ab-card:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.ab-card.playing { border-color: var(--accent); box-shadow: 0 0 28px color-mix(in srgb, var(--accent) 18%, transparent); }
+.ab-thumb { position: relative; display: grid; place-items: center; aspect-ratio: 16/9; border-radius: 8px; overflow: hidden;
+  background: radial-gradient(70% 90% at 50% 45%, color-mix(in srgb, var(--accent) 28%, transparent), transparent 76%), #05070d; }
+.ab-thumb img { width: calc(100% - 16px); height: calc(100% - 16px); object-fit: contain; filter: drop-shadow(0 8px 18px rgba(0,0,0,.65)); }
+.ab-badge { position: absolute; top: 8px; left: 8px; font: 600 10px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--fg); background: rgba(7,10,18,.84); border: 1px solid var(--line); border-radius: 999px; padding: 4px 8px; }
+.ab-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.ab-head b { font: 700 16px/1.2 var(--display); font-stretch: 112%; color: var(--fg); }
+.ab-plug { font: 600 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--teal); text-decoration: none; border: 1px solid color-mix(in srgb, var(--teal) 35%, var(--line)); padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
+.ab-plug:hover { background: color-mix(in srgb, var(--teal) 14%, transparent); }
+.ab-desc { font-size: 13px; line-height: 1.45; color: var(--dim); margin: 0; }
+.wf-bars { display: flex; align-items: flex-end; gap: 2px; height: 34px; padding: 6px 8px; border-radius: 8px; background: #070a12; border: 1px solid var(--line); overflow: hidden; }
+.wf-bars i { flex: 1; display: block; min-width: 2px; height: var(--h, 30%); border-radius: 2px; background: color-mix(in srgb, var(--accent) 75%, #fff); opacity: .78; transition: height .18s ease, background .18s ease, opacity .18s ease; }
+.wf-bars.is-dry i { background: #64708a; opacity: .55; }
+.wf-bars.is-active i.now { background: #fff; opacity: 1; }
+.hear-wf { margin-top: 12px; height: 42px; }
+
+/* Multi-offer buy grid */
+.offers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 28px 0 8px; }
+.offer-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.offer-card.primary { border-color: color-mix(in srgb, var(--teal) 55%, var(--line)); background: linear-gradient(155deg, color-mix(in srgb, var(--teal) 9%, var(--panel)), var(--panel)); }
+.offer-tag { font: 600 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--teal); }
+.offer-card h3 { margin: 0; font: 700 19px/1.2 var(--display); font-stretch: 112%; color: var(--fg); }
+.offer-price { font: 800 24px/1 var(--display); font-stretch: 112%; color: var(--amber); font-variant-numeric: tabular-nums; }
+.offer-card p { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--dim); }
+.offer-card .offer-cta { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 6px; }
+@media (prefers-reduced-motion: reduce) { .wf-bars i { transition: none; } }

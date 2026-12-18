@@ -1,132 +1,226 @@
-# Free samples page: full-wet Fault Glass plugin showcase + Bitdepth Session Pack.
+# Free samples page: 18 vetted full-wet plugin showcases (Dry <-> Wet waveforms),
+# 10 unique 24-bit signature sound-design renders, and 10 curated Session Pack highlights.
+import html as _html
 import json as _sj
+import pathlib as _pl
+import sys as _sys
 
-_REL = "https://github.com/bitdepth-audio/bitdepth.audio/releases/download/samples-session-vol1/"
-_m = _sj.loads((REPO / "samples" / "manifest.json").read_text())
-_total = sum(len(v["items"]) for v in _m.values())
+if "REPO" not in globals():
+    REPO = _pl.Path(__file__).resolve().parent.parent
+    SITE = "https://bitdepth.audio"
+    BUY = "https://shop.bitdepth.audio/products/bloom"
+    E = _html.escape
 
-_WET_SHOWCASE = [
-    ("Guitar · Bloom Clean", "halo", "Halo", "../audio/fg-gtr-halo.mp4", "../audio/fg-gtr-dry.mp4", "High-headroom clean amp that blooms as notes sustain."),
-    ("Guitar · Shatter Drive", "anvil", "Anvil", "../audio/fg-gtr-anvil.mp4", "../audio/fg-gtr-dry.mp4", "Dual-triode distortion pushing transients into harmonic grit."),
-    ("Guitar · Memory Cloud", "engram", "Engram", "../audio/fg-gtr-engram.mp4", "../audio/fg-gtr-dry.mp4", "Attention-memory reverb recalling chords and answering back."),
-    ("Guitar · Time Fracture", "worldline", "Worldline", "../audio/fg-gtr-worldline.mp4", "../audio/fg-gtr-dry.mp4", "Micro-looping pitch & time grain shifter."),
-    ("Bass · Sub Harmonics", "ballast", "Ballast", "../audio/fg-bass-ballast.mp4", "../audio/fg-bass-dry.mp4", "Psychoacoustic 2nd–5th harmonics so bass translates on small speakers."),
-    ("Bass · Low-End Anchor", "undertow", "Undertow", "../audio/fg-bass-undertow.mp4", "../audio/fg-bass-dry.mp4", "Locked-in sub weight and midrange bite."),
-    ("Bass · Fuzz Saturation", "anvil", "Anvil", "../audio/fg-bass-anvil.mp4", "../audio/fg-bass-dry.mp4", "Driven bass DI with thick odd-order saturation."),
-    ("Drums · Kinetic Punch", "dynamo", "Dynamo", "../audio/fg-drums-dynamo.mp4", "../audio/fg-drums-dry.mp4", "Transient-shaping drum energy and room slam."),
-    ("Drums · Tape Decay", "heirloom", "Heirloom", "../audio/fg-drums-heirloom.mp4", "../audio/fg-drums-dry.mp4", "Aged oxide flutter, dropouts, and warm mechanical wear."),
-    ("Drums · Stone Chamber", "vault", "Vault", "../audio/fg-drums-vault.mp4", "../audio/fg-drums-dry.mp4", "Dense physical room reverb sculpting snare and kit depth."),
-    ("Lead · Liquid Phase", "eddy", "Eddy", "../audio/fg-lead-eddy.mp4", "../audio/fg-lead-dry.mp4", "Swirling fluid modulation and stereo movement."),
-    ("Lead · Memory Tail", "engram", "Engram", "../audio/fg-lead-engram.mp4", "../audio/fg-lead-dry.mp4", "Melodic lead echoed through Engram's harmonic memory."),
-    ("Lead · Magnetic Delay", "ribbon", "Ribbon", "../audio/fg-lead-ribbon.mp4", "../audio/fg-lead-dry.mp4", "BBD & tape-style echoes with organic wow and saturation."),
-    ("Synth · Neural Ghost", "revenant", "Revenant", "../audio/fg-synth-revenant.mp4", "../audio/fg-synth-dry.mp4", "96-neuron reservoir network predicting and dreaming over Opal + Chime."),
-    ("Synth · Harmonic Swarm", "saga", "Saga", "../audio/fg-synth-saga.mp4", "../audio/fg-synth-dry.mp4", "Lush multi-voice shimmer and resonant motion."),
-    ("Synth · Pitch Sparkle", "shiver", "Shiver", "../audio/fg-synth-shiver.mp4", "../audio/fg-synth-dry.mp4", "Crystalline pitch-shifted reflections and air."),
+    # Load helper functions from build_pages.py without executing pages_content.py
+    _bp_src = (_pl.Path(__file__).with_name("build_pages.py")).read_text()
+    _bp_head = _bp_src.split('if WHICH == "404":')[0]
+    _sys.argv = ["build_pages.py", str(REPO), "samples"]
+    _ns = {"sys": _sys, "pathlib": _pl, "json": _sj, "html": _html, "REPO": REPO, "WHICH": "samples"}
+    exec(_bp_head, _ns)
+    page = _ns["page"]
+    faq_ld = _ns["faq_ld"]
+    qa_html = _ns["qa_html"]
+
+    def write(slug, text):
+        d = REPO / slug
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(text)
+
+_SIG_REL = "https://github.com/bitdepth-audio/bitdepth.audio/releases/download/samples-signature-v1/Bitdepth-Signature-FX-Pack.zip"
+_SES_REL = "https://github.com/bitdepth-audio/bitdepth.audio/releases/download/samples-session-vol1/Bitdepth-Session-Pack-All.zip"
+_BUY_HL = "https://shop.bitdepth.audio/products/halflife"
+
+_dm = _sj.loads((REPO / "_build" / "demo_manifest.json").read_text())
+_pm = _sj.loads((REPO / "_build" / "plugin_media.json").read_text())
+
+# 18 curated full-wet showcases (5 new plugins + 13 signature FX/amps)
+_SHOWCASE_DEFS = [
+    ("fracture", "Fracture · Glitch Choir", "0-In Synth", "Formant & stutter vowel synth."),
+    ("engram", "Engram · Memory Cloud", "Spiderwebs Harp", "Attention-memory reverb that recalls earlier chords."),
+    ("revenant", "Revenant · Neural Ghost", "Spiderwebs Music Box", "96-neuron reservoir network learning & answering live."),
+    ("worldline", "Worldline · Reverse Warp", "Spiderwebs Music Box", "Step-drawn temporal playhead warping time."),
+    ("streak", "Streak · Spectral Sweep", "Spiderwebs Drums", "Pixel-sorted drum grains laid into tonal streaks."),
+    ("strata", "Strata · Germanium Bloom", "Guitar Riff", "Circuit-modeled fuzz across 5 clipping states."),
+    ("splinter", "Splinter · Rim & Shell Kit", "0-In Kit", "23 off-head acoustic articulations (no kick/snare centers)."),
+    ("alnico", "Alnico · Waveguide Guitar", "0-In Guitar", "Digital waveguide strings into L-R-C magnetic pickup."),
+    ("lodestone", "Lodestone · Magnetic Shatter", "Guitar Riff", "Ball-on-spring wave tearing across magnetic wells."),
+    ("ribbon", "Ribbon · Tape Dub Siren", "Spiderwebs Music Box", "Multi-head tape loop with 12AX7 + spring tank."),
+    ("heirloom", "Heirloom · Dying Deck", "Spiderwebs Drums", "Reverse machines played off worn vinyl & oxide."),
+    ("anvil", "Anvil · Collapse Head", "Drop-C Chugs", "High-gain amp head with picking-triggered Collapse loop."),
+    ("halo", "Halo · Clean Bloom", "Guitar Chords", "High-headroom clean amp with split power reserves."),
+    ("vault", "Vault · Frozen Choir", "Spiderwebs Harp", "Dense physical chamber and sculpted plate."),
+    ("eddy", "Eddy · Shimmer Hall", "Spiderwebs Music Box", "Swirling BBD delay and wide stereo shimmer."),
+    ("shiver", "Shiver · Glass Pulse", "Spiderwebs Pad", "Tube-bias and harmonic tremolo movement."),
+    ("saga", "Saga · Undertow Reverse", "Spiderwebs Pad", "Series reverse delays and reverbs on a clock."),
+    ("undertow", "Undertow · Octave Sub", "Picked Bass", "Zero-latency phase-locked sub divided from input."),
 ]
 
-_wet_cards = "\n".join(
-    f'''    <article class="wet-card" data-wet="{w}" data-dry="{d}">
-      <div class="wet-head"><b>{E(title)}</b><a class="wet-plug" href="../plugins/{slug}/">{E(pname)}</a></div>
-      <p class="wet-desc">{E(desc)}</p>
+_cards = []
+for _slug, _title, _badge, _desc in _SHOWCASE_DEFS:
+    _pd = _dm["plugins"][_slug]
+    _accent = _pm.get(_slug, {}).get("accent", "#37e3cf")
+    _is_fx = _pd["kind"] == "fx"
+    _dry_demo = next((d for d in _pd["demos"] if d["label"] == "DRY"), None)
+    _wet_demo = next((d for d in _pd["demos"] if d["label"] != "DRY"), _pd["demos"][0])
+    _wet_wf = ",".join(str(x) for x in _wet_demo["waveform"])
+    _dry_wf = ",".join(str(x) for x in _dry_demo["waveform"]) if _dry_demo else _wet_wf
+    _bars = "".join(f'<i style="--h:{h}%"></i>' for h in _wet_demo["waveform"])
+    _ab_btn = '<button type="button" class="ab" data-wab>Full Wet</button>' if _is_fx else ""
+    _dry_attr = f' data-dry="../audio/demos/{E(_dry_demo["file"])}" data-dry-wf="{_dry_wf}"' if _dry_demo else ""
+    _cards.append(f"""    <article class="ab-card" style="--accent:{_accent}" data-wet="../audio/demos/{E(_wet_demo["file"])}" data-wet-wf="{_wet_wf}"{_dry_attr}>
+      <a class="ab-thumb" href="../plugins/{_slug}/"><span class="ab-badge">{E(_badge)}</span><img src="../img/plugins/{_slug}-card.webp" alt="{E(_title)}" loading="lazy"></a>
+      <div class="ab-head"><b>{E(_title)}</b><a class="ab-plug" href="../plugins/{_slug}/">Open PDP →</a></div>
+      <p class="ab-desc">{E(_desc)}</p>
+      <div class="wf-bars" aria-hidden="true">{_bars}</div>
       <div class="wet-actions">
         <button type="button" data-wplay>▶ Play</button>
-        <button type="button" class="ab" data-wab>Wet</button>
-        <a class="dl" href="{w}" download>Save</a>
+        {_ab_btn}
+        <a class="dl" href="../audio/demos/{E(_wet_demo["file"])}" download>Save</a>
       </div>
-    </article>'''
-    for title, slug, pname, w, d, desc in _WET_SHOWCASE
-)
+    </article>""")
 
-_WET_JS = """<script>
+_AB_JS = """<script>
 (function () {
   const audio = new Audio();
   audio.loop = true;
-  let activeCard = null, isDry = false;
-  function resetAll() {
-    document.querySelectorAll(".wet-card").forEach((c) => {
-      c.querySelector("[data-wplay]").classList.remove("on");
-      c.querySelector("[data-wplay]").textContent = "▶ Play";
-    });
+  let activeCard = null;
+  function setBars(card, wfStr, isDry) {
+    const wf = card.querySelector(".wf-bars");
+    if (!wf || !wfStr) return;
+    wf.classList.toggle("is-dry", !!isDry);
+    const vals = wfStr.split(",");
+    wf.querySelectorAll("i").forEach((el, i) => el.style.setProperty("--h", (vals[i] || 18) + "%"));
   }
-  document.querySelectorAll(".wet-card").forEach((card) => {
+  function stopActive() {
+    if (!activeCard) return;
+    activeCard.classList.remove("playing");
+    const pb = activeCard.querySelector("[data-wplay]");
+    if (pb) { pb.classList.remove("on"); pb.textContent = "▶ Play"; }
+    const wf = activeCard.querySelector(".wf-bars");
+    if (wf) { wf.classList.remove("is-active"); wf.querySelectorAll("i").forEach((el) => el.classList.remove("now")); }
+    activeCard = null;
+  }
+  document.querySelectorAll(".ab-card").forEach((card) => {
     const playBtn = card.querySelector("[data-wplay]");
     const abBtn = card.querySelector("[data-wab]");
+    let isDry = false;
     playBtn.addEventListener("click", () => {
       const same = activeCard === card && !audio.paused;
-      resetAll();
-      if (same) { audio.pause(); activeCard = null; return; }
+      stopActive();
+      if (same) { audio.pause(); return; }
       activeCard = card;
-      audio.src = isDry ? card.dataset.dry : card.dataset.wet;
+      const src = (isDry && card.dataset.dry) ? card.dataset.dry : card.dataset.wet;
+      audio.src = src;
       audio.currentTime = 0;
+      setBars(card, (isDry && card.dataset.dryWf) ? card.dataset.dryWf : card.dataset.wetWf, isDry);
       audio.play().catch(() => {});
+      card.classList.add("playing");
+      card.querySelector(".wf-bars")?.classList.add("is-active");
       playBtn.classList.add("on");
       playBtn.textContent = "■ Stop";
     });
-    abBtn.addEventListener("click", () => {
-      isDry = !isDry;
-      document.querySelectorAll("[data-wab]").forEach((b) => {
-        b.classList.toggle("dry", isDry);
-        b.textContent = isDry ? "Dry" : "Wet";
+    if (abBtn) {
+      abBtn.addEventListener("click", () => {
+        isDry = !isDry;
+        abBtn.classList.toggle("dry", isDry);
+        abBtn.textContent = isDry ? "Dry" : "Full Wet";
+        setBars(card, (isDry && card.dataset.dryWf) ? card.dataset.dryWf : card.dataset.wetWf, isDry);
+        if (activeCard === card && !audio.paused) {
+          const t = audio.currentTime;
+          audio.src = (isDry && card.dataset.dry) ? card.dataset.dry : card.dataset.wet;
+          const apply = () => { try { if (isFinite(audio.duration)) audio.currentTime = t % audio.duration; } catch (_) {} };
+          if (audio.readyState >= 1) apply();
+          else audio.addEventListener("loadedmetadata", apply, { once: true });
+          audio.play().catch(() => {});
+        }
       });
-      if (activeCard === card && !audio.paused) {
-        const t = audio.currentTime;
-        audio.src = isDry ? card.dataset.dry : card.dataset.wet;
-        audio.currentTime = t;
-        audio.play().catch(() => {});
-      }
-    });
+    }
+  });
+  audio.addEventListener("timeupdate", () => {
+    if (!activeCard || !audio.duration) return;
+    const bars = activeCard.querySelectorAll(".wf-bars i");
+    const idx = Math.min(bars.length - 1, Math.floor((audio.currentTime / audio.duration) * bars.length));
+    bars.forEach((el, i) => el.classList.toggle("now", i === idx));
   });
 })();
 </script>"""
 
-_sections = []
-_audio_ld = []
-for _p, _g in _m.items():
-    _items = _g["items"]
-    _name = _g["name"]
-    _rows = "\n".join(
-        f'      <li><span>{E(it["name"])}</span> <audio controls preload="none" src="preview/{it["slug"]}.mp3"></audio></li>'
-        for it in _items)
-    _sections.append(f"""  <h2 id="{_p}">{E(_name)}: {len(_items)} sounds</h2>
-  <p>Through {E(_g["chain"])}. <a href="{_REL}Bitdepth-Session-Pack-{_p}.zip">Download (WAV, zip)</a>.</p>
-  <ul class="samples">
-{_rows}
-  </ul>""")
-    _audio_ld += [{"@type": "AudioObject", "name": f"Bitdepth {it['name']} ({_g['chain']})",
-                   "contentUrl": f"{SITE}/samples/preview/{it['slug']}.mp3", "encodingFormat": "audio/mpeg",
-                   "license": f"{SITE}/samples/#license"} for it in _items]
+_sig_items = _dm["signature_pack"]
+_ses_items = _dm["session_highlights"]
+_total_free = len(_sig_items) + len(_ses_items)
+
+_sig_rows = "\n".join(
+    f'      <li><span><strong>{E(it["name"])}</strong> — {E(it["chain"])}</span> <audio controls preload="none" src="preview/{it["slug"]}.mp3"></audio></li>'
+    for it in _sig_items
+)
+_ses_rows = "\n".join(
+    f'      <li><span><strong>{E(it["name"])}</strong> — {E(it["chain"])}</span> <audio controls preload="none" src="preview/{it["slug"]}.mp3"></audio></li>'
+    for it in _ses_items
+)
+
+_audio_ld = [
+    {"@type": "AudioObject", "name": it["name"], "description": it["chain"],
+     "contentUrl": f"{SITE}/samples/preview/{it['slug']}.mp3", "encodingFormat": "audio/mpeg",
+     "license": f"{SITE}/samples/#license"}
+    for it in (_sig_items + _ses_items)
+]
 
 _faq = [
-    ("Are these samples free for commercial use?",
-     "Yes. Use them in any music you make, commercial or not, with no credit required. The only rule: don't resell or redistribute the samples themselves as samples."),
-    ("What format are the samples?",
-     "24-bit, 48 kHz stereo WAV files in the Session Pack plus full-wet Fault Glass stems, named with the plugin chain that made each sound."),
-    ("How were they made?",
-     "Recorded and rendered inside Bloom DAW through Bitdepth plugins: Halo, Anvil, Ballast, Undertow, Dynamo, Heirloom, Vault, Eddy, Engram, Worldline, Ribbon, Revenant, Saga, Shiver, Chime, Opal, Smear and Meridian."),
-    ("Where do I share what I make with them?",
-     "Post it in r/bitdepth_audio or the Bitdepth Discord. We'd love to hear it."),
+    ("Are these samples royalty-free?",
+     "Yes. Use them in any commercial or personal track with no credit required. Do not resell or redistribute the raw samples as a sample pack."),
+    ("What makes the Signature FX Pack different?",
+     "Every render is 24-bit / 48 kHz WAV straight from Bitdepth's non-standard engines (attention reverb, reservoir neural FX, vowel glitch, spectral pixel sorting, magnetic-well fuzz) and loudness-matched to -14 LUFS."),
+    ("How do the Dry / Full Wet previews work?",
+     "All FX pairs use the same loudness-matched source stem and switch at the exact playback position so you hear the real processing without volume bias."),
 ]
-_body = f"""  <p class="answer">Full-wet plugin showcase stems from <em>Fault Glass</em> plus {_total} royalty-free 24-bit WAVs from a real session in Bloom. Toggle <b>Wet ↔ Dry</b> on any card to hear the plugin processing in real time, or download the full pack.</p>
-  <p style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 24px">
-    <a class="btn" href="{_REL}Bitdepth-Session-Pack-All.zip">Download all {_total} session WAVs <span>61 MB</span></a>
-    <a class="ghost" href="../bloom/try/">Hear the full mix in Bloom →</a>
+
+_body = f"""  <p class="answer">18 loudness-matched <b>Full Wet ↔ Dry</b> plugin showcases plus {_total_free} vetted, unique 24-bit WAV renders. Zero filler, zero credit required.</p>
+  <p style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 28px">
+    <a class="btn" href="{_SIG_REL}">Download {len(_sig_items)} Signature WAVs <span>24-bit · Free</span></a>
+    <a class="ghost" href="{_SES_REL}">Download Session WAVs</a>
+    <a class="ghost" href="{BUY}">Buy Bloom + 31 Plugins · $0.99</a>
   </p>
-  <h2>Full-wet plugin showcase (16 stems · Wet / Dry A/B)</h2>
-  <div class="wet-grid">
-{_wet_cards}
+  <h2>Full-Wet Plugin Showcase (18 Stems · Instant Dry ↔ Wet)</h2>
+  <div class="ab-grid">
+{chr(10).join(_cards)}
   </div>
-{_WET_JS}
-  <h2>Session Pack ({_total} sounds · 24-bit / 48 kHz WAV)</h2>
-{chr(10).join(_sections)}
+{_AB_JS}
+  <h2 id="signature">{len(_sig_items)} Signature Sound-Design &amp; Spiderwebs WAVs (24-bit / 48 kHz)</h2>
+  <p>Unique standalone textures, glitch choirs, magnetic breaks, neural tails, and isolated Spiderwebs stems — <a href="{_SIG_REL}">download all {len(_sig_items)} WAVs (zip)</a>.</p>
+  <ul class="samples">
+{_sig_rows}
+  </ul>
+  <h2 id="session">10 Vetted Bloom Session Highlights</h2>
+  <p>Curated, deduplicated stems from a full mix in Bloom — <a href="{_SES_REL}">download the full session pack (zip)</a> or <a href="../bloom/try/">open the session in your browser</a>.</p>
+  <ul class="samples">
+{_ses_rows}
+  </ul>
   <h2 id="license">License</h2>
-  <p>Free to use in any music, commercial or not, with no credit required. Please don't resell or redistribute the samples themselves as samples or in a sample pack.</p>
-{qa_html(_faq)}"""
+  <p>100% royalty-free for commercial and non-commercial music. Don't resell or redistribute as standalone samples.</p>
+{qa_html(_faq)}
+  <div class="offers-grid">
+    <article class="offer-card primary">
+      <span class="offer-tag">Early access</span>
+      <h3>Bloom DAW + All 31 Plugins</h3>
+      <div class="offer-price">$0.99</div>
+      <p>Every plugin you just auditioned (VST3 &amp; CLAP) plus Bloom DAW, through v1.</p>
+      <div class="offer-cta"><a class="btn" href="{BUY}">Buy Everything · $0.99</a></div>
+    </article>
+    <article class="offer-card">
+      <span class="offer-tag">Mac App</span>
+      <h3>Halflife</h3>
+      <div class="offer-price">$9.99</div>
+      <p>100× paulstretch per pass with seven switchable tape decay effects.</p>
+      <div class="offer-cta"><a class="ghost" href="{_BUY_HL}">Buy Halflife · $9.99</a></div>
+    </article>
+  </div>"""
 
 write("samples", page(
     slug="samples", crumb="Free samples",
-    title=f"Free samples: Full-wet plugin stems & {_total} royalty-free WAVs | Bitdepth Audio",
-    desc=f"Audition 16 full-wet Bitdepth plugin stems with instant Wet/Dry A/B plus {_total} royalty-free 24-bit WAVs from Bloom DAW.",
-    og_title="Bitdepth Free Sound Pack: Full-Wet Stems & Session Clips",
-    h1="Free samples", h1em="full-wet stems & session WAVs", body=_body,
-    ld=[faq_ld(_faq), {"@type": "ItemList", "name": "Bitdepth Free Sound Pack", "itemListElement": [
+    title=f"Free Unique Samples & Full-Wet Plugin Demos (24-bit WAV) | Bitdepth Audio",
+    desc=f"Audition 18 loudness-matched Full Wet vs Dry VST3 showcases and download {_total_free} unique royalty-free 24-bit WAV renders.",
+    og_title="Bitdepth Free Samples: Full-Wet FX Stems & 24-bit WAVs",
+    h1="Free samples", h1em="curated 24-bit WAVs & Dry/Wet proof", body=_body,
+    ld=[faq_ld(_faq), {"@type": "ItemList", "name": "Bitdepth Curated Free Sound Pack", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "item": a} for i, a in enumerate(_audio_ld)]}]))
+print("Wrote samples/index.html cleanly")

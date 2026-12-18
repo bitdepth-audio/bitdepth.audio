@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Automated verification for bitdepth.audio:
+- All 31 plugin PDPs: Hear it demos, Dry/Wet sync, images, cross-platform title, og:image, meta desc <= 165 chars.
+- Audio manifest vetting: LUFS, True Peak, waveform bar counts, and file existence.
+- Internal links, asset paths, sitemap completeness, and zero old-domain / scratch-path leaks.
+"""
+import json
+import pathlib
+import re
+import sys
+
+REPO = pathlib.Path(__file__).resolve().parent.parent
+ERRORS = []
+
+
+def err(msg):
+    ERRORS.append(msg)
+    print("FAIL:", msg)
+
+
+def main():
+    dm_path = REPO / "_build" / "demo_manifest.json"
+    if not dm_path.exists():
+        err("Missing _build/demo_manifest.json")
+        sys.exit(1)
+    dm = json.loads(dm_path.read_text())
+
+    # 1. Verify all 31 plugins in demo_manifest.json + audio/demos files
+    plug_dirs = sorted(p.name for p in (REPO / "plugins").iterdir() if p.is_dir())
+    if len(plug_dirs) != 31:
+        err(f"Expected 31 plugin dirs, found {len(plug_dirs)}")
+
+    for slug in plug_dirs:
+        if slug not in dm["plugins"]:
+            err(f"Missing {slug} in demo_manifest.json")
+            continue
+        pd = dm["plugins"][slug]
+        wet_demos = [d for d in pd["demos"] if d["label"] != "DRY"]
+        if not wet_demos:
+            err(f"{slug}: 0 wet demos")
+        for d in pd["demos"]:
+            f = REPO / "audio" / "demos" / d["file"]
+            if not f.exists() or f.stat().st_size < 1000:
+                err(f"{slug}: missing or tiny demo file {f}")
+            lufs_floor = -17.5 if slug in ("splinter", "alnico") else -16.0
+            if not (lufs_floor <= d["lufs"] <= -12.0):
+                err(f"{slug}/{d['label']}: LUFS {d['lufs']} out of range")
+            if d["tp_db"] > -0.5:
+                err(f"{slug}/{d['label']}: TP {d['tp_db']} > -0.5 dBTP")
+            if len(d.get("waveform", [])) != 48:
+                err(f"{slug}/{d['label']}: waveform length != 48")
+
+        # Verify PDP HTML
+        pdp = REPO / "plugins" / slug / "index.html"
+        txt = pdp.read_text()
+        if "<h2>Hear it</h2>" not in txt:
+            err(f"plugins/{slug}/index.html: missing Hear it section")
+        if "hear-wf" not in txt:
+            err(f"plugins/{slug}/index.html: missing hear-wf waveform bars")
+        if not (REPO / "img" / "plugins" / f"{slug}.webp").exists():
+            err(f"missing img/plugins/{slug}.webp")
+        if not (REPO / "img" / "plugins" / f"{slug}-card.webp").exists():
+            err(f"missing img/plugins/{slug}-card.webp")
+        if f"https://bitdepth.audio/img/plugins/{slug}.webp" not in txt:
+            err(f"plugins/{slug}/index.html: og:image not pointing to plugin webp")
+        m_desc = re.search(r'<meta name="description" content="([^"]*)"', txt)
+        if not m_desc or len(m_desc.group(1)) > 165:
+            err(f"plugins/{slug}/index.html: description len={len(m_desc.group(1)) if m_desc else 0} > 165")
+
+    # 2. Verify signature pack previews
+    for item in dm.get("signature_pack", []):
+        p = REPO / "samples" / "preview" / f"{item['slug']}.mp3"
+        if not p.exists() or p.stat().st_size < 1000:
+            err(f"Missing signature preview {p}")
+
+    # 3. Verify SEO meta description lengths on key pages
+    for rel in ["index.html", "nam/index.html", "how-it-works/index.html", "samples/index.html"]:
+        txt = (REPO / rel).read_text()
+        m_desc = re.search(r'<meta name="description" content="([^"]*)"', txt)
+        if not m_desc or len(m_desc.group(1)) > 165:
+            err(f"{rel}: description len={len(m_desc.group(1)) if m_desc else 0} > 165")
+
+    # 4. Verify all internal links/assets, sitemap, and zero leaks across HTML
+    html_files = sorted(
+        p for p in REPO.rglob("*.html")
+        if not any(part.startswith(".") or part.startswith("_") for part in p.relative_to(REPO).parts)
+    )
+    for f in html_files:
+        txt = f.read_text(errors="ignore")
+        rel = str(f.relative_to(REPO))
+        for m in re.finditer(r'(?:href|src)="([^"]+)"', txt):
+            url = m.group(1).strip()
+            if not url or url.startswith(("#", "mailto:", "javascript:", "data:", "//")):
+                continue
+            if url.startswith(("http://", "https://")):
+                if any(bad in url.lower() for bad in ["gumroad", "myshopify", "stave-dsp", "xp-hidspkzw"]):
+                    err(f"{rel}: leaked stale URL {url}")
+                continue
+            clean = url.split("#", 1)[0].split("?", 1)[0]
+            if not clean:
+                continue
+            target = (REPO / clean.lstrip("/")) if clean.startswith("/") else (f.parent / clean)
+            target = target.resolve()
+            ok = target.is_file() or (target.is_dir() and (target / "index.html").is_file())
+            if not ok:
+                err(f"{rel}: broken internal link/asset {url}")
+
+    # Sitemap completeness (excluding noindex pages)
+    disk_urls = set()
+    for p in REPO.rglob("index.html"):
+        r = p.relative_to(REPO)
+        if any(part.startswith(".") or part.startswith("_") for part in r.parts):
+            continue
+        if 'name="robots" content="noindex' in p.read_text(errors="ignore"):
+            continue
+        disk_urls.add("https://bitdepth.audio/" + ("" if str(r) == "index.html" else str(r.parent) + "/"))
+    sm_urls = set(re.findall(r"<loc>([^<]+)</loc>", (REPO / "sitemap.xml").read_text()))
+    if disk_urls != sm_urls:
+        err(f"Sitemap mismatch: missing={sorted(disk_urls - sm_urls)}, extra={sorted(sm_urls - disk_urls)}")
+
+    # Ensure zero hardcoded .gemini scratch paths in _build scripts
+    for py in sorted((REPO / "_build").glob("*.py")) + sorted((REPO / "_build").glob("*.sh")):
+        if py.name == "verify_site.py":
+            continue
+        if ".gemini" in py.read_text():
+            err(f"{py.name}: still contains hardcoded .gemini scratch path")
+
+    if ERRORS:
+        print(f"\nVerification FAILED with {len(ERRORS)} error(s).")
+        sys.exit(1)
+    print(
+        f"Verification PASSED: {len(plug_dirs)} plugins, "
+        f"{sum(len(v['demos']) for v in dm['plugins'].values())} vetted demos, "
+        f"{len(dm.get('signature_pack', []))} signature WAVs, "
+        f"{len(dm.get('session_highlights', []))} session highlights, "
+        f"{len(html_files)} HTML files, 0 broken links, 0 leaks."
+    )
+
+
+if __name__ == "__main__":
+    main()

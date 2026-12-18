@@ -20,5 +20,5 @@ write("how-it-works", page(
     slug="how-it-works", crumb="How it works",
     title="How Bloom works: attention reverb, reservoir computing and real-time audio",
     og_title="How Bloom works: narrated explainers",
-    desc="Narrated explainers with transcripts: how Engram's attention-memory reverb recalls what you played, how Revenant's reservoir computer learns your playing, and why a DAW's audio thread can never wait.",
+    desc="Narrated video explainers with transcripts: Engram's attention reverb, Revenant's reservoir network, and why a DAW audio thread never waits.",
     h1="How it works", h1em="narrated explainers", body="\n".join(_hw_body), ld=_hw_ld))

@@ -80,7 +80,7 @@ write("nam", page(
     slug="nam", crumb="Neural Amp Modeler",
     title="Neural Amp Modeler DAW for Mac: play .nam files in Bloom",
     og_title="Neural Amp Modeler on Mac: play .nam files in Bloom",
-    desc="Bloom is a DAW with first-class Neural Amp Modeler support, available now on Mac. Drag a .nam file from Finder onto a track to play it, drop a cab IR onto it, and browse models by gear, architecture, sample rate and ESR.",
+    desc="Play Neural Amp Modeler (.nam) files and cab IRs natively in Bloom on Mac, or load Replica as VST3/CLAP. Drag-and-drop workflow and model browser.",
     h1="Neural Amp Modeler", h1em="play .nam files on your Mac", body=nam_body,
     ld=[howto("How to play a Neural Amp Modeler .nam file on a Mac in Bloom",
               "Load a .nam model onto a track in Bloom and add a cabinet IR.", nam_steps), faq_ld(nam_qas)]))

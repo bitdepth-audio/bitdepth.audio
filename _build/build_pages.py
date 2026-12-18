@@ -60,14 +60,14 @@ def page(*, slug, title, desc, h1, h1em, crumb, body, ld=(), root="../", og_titl
 <link rel="apple-touch-icon" href="{root}img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="{FONTS}">
-<link rel="stylesheet" href="{root}site.css?v=2">
+<link rel="stylesheet" href="{root}site.css?v=3">
 <script>/* Visit counter: page views only, no cookies or personal data; counts total, per page and the referring site's category. */(function(){{try{{var b="https://abacus.jasoncameron.dev/hit/bitdepth-audio-site/",p=(location.pathname.replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"home").toLowerCase().slice(0,60),h="";try{{h=document.referrer?new URL(document.referrer).hostname:""}}catch(e){{}}var r="";if(h&&h!==location.hostname){{var m=[["reddit","reddit"],["youtube","youtube"],["youtu.be","youtube"],["indiehackers","indiehackers"],["dev.to","devto"],["google","google"],["bing","bing"],["duckduckgo","duckduckgo"],["discord","discord"],["github","github"],["t.co","x"],["x.com","x"],["twitter","x"],["bsky","bluesky"],["news.ycombinator","hackernews"],["chatgpt","chatgpt"],["perplexity","perplexity"],["claude.ai","claude"]];r="other";for(var i=0;i<m.length;i++){{if(h.indexOf(m[i][0])>=0){{r=m[i][1];break}}}}}}var k=["total","page-"+p];if(r)k.push("ref-"+r);k.forEach(function(x){{fetch(b+x,{{mode:"no-cors",keepalive:true}}).catch(function(){{}})}})}}catch(e){{}}}})();</script>
 {ldblock}</head>
 <body>
 <header class="top">
   <a class="brand" href="{root}">{LOGO} BITDEPTH AUDIO</a>
   <nav class="cta" aria-label="Buy">
-    <a class="btn" href="{BUY}">Buy early access <span>from $0.99</span></a>
+    <a class="btn" href="{BUY}">Buy Bloom + 31 Plugins · $0.99</a> <a class="ghost" href="https://shop.bitdepth.audio/products/halflife">Halflife · $9.99</a> <a class="ghost" href="{root}samples/">Free Samples</a>
   </nav>
 </header>
 <main class="wrap">
@@ -76,7 +76,7 @@ def page(*, slug, title, desc, h1, h1em, crumb, body, ld=(), root="../", og_titl
 {body}
   <section class="buy" aria-label="Get Bloom">
     <p><strong>Bloom is in early access.</strong> $0.99 on the Bitdepth shop, with every update through v1 included. Runs on Apple Silicon Macs (macOS 11+), with early Windows and Linux builds included.</p>
-    <a class="btn" href="{BUY}">Buy early access <span>from $0.99</span></a>
+    <a class="btn" href="{BUY}">Buy Bloom + 31 Plugins · $0.99</a> <a class="ghost" href="https://shop.bitdepth.audio/products/halflife">Halflife · $9.99</a> <a class="ghost" href="{root}samples/">Free Samples</a>
   </section>
 </main>
 <footer class="sitefoot">
