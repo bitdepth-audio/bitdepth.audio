@@ -114,6 +114,8 @@ document.querySelectorAll('.hear').forEach(function (box) {
   var buttons = box.querySelectorAll('button');
   var wf = box.querySelector('.hear-wf');
   var bars = wf ? wf.querySelectorAll('i') : [];
+  var pill = box.querySelector('[data-hear-pill]');
+  var hasDry = !!box.querySelector('.hear-dry');
   function setBars(wfStr, isDry) {
     if (!wf || !wfStr) return;
     wf.classList.toggle('is-dry', !!isDry);
@@ -121,6 +123,12 @@ document.querySelectorAll('.hear').forEach(function (box) {
     bars.forEach(function (el, idx) {
       el.style.setProperty('--h', (vals[idx] || 18) + '%');
     });
+  }
+  function resetPill() {
+    if (!pill) return;
+    pill.classList.remove('dry');
+    pill.classList.add('wet');
+    pill.textContent = hasDry ? 'DRY ↔ FULL WET' : 'VST3 RENDER';
   }
   buttons.forEach(function (b) {
     b.addEventListener('click', function () {
@@ -131,6 +139,7 @@ document.querySelectorAll('.hear').forEach(function (box) {
       if (same && !audio.paused) {
         audio.pause();
         if (wf) wf.classList.remove('is-active');
+        resetPill();
         return;
       }
       var t = same ? audio.currentTime : (keepTime ? audio.currentTime : 0);
@@ -138,7 +147,14 @@ document.querySelectorAll('.hear').forEach(function (box) {
         audio.src = b.dataset.src;
         audio.dataset.src = b.dataset.src;
       }
-      setBars(b.dataset.wf, b.textContent.trim().indexOf('DRY') === 0);
+      var label = b.textContent.trim();
+      var isDry = b.classList.contains('hear-dry') || label.indexOf('DRY') === 0 || label === 'BEFORE';
+      setBars(b.dataset.wf, isDry);
+      if (pill) {
+        pill.classList.toggle('dry', isDry);
+        pill.classList.toggle('wet', !isDry);
+        pill.textContent = isDry ? ('PLAYING: ' + label) : ('PLAYING FULL WET: ' + label);
+      }
       box.dataset.syncGroup = b.dataset.syncGroup || '';
       var applyTime = function () {
         try { if (t > 0 && isFinite(audio.duration)) audio.currentTime = t % audio.duration; } catch (_) {}
@@ -160,6 +176,7 @@ document.querySelectorAll('.hear').forEach(function (box) {
     buttons.forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
     if (wf) wf.classList.remove('is-active');
     bars.forEach(function (el) { el.classList.remove('now'); });
+    resetPill();
   });
 });
 </script>"""
@@ -199,23 +216,34 @@ def build_hear_block(slug: str, name: str, accent: str, pdata: dict) -> str:
     bars_html = "".join(f'<i style="--h:{h}%"></i>' for h in preview_demo["waveform"])
     sync_group = slug if is_fx else ""
     btns = []
-    for d in demos:
+    for idx, d in enumerate(demos):
         wf_str = ",".join(str(x) for x in d["waveform"])
+        is_dry_btn = is_fx and d["label"] == "DRY"
+        cls_attr = ' class="hear-dry"' if is_dry_btn else ""
         btns.append(
-            f'<button type="button" data-src="../../audio/demos/{E(d["file"])}" '
+            f'<button type="button"{cls_attr} data-src="../../audio/demos/{E(d["file"])}" '
             f'data-wf="{wf_str}" data-sync="{"1" if is_fx else "0"}" data-sync-group="{sync_group}" '
             f'aria-pressed="false"><span class="ic" aria-hidden="true"></span>{E(d["label"])}</button>'
         )
+        if is_dry_btn and idx == 0 and len(demos) > 1:
+            btns.append('<span class="hear-sep" aria-hidden="true">↔</span>')
     intro = (
         f"Loudness-matched VST3 renders. Toggle <b>DRY</b> ↔ <b>FULL WET</b> while playing."
         if is_fx
         else f"Loudness-matched VST3 renders played directly from {E(name)}."
+    )
+    status_pill = (
+        '<div class="hear-status"><span class="mode-pill wet" data-hear-pill>DRY ↔ FULL WET</span>'
+        '<span class="mode-hint">Click DRY or any preset while playing</span></div>'
+        if is_fx
+        else '<div class="hear-status"><span class="mode-pill wet" data-hear-pill>VST3 RENDER</span></div>'
     )
     return (
         f'  <h2>Hear it</h2>\n'
         f'  <p>{intro}</p>\n'
         f'  <div class="hear" style="--accent:{accent}">'
         f'<div class="presets">{"".join(btns)}</div>'
+        f'{status_pill}'
         f'<div class="wf-bars hear-wf" aria-hidden="true">{bars_html}</div>'
         f'<audio preload="none" loop></audio></div>'
     )
@@ -234,7 +262,7 @@ def main():
         txt = pdp.read_text()
 
         # 1. CSS cache-bust
-        txt = txt.replace("site.css?v=2", "site.css?v=3")
+        txt = re.sub(r'site\.css(?:\?v=\d+)?', "site.css?v=4", txt)
 
         # 2. Extract plugin display name from <h1>Name <em>...</em></h1>
         m_h1 = re.search(r"<h1>\s*([^<\n]+?)\s*<em>(.*?)</em>\s*</h1>", txt, re.S)
@@ -309,7 +337,36 @@ def main():
         else:
             txt = txt.replace('  <section class="buy"', HEAR_JS + '\n  <section class="buy"', 1)
 
-        # 5. Upgrade bottom .buy section to multi-offer grid
+        # 5. Normalize #live-plug config attrs & point module script to shared live-plug.js
+        def patch_live_plug_tag(m):
+            tag = m.group(0)
+            for attr in ("data-wasm", "data-worklet", "data-proc", "data-arp", "data-vel"):
+                tag = re.sub(rf'\s+{attr}="[^"]*"', "", tag)
+            extra = []
+            if slug == "splinter":
+                extra.extend([
+                    'data-wasm="../../wasm-splinter/splinter_web"',
+                    'data-worklet="../../wasm-splinter-worklet.js?v=003"',
+                    'data-proc="stave-splinter-processor"',
+                    'data-arp="low"',
+                    'data-vel="68"',
+                ])
+            elif slug in ("alnico", "opal"):
+                extra.extend(['data-arp="low"', 'data-vel="68"'])
+            if extra:
+                tag = tag[:-1] + " " + " ".join(extra) + ">"
+            return tag
+
+        txt = re.sub(r'<div class="live-plug" id="live-plug"[^>]*>', patch_live_plug_tag, txt, count=1)
+        txt = re.sub(
+            r'(</style>\s*)(?:<script type="module"(?:\s+src="[^"]*")?>.*?</script>)',
+            r'\1<script type="module" src="../../live-plug.js?v=003"></script>',
+            txt,
+            count=1,
+            flags=re.S,
+        )
+
+        # 6. Upgrade bottom .buy section to multi-offer grid
         txt = re.sub(
             r'  <section class="buy"[^>]*>.*?</section>',
             OFFERS_HTML,

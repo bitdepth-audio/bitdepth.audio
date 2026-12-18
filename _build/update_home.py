@@ -29,8 +29,18 @@ HOME_CSS_EXTRA = """
 .ab-desc { font-size: 13px; line-height: 1.45; color: var(--dim); margin: 0; }
 .wf-bars { display: flex; align-items: flex-end; gap: 2px; height: 34px; padding: 6px 8px; border-radius: 8px; background: #070a12; border: 1px solid var(--line); overflow: hidden; }
 .wf-bars i { flex: 1; display: block; min-width: 2px; height: var(--h, 30%); border-radius: 2px; background: color-mix(in srgb, var(--accent) 75%, #fff); opacity: .78; transition: height .18s ease, background .18s ease, opacity .18s ease; }
-.wf-bars.is-dry i { background: #64708a; opacity: .55; }
+.wf-bars.is-dry i { background: var(--amber); opacity: .72; }
 .wf-bars.is-active i.now { background: #fff; opacity: 1; }
+.ab-mode { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.mode-pill { font: 700 10.5px/1 var(--mono); letter-spacing: .09em; text-transform: uppercase; padding: 5px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; }
+.mode-pill.wet { background: color-mix(in srgb, var(--accent, var(--teal)) 22%, #070a12); border: 1px solid color-mix(in srgb, var(--accent, var(--teal)) 70%, transparent); color: var(--accent, var(--teal)); }
+.mode-pill.dry { background: var(--amber); border: 1px solid var(--amber); color: #120c00; }
+.mode-hint { font: 500 11px/1.2 var(--mono); color: var(--dim); }
+.ab-seg { display: inline-flex; border: 1px solid #2a3448; border-radius: 7px; overflow: hidden; background: #070a12; }
+.ab-seg button { border: 0; border-radius: 0; background: transparent; color: var(--dim); padding: 7px 11px; font: 600 11.5px/1 var(--mono); letter-spacing: .06em; cursor: pointer; }
+.ab-seg button + button { border-left: 1px solid #2a3448; }
+.ab-seg .seg-dry.on { background: var(--amber); color: #120c00; font-weight: 700; }
+.ab-seg .seg-wet.on { background: var(--accent, var(--teal)); color: #04110f; font-weight: 700; }
 .wet-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: auto; }
 .wet-actions button { font: 500 11.5px/1 var(--mono); letter-spacing: .05em; padding: 7px 10px; border-radius: 6px; border: 1px solid #2a3448; background: var(--raise); color: var(--fg); cursor: pointer; }
 .wet-actions button:hover { border-color: var(--teal); }
@@ -86,12 +96,14 @@ def make_ab_card(slug, title, badge, desc, pdata, accent):
     wet_wf = ",".join(str(x) for x in wet_demo["waveform"])
     dry_wf = ",".join(str(x) for x in dry_demo["waveform"]) if dry_demo else wet_wf
     bars = "".join(f'<i style="--h:{h}%"></i>' for h in wet_demo["waveform"])
-    ab_btn = '<button type="button" class="ab" data-wab>Full Wet</button>' if is_fx else ""
+    mode_bar = '<div class="ab-mode"><span class="mode-pill wet" data-mode-pill>FULL WET</span><span class="mode-hint">Switch DRY ↔ WET while playing</span></div>' if is_fx else '<div class="ab-mode"><span class="mode-pill wet">INSTRUMENT</span></div>'
+    ab_btn = '<div class="ab-seg" role="group" aria-label="Dry / Wet toggle"><button type="button" class="seg-dry" data-set-dry="1" aria-pressed="false">DRY</button><button type="button" class="seg-wet on" data-set-dry="0" aria-pressed="true">FULL WET</button></div>' if is_fx else ""
     dry_attr = f' data-dry="audio/demos/{E(dry_demo["file"])}" data-dry-wf="{dry_wf}"' if dry_demo else ""
     return f"""    <article class="ab-card" style="--accent:{accent}" data-wet="audio/demos/{E(wet_demo["file"])}" data-wet-wf="{wet_wf}"{dry_attr}>
       <a class="ab-thumb" href="plugins/{slug}/"><span class="ab-badge">{E(badge)}</span><img src="img/plugins/{slug}-card.webp" alt="{E(title)}" loading="lazy"></a>
       <div class="ab-head"><b>{E(title)}</b><a class="ab-plug" href="plugins/{slug}/">Open →</a></div>
       <p class="ab-desc">{E(desc)}</p>
+      {mode_bar}
       <div class="wf-bars" aria-hidden="true">{bars}</div>
       <div class="wet-actions">
         <button type="button" data-wplay>▶ Play</button>
@@ -111,8 +123,16 @@ def update_index(dm, pm):
     txt = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{E(home_desc)}">', txt, count=1)
     txt = re.sub(r'<meta name="twitter:description" content="[^"]*">', f'<meta name="twitter:description" content="{E(home_desc)}">', txt, count=1)
 
-    # 2. Inject extra CSS if not present
-    if ".ab-grid {" not in txt:
+    # 2. Inject/refresh extra CSS in <style>
+    if "/* Dry/Wet waveform cards, Halflife visual, & multi-offer grid */" in txt:
+        txt = re.sub(
+            r'/\* Dry/Wet waveform cards, Halflife visual, & multi-offer grid \*/.*?(?=/\* Company footer \*/)',
+            HOME_CSS_EXTRA.lstrip() + "\n",
+            txt,
+            count=1,
+            flags=re.S,
+        )
+    else:
         txt = txt.replace("/* Company footer */", HOME_CSS_EXTRA + "\n/* Company footer */", 1)
 
     # 3. Hero CTAs: Buy Bloom + 31 Plugins + Try in Browser + Free Samples
@@ -155,10 +175,11 @@ def update_index(dm, pm):
         bars = "".join(f'<i style="--h:{val}%"></i>' for val in h["wet_wf"])
         hl_cards.append(f"""      <article class="ab-card" style="--accent:#ffb547" data-wet="{E(h['wet'])}" data-wet-wf="{wet_wf}" data-dry="{E(h['dry'])}" data-dry-wf="{dry_wf}">
         <div class="ab-head"><b>{E(h['label'])}</b><a class="ab-plug" href="halflife/">Halflife</a></div>
+        <div class="ab-mode"><span class="mode-pill wet" data-mode-pill>FULL WET</span><span class="mode-hint">Switch DRY ↔ WET while playing</span></div>
         <div class="wf-bars" aria-hidden="true">{bars}</div>
         <div class="wet-actions">
           <button type="button" data-wplay>▶ Play</button>
-          <button type="button" class="ab" data-wab>Full Wet</button>
+          <div class="ab-seg" role="group" aria-label="Dry / Wet toggle"><button type="button" class="seg-dry" data-set-dry="1" aria-pressed="false">DRY</button><button type="button" class="seg-wet on" data-set-dry="0" aria-pressed="true">FULL WET</button></div>
         </div>
       </article>""")
 
@@ -185,8 +206,29 @@ def update_index(dm, pm):
   }
   document.querySelectorAll(".ab-card").forEach((card) => {
     const playBtn = card.querySelector("[data-wplay]");
-    const abBtn = card.querySelector("[data-wab]");
+    const dryBtn = card.querySelector('[data-set-dry="1"]');
+    const wetBtn = card.querySelector('[data-set-dry="0"]');
+    const pill = card.querySelector("[data-mode-pill]");
     let isDry = false;
+    function setMode(dry) {
+      isDry = !!dry;
+      if (dryBtn) { dryBtn.classList.toggle("on", isDry); dryBtn.setAttribute("aria-pressed", String(isDry)); }
+      if (wetBtn) { wetBtn.classList.toggle("on", !isDry); wetBtn.setAttribute("aria-pressed", String(!isDry)); }
+      if (pill) {
+        pill.classList.toggle("dry", isDry);
+        pill.classList.toggle("wet", !isDry);
+        pill.textContent = isDry ? "DRY · Source" : "FULL WET";
+      }
+      setBars(card, (isDry && card.dataset.dryWf) ? card.dataset.dryWf : card.dataset.wetWf, isDry);
+      if (activeCard === card && !audio.paused) {
+        const t = audio.currentTime;
+        audio.src = (isDry && card.dataset.dry) ? card.dataset.dry : card.dataset.wet;
+        const apply = () => { try { if (isFinite(audio.duration)) audio.currentTime = t % audio.duration; } catch (_) {} };
+        if (audio.readyState >= 1) apply();
+        else audio.addEventListener("loadedmetadata", apply, { once: true });
+        audio.play().catch(() => {});
+      }
+    }
     playBtn.addEventListener("click", () => {
       const same = activeCard === card && !audio.paused;
       stopActive();
@@ -202,22 +244,8 @@ def update_index(dm, pm):
       playBtn.classList.add("on");
       playBtn.textContent = "■ Stop";
     });
-    if (abBtn) {
-      abBtn.addEventListener("click", () => {
-        isDry = !isDry;
-        abBtn.classList.toggle("dry", isDry);
-        abBtn.textContent = isDry ? "Dry" : "Full Wet";
-        setBars(card, (isDry && card.dataset.dryWf) ? card.dataset.dryWf : card.dataset.wetWf, isDry);
-        if (activeCard === card && !audio.paused) {
-          const t = audio.currentTime;
-          audio.src = (isDry && card.dataset.dry) ? card.dataset.dry : card.dataset.wet;
-          const apply = () => { try { if (isFinite(audio.duration)) audio.currentTime = t % audio.duration; } catch (_) {} };
-          if (audio.readyState >= 1) apply();
-          else audio.addEventListener("loadedmetadata", apply, { once: true });
-          audio.play().catch(() => {});
-        }
-      });
-    }
+    if (dryBtn) dryBtn.addEventListener("click", () => setMode(true));
+    if (wetBtn) wetBtn.addEventListener("click", () => setMode(false));
   });
   audio.addEventListener("timeupdate", () => {
     if (!activeCard || !audio.duration) return;
@@ -312,7 +340,7 @@ def update_core_seo():
     for slug, new_d in [("nam", nam_desc), ("how-it-works", hw_desc)]:
         p = REPO / slug / "index.html"
         t = p.read_text()
-        t = t.replace("site.css?v=2", "site.css?v=3")
+        t = re.sub(r'site\.css(?:\?v=\d+)?', "site.css?v=4", t)
         t = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{E(new_d)}">', t, count=1)
         t = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{E(new_d)}">', t, count=1)
         t = re.sub(r'<meta name="twitter:description" content="[^"]*">', f'<meta name="twitter:description" content="{E(new_d)}">', t, count=1)
@@ -338,10 +366,10 @@ def update_core_seo():
     )
     hw.write_text(hwt)
 
-    # Update site.css?v=3 and multi-offer .buy block in _build/build_pages.py
+    # Update site.css?v=4 and multi-offer .buy block in _build/build_pages.py
     bp = REPO / "_build" / "build_pages.py"
     bpt = bp.read_text()
-    bpt = bpt.replace("site.css?v=2", "site.css?v=3")
+    bpt = re.sub(r'site\.css(?:\?v=\d+)?', "site.css?v=4", bpt)
     bpt = bpt.replace(
         '<a class="btn" href="{BUY}">Buy early access <span>from $0.99</span></a>',
         '<a class="btn" href="{BUY}">Buy Bloom + 31 Plugins · $0.99</a> <a class="ghost" href="https://shop.bitdepth.audio/products/halflife">Halflife · $9.99</a> <a class="ghost" href="{root}samples/">Free Samples</a>',

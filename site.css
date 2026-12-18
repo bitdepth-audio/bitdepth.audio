@@ -165,9 +165,25 @@ section.watch .more { margin-top: 16px; }
 .ab-desc { font-size: 13px; line-height: 1.45; color: var(--dim); margin: 0; }
 .wf-bars { display: flex; align-items: flex-end; gap: 2px; height: 34px; padding: 6px 8px; border-radius: 8px; background: #070a12; border: 1px solid var(--line); overflow: hidden; }
 .wf-bars i { flex: 1; display: block; min-width: 2px; height: var(--h, 30%); border-radius: 2px; background: color-mix(in srgb, var(--accent) 75%, #fff); opacity: .78; transition: height .18s ease, background .18s ease, opacity .18s ease; }
-.wf-bars.is-dry i { background: #64708a; opacity: .55; }
+.wf-bars.is-dry i { background: var(--amber); opacity: .72; }
 .wf-bars.is-active i.now { background: #fff; opacity: 1; }
-.hear-wf { margin-top: 12px; height: 42px; }
+.hear-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.hear-wf { margin-top: 8px; height: 42px; }
+.hear .presets button.hear-dry { border-color: color-mix(in srgb, var(--amber) 55%, var(--line)); color: var(--amber); }
+.hear .presets button.hear-dry .ic { border-left-color: var(--amber); }
+.hear .presets button.hear-dry.on { background: var(--amber); border-color: var(--amber); color: #120c00; font-weight: 700; }
+.hear .presets button.hear-dry.on .ic { border-color: #120c00; }
+.hear-sep { align-self: center; font: 700 13px/1 var(--mono); color: var(--dim); padding: 0 2px; }
+.ab-mode { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.mode-pill { font: 700 10.5px/1 var(--mono); letter-spacing: .09em; text-transform: uppercase; padding: 5px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; }
+.mode-pill.wet { background: color-mix(in srgb, var(--accent, var(--teal)) 22%, #070a12); border: 1px solid color-mix(in srgb, var(--accent, var(--teal)) 70%, transparent); color: var(--accent, var(--teal)); }
+.mode-pill.dry { background: var(--amber); border: 1px solid var(--amber); color: #120c00; }
+.mode-hint { font: 500 11px/1.2 var(--mono); color: var(--dim); }
+.ab-seg { display: inline-flex; border: 1px solid #2a3448; border-radius: 7px; overflow: hidden; background: #070a12; }
+.ab-seg button { border: 0; border-radius: 0; background: transparent; color: var(--dim); padding: 7px 11px; font: 600 11.5px/1 var(--mono); letter-spacing: .06em; cursor: pointer; }
+.ab-seg button + button { border-left: 1px solid #2a3448; }
+.ab-seg .seg-dry.on { background: var(--amber); color: #120c00; font-weight: 700; }
+.ab-seg .seg-wet.on { background: var(--accent, var(--teal)); color: #04110f; font-weight: 700; }
 
 /* Multi-offer buy grid */
 .offers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 28px 0 8px; }

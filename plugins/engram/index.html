@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../../site.css?v=3">
+<link rel="stylesheet" href="../../site.css?v=4">
 <script>/* Visit counter: page views only, no cookies or personal data; counts total, per page and the referring site's category. */(function(){try{var b="https://abacus.jasoncameron.dev/hit/bitdepth-audio-site/",p=(location.pathname.replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"home").toLowerCase().slice(0,60),h="";try{h=document.referrer?new URL(document.referrer).hostname:""}catch(e){}var r="";if(h&&h!==location.hostname){var m=[["reddit","reddit"],["youtube","youtube"],["youtu.be","youtube"],["indiehackers","indiehackers"],["dev.to","devto"],["google","google"],["bing","bing"],["duckduckgo","duckduckgo"],["discord","discord"],["github","github"],["t.co","x"],["x.com","x"],["twitter","x"],["bsky","bluesky"],["news.ycombinator","hackernews"],["chatgpt","chatgpt"],["perplexity","perplexity"],["claude.ai","claude"]];r="other";for(var i=0;i<m.length;i++){if(h.indexOf(m[i][0])>=0){r=m[i][1];break}}}var k=["total","page-"+p];if(r)k.push("ref-"+r);k.forEach(function(x){fetch(b+x,{mode:"no-cors",keepalive:true}).catch(function(){})})}catch(e){}})();</script>
 <script type="application/ld+json">
 {
@@ -153,228 +153,7 @@
 .live-boot .spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #263149; border-top-color: #37e3cf; animation: lspin .8s linear infinite; }
 @keyframes lspin { to { transform: rotate(360deg); } }
 </style>
-<script type="module">
-(async function () {
-  const host = document.getElementById("live-plug");
-  if (!host) return;
-  const slug = host.dataset.slug;
-  const isSynth = host.dataset.synth === "1";
-  const CLIPS = [
-    ["gtr", "Guitar DI", "../../audio/fg-gtr-dry.mp4"],
-    ["bass", "Bass DI", "../../audio/fg-bass-dry.mp4"],
-    ["drums", "Drums", "../../audio/fg-drums-dry.mp4"],
-    ["synth", "Opal + Chime", "../../audio/fg-synth-dry.mp4"],
-    ["lead", "Lead DI", "../../audio/fg-lead-dry.mp4"]
-  ];
-  const bar = host.querySelector(".live-bar");
-  const playBtn = bar.querySelector("[data-play]");
-  const bypBtn = bar.querySelector("[data-bypass]");
-  const presetSel = bar.querySelector("[data-preset]");
-  const clipsEl = bar.querySelector(".clips");
-  const canvas = host.querySelector("canvas");
-  const boot = host.querySelector("[data-boot]");
-  const fallback = host.querySelector("[data-fallback]");
-
-  let mod, api, plugin;
-  try {
-    const [wasmBuf, jsMod] = await Promise.all([
-      fetch("../../wasm/bloom_web_bg.wasm?v=002").then((r) => r.arrayBuffer()),
-      import("../../wasm/bloom_web.js?v=002"),
-    ]);
-    mod = await WebAssembly.compile(wasmBuf);
-    await jsMod.default({ module_or_path: mod });
-    api = jsMod;
-    plugin = new api.WebPlugin(slug);
-    if (!plugin.has_face()) throw new Error("no face");
-  } catch (e) {
-    if (boot) boot.classList.add("gone");
-    if (fallback) fallback.hidden = false;
-    return;
-  }
-
-  const pc = plugin.preset_count();
-  let initPreset = 0;
-  for (let i = 0; i < pc; i++) {
-    const nm = plugin.preset_name(i) || ("Preset " + (i + 1));
-    const opt = document.createElement("option");
-    opt.value = String(i);
-    opt.textContent = nm;
-    presetSel.appendChild(opt);
-    if (i === 0 && /^init$/i.test(nm.trim()) && pc > 1) initPreset = 1;
-  }
-  if (initPreset > 0) {
-    plugin.set_preset(initPreset);
-    presetSel.value = String(initPreset);
-  }
-  presetSel.style.visibility = pc ? "visible" : "hidden";
-  if (!pc) presetSel.style.display = "none";
-
-  const fw = plugin.face_width(), fh = plugin.face_height();
-  const scale = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
-  const pw = Math.max(1, Math.ceil(fw * scale)), ph = Math.max(1, Math.ceil(fh * scale));
-  canvas.width = pw; canvas.height = ph;
-  const c2d = canvas.getContext("2d");
-  const rgba = new Uint8ClampedArray(pw * ph * 4);
-  const imgData = new ImageData(rgba, pw, ph);
-  const nParams = plugin.param_count();
-  const snap = new Float32Array(nParams);
-  for (let i = 0; i < nParams; i++) snap[i] = plugin.param_get(i);
-
-  let ctx = null, worklet = null, srcNode = null, midiTimer = null, lastNote = -1, step = 0, playing = false, bypass = false, activeClip = Number(host.dataset.clip || 0), buffers = {};
-  const LOOP = 32 * (60 / 92);
-  const ARP = [62, 69, 72, 76, 65, 69, 72, 76, 60, 67, 72, 74, 67, 71, 74, 79];
-
-  let lastFacePreset = typeof plugin.last_preset === "function" ? plugin.last_preset() : -1;
-  function pushChanged() {
-    if (typeof plugin.last_preset === "function") {
-      const fp = plugin.last_preset();
-      if (fp >= 0 && fp !== lastFacePreset) {
-        lastFacePreset = fp;
-        presetSel.value = String(fp);
-        if (worklet) worklet.port.postMessage({ type: "preset", slot: 0, preset: fp });
-      }
-    }
-    for (let i = 0; i < nParams; i++) {
-      const v = plugin.param_get(i);
-      if (Math.abs(v - snap[i]) > 1e-5) {
-        snap[i] = v;
-        if (worklet) worklet.port.postMessage({ type: "param", slot: 0, idx: i, value: v });
-      }
-    }
-  }
-
-  async function ensureAudio() {
-    if (ctx) return;
-    ctx = new (window.AudioContext || window.webkitAudioContext)();
-    await ctx.audioWorklet.addModule("../../wasm-worklet.js?v=002");
-    worklet = new AudioWorkletNode(ctx, "stave-rack-processor", { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
-    worklet.port.onmessage = (ev) => {
-      const m = ev.data;
-      if (!m) return;
-      if (m.type === "taps" && typeof plugin.set_tap === "function") {
-        for (const [nm, val] of m.taps) plugin.set_tap(nm, val);
-      } else if (m.type === "error") {
-        console.error("AudioWorklet:", m.message);
-      }
-    };
-    worklet.port.postMessage({ type: "init", module: mod, slugs: [slug] });
-    worklet.connect(ctx.destination);
-    if (initPreset > 0) worklet.port.postMessage({ type: "preset", slot: 0, preset: initPreset });
-    for (let i = 0; i < nParams; i++) worklet.port.postMessage({ type: "param", slot: 0, idx: i, value: snap[i] });
-    if (bypass) worklet.port.postMessage({ type: "bypass", slot: 0, bypass: true });
-  }
-
-  function stopSynth() {
-    if (midiTimer) { clearInterval(midiTimer); midiTimer = null; }
-    if (worklet && lastNote >= 0) {
-      worklet.port.postMessage({ type: "midi", slot: 0, status: 0x80, data1: lastNote, data2: 0 });
-      lastNote = -1;
-    }
-  }
-
-  async function startClip(idx) {
-    activeClip = idx;
-    clipsEl.querySelectorAll(".clipbtn").forEach((b, i) => b.classList.toggle("on", i === idx));
-    if (!playing) return;
-    await ensureAudio();
-    if (ctx.state === "suspended") await ctx.resume();
-    if (isSynth) {
-      stopSynth();
-      const tick = () => {
-        if (!playing || !worklet) return;
-        if (lastNote >= 0) worklet.port.postMessage({ type: "midi", slot: 0, status: 0x80, data1: lastNote, data2: 0 });
-        const n = ARP[step++ % ARP.length];
-        lastNote = n;
-        worklet.port.postMessage({ type: "midi", slot: 0, status: 0x90, data1: n, data2: 100 });
-      };
-      tick();
-      midiTimer = setInterval(tick, 326);
-      return;
-    }
-    if (srcNode) { try { srcNode.stop(); } catch (_) {} }
-    const [, , url] = CLIPS[idx];
-    if (!buffers[url]) {
-      const r = await fetch(url);
-      buffers[url] = await ctx.decodeAudioData(await r.arrayBuffer());
-    }
-    const b = buffers[url];
-    const s = ctx.createBufferSource();
-    s.buffer = b; s.loop = true;
-    const lead = Math.max(0, b.duration - LOOP);
-    s.loopStart = lead; s.loopEnd = lead + LOOP;
-    s.connect(worklet);
-    s.start(ctx.currentTime + 0.02, lead);
-    srcNode = s;
-  }
-
-  clipsEl.querySelectorAll(".clipbtn").forEach((b, idx) => {
-    b.addEventListener("click", () => startClip(idx));
-  });
-
-  playBtn.addEventListener("click", async () => {
-    playing = !playing;
-    playBtn.classList.toggle("on", playing);
-    playBtn.textContent = playing ? "■ Stop" : "▶ Play clip";
-    if (playing) { await startClip(activeClip); }
-    else {
-      stopSynth();
-      if (srcNode) { try { srcNode.stop(); } catch (_) {} srcNode = null; }
-    }
-  });
-
-  bypBtn.addEventListener("click", () => {
-    bypass = !bypass;
-    bypBtn.classList.toggle("on", bypass);
-    bypBtn.textContent = bypass ? "Dry (Bypass)" : "Wet";
-    if (worklet) worklet.port.postMessage({ type: "bypass", slot: 0, bypass });
-  });
-
-  presetSel.addEventListener("change", () => {
-    const idx = Number(presetSel.value);
-    plugin.set_preset(idx);
-    pushChanged();
-    if (worklet) worklet.port.postMessage({ type: "preset", slot: 0, preset: idx });
-  });
-
-  function coords(e) {
-    const r = canvas.getBoundingClientRect();
-    return [(e.clientX - r.left) * (fw / r.width), (e.clientY - r.top) * (fh / r.height)];
-  }
-  let dragging = false;
-  canvas.addEventListener("pointerdown", (e) => {
-    dragging = true; canvas.setPointerCapture(e.pointerId);
-    const [x, y] = coords(e);
-    plugin.pointer_down(x, y, e.shiftKey, e.detail || 1);
-    pushChanged();
-  });
-  canvas.addEventListener("pointermove", (e) => {
-    const [x, y] = coords(e);
-    if (dragging) { plugin.pointer_drag(x, y, e.shiftKey); pushChanged(); }
-    else plugin.pointer_move(x, y);
-  });
-  canvas.addEventListener("pointerup", () => { dragging = false; plugin.pointer_up(); pushChanged(); });
-  canvas.addEventListener("wheel", (e) => {
-    e.preventDefault();
-    const [x, y] = coords(e);
-    plugin.wheel(x, y, -e.deltaY * 0.05, e.shiftKey);
-    pushChanged();
-  }, { passive: false });
-
-  let shown = false;
-  function draw(now) {
-    if (plugin.render_face(scale, now / 1000, rgba)) {
-      c2d.putImageData(imgData, 0, 0);
-      if (!shown) {
-        shown = true;
-        canvas.classList.add("ready");
-        if (boot) boot.classList.add("gone");
-      }
-    }
-    requestAnimationFrame(draw);
-  }
-  requestAnimationFrame(draw);
-})();
-</script>
+<script type="module" src="../../live-plug.js?v=003"></script>
   <section class="pdp-buy" aria-label="Product details and purchase">
     <div class="pdp-buy-info">
       <span class="pdp-badge">VST3 · CLAP · macOS · Windows · Linux</span>
@@ -390,7 +169,7 @@
   <ul class="specs"><li>Associative reverb</li><li>Reverb and space</li><li>VST3 and CLAP</li><li>macOS, Windows &amp; Linux (VST3 &amp; CLAP)</li><li>Included with Bloom</li></ul>
   <h2>Hear it</h2>
   <p>Loudness-matched VST3 renders. Toggle <b>DRY</b> ↔ <b>FULL WET</b> while playing.</p>
-  <div class="hear" style="--accent:#8b7bff"><div class="presets"><button type="button" data-src="../../audio/demos/dry-spider-harp.m4a" data-wf="47,59,53,63,62,59,62,60,50,60,58,59,43,69,79,81,84,81,74,76,66,72,75,74,46,75,86,89,95,94,86,96,88,86,87,86,47,71,79,89,96,94,68,73,62,58,47,35" data-sync="1" data-sync-group="engram" aria-pressed="false"><span class="ic" aria-hidden="true"></span>DRY</button><button type="button" data-src="../../audio/demos/engram-call_response_full_wet.m4a" data-wf="51,67,73,68,48,51,55,48,46,45,47,43,31,58,78,70,74,62,73,59,67,52,58,42,33,64,91,90,82,67,59,66,74,67,67,64,53,66,80,96,85,77,73,81,56,39,43,36" data-sync="1" data-sync-group="engram" aria-pressed="false"><span class="ic" aria-hidden="true"></span>CALL &amp; RESPONSE (FULL WET)</button><button type="button" data-src="../../audio/demos/engram-cloud_memory_full_wet.m4a" data-wf="51,69,79,75,51,51,51,46,47,41,48,46,35,62,77,74,79,62,68,59,61,56,57,52,45,49,80,94,85,75,66,73,71,67,60,48,40,69,68,87,96,80,58,72,51,48,43,30" data-sync="1" data-sync-group="engram" aria-pressed="false"><span class="ic" aria-hidden="true"></span>CLOUD MEMORY (FULL WET)</button><button type="button" data-src="../../audio/demos/engram-halo_of_chords.m4a" data-wf="52,67,78,77,50,51,57,52,48,48,51,42,31,60,79,68,84,65,71,60,57,53,65,50,34,52,84,87,77,73,66,70,76,65,54,46,27,62,70,76,96,76,57,72,60,45,48,42" data-sync="1" data-sync-group="engram" aria-pressed="false"><span class="ic" aria-hidden="true"></span>HALO OF CHORDS</button></div><div class="wf-bars hear-wf" aria-hidden="true"><i style="--h:51%"></i><i style="--h:67%"></i><i style="--h:73%"></i><i style="--h:68%"></i><i style="--h:48%"></i><i style="--h:51%"></i><i style="--h:55%"></i><i style="--h:48%"></i><i style="--h:46%"></i><i style="--h:45%"></i><i style="--h:47%"></i><i style="--h:43%"></i><i style="--h:31%"></i><i style="--h:58%"></i><i style="--h:78%"></i><i style="--h:70%"></i><i style="--h:74%"></i><i style="--h:62%"></i><i style="--h:73%"></i><i style="--h:59%"></i><i style="--h:67%"></i><i style="--h:52%"></i><i style="--h:58%"></i><i style="--h:42%"></i><i style="--h:33%"></i><i style="--h:64%"></i><i style="--h:91%"></i><i style="--h:90%"></i><i style="--h:82%"></i><i style="--h:67%"></i><i style="--h:59%"></i><i style="--h:66%"></i><i style="--h:74%"></i><i style="--h:67%"></i><i style="--h:67%"></i><i style="--h:64%"></i><i style="--h:53%"></i><i style="--h:66%"></i><i style="--h:80%"></i><i style="--h:96%"></i><i style="--h:85%"></i><i style="--h:77%"></i><i style="--h:73%"></i><i style="--h:81%"></i><i style="--h:56%"></i><i style="--h:39%"></i><i style="--h:43%"></i><i style="--h:36%"></i></div><audio preload="none" loop></audio></div>
+  <div class="hear" style="--accent:#8b7bff"><div class="presets"><button type="button" class="hear-dry" data-src="../../audio/demos/dry-spider-harp.m4a" data-wf="47,59,53,63,62,59,62,60,50,60,58,59,43,69,79,81,84,81,74,76,66,72,75,74,46,75,86,89,95,94,86,96,88,86,87,86,47,71,79,89,96,94,68,73,62,58,47,35" data-sync="1" data-sync-group="engram" aria-pressed="false"><span class="ic" aria-hidden="true"></span>DRY</button><span class="hear-sep" aria-hidden="true">↔</span><button type="button" data-src="../../audio/demos/engram-call_response_full_wet.m4a" data-wf="51,67,73,68,48,51,55,48,46,45,47,43,31,58,78,70,74,62,73,59,67,52,58,42,33,64,91,90,82,67,59,66,74,67,67,64,53,66,80,96,85,77,73,81,56,39,43,36" data-sync="1" data-sync-group="engram" aria-pressed="false"><span class="ic" aria-hidden="true"></span>CALL &amp; RESPONSE (FULL WET)</button><button type="button" data-src="../../audio/demos/engram-cloud_memory_full_wet.m4a" data-wf="51,69,79,75,51,51,51,46,47,41,48,46,35,62,77,74,79,62,68,59,61,56,57,52,45,49,80,94,85,75,66,73,71,67,60,48,40,69,68,87,96,80,58,72,51,48,43,30" data-sync="1" data-sync-group="engram" aria-pressed="false"><span class="ic" aria-hidden="true"></span>CLOUD MEMORY (FULL WET)</button><button type="button" data-src="../../audio/demos/engram-halo_of_chords.m4a" data-wf="52,67,78,77,50,51,57,52,48,48,51,42,31,60,79,68,84,65,71,60,57,53,65,50,34,52,84,87,77,73,66,70,76,65,54,46,27,62,70,76,96,76,57,72,60,45,48,42" data-sync="1" data-sync-group="engram" aria-pressed="false"><span class="ic" aria-hidden="true"></span>HALO OF CHORDS</button></div><div class="hear-status"><span class="mode-pill wet" data-hear-pill>DRY ↔ FULL WET</span><span class="mode-hint">Click DRY or any preset while playing</span></div><div class="wf-bars hear-wf" aria-hidden="true"><i style="--h:51%"></i><i style="--h:67%"></i><i style="--h:73%"></i><i style="--h:68%"></i><i style="--h:48%"></i><i style="--h:51%"></i><i style="--h:55%"></i><i style="--h:48%"></i><i style="--h:46%"></i><i style="--h:45%"></i><i style="--h:47%"></i><i style="--h:43%"></i><i style="--h:31%"></i><i style="--h:58%"></i><i style="--h:78%"></i><i style="--h:70%"></i><i style="--h:74%"></i><i style="--h:62%"></i><i style="--h:73%"></i><i style="--h:59%"></i><i style="--h:67%"></i><i style="--h:52%"></i><i style="--h:58%"></i><i style="--h:42%"></i><i style="--h:33%"></i><i style="--h:64%"></i><i style="--h:91%"></i><i style="--h:90%"></i><i style="--h:82%"></i><i style="--h:67%"></i><i style="--h:59%"></i><i style="--h:66%"></i><i style="--h:74%"></i><i style="--h:67%"></i><i style="--h:67%"></i><i style="--h:64%"></i><i style="--h:53%"></i><i style="--h:66%"></i><i style="--h:80%"></i><i style="--h:96%"></i><i style="--h:85%"></i><i style="--h:77%"></i><i style="--h:73%"></i><i style="--h:81%"></i><i style="--h:56%"></i><i style="--h:39%"></i><i style="--h:43%"></i><i style="--h:36%"></i></div><audio preload="none" loop></audio></div>
   <p><a href="../../samples/#opal-bells">Free samples: 4 sounds from a real session, through Engram</a>, royalty-free 24-bit WAV.</p>
   <p><a href="https://youtube.com/shorts/QfP8MCUKhRU">Watch Engram on YouTube</a>.</p>
   <h2>How it works</h2>
@@ -428,6 +207,8 @@ document.querySelectorAll('.hear').forEach(function (box) {
   var buttons = box.querySelectorAll('button');
   var wf = box.querySelector('.hear-wf');
   var bars = wf ? wf.querySelectorAll('i') : [];
+  var pill = box.querySelector('[data-hear-pill]');
+  var hasDry = !!box.querySelector('.hear-dry');
   function setBars(wfStr, isDry) {
     if (!wf || !wfStr) return;
     wf.classList.toggle('is-dry', !!isDry);
@@ -435,6 +216,12 @@ document.querySelectorAll('.hear').forEach(function (box) {
     bars.forEach(function (el, idx) {
       el.style.setProperty('--h', (vals[idx] || 18) + '%');
     });
+  }
+  function resetPill() {
+    if (!pill) return;
+    pill.classList.remove('dry');
+    pill.classList.add('wet');
+    pill.textContent = hasDry ? 'DRY ↔ FULL WET' : 'VST3 RENDER';
   }
   buttons.forEach(function (b) {
     b.addEventListener('click', function () {
@@ -445,6 +232,7 @@ document.querySelectorAll('.hear').forEach(function (box) {
       if (same && !audio.paused) {
         audio.pause();
         if (wf) wf.classList.remove('is-active');
+        resetPill();
         return;
       }
       var t = same ? audio.currentTime : (keepTime ? audio.currentTime : 0);
@@ -452,7 +240,14 @@ document.querySelectorAll('.hear').forEach(function (box) {
         audio.src = b.dataset.src;
         audio.dataset.src = b.dataset.src;
       }
-      setBars(b.dataset.wf, b.textContent.trim().indexOf('DRY') === 0);
+      var label = b.textContent.trim();
+      var isDry = b.classList.contains('hear-dry') || label.indexOf('DRY') === 0 || label === 'BEFORE';
+      setBars(b.dataset.wf, isDry);
+      if (pill) {
+        pill.classList.toggle('dry', isDry);
+        pill.classList.toggle('wet', !isDry);
+        pill.textContent = isDry ? ('PLAYING: ' + label) : ('PLAYING FULL WET: ' + label);
+      }
       box.dataset.syncGroup = b.dataset.syncGroup || '';
       var applyTime = function () {
         try { if (t > 0 && isFinite(audio.duration)) audio.currentTime = t % audio.duration; } catch (_) {}
@@ -474,6 +269,7 @@ document.querySelectorAll('.hear').forEach(function (box) {
     buttons.forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
     if (wf) wf.classList.remove('is-active');
     bars.forEach(function (el) { el.classList.remove('now'); });
+    resetPill();
   });
 });
 </script>

@@ -65,12 +65,14 @@ for _slug, _title, _badge, _desc in _SHOWCASE_DEFS:
     _wet_wf = ",".join(str(x) for x in _wet_demo["waveform"])
     _dry_wf = ",".join(str(x) for x in _dry_demo["waveform"]) if _dry_demo else _wet_wf
     _bars = "".join(f'<i style="--h:{h}%"></i>' for h in _wet_demo["waveform"])
-    _ab_btn = '<button type="button" class="ab" data-wab>Full Wet</button>' if _is_fx else ""
+    _mode_bar = '<div class="ab-mode"><span class="mode-pill wet" data-mode-pill>FULL WET</span><span class="mode-hint">Switch DRY ↔ WET while playing</span></div>' if _is_fx else '<div class="ab-mode"><span class="mode-pill wet">INSTRUMENT</span></div>'
+    _ab_btn = '<div class="ab-seg" role="group" aria-label="Dry / Wet toggle"><button type="button" class="seg-dry" data-set-dry="1" aria-pressed="false">DRY</button><button type="button" class="seg-wet on" data-set-dry="0" aria-pressed="true">FULL WET</button></div>' if _is_fx else ""
     _dry_attr = f' data-dry="../audio/demos/{E(_dry_demo["file"])}" data-dry-wf="{_dry_wf}"' if _dry_demo else ""
     _cards.append(f"""    <article class="ab-card" style="--accent:{_accent}" data-wet="../audio/demos/{E(_wet_demo["file"])}" data-wet-wf="{_wet_wf}"{_dry_attr}>
       <a class="ab-thumb" href="../plugins/{_slug}/"><span class="ab-badge">{E(_badge)}</span><img src="../img/plugins/{_slug}-card.webp" alt="{E(_title)}" loading="lazy"></a>
       <div class="ab-head"><b>{E(_title)}</b><a class="ab-plug" href="../plugins/{_slug}/">Open PDP →</a></div>
       <p class="ab-desc">{E(_desc)}</p>
+      {_mode_bar}
       <div class="wf-bars" aria-hidden="true">{_bars}</div>
       <div class="wet-actions">
         <button type="button" data-wplay>▶ Play</button>
@@ -102,8 +104,29 @@ _AB_JS = """<script>
   }
   document.querySelectorAll(".ab-card").forEach((card) => {
     const playBtn = card.querySelector("[data-wplay]");
-    const abBtn = card.querySelector("[data-wab]");
+    const dryBtn = card.querySelector('[data-set-dry="1"]');
+    const wetBtn = card.querySelector('[data-set-dry="0"]');
+    const pill = card.querySelector("[data-mode-pill]");
     let isDry = false;
+    function setMode(dry) {
+      isDry = !!dry;
+      if (dryBtn) { dryBtn.classList.toggle("on", isDry); dryBtn.setAttribute("aria-pressed", String(isDry)); }
+      if (wetBtn) { wetBtn.classList.toggle("on", !isDry); wetBtn.setAttribute("aria-pressed", String(!isDry)); }
+      if (pill) {
+        pill.classList.toggle("dry", isDry);
+        pill.classList.toggle("wet", !isDry);
+        pill.textContent = isDry ? "DRY · Source" : "FULL WET";
+      }
+      setBars(card, (isDry && card.dataset.dryWf) ? card.dataset.dryWf : card.dataset.wetWf, isDry);
+      if (activeCard === card && !audio.paused) {
+        const t = audio.currentTime;
+        audio.src = (isDry && card.dataset.dry) ? card.dataset.dry : card.dataset.wet;
+        const apply = () => { try { if (isFinite(audio.duration)) audio.currentTime = t % audio.duration; } catch (_) {} };
+        if (audio.readyState >= 1) apply();
+        else audio.addEventListener("loadedmetadata", apply, { once: true });
+        audio.play().catch(() => {});
+      }
+    }
     playBtn.addEventListener("click", () => {
       const same = activeCard === card && !audio.paused;
       stopActive();
@@ -119,22 +142,8 @@ _AB_JS = """<script>
       playBtn.classList.add("on");
       playBtn.textContent = "■ Stop";
     });
-    if (abBtn) {
-      abBtn.addEventListener("click", () => {
-        isDry = !isDry;
-        abBtn.classList.toggle("dry", isDry);
-        abBtn.textContent = isDry ? "Dry" : "Full Wet";
-        setBars(card, (isDry && card.dataset.dryWf) ? card.dataset.dryWf : card.dataset.wetWf, isDry);
-        if (activeCard === card && !audio.paused) {
-          const t = audio.currentTime;
-          audio.src = (isDry && card.dataset.dry) ? card.dataset.dry : card.dataset.wet;
-          const apply = () => { try { if (isFinite(audio.duration)) audio.currentTime = t % audio.duration; } catch (_) {} };
-          if (audio.readyState >= 1) apply();
-          else audio.addEventListener("loadedmetadata", apply, { once: true });
-          audio.play().catch(() => {});
-        }
-      });
-    }
+    if (dryBtn) dryBtn.addEventListener("click", () => setMode(true));
+    if (wetBtn) wetBtn.addEventListener("click", () => setMode(false));
   });
   audio.addEventListener("timeupdate", () => {
     if (!activeCard || !audio.duration) return;

@@ -90,7 +90,7 @@ html, body { height: 100%; margin: 0; background: var(--ground); color: var(--fg
     </div>
     <nav class="cta">
       <a class="ghost" href="../">Bloom Overview</a>
-      <a class="ghost" href="../../plugins/">26 Plugins</a>
+      <a class="ghost" href="../../plugins/">31 Plugins</a>
       <a class="btn" href="https://shop.bitdepth.audio/products/bloom">Buy early access · $0.99</a>
     </nav>
   </header>
@@ -117,11 +117,11 @@ html, body { height: 100%; margin: 0; background: var(--ground); color: var(--fg
       "s1-blur.wav",
     ];
     const [{ default: init, start_bloom, register_web_stem }, sessionResp, ...stemBufs] = await Promise.all([
-      import("../../bloom-wasm/bitdepth_daw.js"),
+      import("../../bloom-wasm/bitdepth_daw.js?v=room3d"),
       fetch("../../audio/fg-session.json?v=11", { cache: "no-store" }),
       ...STEMS.map((f) => fetch(`../../audio/${f}?v=11`, { cache: "no-store" }).then((r) => r.arrayBuffer())),
     ]);
-    await init({ module_or_path: "../../bloom-wasm/bitdepth_daw_bg.wasm" });
+    await init({ module_or_path: "../../bloom-wasm/bitdepth_daw_bg.wasm?v=room3d" });
     const decCtx = new (window.AudioContext || window.webkitAudioContext)();
     const LOOP = 32 * (60 / 92);
     await Promise.all(STEMS.map(async (name, idx) => {
