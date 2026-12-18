@@ -1,6 +1,7 @@
 # bitdepth.audio: everyone is welcome, search engines and AI answer engines alike.
 User-agent: *
 Allow: /
+Disallow: /dashboard/
 
 User-agent: GPTBot
 Allow: /

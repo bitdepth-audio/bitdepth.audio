@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Dashboard | Bitdepth Audio</title>
+<meta name="theme-color" content="#070a12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%230e1320'/%3E%3Cpath d='M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2' fill='none' stroke='%2337e3cf' stroke-width='1.8'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../site.css?v=2">
+<link rel="stylesheet" href="./dashboard.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../">
+    <svg viewBox="0 0 26 26" aria-hidden="true">
+      <rect width="26" height="26" rx="6" fill="#0e1320" stroke="#222b3e"/>
+      <path d="M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2" fill="none" stroke="#37e3cf" stroke-width="1.8"/>
+    </svg>
+    BITDEPTH AUDIO
+  </a>
+  <div class="nav-actions">
+    <span id="nav-user" class="muted hidden"></span>
+    <a class="ghost sm" href="../">Main Site</a>
+    <button id="btn-logout" class="ghost sm hidden" type="button">Sign out</button>
+  </div>
+</header>
+
+<main class="dash-wrap">
+  <div id="global-banner" class="banner hidden"></div>
+  <div id="app">
+    <div class="card signin-box">
+      <p class="dash-kicker">BITDEPTH AUDIO</p>
+      <h2>Connecting…</h2>
+      <p class="muted">Checking session and backend status.</p>
+    </div>
+  </div>
+</main>
+
+<script type="module" src="./dashboard.js?v=1"></script>
+</body>
+</html>
