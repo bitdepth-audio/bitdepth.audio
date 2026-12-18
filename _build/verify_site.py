@@ -88,7 +88,10 @@ def main():
     for f in html_files:
         txt = f.read_text(errors="ignore")
         rel = str(f.relative_to(REPO))
-        for m in re.finditer(r'(?:href|src)="([^"]+)"', txt):
+        no_script = re.sub(r"<script\b[^>]*>.*?</script>", "", txt, flags=re.S | re.I)
+        if 'href=\\"' in no_script or 'src=\\"' in no_script:
+            err(f"{rel}: escaped quote in HTML href/src attribute")
+        for m in re.finditer(r'(?:href|src)="([^"]+)"', no_script):
             url = m.group(1).strip()
             if not url or url.startswith(("#", "mailto:", "javascript:", "data:", "//")):
                 continue

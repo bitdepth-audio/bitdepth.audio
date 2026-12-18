@@ -10,8 +10,6 @@ ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 
 LOGO = '<svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#0e1320" stroke="#222b3e"/><path d="M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2" fill="none" stroke="#37e3cf" stroke-width="1.8"/></svg>'
 BUY = "https://shop.bitdepth.audio/products/bloom"
 
-NAV = [("learn", "Learn"), ("features", "Features"), ("nam", "NAM"), ("capture", "Capture"), ("plugins", "Plugins"), ("mcp", "MCP"), ("samples", "Free samples"), ("faq", "FAQ")]
-
 
 def page(*, slug, title, desc, h1, h1em, crumb, body, ld=(), root="../", og_title=None, parents=()):
     """parents: (name, slug) pairs between Bloom and this page, for the breadcrumb."""
@@ -29,8 +27,6 @@ def page(*, slug, title, desc, h1, h1em, crumb, body, ld=(), root="../", og_titl
     ldjson = json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=1, ensure_ascii=False)
     if slug is None:
         graph = []
-    links = "" if slug is None else "".join(
-        f'<a href="{root}{s}/"' + (' aria-current="page"' if s == slug else "") + f">{n}</a>" for s, n in NAV)
     ldblock = f'<script type="application/ld+json">\n{ldjson}\n</script>\n' if graph else ""
     e = html.escape
     ogt = og_title or title

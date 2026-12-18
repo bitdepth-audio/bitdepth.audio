@@ -366,16 +366,12 @@ def update_core_seo():
     )
     hw.write_text(hwt)
 
-    # Update site.css?v=4 and multi-offer .buy block in _build/build_pages.py
+    # Sync site.css?v=4 in _build/build_pages.py
     bp = REPO / "_build" / "build_pages.py"
     bpt = bp.read_text()
     bpt = re.sub(r'site\.css(?:\?v=\d+)?', "site.css?v=4", bpt)
-    bpt = bpt.replace(
-        '<a class="btn" href="{BUY}">Buy early access <span>from $0.99</span></a>',
-        '<a class="btn" href="{BUY}">Buy Bloom + 31 Plugins · $0.99</a> <a class="ghost" href="https://shop.bitdepth.audio/products/halflife">Halflife · $9.99</a> <a class="ghost" href="{root}samples/">Free Samples</a>',
-    )
     bp.write_text(bpt)
-    print("Updated nam/, how-it-works/, and _build/ SEO + multi-offer templates")
+    print("Updated nam/, how-it-works/, and _build/ SEO")
 
 
 if __name__ == "__main__":
