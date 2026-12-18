@@ -220,13 +220,18 @@ function renderSignIn() {
 
         <form id="form-request-link" class="field">
           <label for="signin-email">Email Address</label>
-          <input id="signin-email" type="email" required placeholder="you@domain.com" autocomplete="email">
-          <button class="${oidcEnabled || devEnabled ? 'ghost' : 'btn'}" type="submit" style="margin-top:6px" ${!online ? 'disabled' : ''}>Send 15-min sign-in link</button>
+          <input id="signin-email" type="email" required placeholder="you@domain.com" autocomplete="email" ${!online || (!emailConfigured && !oidcEnabled) ? 'disabled' : ''}>
+          <button
+            class="${oidcEnabled || devEnabled ? 'ghost' : 'btn'}"
+            type="submit"
+            style="margin-top:6px"
+            ${!online || (!emailConfigured && !oidcEnabled) ? 'disabled' : ''}
+          >${oidcEnabled && !emailConfigured ? 'Continue with Email (SSO)' : (!emailConfigured ? 'Email delivery awaiting RESEND_API_KEY' : 'Send 15-min sign-in link')}</button>
         </form>
 
-        ${online && !emailConfigured ? `
-          <p class="muted" style="margin:0">
-            Email delivery is not configured yet on this backend. Org admins can generate a one-time login link via CLI or SSO.
+        ${online && !emailConfigured && !oidcEnabled ? `
+          <p class="muted" style="margin:0;font-size:13px">
+            Set <code>RESEND_API_KEY</code> (or <code>OIDC_*</code>) on <code>bitdepth-api</code> to enable self-serve email sign-in. Until then, mint a 15-min owner link via <code>issue_login_link</code>.
           </p>
         ` : ''}
 
@@ -251,6 +256,11 @@ function renderSignIn() {
   document.getElementById('form-request-link')?.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     const email = document.getElementById('signin-email').value.trim();
+    if (!email) return;
+    if (oidcEnabled && !emailConfigured) {
+      location.href = `${ssoUrl}&login_hint=${encodeURIComponent(email)}`;
+      return;
+    }
     const btn = ev.target.querySelector('button[type="submit"]');
     btn.disabled = true;
     try {
@@ -258,10 +268,10 @@ function renderSignIn() {
         method: 'POST',
         body: { email },
       });
-      if (res.emailConfigured) {
+      if (res.emailConfigured && res.emailSent !== false) {
         setBanner('info', `If ${email} is active, a 15-minute sign-in link was sent to your inbox.`);
       } else {
-        setBanner('warn', 'Token generated, but transactional email is not configured on this server yet.');
+        setBanner('warn', 'Transactional email is not configured on this server yet (set RESEND_API_KEY).');
       }
     } catch (err) {
       setBanner('err', err.message);
