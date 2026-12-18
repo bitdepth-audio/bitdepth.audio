@@ -127,7 +127,7 @@ def make_ab_card(slug, title, badge, desc, pdata, accent):
       {mode_bar}
       <div class="wf-bars" aria-hidden="true">{bars}</div>
       <div class="wet-actions">
-        <button type="button" data-wplay>▶ Play</button>
+        <button type="button" data-wplay aria-pressed="false">▶ Play</button>
         {ab_btn}
         <a class="dl" href="audio/demos/{E(wet_demo["file"])}" download>Save</a>
       </div>
@@ -225,11 +225,11 @@ def update_index(dm, pm, shopify, master):
         flags=re.S,
     )
 
-    new_top_cta = f"""    <nav class="cta">
+    new_top_cta = f"""    <nav class="cta" aria-label="Account and purchase">
       <a class="ghost" href="dashboard/">Downloads</a>
       <a class="btn" id="buy" href="{SHOP}/cart/{bloom_vid}:1?payment=shop_pay">Get Bloom <span>· $19</span></a>
     </nav>"""
-    txt = re.sub(r'    <nav class="cta">.*?</nav>', new_top_cta, txt, count=1, flags=re.S)
+    txt = re.sub(r'    <nav class="cta"[^>]*>.*?</nav>', new_top_cta, txt, count=1, flags=re.S)
 
     # 3. Hero CTAs (concise 2-button ad/storefront conversion row)
     new_hero_actions = f"""      <div class="hero-actions" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
@@ -273,7 +273,7 @@ def update_index(dm, pm, shopify, master):
         <div class="ab-mode"><span class="mode-pill wet" data-mode-pill>FULL WET</span><span class="mode-hint">Switch DRY ↔ WET while playing</span></div>
         <div class="wf-bars" aria-hidden="true">{bars}</div>
         <div class="wet-actions">
-          <button type="button" data-wplay>▶ Play</button>
+          <button type="button" data-wplay aria-pressed="false">▶ Play</button>
           <div class="ab-seg" role="group" aria-label="Dry / Wet toggle"><button type="button" class="seg-dry" data-set-dry="1" aria-pressed="false">DRY</button><button type="button" class="seg-wet on" data-set-dry="0" aria-pressed="true">FULL WET</button></div>
         </div>
       </article>""")
@@ -314,7 +314,7 @@ def update_index(dm, pm, shopify, master):
     if (!activeCard) return;
     activeCard.classList.remove("playing");
     const pb = activeCard.querySelector("[data-wplay]");
-    if (pb) { pb.classList.remove("on"); pb.textContent = "▶ Play"; }
+    if (pb) { pb.classList.remove("on"); pb.setAttribute("aria-pressed", "false"); pb.textContent = "▶ Play"; }
     const wf = activeCard.querySelector(".wf-bars");
     if (wf) { wf.classList.remove("is-active"); wf.querySelectorAll("i").forEach((el) => el.classList.remove("now")); }
     activeCard = null;
@@ -357,6 +357,7 @@ def update_index(dm, pm, shopify, master):
       card.classList.add("playing");
       card.querySelector(".wf-bars")?.classList.add("is-active");
       playBtn.classList.add("on");
+      playBtn.setAttribute("aria-pressed", "true");
       playBtn.textContent = "■ Stop";
     });
     if (dryBtn) dryBtn.addEventListener("click", () => setMode(true));

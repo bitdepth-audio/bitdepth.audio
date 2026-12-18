@@ -23,10 +23,23 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 a { color: var(--teal); text-underline-offset: 3px; }
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
   outline: 2px solid var(--amber);
   outline-offset: 2px;
 }
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100;
+  background: var(--teal);
+  color: #04110f;
+  padding: 8px 14px;
+  border-radius: 7px;
+  font: 600 13px/1 var(--body);
+  text-decoration: none;
+}
+.skip-link:focus, .skip-link:focus-visible { left: 12px; }
 
 .top {
   max-width: 1240px;
@@ -162,11 +175,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   align-items: end;
 }
 .field { display: grid; gap: 6px; }
-.field label {
+.field label, .field-legend {
   font: 500 11px/1 var(--mono);
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--dim);
+  padding: 0;
 }
 input[type="text"], input[type="email"], input[type="url"], select, textarea {
   width: 100%;
@@ -338,3 +352,6 @@ td.mono, th.mono { font-family: var(--mono); font-size: 12.5px; }
 }
 .muted { color: var(--dim); font-size: 13px; }
 .hidden { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

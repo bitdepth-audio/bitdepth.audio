@@ -1,0 +1,7 @@
+exclude:
+  - _build
+  - _notes
+  - _wasm
+  - README.md
+  - bloom-wasm/README.md
+plugins: []

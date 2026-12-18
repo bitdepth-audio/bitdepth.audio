@@ -35,6 +35,23 @@
   const plugVariant = host.dataset.variant || "";
   let unlockShown = false;
 
+  function escHtml(s) {
+    return String(s).replace(/[&<>"']/g, (ch) => (
+      ch === "&" ? "&amp;" : ch === "<" ? "&lt;" : ch === ">" ? "&gt;" : ch === '"' ? "&quot;" : "&#39;"
+    ));
+  }
+
+  if (canvas) {
+    if (!canvas.hasAttribute("role")) canvas.setAttribute("role", "img");
+    if (!canvas.hasAttribute("aria-label")) canvas.setAttribute("aria-label", `${plugName} interactive plugin interface`);
+  }
+  if (boot) {
+    boot.setAttribute("role", "status");
+    boot.setAttribute("aria-live", "polite");
+  }
+  if (playBtn) playBtn.setAttribute("aria-pressed", "false");
+  if (bypBtn) bypBtn.setAttribute("aria-pressed", "false");
+
   function revealUnlockBar() {
     if (unlockShown) return;
     unlockShown = true;
@@ -44,9 +61,9 @@
     const soloHref = plugVariant
       ? `https://shop.bitdepth.audio/cart/${encodeURIComponent(plugVariant)}:1?payment=shop_pay`
       : `https://shop.bitdepth.audio/products/${encodeURIComponent(plugHandle)}`;
-    u.innerHTML = `<span>Unlock <b>${plugName}</b> as VST3 &amp; CLAP (macOS, Win, Linux · no iLok)</span>` +
+    u.innerHTML = `<span>Unlock <b>${escHtml(plugName)}</b> as VST3 &amp; CLAP (macOS, Win, Linux · no iLok)</span>` +
       `<span style="display:flex;flex-wrap:wrap;gap:6px">` +
-      `<a href="${soloHref}" style="text-decoration:none;padding:6px 10px;border-radius:6px;border:1px solid #2a3448;color:#e3e8f2">Standalone · $${plugPrice}</a>` +
+      `<a href="${soloHref}" style="text-decoration:none;padding:6px 10px;border-radius:6px;border:1px solid #2a3448;color:#e3e8f2">Standalone · $${escHtml(plugPrice)}</a>` +
       `<a href="https://shop.bitdepth.audio/cart/72079486320662:1?payment=shop_pay" style="text-decoration:none;padding:6px 10px;border-radius:6px;background:#37e3cf;color:#04110f;font-weight:700">All 31 Plugins + Bloom · $19 →</a>` +
       `</span>`;
     host.appendChild(u);
@@ -219,7 +236,10 @@
   async function startClip(idx) {
     const gen = ++clipGen;
     activeClip = idx;
-    clipsEl.querySelectorAll(".clipbtn").forEach((b, i) => b.classList.toggle("on", i === idx));
+    clipsEl.querySelectorAll(".clipbtn").forEach((b, i) => {
+      b.classList.toggle("on", i === idx);
+      b.setAttribute("aria-pressed", String(i === idx));
+    });
     if (!playing) return;
     await ensureAudio();
     if (gen !== clipGen || !playing) return;
@@ -256,6 +276,7 @@
   }
 
   clipsEl.querySelectorAll(".clipbtn").forEach((b, idx) => {
+    b.setAttribute("aria-pressed", String(idx === activeClip));
     b.addEventListener("click", () => { startClip(idx).catch((err) => console.error(err)); });
   });
 
@@ -263,6 +284,7 @@
     revealUnlockBar();
     playing = !playing;
     playBtn.classList.toggle("on", playing);
+    playBtn.setAttribute("aria-pressed", String(playing));
     playBtn.textContent = playing ? "■ Stop" : playLabel;
     dirty = true;
     if (playing) {
@@ -272,6 +294,7 @@
         console.error(err);
         playing = false;
         playBtn.classList.remove("on");
+        playBtn.setAttribute("aria-pressed", "false");
         playBtn.textContent = playLabel;
       }
     } else {
@@ -284,6 +307,7 @@
   bypBtn.addEventListener("click", () => {
     bypass = !bypass;
     bypBtn.classList.toggle("on", bypass);
+    bypBtn.setAttribute("aria-pressed", String(bypass));
     bypBtn.textContent = bypass ? "Dry (Bypass)" : "Wet";
     if (worklet) worklet.port.postMessage({ type: "bypass", slot: 0, bypass });
   });

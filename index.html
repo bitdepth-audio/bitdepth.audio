@@ -176,7 +176,9 @@
 html, body { overflow-x: hidden; }
 body { background: var(--ground); color: var(--fg); font: 15px/1.5 var(--body); -webkit-font-smoothing: antialiased; }
 button { font: inherit; color: inherit; }
-button:focus-visible, a:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+:is(button, a, select, input, summary, [tabindex]):focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.skip-link { position: fixed; top: 10px; left: 12px; z-index: 100; padding: 9px 14px; border-radius: 8px; background: var(--amber); color: #120c00; font: 700 13px/1 var(--body); text-decoration: none; transform: translateY(-200%); transition: transform .15s ease; }
+.skip-link:focus { transform: translateY(0); outline: 2px solid var(--fg); outline-offset: 2px; }
 .wait .page { opacity: 0; }
 .page { transition: opacity .25s ease; height: 100vh; height: 100svh; min-height: 560px; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: clamp(10px, 2vh, 20px); padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-block: clamp(10px, 2vh, 18px); max-width: 1480px; margin: 0 auto; }
 .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
@@ -193,11 +195,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--amber); outline
 .navdrop.open .navmenu, .navdrop:focus-within .navmenu { display: flex; }
 @media (hover: hover) { .navdrop:hover .navmenu { display: flex; } .navdrop:hover > .navtog svg { transform: rotate(180deg); } }
 .navmenu a { font: 500 11.5px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); text-decoration: none; padding: 9px 10px; border-radius: 5px; white-space: nowrap; }
-.navmenu a:hover, .navmenu a:focus-visible { background: var(--raise); color: var(--teal); outline: none; }
+.navmenu a:hover, .navmenu a:focus-visible { background: var(--raise); color: var(--teal); }
 .navsub { position: relative; }
 .navsub-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; font: 500 11.5px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); background: none; border: 0; padding: 9px 10px; border-radius: 5px; cursor: pointer; white-space: nowrap; text-align: left; }
 .navsub-btn svg { width: 8px; height: 8px; fill: none; stroke: currentColor; stroke-width: 1.8; transition: transform .15s; flex-shrink: 0; }
-.navsub:hover > .navsub-btn, .navsub.open > .navsub-btn, .navsub-btn:focus-visible { background: var(--raise); color: var(--teal); outline: none; }
+.navsub:hover > .navsub-btn, .navsub.open > .navsub-btn, .navsub-btn:focus-visible { background: var(--raise); color: var(--teal); }
 .navsubmenu { display: none; position: absolute; left: 100%; top: -6px; min-width: 176px; padding: 6px; border-radius: 8px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(0,0,0,.65); z-index: 45; flex-direction: column; gap: 2px; }
 .navsub.open > .navsubmenu, .navsub:focus-within > .navsubmenu { display: flex; }
 @media (hover: hover) { .navsub:hover > .navsubmenu { display: flex; } }
@@ -279,7 +281,7 @@ h1 em { display: block; font-style: normal; font-weight: 300; margin-top: 6px; c
   .dock { grid-template-columns: 1fr; }
 }
 @media (max-height: 700px) and (min-width: 901px) { .proof { display: none; } }
-@media (prefers-reduced-motion: reduce) { .playhead { box-shadow: none; } }
+@media (prefers-reduced-motion: reduce) { .playhead { box-shadow: none; } .live-pill i { animation: none; } .daw-preview, .pitem, .page, .skip-link { transition: none; } .daw-preview:hover, .pitem:hover { transform: none; } }
 
 /* The Shorts: vertical players in a row that wrap on phones. */
 section.watch { max-width: 1100px; margin: 64px auto 0; padding: 0 max(16px, env(safe-area-inset-left, 0px)); }
@@ -375,7 +377,7 @@ section.watch .more { margin-top: 16px; }
 <script>/* Visit counter: page views only, no cookies or personal data; counts total, per page and the referring site's category. */(function(){try{var b="https://abacus.jasoncameron.dev/hit/bitdepth-audio-site/",p=(location.pathname.replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"home").toLowerCase().slice(0,60),h="";try{h=document.referrer?new URL(document.referrer).hostname:""}catch(e){}var r="";if(h&&h!==location.hostname){var m=[["reddit","reddit"],["youtube","youtube"],["youtu.be","youtube"],["indiehackers","indiehackers"],["dev.to","devto"],["google","google"],["bing","bing"],["duckduckgo","duckduckgo"],["discord","discord"],["github","github"],["t.co","x"],["x.com","x"],["twitter","x"],["bsky","bluesky"],["news.ycombinator","hackernews"],["chatgpt","chatgpt"],["perplexity","perplexity"],["claude.ai","claude"]];r="other";for(var i=0;i<m.length;i++){if(h.indexOf(m[i][0])>=0){r=m[i][1];break}}}var k=["total","page-"+p];if(r)k.push("ref-"+r);k.forEach(function(x){fetch(b+x,{mode:"no-cors",keepalive:true}).catch(function(){})})}catch(e){}})();</script>
 </head>
 <body>
-
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
 <div class="page">
   <header class="top">
@@ -493,13 +495,13 @@ section.watch .more { margin-top: 16px; }
         </div>
       </div>
     </nav>
-    <nav class="cta">
+    <nav class="cta" aria-label="Account and purchase">
       <a class="ghost" href="dashboard/">Downloads</a>
       <a class="btn" id="buy" href="https://shop.bitdepth.audio/cart/72079486320662:1?payment=shop_pay">Get Bloom <span>· $19</span></a>
     </nav>
   </header>
 
-  <main class="main">
+  <main class="main" id="main-content" tabindex="-1">
     <section class="pitch">
       <h1>Bloom <em>DAW + 31 plugins.</em></h1>
       <p class="lede">Mac, Windows &amp; Linux. VST3, CLAP &amp; NAM. No DRM.</p>
@@ -549,7 +551,7 @@ section.watch .more { margin-top: 16px; }
       <div class="ab-mode"><span class="mode-pill wet" data-mode-pill>FULL WET</span><span class="mode-hint">Switch DRY ↔ WET while playing</span></div>
       <div class="wf-bars" aria-hidden="true"><i style="--h:51%"></i><i style="--h:67%"></i><i style="--h:73%"></i><i style="--h:68%"></i><i style="--h:48%"></i><i style="--h:51%"></i><i style="--h:55%"></i><i style="--h:48%"></i><i style="--h:46%"></i><i style="--h:45%"></i><i style="--h:47%"></i><i style="--h:43%"></i><i style="--h:31%"></i><i style="--h:58%"></i><i style="--h:78%"></i><i style="--h:70%"></i><i style="--h:74%"></i><i style="--h:62%"></i><i style="--h:73%"></i><i style="--h:59%"></i><i style="--h:67%"></i><i style="--h:52%"></i><i style="--h:58%"></i><i style="--h:42%"></i><i style="--h:33%"></i><i style="--h:64%"></i><i style="--h:91%"></i><i style="--h:90%"></i><i style="--h:82%"></i><i style="--h:67%"></i><i style="--h:59%"></i><i style="--h:66%"></i><i style="--h:74%"></i><i style="--h:67%"></i><i style="--h:67%"></i><i style="--h:64%"></i><i style="--h:53%"></i><i style="--h:66%"></i><i style="--h:80%"></i><i style="--h:96%"></i><i style="--h:85%"></i><i style="--h:77%"></i><i style="--h:73%"></i><i style="--h:81%"></i><i style="--h:56%"></i><i style="--h:39%"></i><i style="--h:43%"></i><i style="--h:36%"></i></div>
       <div class="wet-actions">
-        <button type="button" data-wplay>▶ Play</button>
+        <button type="button" data-wplay aria-pressed="false">▶ Play</button>
         <div class="ab-seg" role="group" aria-label="Dry / Wet toggle"><button type="button" class="seg-dry" data-set-dry="1" aria-pressed="false">DRY</button><button type="button" class="seg-wet on" data-set-dry="0" aria-pressed="true">FULL WET</button></div>
         <a class="dl" href="audio/demos/engram-call_response_full_wet.m4a" download>Save</a>
       </div>
@@ -561,7 +563,7 @@ section.watch .more { margin-top: 16px; }
       <div class="ab-mode"><span class="mode-pill wet" data-mode-pill>FULL WET</span><span class="mode-hint">Switch DRY ↔ WET while playing</span></div>
       <div class="wf-bars" aria-hidden="true"><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:75%"></i><i style="--h:95%"></i><i style="--h:85%"></i><i style="--h:95%"></i><i style="--h:83%"></i><i style="--h:79%"></i><i style="--h:94%"></i><i style="--h:93%"></i><i style="--h:76%"></i><i style="--h:77%"></i><i style="--h:58%"></i><i style="--h:59%"></i><i style="--h:69%"></i><i style="--h:57%"></i><i style="--h:90%"></i><i style="--h:72%"></i><i style="--h:72%"></i><i style="--h:96%"></i><i style="--h:61%"></i><i style="--h:49%"></i><i style="--h:36%"></i><i style="--h:34%"></i><i style="--h:26%"></i><i style="--h:18%"></i></div>
       <div class="wet-actions">
-        <button type="button" data-wplay>▶ Play</button>
+        <button type="button" data-wplay aria-pressed="false">▶ Play</button>
         <div class="ab-seg" role="group" aria-label="Dry / Wet toggle"><button type="button" class="seg-dry" data-set-dry="1" aria-pressed="false">DRY</button><button type="button" class="seg-wet on" data-set-dry="0" aria-pressed="true">FULL WET</button></div>
         <a class="dl" href="audio/demos/revenant-prophet_full_wet.m4a" download>Save</a>
       </div>
@@ -573,7 +575,7 @@ section.watch .more { margin-top: 16px; }
       <div class="ab-mode"><span class="mode-pill wet" data-mode-pill>FULL WET</span><span class="mode-hint">Switch DRY ↔ WET while playing</span></div>
       <div class="wf-bars" aria-hidden="true"><i style="--h:68%"></i><i style="--h:76%"></i><i style="--h:69%"></i><i style="--h:74%"></i><i style="--h:77%"></i><i style="--h:71%"></i><i style="--h:75%"></i><i style="--h:72%"></i><i style="--h:82%"></i><i style="--h:71%"></i><i style="--h:72%"></i><i style="--h:82%"></i><i style="--h:80%"></i><i style="--h:86%"></i><i style="--h:82%"></i><i style="--h:66%"></i><i style="--h:77%"></i><i style="--h:70%"></i><i style="--h:72%"></i><i style="--h:71%"></i><i style="--h:81%"></i><i style="--h:73%"></i><i style="--h:66%"></i><i style="--h:85%"></i><i style="--h:88%"></i><i style="--h:90%"></i><i style="--h:86%"></i><i style="--h:85%"></i><i style="--h:87%"></i><i style="--h:90%"></i><i style="--h:86%"></i><i style="--h:93%"></i><i style="--h:89%"></i><i style="--h:91%"></i><i style="--h:95%"></i><i style="--h:96%"></i><i style="--h:94%"></i><i style="--h:93%"></i><i style="--h:90%"></i><i style="--h:85%"></i><i style="--h:89%"></i><i style="--h:80%"></i><i style="--h:77%"></i><i style="--h:55%"></i><i style="--h:15%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i></div>
       <div class="wet-actions">
-        <button type="button" data-wplay>▶ Play</button>
+        <button type="button" data-wplay aria-pressed="false">▶ Play</button>
         <div class="ab-seg" role="group" aria-label="Dry / Wet toggle"><button type="button" class="seg-dry" data-set-dry="1" aria-pressed="false">DRY</button><button type="button" class="seg-wet on" data-set-dry="0" aria-pressed="true">FULL WET</button></div>
         <a class="dl" href="audio/demos/anvil-rhythm_drop_c.m4a" download>Save</a>
       </div>
@@ -585,7 +587,7 @@ section.watch .more { margin-top: 16px; }
       <div class="ab-mode"><span class="mode-pill wet" data-mode-pill>FULL WET</span><span class="mode-hint">Switch DRY ↔ WET while playing</span></div>
       <div class="wf-bars" aria-hidden="true"><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:12%"></i><i style="--h:77%"></i><i style="--h:66%"></i><i style="--h:55%"></i><i style="--h:83%"></i><i style="--h:84%"></i><i style="--h:87%"></i><i style="--h:86%"></i><i style="--h:87%"></i><i style="--h:92%"></i><i style="--h:96%"></i><i style="--h:90%"></i><i style="--h:94%"></i><i style="--h:87%"></i><i style="--h:83%"></i><i style="--h:96%"></i><i style="--h:87%"></i><i style="--h:90%"></i><i style="--h:90%"></i><i style="--h:85%"></i><i style="--h:86%"></i><i style="--h:51%"></i><i style="--h:57%"></i><i style="--h:46%"></i></div>
       <div class="wet-actions">
-        <button type="button" data-wplay>▶ Play</button>
+        <button type="button" data-wplay aria-pressed="false">▶ Play</button>
         <div class="ab-seg" role="group" aria-label="Dry / Wet toggle"><button type="button" class="seg-dry" data-set-dry="1" aria-pressed="false">DRY</button><button type="button" class="seg-wet on" data-set-dry="0" aria-pressed="true">FULL WET</button></div>
         <a class="dl" href="audio/demos/worldline-reverse_full_wet.m4a" download>Save</a>
       </div>
@@ -597,7 +599,7 @@ section.watch .more { margin-top: 16px; }
       <div class="ab-mode"><span class="mode-pill wet" data-mode-pill>FULL WET</span><span class="mode-hint">Switch DRY ↔ WET while playing</span></div>
       <div class="wf-bars" aria-hidden="true"><i style="--h:72%"></i><i style="--h:13%"></i><i style="--h:86%"></i><i style="--h:90%"></i><i style="--h:63%"></i><i style="--h:94%"></i><i style="--h:89%"></i><i style="--h:78%"></i><i style="--h:88%"></i><i style="--h:82%"></i><i style="--h:56%"></i><i style="--h:50%"></i><i style="--h:86%"></i><i style="--h:45%"></i><i style="--h:90%"></i><i style="--h:72%"></i><i style="--h:62%"></i><i style="--h:44%"></i><i style="--h:96%"></i><i style="--h:71%"></i><i style="--h:49%"></i><i style="--h:23%"></i><i style="--h:86%"></i><i style="--h:88%"></i><i style="--h:87%"></i><i style="--h:73%"></i><i style="--h:89%"></i><i style="--h:67%"></i><i style="--h:60%"></i><i style="--h:29%"></i><i style="--h:91%"></i><i style="--h:78%"></i><i style="--h:84%"></i><i style="--h:86%"></i><i style="--h:65%"></i><i style="--h:40%"></i><i style="--h:86%"></i><i style="--h:55%"></i><i style="--h:89%"></i><i style="--h:61%"></i><i style="--h:84%"></i><i style="--h:36%"></i><i style="--h:93%"></i><i style="--h:77%"></i><i style="--h:66%"></i><i style="--h:54%"></i><i style="--h:86%"></i><i style="--h:91%"></i></div>
       <div class="wet-actions">
-        <button type="button" data-wplay>▶ Play</button>
+        <button type="button" data-wplay aria-pressed="false">▶ Play</button>
         <div class="ab-seg" role="group" aria-label="Dry / Wet toggle"><button type="button" class="seg-dry" data-set-dry="1" aria-pressed="false">DRY</button><button type="button" class="seg-wet on" data-set-dry="0" aria-pressed="true">FULL WET</button></div>
         <a class="dl" href="audio/demos/streak-drum_sweep_full_wet.m4a" download>Save</a>
       </div>
@@ -609,7 +611,7 @@ section.watch .more { margin-top: 16px; }
       <div class="ab-mode"><span class="mode-pill wet">INSTRUMENT</span></div>
       <div class="wf-bars" aria-hidden="true"><i style="--h:61%"></i><i style="--h:73%"></i><i style="--h:77%"></i><i style="--h:83%"></i><i style="--h:69%"></i><i style="--h:76%"></i><i style="--h:88%"></i><i style="--h:72%"></i><i style="--h:78%"></i><i style="--h:75%"></i><i style="--h:74%"></i><i style="--h:79%"></i><i style="--h:79%"></i><i style="--h:70%"></i><i style="--h:75%"></i><i style="--h:79%"></i><i style="--h:73%"></i><i style="--h:84%"></i><i style="--h:72%"></i><i style="--h:81%"></i><i style="--h:75%"></i><i style="--h:85%"></i><i style="--h:84%"></i><i style="--h:87%"></i><i style="--h:77%"></i><i style="--h:71%"></i><i style="--h:74%"></i><i style="--h:83%"></i><i style="--h:76%"></i><i style="--h:79%"></i><i style="--h:85%"></i><i style="--h:77%"></i><i style="--h:74%"></i><i style="--h:80%"></i><i style="--h:79%"></i><i style="--h:78%"></i><i style="--h:83%"></i><i style="--h:72%"></i><i style="--h:79%"></i><i style="--h:96%"></i><i style="--h:85%"></i><i style="--h:91%"></i><i style="--h:83%"></i><i style="--h:95%"></i><i style="--h:85%"></i><i style="--h:94%"></i><i style="--h:92%"></i><i style="--h:95%"></i></div>
       <div class="wet-actions">
-        <button type="button" data-wplay>▶ Play</button>
+        <button type="button" data-wplay aria-pressed="false">▶ Play</button>
         
         <a class="dl" href="audio/demos/fracture-glitch_choir.m4a" download>Save</a>
       </div>
@@ -639,7 +641,7 @@ section.watch .more { margin-top: 16px; }
         <div class="ab-mode"><span class="mode-pill wet" data-mode-pill>FULL WET</span><span class="mode-hint">Switch DRY ↔ WET while playing</span></div>
         <div class="wf-bars" aria-hidden="true"><i style="--h:14%"></i><i style="--h:30%"></i><i style="--h:40%"></i><i style="--h:46%"></i><i style="--h:55%"></i><i style="--h:69%"></i><i style="--h:75%"></i><i style="--h:96%"></i><i style="--h:79%"></i><i style="--h:82%"></i><i style="--h:87%"></i><i style="--h:79%"></i><i style="--h:76%"></i><i style="--h:82%"></i><i style="--h:73%"></i><i style="--h:85%"></i><i style="--h:80%"></i><i style="--h:74%"></i><i style="--h:73%"></i><i style="--h:73%"></i><i style="--h:77%"></i><i style="--h:78%"></i><i style="--h:77%"></i><i style="--h:76%"></i><i style="--h:76%"></i><i style="--h:71%"></i><i style="--h:72%"></i><i style="--h:72%"></i><i style="--h:79%"></i><i style="--h:73%"></i><i style="--h:73%"></i><i style="--h:71%"></i><i style="--h:72%"></i><i style="--h:77%"></i><i style="--h:72%"></i><i style="--h:77%"></i><i style="--h:74%"></i><i style="--h:81%"></i><i style="--h:68%"></i><i style="--h:70%"></i><i style="--h:70%"></i><i style="--h:75%"></i><i style="--h:73%"></i><i style="--h:85%"></i><i style="--h:73%"></i><i style="--h:73%"></i><i style="--h:72%"></i><i style="--h:80%"></i></div>
         <div class="wet-actions">
-          <button type="button" data-wplay>▶ Play</button>
+          <button type="button" data-wplay aria-pressed="false">▶ Play</button>
           <div class="ab-seg" role="group" aria-label="Dry / Wet toggle"><button type="button" class="seg-dry" data-set-dry="1" aria-pressed="false">DRY</button><button type="button" class="seg-wet on" data-set-dry="0" aria-pressed="true">FULL WET</button></div>
         </div>
       </article>
@@ -648,7 +650,7 @@ section.watch .more { margin-top: 16px; }
         <div class="ab-mode"><span class="mode-pill wet" data-mode-pill>FULL WET</span><span class="mode-hint">Switch DRY ↔ WET while playing</span></div>
         <div class="wf-bars" aria-hidden="true"><i style="--h:11%"></i><i style="--h:19%"></i><i style="--h:30%"></i><i style="--h:41%"></i><i style="--h:52%"></i><i style="--h:58%"></i><i style="--h:77%"></i><i style="--h:81%"></i><i style="--h:86%"></i><i style="--h:80%"></i><i style="--h:88%"></i><i style="--h:88%"></i><i style="--h:76%"></i><i style="--h:91%"></i><i style="--h:72%"></i><i style="--h:68%"></i><i style="--h:75%"></i><i style="--h:74%"></i><i style="--h:67%"></i><i style="--h:71%"></i><i style="--h:64%"></i><i style="--h:63%"></i><i style="--h:58%"></i><i style="--h:55%"></i><i style="--h:52%"></i><i style="--h:55%"></i><i style="--h:56%"></i><i style="--h:56%"></i><i style="--h:65%"></i><i style="--h:64%"></i><i style="--h:60%"></i><i style="--h:62%"></i><i style="--h:68%"></i><i style="--h:61%"></i><i style="--h:71%"></i><i style="--h:67%"></i><i style="--h:74%"></i><i style="--h:86%"></i><i style="--h:79%"></i><i style="--h:76%"></i><i style="--h:89%"></i><i style="--h:76%"></i><i style="--h:83%"></i><i style="--h:94%"></i><i style="--h:86%"></i><i style="--h:71%"></i><i style="--h:96%"></i><i style="--h:82%"></i></div>
         <div class="wet-actions">
-          <button type="button" data-wplay>▶ Play</button>
+          <button type="button" data-wplay aria-pressed="false">▶ Play</button>
           <div class="ab-seg" role="group" aria-label="Dry / Wet toggle"><button type="button" class="seg-dry" data-set-dry="1" aria-pressed="false">DRY</button><button type="button" class="seg-wet on" data-set-dry="0" aria-pressed="true">FULL WET</button></div>
         </div>
       </article>
@@ -768,7 +770,7 @@ section.watch .more { margin-top: 16px; }
     if (!activeCard) return;
     activeCard.classList.remove("playing");
     const pb = activeCard.querySelector("[data-wplay]");
-    if (pb) { pb.classList.remove("on"); pb.textContent = "▶ Play"; }
+    if (pb) { pb.classList.remove("on"); pb.setAttribute("aria-pressed", "false"); pb.textContent = "▶ Play"; }
     const wf = activeCard.querySelector(".wf-bars");
     if (wf) { wf.classList.remove("is-active"); wf.querySelectorAll("i").forEach((el) => el.classList.remove("now")); }
     activeCard = null;
@@ -811,6 +813,7 @@ section.watch .more { margin-top: 16px; }
       card.classList.add("playing");
       card.querySelector(".wf-bars")?.classList.add("is-active");
       playBtn.classList.add("on");
+      playBtn.setAttribute("aria-pressed", "true");
       playBtn.textContent = "■ Stop";
     });
     if (dryBtn) dryBtn.addEventListener("click", () => setMode(true));

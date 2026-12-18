@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="./dashboard.css?v=1">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="top">
   <a class="brand" href="../">
     <svg viewBox="0 0 26 26" aria-hidden="true">
@@ -22,20 +23,20 @@
     </svg>
     BITDEPTH AUDIO
   </a>
-  <div class="nav-actions">
+  <nav class="nav-actions" aria-label="Account navigation">
     <span id="nav-user" class="muted hidden"></span>
     <a class="ghost sm" href="https://shop.bitdepth.audio/">Bitdepth Shop</a>
     <a class="ghost sm" href="../">Main Site</a>
     <button id="btn-logout" class="ghost sm hidden" type="button">Sign out</button>
-  </div>
+  </nav>
 </header>
 
-<main class="dash-wrap">
-  <div id="global-banner" class="banner hidden"></div>
+<main id="main-content" class="dash-wrap" tabindex="-1">
+  <div id="global-banner" class="banner hidden" role="status" aria-live="polite" aria-atomic="true"></div>
   <div id="app">
     <div class="card signin-box">
       <p class="dash-kicker">BITDEPTH AUDIO</p>
-      <h2>Connecting…</h2>
+      <h1 style="margin:0 0 10px;font:700 22px/1.2 var(--display)">Connecting…</h1>
       <p class="muted">Checking session and backend status.</p>
     </div>
   </div>

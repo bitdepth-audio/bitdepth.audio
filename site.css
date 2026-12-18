@@ -18,7 +18,9 @@
 html, body { margin: 0; }
 body { background: var(--ground); color: var(--fg); font: 16px/1.65 var(--body); -webkit-font-smoothing: antialiased; }
 a { color: var(--teal); text-underline-offset: 3px; }
-a:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+:is(a, button, select, input, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.skip-link { position: fixed; top: 10px; left: 12px; z-index: 100; padding: 9px 14px; border-radius: 8px; background: var(--amber); color: #120c00; font: 700 13px/1 var(--body); text-decoration: none; transform: translateY(-200%); transition: transform .15s ease; }
+.skip-link:focus { transform: translateY(0); outline: 2px solid var(--fg); outline-offset: 2px; }
 .wrap { max-width: 760px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-left, 0px)); }
 .top { max-width: 1480px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 18px max(20px, env(safe-area-inset-left, 0px)); }
 .brand { display: flex; align-items: center; gap: 10px; font: 700 15px/1 var(--display); font-stretch: 120%; letter-spacing: .04em; color: var(--fg); text-decoration: none; }
@@ -229,4 +231,4 @@ section.watch .more { margin-top: 16px; }
 .blog-meta { font: 500 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--teal); margin-bottom: 6px; }
 .blog-card h2 { margin: 0 0 8px; font: 700 21px/1.22 var(--display); color: var(--fg); }
 .blog-card p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--dim); }
-@media (prefers-reduced-motion: reduce) { .wf-bars i, .blog-card { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .wf-bars i, .blog-card, .ab-card, .skip-link { transition: none; } .blog-card:hover { transform: none; } .live-boot .spin { animation: none !important; } }

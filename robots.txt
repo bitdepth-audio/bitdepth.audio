@@ -1,45 +1,101 @@
-# bitdepth.audio: everyone is welcome, search engines and AI answer engines alike.
+# bitdepth.audio: public pages are open to search engines and AI answer engines;
+# authenticated dashboard and internal build/source directories are excluded.
 User-agent: *
 Allow: /
 Disallow: /dashboard/
+Disallow: /_build/
+Disallow: /_notes/
+Disallow: /_wasm/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /dashboard/
+Disallow: /_build/
+Disallow: /_notes/
+Disallow: /_wasm/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /dashboard/
+Disallow: /_build/
+Disallow: /_notes/
+Disallow: /_wasm/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /dashboard/
+Disallow: /_build/
+Disallow: /_notes/
+Disallow: /_wasm/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /dashboard/
+Disallow: /_build/
+Disallow: /_notes/
+Disallow: /_wasm/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /dashboard/
+Disallow: /_build/
+Disallow: /_notes/
+Disallow: /_wasm/
 
 User-agent: Claude-User
 Allow: /
+Disallow: /dashboard/
+Disallow: /_build/
+Disallow: /_notes/
+Disallow: /_wasm/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /dashboard/
+Disallow: /_build/
+Disallow: /_notes/
+Disallow: /_wasm/
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /dashboard/
+Disallow: /_build/
+Disallow: /_notes/
+Disallow: /_wasm/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /dashboard/
+Disallow: /_build/
+Disallow: /_notes/
+Disallow: /_wasm/
 
 User-agent: Googlebot
 Allow: /
+Disallow: /dashboard/
+Disallow: /_build/
+Disallow: /_notes/
+Disallow: /_wasm/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /dashboard/
+Disallow: /_build/
+Disallow: /_notes/
+Disallow: /_wasm/
 
 User-agent: Applebot
 Allow: /
+Disallow: /dashboard/
+Disallow: /_build/
+Disallow: /_notes/
+Disallow: /_wasm/
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /dashboard/
+Disallow: /_build/
+Disallow: /_notes/
+Disallow: /_wasm/
 
 Sitemap: https://bitdepth.audio/sitemap.xml

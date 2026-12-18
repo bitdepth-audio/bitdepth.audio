@@ -56,11 +56,30 @@ function setBanner(kind, text) {
   if (!el) return;
   if (!state.banner) {
     el.className = 'banner hidden';
+    el.setAttribute('role', 'status');
     el.textContent = '';
     return;
   }
+  el.setAttribute('role', kind === 'err' ? 'alert' : 'status');
   el.className = `banner ${kind}`;
   el.textContent = text;
+}
+
+function clearPrivateState() {
+  saveToken('');
+  state.me = null;
+  state.downloads = [];
+  state.overview = null;
+  state.users = [];
+  state.userSearch = '';
+  state.userRoleFilter = '';
+  state.editingUserId = null;
+  state.lookupQuery = '';
+  state.lookupResult = null;
+  state.providersData = null;
+  state.providerFilter = 'all';
+  state.providerSearch = '';
+  state.activeTab = 'downloads';
 }
 
 function storedToken() {
@@ -89,6 +108,16 @@ function validOriginInput(raw) {
   try {
     const u = new URL(raw);
     if (u.protocol !== 'https:' && u.protocol !== 'http:') return '';
+    const host = location.hostname;
+    const isProdSite = host === 'bitdepth.audio' || host.endsWith('.bitdepth.audio') || host.endsWith('.fly.dev');
+    if (isProdSite) {
+      const trusted = new Set([
+        location.origin,
+        'https://api.bitdepth.audio',
+        'https://bitdepth-api.fly.dev',
+      ]);
+      return trusted.has(u.origin) ? u.origin : '';
+    }
     return u.origin;
   } catch {
     return '';
@@ -157,6 +186,12 @@ async function apiFetch(path, opts = {}) {
     data = await res.json().catch(() => null);
   }
   if (!res.ok) {
+    if (res.status === 401 && state.me && !path.startsWith('/api/v1/auth/')) {
+      clearPrivateState();
+      updateTopNav();
+      setBanner('warn', 'Your session expired. Please sign in again.');
+      renderSignIn();
+    }
     const msg = data?.error || `Request failed (${res.status})`;
     const err = new Error(msg);
     err.status = res.status;
@@ -203,7 +238,7 @@ function renderSignIn() {
   document.getElementById('app').innerHTML = `
     <div class="card signin-box">
       <p class="dash-kicker">BITDEPTH ACCOUNTS</p>
-      <h2>Sign in to Dashboard</h2>
+      <h1 style="margin:0 0 12px;font:700 22px/1.2 var(--display)">Sign in to Dashboard</h1>
       <p class="muted">Customer downloads, licenses, and internal Bitdepth Audio org management.</p>
 
       ${!online ? `
@@ -407,7 +442,7 @@ function renderOverviewTab() {
       <h2>Release Catalog</h2>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Key</th><th>Product</th><th>Release</th><th>SKUs</th><th>Asset Size</th></tr></thead>
+          <thead><tr><th scope="col">Key</th><th scope="col">Product</th><th scope="col">Release</th><th scope="col">SKUs</th><th scope="col">Asset Size</th></tr></thead>
           <tbody>${catalogRows}</tbody>
         </table>
       </div>
@@ -417,7 +452,7 @@ function renderOverviewTab() {
       <h2>Recent Audit Log</h2>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Target</th><th>Details</th></tr></thead>
+          <thead><tr><th scope="col">Time</th><th scope="col">Actor</th><th scope="col">Action</th><th scope="col">Target</th><th scope="col">Details</th></tr></thead>
           <tbody>${auditRows || '<tr><td colspan="5" class="muted">No audit events yet.</td></tr>'}</tbody>
         </table>
       </div>
@@ -435,7 +470,7 @@ function renderUsersTab() {
     const prods = (u.entitlements || []).map((e) => `
       <span class="badge">
         ${esc(e.productKey)} (${esc(e.source)})
-        ${isAdmin ? `<button class="ghost sm" style="padding:1px 5px;margin-left:4px;border:0" data-revoke-ent="${esc(e.id)}" title="Revoke">&times;</button>` : ''}
+        ${isAdmin ? `<button class="ghost sm" type="button" style="padding:1px 5px;margin-left:4px;border:0" data-revoke-ent="${esc(e.id)}" aria-label="Revoke ${esc(e.productKey)} for ${esc(u.email)}" title="Revoke">&times;</button>` : ''}
       </span>
     `).join('');
 
@@ -533,9 +568,9 @@ function renderUsersTab() {
 
     <div class="card">
       <div class="toolbar">
-        <form id="form-search-users" class="toolbar-left">
-          <input id="u-search" type="text" placeholder="Search email or name…" value="${esc(state.userSearch)}" style="max-width:260px">
-          <select id="u-role-filter" style="max-width:160px">
+        <form id="form-search-users" class="toolbar-left" role="search">
+          <input id="u-search" type="text" aria-label="Search users by email or name" placeholder="Search email or name…" value="${esc(state.userSearch)}" style="max-width:260px">
+          <select id="u-role-filter" aria-label="Filter users by role" style="max-width:160px">
             <option value="">All roles</option>
             ${['owner', 'admin', 'staff', 'artist', 'customer'].map((r) => `
               <option value="${esc(r)}" ${state.userRoleFilter === r ? 'selected' : ''}>${esc(r)}</option>
@@ -546,7 +581,7 @@ function renderUsersTab() {
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>User</th><th>Role</th><th>Status</th><th>Active Entitlements</th><th>Last Login</th><th>Actions</th></tr></thead>
+          <thead><tr><th scope="col">User</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col">Active Entitlements</th><th scope="col">Last Login</th><th scope="col">Actions</th></tr></thead>
           <tbody>${rows || '<tr><td colspan="6" class="muted">No matching users.</td></tr>'}</tbody>
         </table>
       </div>
@@ -581,14 +616,14 @@ function renderGrantsTab() {
             <input id="gr-note" type="text" placeholder="Beta tester, press, migration…">
           </div>
         </div>
-        <div class="field">
-          <label>Products</label>
+        <fieldset class="field" style="border:0;padding:0;margin:0">
+          <legend class="field-legend">Products</legend>
           <div class="checks">
             <label><input type="checkbox" name="gr-key" value="bloom-all" checked> Bloom (macOS + Windows + Linux)</label>
             <label><input type="checkbox" name="gr-key" value="halflife"> Halflife</label>
             <label><input type="checkbox" name="gr-key" value="bloom"> Bloom macOS only</label>
           </div>
-        </div>
+        </fieldset>
         <div><button class="btn" type="submit">Grant Access</button></div>
       </form>
     </div>
@@ -597,6 +632,7 @@ function renderGrantsTab() {
       <h2>Bulk Import Gumroad Buyers (CSV)</h2>
       <p class="muted">One buyer per line: <code>email,product,sale_id</code> where product is <code>bloom</code>, <code>halflife</code>, or <code>bundle</code>.</p>
       <form id="form-gumroad-csv" class="field" style="gap:12px">
+        <label for="gumroad-csv">Buyer CSV rows</label>
         <textarea id="gumroad-csv" placeholder="email,product,sale_id&#10;buyer@example.com,bloom,GR-1001"></textarea>
         <div><button class="btn" type="submit">Import CSV</button></div>
       </form>
@@ -628,22 +664,22 @@ function renderLookupTab() {
   return `
     <div class="card">
       <h2>Customer &amp; Order Lookup</h2>
-      <form id="form-lookup" class="toolbar-left" style="margin-bottom:14px">
-        <input id="lookup-q" type="text" placeholder="Search email, name, or #order…" value="${esc(state.lookupQuery)}" style="max-width:340px">
+      <form id="form-lookup" class="toolbar-left" role="search" style="margin-bottom:14px">
+        <input id="lookup-q" type="text" aria-label="Search customer email, name, or order number" placeholder="Search email, name, or #order…" value="${esc(state.lookupQuery)}" style="max-width:340px">
         <button class="btn sm" type="submit">Search</button>
       </form>
       ${res ? `
         <h3>Local Accounts (${esc((res.users || []).length)})</h3>
         <div class="table-wrap" style="margin-bottom:18px">
           <table>
-            <thead><tr><th>User</th><th>Role / Status</th><th>Entitlements</th></tr></thead>
+            <thead><tr><th scope="col">User</th><th scope="col">Role / Status</th><th scope="col">Entitlements</th></tr></thead>
             <tbody>${userRows || '<tr><td colspan="3" class="muted">No matching local accounts.</td></tr>'}</tbody>
           </table>
         </div>
         <h3>Shopify Orders ${res.shopifyConfigured ? `(${esc((res.shopifyOrders || []).length)})` : '(not configured)'}</h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Order</th><th>Email</th><th>Status</th><th>Total</th><th>SKUs</th><th>Entitled Keys</th></tr></thead>
+            <thead><tr><th scope="col">Order</th><th scope="col">Email</th><th scope="col">Status</th><th scope="col">Total</th><th scope="col">SKUs</th><th scope="col">Entitled Keys</th></tr></thead>
             <tbody>${shopRows || '<tr><td colspan="6" class="muted">No matching Shopify orders.</td></tr>'}</tbody>
           </table>
         </div>
@@ -721,7 +757,7 @@ function renderProvidersTab() {
         ${depsHtml ? `
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Service / Integration</th><th>Driver</th><th>Connections &amp; Health</th></tr></thead>
+              <thead><tr><th scope="col">Service / Integration</th><th scope="col">Driver</th><th scope="col">Connections &amp; Health</th></tr></thead>
               <tbody>${depsHtml}</tbody>
             </table>
           </div>
@@ -740,13 +776,13 @@ function renderProvidersTab() {
 
     <div class="card">
       <div class="toolbar">
-        <div class="pill-list">
+        <div class="pill-list" role="group" aria-label="Filter providers by category">
           ${filters.map(([id, label]) => `
-            <button class="tab ${cat === id ? 'active' : ''}" type="button" data-pfilter="${esc(id)}">${esc(label)}</button>
+            <button class="tab ${cat === id ? 'active' : ''}" type="button" aria-pressed="${cat === id ? 'true' : 'false'}" data-pfilter="${esc(id)}">${esc(label)}</button>
           `).join('')}
         </div>
         <div class="row-actions">
-          <input id="p-search" type="text" placeholder="Filter google-ads, stripe…" value="${esc(state.providerSearch)}" style="width:210px">
+          <input id="p-search" type="text" aria-label="Filter providers and integrations" placeholder="Filter google-ads, stripe…" value="${esc(state.providerSearch)}" style="width:210px">
           <button id="btn-refresh-providers" class="ghost sm" type="button">Refresh from cmd-ctrl</button>
           <a class="btn sm" href="${esc(data.consoleUrl || 'https://app.cmd-ctrl.run')}" target="_blank" rel="noopener">Open cmd-ctrl</a>
         </div>
@@ -788,7 +824,7 @@ function renderDashboard() {
     </div>
     <nav class="tabs" aria-label="Dashboard sections">
       ${tabs.map((t) => `
-        <button class="tab ${state.activeTab === t.id ? 'active' : ''}" type="button" data-tab="${esc(t.id)}">${esc(t.label)}</button>
+        <button class="tab ${state.activeTab === t.id ? 'active' : ''}" type="button" aria-current="${state.activeTab === t.id ? 'page' : 'false'}" data-tab="${esc(t.id)}">${esc(t.label)}</button>
       `).join('')}
     </nav>
     <section>${body}</section>
@@ -1048,11 +1084,7 @@ async function init() {
     try {
       await apiFetch('/api/v1/auth/logout', { method: 'POST', body: {} });
     } catch {}
-    saveToken('');
-    state.me = null;
-    state.downloads = [];
-    state.overview = null;
-    state.users = [];
+    clearPrivateState();
     updateTopNav();
     renderSignIn();
   });

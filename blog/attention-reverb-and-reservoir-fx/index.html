@@ -91,20 +91,21 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="top">
   <a class="brand" href="../../"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#0e1320" stroke="#222b3e"/><path d="M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2" fill="none" stroke="#37e3cf" stroke-width="1.8"/></svg> BITDEPTH AUDIO</a>
-  <nav class="cta" aria-label="Buy">
+  <nav class="cta" aria-label="Primary">
     <a class="btn" href="https://shop.bitdepth.audio/products/bloom">Bloom + 31 Plugins · $19</a> <a class="ghost" href="https://shop.bitdepth.audio/products/complete-studio">Complete Studio · $39</a> <a class="ghost" href="https://shop.bitdepth.audio/">Shop</a> <a class="ghost" href="../../blog/">Blog</a> <a class="ghost" href="../../dashboard/">Downloads</a>
   </nav>
 </header>
-<main class="wrap">
+<main class="wrap" id="main-content" tabindex="-1">
   <p class="crumbs"><a href="../../">Bloom</a> / <a href="../../blog/">Blog</a> / Attention Reverb &amp; Reservoir FX</p>
   <h1>Attention Reverb & Reservoir FX <em>real-time neural memory inside Engram and Revenant</em></h1>
   <p class="meta">Published December 18, 2026 · Neural DSP Anatomy · Live WebAssembly Instrument Below</p>
   <p class="answer">Most "AI audio" tools run massive offline cloud models that spit out finished MP3 slop. We wanted the opposite: tiny, deterministic neural structures running inside your real-time VST3/CLAP insert at zero latency—reacting only to the notes <em>you</em> play.</p>
   <h2>Play Engram live right here (WebAssembly)</h2>
   <p>Click <strong>▶ Play live WASM</strong> below, switch between <em>Guitar DI</em> and <em>Opal + Chime</em>, and drag the <code>RECALL</code>, <code>FOCUS</code>, and <code>SPACE</code> controls on the hardware face:</p>
-  <div class="live-plug" id="live-plug" data-slug="engram" data-clip="3" data-synth="0" data-name="Engram" data-price="19.99" data-handle="engram" data-variant="72092616425494"><div class="live-bar"><button type="button" data-play>▶ Play live WASM</button><div class="clips"><button type="button" class="clipbtn">Guitar DI</button><button type="button" class="clipbtn">Bass DI</button><button type="button" class="clipbtn">Drums</button><button type="button" class="clipbtn on">Opal + Chime</button><button type="button" class="clipbtn">Lead DI</button></div><span class="grow"></span><select data-preset aria-label="Preset" style="visibility:hidden"></select><button type="button" class="byp" data-bypass>Wet</button></div><div class="live-stage"><div class="live-frame" style="aspect-ratio: 968 / 709"><canvas></canvas><div class="live-boot" data-boot><span class="spin" aria-hidden="true"></span><span>Loading Engram in WebAssembly…</span></div><img data-fallback hidden src="../../img/plugins/engram.webp" width="968" height="709" alt="The Engram plugin interface"></div></div></div>
+  <div class="live-plug" id="live-plug" data-slug="engram" data-clip="3" data-synth="0" data-name="Engram" data-price="19.99" data-handle="engram" data-variant="72092616425494"><div class="live-bar"><button type="button" data-play aria-pressed="false">▶ Play live WASM</button><div class="clips"><button type="button" class="clipbtn" aria-pressed="false">Guitar DI</button><button type="button" class="clipbtn" aria-pressed="false">Bass DI</button><button type="button" class="clipbtn" aria-pressed="false">Drums</button><button type="button" class="clipbtn on" aria-pressed="true">Opal + Chime</button><button type="button" class="clipbtn" aria-pressed="false">Lead DI</button></div><span class="grow"></span><select data-preset aria-label="Preset" style="visibility:hidden"></select><button type="button" class="byp" data-bypass aria-pressed="false">Wet</button></div><div class="live-stage"><div class="live-frame" style="aspect-ratio: 968 / 709"><canvas role="img" aria-label="Engram interactive plugin interface"></canvas><div class="live-boot" role="status" aria-live="polite" data-boot><span class="spin" aria-hidden="true"></span><span>Loading Engram in WebAssembly…</span></div><img data-fallback hidden src="../../img/plugins/engram.webp" width="968" height="709" alt="The Engram plugin interface"></div></div></div>
 <style>
 .live-plug { margin: 1.4rem 0 1.8rem; border: 1px solid #222b3e; border-radius: 10px; overflow: hidden; background: #0e1320; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
 .live-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 9px 11px; background: #161d2d; border-bottom: 1px solid #222b3e; font: 500 11.5px/1 "JetBrains Mono", monospace; }
@@ -164,7 +165,7 @@ injection = sum_i(weights[i] * read_grain(bank_audio[i]));</code></pre>
     if (!activeCard) return;
     activeCard.classList.remove("playing");
     const pb = activeCard.querySelector("[data-wplay]");
-    if (pb) { pb.classList.remove("on"); pb.textContent = "▶ Play"; }
+    if (pb) { pb.classList.remove("on"); pb.setAttribute("aria-pressed", "false"); pb.textContent = "▶ Play"; }
     const wf = activeCard.querySelector(".wf-bars");
     if (wf) { wf.classList.remove("is-active"); wf.querySelectorAll("i").forEach((el) => el.classList.remove("now")); }
     activeCard = null;
@@ -207,6 +208,7 @@ injection = sum_i(weights[i] * read_grain(bank_audio[i]));</code></pre>
       card.classList.add("playing");
       card.querySelector(".wf-bars")?.classList.add("is-active");
       playBtn.classList.add("on");
+      playBtn.setAttribute("aria-pressed", "true");
       playBtn.textContent = "■ Stop";
     });
     if (dryBtn) dryBtn.addEventListener("click", () => setMode(true));

@@ -214,9 +214,18 @@ function injectModalStyles() {
       font: 14.5px/1.2 "Instrument Sans", sans-serif;
     }
     .bd-f-field input:focus {
-      outline: none;
       border-color: #37e3cf;
       box-shadow: 0 0 0 2px rgba(55, 227, 207, 0.18);
+    }
+    .bd-f-field input:focus:not(:focus-visible) {
+      outline: none;
+    }
+    :is(.bd-f-close, .bd-f-field input, .bd-f-submit, .bd-f-sso, .bd-f-foot a, .bd-user-chip):focus-visible {
+      outline: 2px solid #ffb547;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bd-f-backdrop { transition: none; }
     }
     .bd-f-submit {
       margin-top: 4px;
@@ -306,6 +315,7 @@ function buildModal({ apiBase, tryDestinationUrl, dismissible, onUnlocked, sourc
   const returnTo = encodeURIComponent(tryDestinationUrl);
   const ssoBase = `${apiBase}/auth/login?return_to=${returnTo}`;
 
+  const triggerEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   const wrap = document.createElement("div");
   wrap.className = "bd-f-backdrop";
   wrap.setAttribute("role", "dialog");
@@ -315,7 +325,7 @@ function buildModal({ apiBase, tryDestinationUrl, dismissible, onUnlocked, sourc
   wrap.innerHTML = `
     <div class="bd-f-card">
       ${dismissible ? `<button type="button" class="bd-f-close" aria-label="Close">&times;</button>` : ""}
-      <div class="bd-f-kicker"><i></i> FREE BITDEPTH ACCOUNT</div>
+      <div class="bd-f-kicker"><i aria-hidden="true"></i> FREE BITDEPTH ACCOUNT</div>
       <h2 id="bd-f-title">Launch Bloom Live DAW</h2>
       <p class="bd-f-sub">Create a free account to play the live 8-track WebAssembly DAW &amp; plugins.</p>
       <form class="bd-f-form" novalidate>
@@ -329,7 +339,7 @@ function buildModal({ apiBase, tryDestinationUrl, dismissible, onUnlocked, sourc
         </div>
         <button type="submit" class="bd-f-submit">Create Free Account &amp; Launch →</button>
       </form>
-      <div class="bd-f-err is-hidden" data-f-err></div>
+      <div class="bd-f-err is-hidden" role="alert" aria-live="assertive" data-f-err></div>
       <div class="bd-f-or">or existing account</div>
       <a class="bd-f-sso" href="${ssoBase}" data-f-sso>Sign in with Bitdepth SSO</a>
       <div class="bd-f-foot">
@@ -361,22 +371,49 @@ function buildModal({ apiBase, tryDestinationUrl, dismissible, onUnlocked, sourc
     ssoLink.href = val ? `${ssoBase}&login_hint=${encodeURIComponent(val)}` : ssoBase;
   });
 
+  const cleanupKeydown = () => document.removeEventListener("keydown", onModalKeydown);
+  const close = () => {
+    cleanupKeydown();
+    wrap.classList.add("is-hidden");
+    setTimeout(() => {
+      wrap.remove();
+      if (triggerEl && document.contains(triggerEl)) triggerEl.focus();
+    }, 190);
+  };
+
+  function onModalKeydown(ev) {
+    if (!document.body.contains(wrap)) {
+      cleanupKeydown();
+      return;
+    }
+    if (dismissible && ev.key === "Escape") {
+      ev.preventDefault();
+      close();
+      return;
+    }
+    if (ev.key === "Tab") {
+      const focusables = Array.from(
+        wrap.querySelectorAll('a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])')
+      );
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (ev.shiftKey && (document.activeElement === first || !wrap.contains(document.activeElement))) {
+        ev.preventDefault();
+        last.focus();
+      } else if (!ev.shiftKey && (document.activeElement === last || !wrap.contains(document.activeElement))) {
+        ev.preventDefault();
+        first.focus();
+      }
+    }
+  }
+  document.addEventListener("keydown", onModalKeydown);
+
   if (dismissible) {
-    const close = () => {
-      wrap.classList.add("is-hidden");
-      setTimeout(() => wrap.remove(), 190);
-    };
     wrap.querySelector(".bd-f-close")?.addEventListener("click", close);
     wrap.addEventListener("click", (ev) => {
       if (ev.target === wrap) close();
     });
-    document.addEventListener(
-      "keydown",
-      (ev) => {
-        if (ev.key === "Escape" && document.body.contains(wrap)) close();
-      },
-      { once: true }
-    );
   }
 
   form.addEventListener("submit", async (ev) => {
@@ -405,6 +442,7 @@ function buildModal({ apiBase, tryDestinationUrl, dismissible, onUnlocked, sourc
         return;
       }
       if (res?.token) saveToken(res.token);
+      cleanupKeydown();
       wrap.classList.add("is-hidden");
       setTimeout(() => wrap.remove(), 190);
       onUnlocked(res?.user || { email });

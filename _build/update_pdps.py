@@ -185,9 +185,10 @@ document.querySelectorAll('.hear').forEach(function (box) {
 });
 </script>"""
 
-PDP_HEADER = f"""<header class="top">
+PDP_HEADER = f"""<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="top">
   <a class="brand" href="../../">{LOGO} BITDEPTH AUDIO</a>
-  <nav class="cta" aria-label="Buy">
+  <nav class="cta" aria-label="Primary">
     <a class="btn" href="{BUY_BLOOM}">Bloom + 31 Plugins · $19</a> <a class="ghost" href="{BUY_COMPLETE}">Complete Studio · $39</a> <a class="ghost" href="{SHOP}/">Shop</a> <a class="ghost" href="../../blog/">Blog</a> <a class="ghost" href="../../dashboard/">Downloads</a>
   </nav>
 </header>"""
@@ -500,7 +501,8 @@ def main():
         txt = re.sub(r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>', patch_ld, txt, count=1, flags=re.S)
 
         # 3. Update Header, PDP-Buy, Specs, How-do-I-get paragraph, Bottom Buy, and Footer
-        txt = re.sub(r'<header class="top">.*?</header>', PDP_HEADER, txt, count=1, flags=re.S)
+        txt = re.sub(r'(?:<a class="skip-link"[^>]*>.*?</a>\s*)?<header class="top">.*?</header>', PDP_HEADER, txt, count=1, flags=re.S)
+        txt = re.sub(r'<main class="wrap"(?:\s+id="main-content"\s+tabindex="-1")?>', '<main class="wrap" id="main-content" tabindex="-1">', txt, count=1)
         pdp_buy_html = build_pdp_buy(slug, name, sp, bundle, sb, bloom_vid, comp_vid)
         txt = re.sub(r'  <section class="pdp-buy"[^>]*>.*?</section>', pdp_buy_html, txt, count=1, flags=re.S)
 

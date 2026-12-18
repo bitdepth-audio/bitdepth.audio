@@ -75,7 +75,7 @@ for _slug, _title, _badge, _desc in _SHOWCASE_DEFS:
       {_mode_bar}
       <div class="wf-bars" aria-hidden="true">{_bars}</div>
       <div class="wet-actions">
-        <button type="button" data-wplay>▶ Play</button>
+        <button type="button" data-wplay aria-pressed="false">▶ Play</button>
         {_ab_btn}
         <a class="dl" href="../audio/demos/{E(_wet_demo["file"])}" download>Save</a>
       </div>
@@ -97,7 +97,7 @@ _AB_JS = """<script>
     if (!activeCard) return;
     activeCard.classList.remove("playing");
     const pb = activeCard.querySelector("[data-wplay]");
-    if (pb) { pb.classList.remove("on"); pb.textContent = "▶ Play"; }
+    if (pb) { pb.classList.remove("on"); pb.setAttribute("aria-pressed", "false"); pb.textContent = "▶ Play"; }
     const wf = activeCard.querySelector(".wf-bars");
     if (wf) { wf.classList.remove("is-active"); wf.querySelectorAll("i").forEach((el) => el.classList.remove("now")); }
     activeCard = null;
@@ -140,6 +140,7 @@ _AB_JS = """<script>
       card.classList.add("playing");
       card.querySelector(".wf-bars")?.classList.add("is-active");
       playBtn.classList.add("on");
+      playBtn.setAttribute("aria-pressed", "true");
       playBtn.textContent = "■ Stop";
     });
     if (dryBtn) dryBtn.addEventListener("click", () => setMode(true));

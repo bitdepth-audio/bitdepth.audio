@@ -61,7 +61,7 @@ AB_SCRIPT = """<script>
     if (!activeCard) return;
     activeCard.classList.remove("playing");
     const pb = activeCard.querySelector("[data-wplay]");
-    if (pb) { pb.classList.remove("on"); pb.textContent = "▶ Play"; }
+    if (pb) { pb.classList.remove("on"); pb.setAttribute("aria-pressed", "false"); pb.textContent = "▶ Play"; }
     const wf = activeCard.querySelector(".wf-bars");
     if (wf) { wf.classList.remove("is-active"); wf.querySelectorAll("i").forEach((el) => el.classList.remove("now")); }
     activeCard = null;
@@ -104,6 +104,7 @@ AB_SCRIPT = """<script>
       card.classList.add("playing");
       card.querySelector(".wf-bars")?.classList.add("is-active");
       playBtn.classList.add("on");
+      playBtn.setAttribute("aria-pressed", "true");
       playBtn.textContent = "■ Stop";
     });
     if (dryBtn) dryBtn.addEventListener("click", () => setMode(true));
@@ -122,18 +123,18 @@ AB_SCRIPT = """<script>
 def live_plug_embed(slug: str, name: str, w: int, h: int, clip_idx: int, sp: dict) -> str:
     clips = ["Guitar DI", "Bass DI", "Drums", "Opal + Chime", "Lead DI"]
     cbtns = "".join(
-        f'<button type="button" class="clipbtn{" on" if i == clip_idx else ""}">{c}</button>'
+        f'<button type="button" class="clipbtn{" on" if i == clip_idx else ""}" aria-pressed="{"true" if i == clip_idx else "false"}">{c}</button>'
         for i, c in enumerate(clips)
     )
     return (
         f'  <div class="live-plug" id="live-plug" data-slug="{slug}" data-clip="{clip_idx}" data-synth="0" '
         f'data-name="{E(name)}" data-price="{sp["price"]}" data-handle="{slug}" data-variant="{sp["variant_id"]}">'
-        f'<div class="live-bar"><button type="button" data-play>▶ Play live WASM</button>'
+        f'<div class="live-bar"><button type="button" data-play aria-pressed="false">▶ Play live WASM</button>'
         f'<div class="clips">{cbtns}</div><span class="grow"></span>'
         f'<select data-preset aria-label="Preset" style="visibility:hidden"></select>'
-        f'<button type="button" class="byp" data-bypass>Wet</button></div>'
+        f'<button type="button" class="byp" data-bypass aria-pressed="false">Wet</button></div>'
         f'<div class="live-stage"><div class="live-frame" style="aspect-ratio: {w} / {h}">'
-        f'<canvas></canvas><div class="live-boot" data-boot><span class="spin" aria-hidden="true"></span>'
+        f'<canvas role="img" aria-label="{E(name)} interactive plugin interface"></canvas><div class="live-boot" role="status" aria-live="polite" data-boot><span class="spin" aria-hidden="true"></span>'
         f'<span>Loading {E(name)} in WebAssembly…</span></div>'
         f'<img data-fallback hidden src="../../img/plugins/{slug}.webp" width="{w}" height="{h}" alt="The {E(name)} plugin interface">'
         f'</div></div></div>\n{LIVE_PLUG_STYLE}'

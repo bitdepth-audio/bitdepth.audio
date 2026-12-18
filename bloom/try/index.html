@@ -43,6 +43,7 @@
   --fg: #e3e8f2;
   --dim: #8a94ad;
   --teal: #37e3cf;
+  --amber: #ffb547;
   --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
@@ -50,6 +51,9 @@
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; background: var(--ground); color: var(--fg); font: 15px/1.5 var(--body); -webkit-font-smoothing: antialiased; }
+:is(a, button):focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.skip-link { position: fixed; top: 10px; left: 12px; z-index: 100; padding: 8px 13px; border-radius: 8px; background: var(--amber); color: #120c00; font: 700 13px/1 var(--body); text-decoration: none; transform: translateY(-200%); transition: transform .15s ease; }
+.skip-link:focus { transform: translateY(0); outline: 2px solid var(--fg); outline-offset: 2px; }
 .app { height: 100svh; display: grid; grid-template-rows: auto 1fr; padding: 12px max(16px, env(safe-area-inset-left, 0px)) 16px; gap: 10px; max-width: 1520px; margin: 0 auto; }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
@@ -67,7 +71,9 @@ html, body { height: 100%; margin: 0; background: var(--ground); color: var(--fg
 .btn { display: inline-flex; align-items: center; gap: 6px; border-radius: 7px; padding: 9px 14px; font: 600 13.5px/1 var(--body); text-decoration: none; background: var(--teal); color: #04110f; white-space: nowrap; box-shadow: 0 0 22px color-mix(in srgb, var(--teal) 30%, transparent); }
 .btn:hover { filter: brightness(1.08); }
 .daw { position: relative; min-height: 0; height: 100%; border: 1px solid color-mix(in srgb, var(--teal) 26%, var(--line)); border-radius: 10px; overflow: hidden; background: var(--panel); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
-#bloom-canvas { width: 100%; height: 100%; display: block; outline: none; cursor: pointer; opacity: 0; transition: opacity .3s ease, filter .22s ease; }
+#bloom-canvas { width: 100%; height: 100%; display: block; cursor: pointer; opacity: 0; transition: opacity .3s ease, filter .22s ease; }
+#bloom-canvas:focus:not(:focus-visible) { outline: none; }
+#bloom-canvas:focus-visible { outline: 2px solid var(--amber); outline-offset: -2px; }
 #bloom-canvas.ready { opacity: 1; }
 .daw.is-locked #bloom-canvas { filter: blur(4px) brightness(.72); pointer-events: none; }
 .daw.is-locked .bloom-hint { opacity: 0; }
@@ -77,10 +83,16 @@ html, body { height: 100%; margin: 0; background: var(--ground); color: var(--fg
 @keyframes bspin { to { transform: rotate(360deg); } }
 .bloom-hint { position: absolute; right: 12px; bottom: 12px; padding: 6px 11px; border-radius: 999px; font: 600 10.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #04110f; background: var(--teal); box-shadow: 0 4px 20px color-mix(in srgb, var(--teal) 45%, transparent); pointer-events: none; transition: opacity .2s ease; }
 .bloom-hint.gone { opacity: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .live-pill i, .bloom-boot .spin { animation: none; }
+  #bloom-canvas, .bloom-boot, .bloom-hint, .skip-link { transition: none; }
+}
 </style>
 <script>/* Visit counter */(function(){try{var b="https://abacus.jasoncameron.dev/hit/bitdepth-audio-site/",p=(location.pathname.replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"home").toLowerCase().slice(0,60);["total","page-"+p].forEach(function(x){fetch(b+x,{mode:"no-cors",keepalive:true}).catch(function(){})})}catch(e){}})();</script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to interactive DAW</a>
 <div class="app">
   <header class="top">
     <div class="left">
@@ -88,9 +100,9 @@ html, body { height: 100%; margin: 0; background: var(--ground); color: var(--fg
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="../../">Home</a> / <a href="../">Bloom DAW</a> / <span>Try Live</span>
       </nav>
-      <span class="live-pill"><i></i>Click Play or Space</span>
+      <span class="live-pill"><i aria-hidden="true"></i>Click Play or Space</span>
     </div>
-    <nav class="cta">
+    <nav class="cta" aria-label="Purchase options">
       <a class="ghost" href="../">Bloom Overview</a>
       <a class="ghost" href="../../plugins/">31 Plugins</a>
       <a class="ghost" href="https://shop.bitdepth.audio/products/complete-studio">Complete Studio · $39</a>
@@ -98,10 +110,11 @@ html, body { height: 100%; margin: 0; background: var(--ground); color: var(--fg
     </nav>
   </header>
 
-  <main class="daw" aria-label="Interactive Bloom DAW">
-    <canvas id="bloom-canvas"></canvas>
-    <div class="bloom-boot" id="bloom-boot"><span class="spin" aria-hidden="true"></span><span>Loading Bloom DAW (WebAssembly)…</span></div>
-    <div class="bloom-hint" id="bloom-hint">Live DAW · click to interact</div>
+  <main class="daw" id="main-content" tabindex="-1" aria-label="Interactive Bloom DAW">
+    <h1 class="sr-only">Bloom DAW Live WebAssembly Workspace</h1>
+    <canvas id="bloom-canvas" tabindex="0" role="application" aria-label="Bloom DAW interactive workspace"></canvas>
+    <div class="bloom-boot" id="bloom-boot" role="status" aria-live="polite"><span class="spin" aria-hidden="true"></span><span>Loading Bloom DAW (WebAssembly)…</span></div>
+    <div class="bloom-hint" id="bloom-hint" aria-hidden="true">Live DAW · click to interact</div>
   </main>
 </div>
 

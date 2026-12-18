@@ -19,9 +19,10 @@ E = html.escape
 
 
 def header_html(root: str) -> str:
-    return f"""<header class="top">
+    return f"""<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="top">
   <a class="brand" href="{root}">{LOGO} BITDEPTH AUDIO</a>
-  <nav class="cta" aria-label="Buy">
+  <nav class="cta" aria-label="Primary">
     <a class="btn" href="{BUY_BLOOM}">Bloom + 31 Plugins · $19</a> <a class="ghost" href="{BUY_COMPLETE}">Complete Studio · $39</a> <a class="ghost" href="{SHOP}/">Shop</a> <a class="ghost" href="{root}blog/">Blog</a> <a class="ghost" href="{root}dashboard/">Downloads</a>
   </nav>
 </header>"""
@@ -111,7 +112,8 @@ def update_plugins_hub(shopify: dict, master: dict):
     plug_names = {pl["slug"]: pl["name"] for pl in master["plugins"]}
 
     txt = re.sub(r'site\.css(?:\?v=\d+)?', "site.css?v=5", txt)
-    txt = re.sub(r'<header class="top">.*?</header>', header_html("../"), txt, count=1, flags=re.S)
+    txt = re.sub(r'(?:<a class="skip-link"[^>]*>.*?</a>\s*)?<header class="top">.*?</header>', header_html("../"), txt, count=1, flags=re.S)
+    txt = re.sub(r'<main class="wrap"(?:\s+id="main-content"\s+tabindex="-1")?>', '<main class="wrap" id="main-content" tabindex="-1">', txt, count=1)
     txt = re.sub(r'<footer class="sitefoot">.*?</footer>', footer_html("../"), txt, count=1, flags=re.S)
     txt = re.sub(r'  <section class="buy"[^>]*>.*?</section>', buy_section_html(bloom_vid, comp_vid), txt, count=1, flags=re.S)
 
@@ -230,7 +232,8 @@ def update_halflife(shopify: dict):
     bloom_vid = shopify["core"]["bloom"]["variant_id"]
 
     txt = re.sub(r'site\.css(?:\?v=\d+)?', "site.css?v=5", txt)
-    txt = re.sub(r'<header class="top">.*?</header>', header_html("../"), txt, count=1, flags=re.S)
+    txt = re.sub(r'(?:<a class="skip-link"[^>]*>.*?</a>\s*)?<header class="top">.*?</header>', header_html("../"), txt, count=1, flags=re.S)
+    txt = re.sub(r'<main class="wrap"(?:\s+id="main-content"\s+tabindex="-1")?>', '<main class="wrap" id="main-content" tabindex="-1">', txt, count=1)
     txt = re.sub(r'<footer class="sitefoot">.*?</footer>', footer_html("../"), txt, count=1, flags=re.S)
     txt = re.sub(r'  <section class="buy"[^>]*>.*?</section>', buy_section_html(bloom_vid, comp_vid), txt, count=1, flags=re.S)
 
@@ -287,13 +290,13 @@ def update_reading_pages(shopify: dict):
     # Update bloom/try/index.html top CTA bar
     try_p = REPO / "bloom" / "try" / "index.html"
     tt = try_p.read_text()
-    new_try_cta = f"""    <nav class="cta">
+    new_try_cta = f"""    <nav class="cta" aria-label="Purchase options">
       <a class="ghost" href="../">Bloom Overview</a>
       <a class="ghost" href="../../plugins/">31 Plugins</a>
       <a class="ghost" href="{BUY_COMPLETE}">Complete Studio · $39</a>
       <a class="btn" href="{SHOP}/cart/{bloom_vid}:1?payment=shop_pay">Unlock Desktop + 31 Plugins · $19</a>
     </nav>"""
-    tt = re.sub(r'    <nav class="cta">.*?</nav>', new_try_cta, tt, count=1, flags=re.S)
+    tt = re.sub(r'    <nav class="cta"[^>]*>.*?</nav>', new_try_cta, tt, count=1, flags=re.S)
     try_p.write_text(tt)
 
     # Update all reading & learn HTML pages (1-level and 2-level)
@@ -308,7 +311,8 @@ def update_reading_pages(shopify: dict):
         root = "../" * depth
         txt = f.read_text()
         txt = re.sub(r'site\.css(?:\?v=\d+)?', "site.css?v=5", txt)
-        txt = re.sub(r'<header class="top">.*?</header>', header_html(root), txt, count=1, flags=re.S)
+        txt = re.sub(r'(?:<a class="skip-link"[^>]*>.*?</a>\s*)?<header class="top">.*?</header>', header_html(root), txt, count=1, flags=re.S)
+        txt = re.sub(r'<main class="(wrap(?:\s+learn)?)"(?:\s+id="main-content"\s+tabindex="-1")?>', r'<main class="\1" id="main-content" tabindex="-1">', txt, count=1)
         txt = re.sub(r'<footer class="sitefoot">.*?</footer>', footer_html(root), txt, count=1, flags=re.S)
         txt = re.sub(r'  <section class="buy"[^>]*>.*?</section>', buy_section_html(bloom_vid, comp_vid), txt, count=1, flags=re.S)
 
