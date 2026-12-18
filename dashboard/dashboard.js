@@ -65,7 +65,7 @@ function setBanner(kind, text) {
 
 function storedToken() {
   try {
-    return sessionStorage.getItem(STORAGE_TOKEN_KEY) || '';
+    return localStorage.getItem(STORAGE_TOKEN_KEY) || sessionStorage.getItem(STORAGE_TOKEN_KEY) || '';
   } catch {
     return '';
   }
@@ -73,8 +73,13 @@ function storedToken() {
 
 function saveToken(tok) {
   try {
-    if (tok) sessionStorage.setItem(STORAGE_TOKEN_KEY, tok);
-    else sessionStorage.removeItem(STORAGE_TOKEN_KEY);
+    if (tok) {
+      localStorage.setItem(STORAGE_TOKEN_KEY, tok);
+      sessionStorage.setItem(STORAGE_TOKEN_KEY, tok);
+    } else {
+      localStorage.removeItem(STORAGE_TOKEN_KEY);
+      sessionStorage.removeItem(STORAGE_TOKEN_KEY);
+    }
   } catch {
     // ignore storage errors
   }
@@ -336,8 +341,9 @@ function renderDownloadsTab() {
         <h3>No entitled downloads yet</h3>
         <p class="muted">Purchases made with <strong>${esc(state.me.user.email)}</strong> sync automatically when Shopify is connected, or an org admin can grant access.</p>
         <div class="row-actions" style="margin-top:12px">
-          <a class="btn sm" href="https://shop.bitdepth.audio/">Browse Bitdepth Shop</a>
-          <a class="ghost sm" href="https://shop.bitdepth.audio/products/bloom">Bloom + 31 Plugins · $0.99</a>
+          <a class="btn sm" href="https://shop.bitdepth.audio/products/complete-studio">Complete Studio · $39</a>
+          <a class="ghost sm" href="https://shop.bitdepth.audio/products/bloom">Bloom + 31 Plugins · $19</a>
+          <a class="ghost sm" href="https://shop.bitdepth.audio/collections/bundles">Studio Bundles · $29</a>
           <a class="ghost sm" href="https://shop.bitdepth.audio/products/halflife">Halflife · $9.99</a>
         </div>
       </div>`;

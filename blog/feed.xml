@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Bitdepth Audio — DSP &amp; Producer Blog</title>
+    <link>https://bitdepth.audio/blog/</link>
+    <description>Deep-dive DSP engineering, real-time Rust audio architecture, neural reverb, physical amp modeling, and sound-design guides from Bitdepth Audio.</description>
+    <language>en-us</language>
+    <atom:link href="https://bitdepth.audio/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Why a DAW&#x27;s Audio Thread Can Never Wait: Lock-Free Rust at 32 Samples</title>
+      <link>https://bitdepth.audio/blog/audio-thread-never-waits/</link>
+      <guid>https://bitdepth.audio/blog/audio-thread-never-waits/</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <description>At 32 samples and 44.1 kHz, your audio callback has 725 microseconds. Here is how Bloom DAW runs 200 tracks in Rust without locks, allocations, or dropouts.</description>
+    </item>
+    <item>
+      <title>Softmax Attention &amp; 96-Neuron Reservoirs on the Audio Thread: Inside Engram &amp; Revenant</title>
+      <link>https://bitdepth.audio/blog/attention-reverb-and-reservoir-fx/</link>
+      <guid>https://bitdepth.audio/blog/attention-reverb-and-reservoir-fx/</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <description>How Engram uses softmax attention to recall earlier chords inside a reverb tank, and how Revenant trains a 96-neuron reservoir live. Play Engram in WASM.</description>
+    </item>
+    <item>
+      <title>Why High-Gain Guitar Mixes Turn to Mud: Dual-Path Saturation in Anvil &amp; Physical Cabinets in Tolex</title>
+      <link>https://bitdepth.audio/blog/dual-path-high-gain-and-physical-cabs/</link>
+      <guid>https://bitdepth.audio/blog/dual-path-high-gain-and-physical-cabs/</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Why drop-tuned guitars smear under high gain, how Anvil crossfades dual saturation paths, and why Tolex models speaker physics instead of static IRs.</description>
+    </item>
+    <item>
+      <title>100× Time-Stretching Without Digital Glass: Paulstretch &amp; Seven Tape Decay Circuits in Halflife</title>
+      <link>https://bitdepth.audio/blog/paulstretch-and-seven-tape-decays/</link>
+      <guid>https://bitdepth.audio/blog/paulstretch-and-seven-tape-decays/</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Why raw paulstretch sounds sterile at 60x–100x, and how Halflife pairs phase-randomized spectral stretching with 7 progressive tape-wear circuits on Mac.</description>
+    </item>
+  </channel>
+</rss>

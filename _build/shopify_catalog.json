@@ -1,0 +1,437 @@
+{
+  "core": {
+    "bloom": {
+      "product_gid": "gid://shopify/Product/16362851008534",
+      "product_id": "16362851008534",
+      "handle": "bloom",
+      "title": "Bloom DAW + All 31 Plugins \u2014 Bitdepth Audio (Early Access)",
+      "variant_gid": "gid://shopify/ProductVariant/72079486320662",
+      "variant_id": "72079486320662",
+      "sku": "BLOOM-EA",
+      "price": "19.00",
+      "compare_at": "79.00"
+    },
+    "halflife": {
+      "product_gid": "gid://shopify/Product/16362864705558",
+      "product_id": "16362864705558",
+      "handle": "halflife",
+      "title": "Halflife \u2014 100\u00d7 Paulstretch & Tape Decay App (macOS) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72079522496534",
+      "variant_id": "72079522496534",
+      "sku": "HALFLIFE-1",
+      "price": "9.99",
+      "compare_at": "19.99"
+    },
+    "complete-studio": {
+      "product_gid": "gid://shopify/Product/16368960208918",
+      "product_id": "16368960208918",
+      "handle": "complete-studio",
+      "title": "Bitdepth Complete Studio \u2014 Bloom DAW + Halflife + All 31 Plugins",
+      "variant_gid": "gid://shopify/ProductVariant/72091844411414",
+      "variant_id": "72091844411414",
+      "sku": "BITDEPTH-COMPLETE",
+      "price": "39.00",
+      "compare_at": "149.00"
+    }
+  },
+  "bundles": {
+    "heavy-physical-rig": {
+      "product_gid": "gid://shopify/Product/16369346248726",
+      "product_id": "16369346248726",
+      "handle": "heavy-physical-rig",
+      "title": "Heavy & Physical Guitar Rig (6 Plugins) \u2014 Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092615082006",
+      "variant_id": "72092615082006",
+      "sku": "BUNDLE-AMP-RIG",
+      "price": "29.00",
+      "compare_at": "114.94"
+    },
+    "time-tape-decay-suite": {
+      "product_gid": "gid://shopify/Product/16369346347030",
+      "product_id": "16369346347030",
+      "handle": "time-tape-decay-suite",
+      "title": "Time, Tape & Decay Suite (Halflife + 6 Plugins) \u2014 Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092615376918",
+      "variant_id": "72092615376918",
+      "sku": "BUNDLE-TIME-SUITE",
+      "price": "29.00",
+      "compare_at": "104.93"
+    },
+    "living-space-neural-fx": {
+      "product_gid": "gid://shopify/Product/16369346445334",
+      "product_id": "16369346445334",
+      "handle": "living-space-neural-fx",
+      "title": "Living Space & Neural FX Bundle (5 Plugins) \u2014 Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092615507990",
+      "variant_id": "72092615507990",
+      "sku": "BUNDLE-NEURAL-SPACE",
+      "price": "29.00",
+      "compare_at": "84.95"
+    },
+    "zero-latency-mastering-chain": {
+      "product_gid": "gid://shopify/Product/16369346510870",
+      "product_id": "16369346510870",
+      "handle": "zero-latency-mastering-chain",
+      "title": "Zero-Latency Mastering & Low-End Chain (6 Plugins) \u2014 Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092615573526",
+      "variant_id": "72092615573526",
+      "sku": "BUNDLE-MIX-MASTER",
+      "price": "29.00",
+      "compare_at": "104.94"
+    },
+    "surreal-instrument-collection": {
+      "product_gid": "gid://shopify/Product/16369346576406",
+      "product_id": "16369346576406",
+      "handle": "surreal-instrument-collection",
+      "title": "Surreal Instrument Collection (7 Plugins) \u2014 Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092615639062",
+      "variant_id": "72092615639062",
+      "sku": "BUNDLE-INSTRUMENTS",
+      "price": "29.00",
+      "compare_at": "119.93"
+    }
+  },
+  "plugins": {
+    "aeolian": {
+      "product_gid": "gid://shopify/Product/16369346674710",
+      "product_id": "16369346674710",
+      "handle": "aeolian",
+      "title": "Aeolian \u2014 Sympathetic String Reverb Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092615737366",
+      "variant_id": "72092615737366",
+      "sku": "PLUG-AEOLIAN",
+      "price": "14.99",
+      "compare_at": "29.00"
+    },
+    "alnico": {
+      "product_gid": "gid://shopify/Product/16369346740246",
+      "product_id": "16369346740246",
+      "handle": "alnico",
+      "title": "Alnico \u2014 Guitar & Bass DI Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092615802902",
+      "variant_id": "72092615802902",
+      "sku": "PLUG-ALNICO",
+      "price": "19.99",
+      "compare_at": "39.00"
+    },
+    "anvil": {
+      "product_gid": "gid://shopify/Product/16369346838550",
+      "product_id": "16369346838550",
+      "handle": "anvil",
+      "title": "Anvil \u2014 High-Gain Amp Head Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092615901206",
+      "variant_id": "72092615901206",
+      "sku": "PLUG-ANVIL",
+      "price": "19.99",
+      "compare_at": "39.00"
+    },
+    "ballast": {
+      "product_gid": "gid://shopify/Product/16369346871318",
+      "product_id": "16369346871318",
+      "handle": "ballast",
+      "title": "Ballast \u2014 Psychoacoustic Bass Enhancer Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092615933974",
+      "variant_id": "72092615933974",
+      "sku": "PLUG-BALLAST",
+      "price": "14.99",
+      "compare_at": "29.00"
+    },
+    "chime": {
+      "product_gid": "gid://shopify/Product/16369347002390",
+      "product_id": "16369347002390",
+      "handle": "chime",
+      "title": "Chime \u2014 Polyphonic Synth Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092616065046",
+      "variant_id": "72092616065046",
+      "sku": "PLUG-CHIME",
+      "price": "14.99",
+      "compare_at": "29.00"
+    },
+    "contour": {
+      "product_gid": "gid://shopify/Product/16369347100694",
+      "product_id": "16369347100694",
+      "handle": "contour",
+      "title": "Contour \u2014 Dynamic Resonance EQ Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092616163350",
+      "variant_id": "72092616163350",
+      "sku": "PLUG-CONTOUR",
+      "price": "19.99",
+      "compare_at": "39.00"
+    },
+    "dynamo": {
+      "product_gid": "gid://shopify/Product/16369347166230",
+      "product_id": "16369347166230",
+      "handle": "dynamo",
+      "title": "Dynamo \u2014 Physical Modeling Synth Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092616228886",
+      "variant_id": "72092616228886",
+      "sku": "PLUG-DYNAMO",
+      "price": "19.99",
+      "compare_at": "39.00"
+    },
+    "eddy": {
+      "product_gid": "gid://shopify/Product/16369347231766",
+      "product_id": "16369347231766",
+      "handle": "eddy",
+      "title": "Eddy \u2014 Delay & Chorus Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092616294422",
+      "variant_id": "72092616294422",
+      "sku": "PLUG-EDDY",
+      "price": "14.99",
+      "compare_at": "29.00"
+    },
+    "engram": {
+      "product_gid": "gid://shopify/Product/16369347330070",
+      "product_id": "16369347330070",
+      "handle": "engram",
+      "title": "Engram \u2014 Associative Reverb Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092616425494",
+      "variant_id": "72092616425494",
+      "sku": "PLUG-ENGRAM",
+      "price": "19.99",
+      "compare_at": "39.00"
+    },
+    "forge": {
+      "product_gid": "gid://shopify/Product/16369347395606",
+      "product_id": "16369347395606",
+      "handle": "forge",
+      "title": "Forge \u2014 Amp Saturator Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092616491030",
+      "variant_id": "72092616491030",
+      "sku": "PLUG-FORGE",
+      "price": "14.99",
+      "compare_at": "29.00"
+    },
+    "fracture": {
+      "product_gid": "gid://shopify/Product/16369347461142",
+      "product_id": "16369347461142",
+      "handle": "fracture",
+      "title": "Fracture \u2014 Formant & Glitch Synth Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092616622102",
+      "variant_id": "72092616622102",
+      "sku": "PLUG-FRACTURE",
+      "price": "19.99",
+      "compare_at": "39.00"
+    },
+    "halo": {
+      "product_gid": "gid://shopify/Product/16369347493910",
+      "product_id": "16369347493910",
+      "handle": "halo",
+      "title": "Halo \u2014 Clean Amp Head Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092616687638",
+      "variant_id": "72092616687638",
+      "sku": "PLUG-HALO",
+      "price": "19.99",
+      "compare_at": "39.00"
+    },
+    "heirloom": {
+      "product_gid": "gid://shopify/Product/16369347592214",
+      "product_id": "16369347592214",
+      "handle": "heirloom",
+      "title": "Heirloom \u2014 Lo-Fi Tape & Vinyl Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092616785942",
+      "variant_id": "72092616785942",
+      "sku": "PLUG-HEIRLOOM",
+      "price": "14.99",
+      "compare_at": "29.00"
+    },
+    "lodestone": {
+      "product_gid": "gid://shopify/Product/16369347788822",
+      "product_id": "16369347788822",
+      "handle": "lodestone",
+      "title": "Lodestone \u2014 Magnetic Distortion Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092617146390",
+      "variant_id": "72092617146390",
+      "sku": "PLUG-LODESTONE",
+      "price": "14.99",
+      "compare_at": "29.00"
+    },
+    "lucid": {
+      "product_gid": "gid://shopify/Product/16369347854358",
+      "product_id": "16369347854358",
+      "handle": "lucid",
+      "title": "Lucid \u2014 Automatic Mastering EQ Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092617211926",
+      "variant_id": "72092617211926",
+      "sku": "PLUG-LUCID",
+      "price": "19.99",
+      "compare_at": "39.00"
+    },
+    "meridian": {
+      "product_gid": "gid://shopify/Product/16369347952662",
+      "product_id": "16369347952662",
+      "handle": "meridian",
+      "title": "Meridian \u2014 Stereo Image & Pan Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092617310230",
+      "variant_id": "72092617310230",
+      "sku": "PLUG-MERIDIAN",
+      "price": "14.99",
+      "compare_at": "29.00"
+    },
+    "multiband-comp": {
+      "product_gid": "gid://shopify/Product/16369348050966",
+      "product_id": "16369348050966",
+      "handle": "multiband-comp",
+      "title": "Multiband \u2014 Multiband Compressor Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092617408534",
+      "variant_id": "72092617408534",
+      "sku": "PLUG-MULTIBAND",
+      "price": "19.99",
+      "compare_at": "39.00"
+    },
+    "opal": {
+      "product_gid": "gid://shopify/Product/16369348116502",
+      "product_id": "16369348116502",
+      "handle": "opal",
+      "title": "Opal \u2014 4-Op FM Synth Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092617637910",
+      "variant_id": "72092617637910",
+      "sku": "PLUG-OPAL",
+      "price": "14.99",
+      "compare_at": "29.00"
+    },
+    "replica": {
+      "product_gid": "gid://shopify/Product/16369348182038",
+      "product_id": "16369348182038",
+      "handle": "replica",
+      "title": "Replica \u2014 NAM & IR Loader Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092617703446",
+      "variant_id": "72092617703446",
+      "sku": "PLUG-REPLICA",
+      "price": "19.99",
+      "compare_at": "39.00"
+    },
+    "revenant": {
+      "product_gid": "gid://shopify/Product/16369348214806",
+      "product_id": "16369348214806",
+      "handle": "revenant",
+      "title": "Revenant \u2014 Neural Learning FX Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092617736214",
+      "variant_id": "72092617736214",
+      "sku": "PLUG-REVENANT",
+      "price": "19.99",
+      "compare_at": "39.00"
+    },
+    "ribbon": {
+      "product_gid": "gid://shopify/Product/16369348280342",
+      "product_id": "16369348280342",
+      "handle": "ribbon",
+      "title": "Ribbon \u2014 Tape Echo Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092617867286",
+      "variant_id": "72092617867286",
+      "sku": "PLUG-RIBBON",
+      "price": "14.99",
+      "compare_at": "29.00"
+    },
+    "saga": {
+      "product_gid": "gid://shopify/Product/16369348378646",
+      "product_id": "16369348378646",
+      "handle": "saga",
+      "title": "Saga \u2014 Reverse Delay & Reverb Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092617965590",
+      "variant_id": "72092617965590",
+      "sku": "PLUG-SAGA",
+      "price": "14.99",
+      "compare_at": "29.00"
+    },
+    "shiver": {
+      "product_gid": "gid://shopify/Product/16369348411414",
+      "product_id": "16369348411414",
+      "handle": "shiver",
+      "title": "Shiver \u2014 Tube & Harmonic Tremolo Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092618031126",
+      "variant_id": "72092618031126",
+      "sku": "PLUG-SHIVER",
+      "price": "14.99",
+      "compare_at": "29.00"
+    },
+    "smear": {
+      "product_gid": "gid://shopify/Product/16369348476950",
+      "product_id": "16369348476950",
+      "handle": "smear",
+      "title": "Smear \u2014 Resonator Soundscape Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092618096662",
+      "variant_id": "72092618096662",
+      "sku": "PLUG-SMEAR",
+      "price": "14.99",
+      "compare_at": "29.00"
+    },
+    "splinter": {
+      "product_gid": "gid://shopify/Product/16369348542486",
+      "product_id": "16369348542486",
+      "handle": "splinter",
+      "title": "Splinter \u2014 Acoustic Percussion Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092618162198",
+      "variant_id": "72092618162198",
+      "sku": "PLUG-SPLINTER",
+      "price": "14.99",
+      "compare_at": "29.00"
+    },
+    "strata": {
+      "product_gid": "gid://shopify/Product/16369348640790",
+      "product_id": "16369348640790",
+      "handle": "strata",
+      "title": "Strata \u2014 Circuit-Modeled Fuzz Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092618260502",
+      "variant_id": "72092618260502",
+      "sku": "PLUG-STRATA",
+      "price": "19.99",
+      "compare_at": "39.00"
+    },
+    "streak": {
+      "product_gid": "gid://shopify/Product/16369348870166",
+      "product_id": "16369348870166",
+      "handle": "streak",
+      "title": "Streak \u2014 Spectral Grain Shifter Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092618620950",
+      "variant_id": "72092618620950",
+      "sku": "PLUG-STREAK",
+      "price": "14.99",
+      "compare_at": "29.00"
+    },
+    "tolex": {
+      "product_gid": "gid://shopify/Product/16369348902934",
+      "product_id": "16369348902934",
+      "handle": "tolex",
+      "title": "Tolex \u2014 Physical Guitar Cabinet Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092618653718",
+      "variant_id": "72092618653718",
+      "sku": "PLUG-TOLEX",
+      "price": "19.99",
+      "compare_at": "39.00"
+    },
+    "undertow": {
+      "product_gid": "gid://shopify/Product/16369348968470",
+      "product_id": "16369348968470",
+      "handle": "undertow",
+      "title": "Undertow \u2014 Pitch-Tracking Sub Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092618850326",
+      "variant_id": "72092618850326",
+      "sku": "PLUG-UNDERTOW",
+      "price": "14.99",
+      "compare_at": "29.00"
+    },
+    "vault": {
+      "product_gid": "gid://shopify/Product/16369349066774",
+      "product_id": "16369349066774",
+      "handle": "vault",
+      "title": "Vault \u2014 Physical Space Reverb Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092618948630",
+      "variant_id": "72092618948630",
+      "sku": "PLUG-VAULT",
+      "price": "14.99",
+      "compare_at": "29.00"
+    },
+    "worldline": {
+      "product_gid": "gid://shopify/Product/16369349132310",
+      "product_id": "16369349132310",
+      "handle": "worldline",
+      "title": "Worldline \u2014 Temporal Time Warp Plugin (VST3/CLAP) | Bitdepth Audio",
+      "variant_gid": "gid://shopify/ProductVariant/72092619014166",
+      "variant_id": "72092619014166",
+      "sku": "PLUG-WORLDLINE",
+      "price": "19.99",
+      "compare_at": "39.00"
+    }
+  }
+}

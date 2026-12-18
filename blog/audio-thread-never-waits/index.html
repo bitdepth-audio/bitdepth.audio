@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why a DAW&#x27;s Audio Thread Can Never Wait: Lock-Free Rust at 32 Samples | Bitdepth Audio</title>
+<meta name="description" content="At 32 samples and 44.1 kHz, your audio callback has 725 microseconds. Here is how Bloom DAW runs 200 tracks in Rust without locks, allocations, or dropouts.">
+<link rel="canonical" href="https://bitdepth.audio/blog/audio-thread-never-waits/">
+<meta name="theme-color" content="#070a12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bitdepth Audio">
+<meta property="og:url" content="https://bitdepth.audio/blog/audio-thread-never-waits/">
+<meta property="og:title" content="Why a DAW&#x27;s Audio Thread Can Never Wait: Lock-Free Rust at 32 Samples | Bitdepth Audio">
+<meta property="og:description" content="At 32 samples and 44.1 kHz, your audio callback has 725 microseconds. Here is how Bloom DAW runs 200 tracks in Rust without locks, allocations, or dropouts.">
+<meta property="og:image" content="https://bitdepth.audio/img/bloom-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why a DAW&#x27;s Audio Thread Can Never Wait: Lock-Free Rust at 32 Samples | Bitdepth Audio">
+<meta name="twitter:description" content="At 32 samples and 44.1 kHz, your audio callback has 725 microseconds. Here is how Bloom DAW runs 200 tracks in Rust without locks, allocations, or dropouts.">
+<meta name="twitter:image" content="https://bitdepth.audio/img/bloom-preview.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%230e1320'/%3E%3Cpath d='M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2' fill='none' stroke='%2337e3cf' stroke-width='1.8'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../site.css?v=5">
+<script>/* Visit counter: page views only, no cookies or personal data; counts total, per page and the referring site's category. */(function(){try{var b="https://abacus.jasoncameron.dev/hit/bitdepth-audio-site/",p=(location.pathname.replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"home").toLowerCase().slice(0,60),h="";try{h=document.referrer?new URL(document.referrer).hostname:""}catch(e){}var r="";if(h&&h!==location.hostname){var m=[["reddit","reddit"],["youtube","youtube"],["youtu.be","youtube"],["indiehackers","indiehackers"],["dev.to","devto"],["google","google"],["bing","bing"],["duckduckgo","duckduckgo"],["discord","discord"],["github","github"],["t.co","x"],["x.com","x"],["twitter","x"],["bsky","bluesky"],["news.ycombinator","hackernews"],["chatgpt","chatgpt"],["perplexity","perplexity"],["claude.ai","claude"]];r="other";for(var i=0;i<m.length;i++){if(h.indexOf(m[i][0])>=0){r=m[i][1];break}}}var k=["total","page-"+p];if(r)k.push("ref-"+r);k.forEach(function(x){fetch(b+x,{mode:"no-cors",keepalive:true}).catch(function(){})})}catch(e){}})();</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://bitdepth.audio/blog/audio-thread-never-waits/",
+   "url": "https://bitdepth.audio/blog/audio-thread-never-waits/",
+   "name": "Why a DAW's Audio Thread Can Never Wait: Lock-Free Rust at 32 Samples | Bitdepth Audio",
+   "description": "At 32 samples and 44.1 kHz, your audio callback has 725 microseconds. Here is how Bloom DAW runs 200 tracks in Rust without locks, allocations, or dropouts.",
+   "isPartOf": {
+    "@id": "https://bitdepth.audio/#website"
+   },
+   "about": {
+    "@id": "https://bitdepth.audio/#bloom"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Bloom",
+     "item": "https://bitdepth.audio/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://bitdepth.audio/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Audio Thread Architecture",
+     "item": "https://bitdepth.audio/blog/audio-thread-never-waits/"
+    }
+   ]
+  },
+  {
+   "@type": "BlogPosting",
+   "@id": "https://bitdepth.audio/blog/audio-thread-never-waits/#article",
+   "headline": "Why a DAW's Audio Thread Can Never Wait: Lock-Free Rust at 32 Samples",
+   "description": "At 32 samples and 44.1 kHz, your audio callback has 725 microseconds. Here is how Bloom DAW runs 200 tracks in Rust without locks, allocations, or dropouts.",
+   "datePublished": "2026-12-18",
+   "dateModified": "2026-12-18",
+   "image": "https://bitdepth.audio/img/bloom-preview.png",
+   "author": {
+    "@type": "Person",
+    "name": "Ryan Bahan",
+    "url": "https://bitdepth.audio"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Bitdepth Audio",
+    "url": "https://bitdepth.audio"
+   },
+   "mainEntityOfPage": "https://bitdepth.audio/blog/audio-thread-never-waits/"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#0e1320" stroke="#222b3e"/><path d="M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2" fill="none" stroke="#37e3cf" stroke-width="1.8"/></svg> BITDEPTH AUDIO</a>
+  <nav class="cta" aria-label="Buy">
+    <a class="btn" href="https://shop.bitdepth.audio/products/bloom">Bloom + 31 Plugins · $19</a> <a class="ghost" href="https://shop.bitdepth.audio/products/complete-studio">Complete Studio · $39</a> <a class="ghost" href="https://shop.bitdepth.audio/">Shop</a> <a class="ghost" href="../../blog/">Blog</a> <a class="ghost" href="../../dashboard/">Downloads</a>
+  </nav>
+</header>
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Bloom</a> / <a href="../../blog/">Blog</a> / Audio Thread Architecture</p>
+  <h1>Why the Audio Thread Never Waits <em>lock-free real-time Rust at a 32-sample buffer</em></h1>
+  <p class="meta">Published December 18, 2026 · Systems &amp; DSP Engineering · By Ryan Bahan</p>
+  <p class="answer">At a 32-sample hardware buffer and 44.1 kHz, the operating system hands your DAW <strong>725 microseconds</strong> to compute every track, synth, neural amp model, send, and master limiter. Miss that deadline once and the speaker cone clicks.</p>
+  <h2>The 725-microsecond rule</h2>
+  <p>Most application software optimizes for <em>average</em> throughput. If a garbage collector pauses for 4 milliseconds or a mutex contends on a logging queue, nobody notices in a web server or UI thread. On a CoreAudio, WASAPI, or ALSA real-time callback, average throughput means nothing: only your <strong>worst-case tail latency</strong> exists.</p>
+  <p>When we started building <a href="../../bloom/">Bloom DAW</a> and the 31 plugins in the <a href="https://github.com/bitdepth-audio/stave">Stave Rust framework</a>, we enforced four non-negotiable invariants on the audio thread:</p>
+  <ul class="feats">
+    <li><span class="fn">01</span><strong>Zero heap allocations.</strong> No <code>Box::new</code>, no <code>Vec::push</code>, no string formatting. System allocators acquire internal locks that can block behind a background thread.</li>
+    <li><span class="fn">02</span><strong>Zero mutexes or rwlocks.</strong> Even an uncontended <code>Mutex::try_lock</code> invites priority inversion if a UI thread holds the lock while preempted by the scheduler.</li>
+    <li><span class="fn">03</span><strong>Zero syscalls or file I/O.</strong> Disk streaming, sample decoding, IR loading, and NAM weight swaps happen on worker threads and cross over via lock-free SPSC ring buffers.</li>
+    <li><span class="fn">04</span><strong>Silent plugins sleep automatically.</strong> When a track's input and tail energy drop below the noise floor (-120 dBFS) for its decay window, the graph suspends that node's DSP callback until new MIDI or audio arrives.</li>
+  </ul>
+  <h2>How UI, MCP, and DSP talk without touching a lock</h2>
+  <p>Every parameter in a Bitdepth plugin lives in pre-allocated atomic storage paired with a one-pole smoother on the audio thread. Graph edits—adding an instance of <a href="../../plugins/anvil/">Anvil</a>, routing a hardware send, or letting Claude arrange 16 bars headless over <a href="../../mcp/"><code>bloom-mcp</code></a>—compile a new immutable execution schedule off-thread and swap a single pointer at the top of the next 32-sample quantum. The old graph topology returns over a garbage-collection ring buffer to be dropped safely on a non-realtime worker.</p>
+  <pre><code>// Simplified real-time quantum boundary: swap schedule, zero locks, zero allocs
+if let Some(next_plan) = self.plan_rx.pop() {
+    let retired = core::mem::replace(&amp;mut self.active_plan, next_plan);
+    let _ = self.retire_tx.push(retired); // dropped on background thread
+}
+self.active_plan.process_quantum(frames, &amp;self.param_arena);</code></pre>
+  <h2>What that buys in practice</h2>
+  <p>Benchmarked on Apple Silicon at a <strong>32-sample buffer</strong>, Bloom records 100 live tracks while playing back 100 more with zero xruns. And because the exact same no-alloc Rust DSP crates compile to <code>wasm32-unknown-unknown</code> inside an <code>AudioWorkletProcessor</code>, you can audition the real DAW and all 31 plugins directly in your browser before installing a byte.</p>
+  <div class="pdp-buy" style="margin-top:28px">
+    <div class="pdp-buy-info">
+      <span class="pdp-badge">Try Free in Browser · Or Unlock Native Desktop</span>
+      <h3 class="pdp-title">Run Bloom Live or Get All 31 VST3/CLAP Plugins</h3>
+      <p class="pdp-sub">Test the real WebAssembly engine right now, or grab Bloom DAW + all 31 cross-platform VST3/CLAP plugins for $19 Founder Tier ($39 Complete Studio with Halflife).</p>
+    </div>
+    <div class="pdp-actions">
+      <a class="ghost" href="../../bloom/try/">Launch Browser DAW ($0)</a>
+      <a class="btn" href="https://shop.bitdepth.audio/cart/72079486320662:1?payment=shop_pay">Bloom + 31 Plugins · $19</a>
+    </div>
+  </div>
+  <h2>More from the Bitdepth DSP Blog</h2>
+  <ul><li><a href="../attention-reverb-and-reservoir-fx/"><strong>Attention Reverb &amp; Reservoir FX</strong></a> — How Engram uses softmax attention to recall earlier chords inside a reverb tank, and how Revenant trains a 96-neuron reservoir live. Play Engram in WASM.</li><li><a href="../dual-path-high-gain-and-physical-cabs/"><strong>High-Gain Clarity Without Thin Low End</strong></a> — Why drop-tuned guitars smear under high gain, how Anvil crossfades dual saturation paths, and why Tolex models speaker physics instead of static IRs.</li><li><a href="../paulstretch-and-seven-tape-decays/"><strong>100× Stretch &amp; Progressive Tape Decay</strong></a> — Why raw paulstretch sounds sterile at 60x–100x, and how Halflife pairs phase-randomized spectral stretching with 7 progressive tape-wear circuits on Mac.</li></ul>
+  <p><a href="../">← All DSP &amp; Production Articles</a></p>
+  <section class="buy" aria-label="Get Bitdepth Studio Software">
+    <p><strong>One-time licenses. Zero subscriptions, zero iLok.</strong> Get <strong>Bloom DAW + All 31 Plugins</strong> for <strong>$19</strong> (Early Access Founder Tier, regularly $79), <strong>Complete Studio</strong> with Halflife for <strong>$39</strong> (regularly $149), curated studio racks for <strong>$29</strong>, or individual VST3/CLAP plugins from <strong>$14.99</strong>.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <a class="btn" href="https://shop.bitdepth.audio/cart/72079486320662:1?payment=shop_pay">Bloom + 31 Plugins · $19</a>
+      <a class="ghost" style="margin-left:0" href="https://shop.bitdepth.audio/cart/72091844411414:1?payment=shop_pay">Complete Studio · $39</a>
+      <a class="ghost" style="margin-left:0" href="https://shop.bitdepth.audio/collections/bundles">Bundles · $29</a>
+      <a class="ghost" style="margin-left:0" href="https://shop.bitdepth.audio/products/halflife">Halflife · $9.99</a>
+    </div>
+    <div class="trust-strip"><span>Apple-Notarized macOS + Win &amp; Linux</span><span>VST3 &amp; CLAP</span><span>No iLok / Zero DRM</span><span>All Updates Through v1</span></div>
+  </section>
+</main>
+<footer class="sitefoot">
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <a class="brand" href="../../"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#0e1320" stroke="#222b3e"/><path d="M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2" fill="none" stroke="#37e3cf" stroke-width="1.8"/></svg> BITDEPTH AUDIO</a>
+      <p>Independent audio software. Bloom DAW, Halflife, and 31 studio plugins — built for modern hardware with no subscriptions and no iLok.</p>
+    </div>
+    <div class="foot-col">
+      <h3>Products &amp; Pricing</h3>
+      <ul>
+        <li><a href="https://shop.bitdepth.audio/products/complete-studio">Complete Studio ($39)</a></li>
+        <li><a href="https://shop.bitdepth.audio/products/bloom">Bloom + 31 Plugins ($19)</a></li>
+        <li><a href="https://shop.bitdepth.audio/collections/bundles">Studio Bundles ($29)</a></li>
+        <li><a href="https://shop.bitdepth.audio/collections/plugins">Standalone Plugins ($14.99+)</a></li>
+        <li><a href="../../halflife/">Halflife ($9.99)</a></li>
+        <li><a href="../../bloom/">Bloom DAW</a></li>
+        <li><a href="../../bloom/try/">Try Bloom Live ($0)</a></li>
+        <li><a href="../../plugins/">All 31 Plugins</a></li>
+        <li><a href="../../samples/">Free 24-bit WAVs</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h3>Learn &amp; DSP</h3>
+      <ul>
+        <li><a href="../../blog/">DSP &amp; Producer Blog</a></li>
+        <li><a href="../../learn/">Learn Bloom</a></li>
+        <li><a href="../../features/">Features</a></li>
+        <li><a href="../../nam/">Neural Amp Modeler</a></li>
+        <li><a href="../../capture/">Hardware Capture</a></li>
+        <li><a href="../../how-it-works/">How It Works</a></li>
+        <li><a href="../../mcp/">Claude &amp; MCP</a></li>
+        <li><a href="../../faq/">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h3>Company</h3>
+      <ul>
+        <li><a href="https://shop.bitdepth.audio/">Bitdepth Storefront</a></li>
+        <li><a href="../../dashboard/">Downloads &amp; Account</a></li>
+        <li><a href="../../support/">Support &amp; Specs</a></li>
+        <li><a href="../../privacy/">Privacy Policy</a></li>
+        <li><a href="../../terms/">Terms &amp; License</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h3>Community</h3>
+      <ul>
+        <li><a href="https://www.youtube.com/@bitdepth_audio?sub_confirmation=1">YouTube</a></li>
+        <li><a href="https://www.tiktok.com/@bitdepth.audio">TikTok</a></li>
+        <li><a href="https://www.instagram.com/bitdepthaudio/">Instagram</a></li>
+        <li><a href="https://discord.com/invite/Pzs5bxfKk">Discord</a></li>
+        <li><a href="https://www.reddit.com/r/bitdepth_audio/">Reddit</a></li>
+        <li><a href="https://github.com/bitdepth-audio/stave-plugins">GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-base">
+    <span>© 2026 Bitdepth Audio. All rights reserved.</span>
+    <span>macOS 11+ (Apple Silicon) · Windows · Linux · VST3 · CLAP · NAM</span>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "984f8078410a4974a9859e4779ce409d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

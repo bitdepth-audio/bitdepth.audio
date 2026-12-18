@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bloom: the future of the DAW | Bitdepth Audio</title>
-<meta name="description" content="Bloom DAW + 31 VST3/CLAP plugins, Neural Amp Modeler, hardware capture &amp; Claude MCP. Apple Silicon macOS + Windows &amp; Linux. $0.99 early access.">
+<meta name="description" content="Bloom DAW + 31 VST3/CLAP plugins, NAM, hardware capture &amp; MCP for macOS, Windows &amp; Linux. $19 Early Access, $29 racks, $39 Complete Studio.">
 <link rel="canonical" href="https://bitdepth.audio/">
 <meta name="theme-color" content="#070a12">
 <meta name="author" content="Bitdepth Audio">
@@ -12,14 +12,14 @@
 <meta property="og:site_name" content="Bitdepth Audio">
 <meta property="og:url" content="https://bitdepth.audio/">
 <meta property="og:title" content="Bloom: the future of the DAW">
-<meta property="og:description" content="Bloom DAW + 31 VST3/CLAP plugins, Neural Amp Modeler, hardware capture &amp; Claude MCP. Apple Silicon macOS + Windows &amp; Linux. $0.99 early access.">
+<meta property="og:description" content="Bloom DAW + 31 VST3/CLAP plugins, NAM, hardware capture &amp; MCP for macOS, Windows &amp; Linux. $19 Early Access, $29 racks, $39 Complete Studio.">
 <meta property="og:image" content="https://bitdepth.audio/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Bloom, the future of the DAW. A DAW by Bitdepth Audio.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bloom: the future of the DAW">
-<meta name="twitter:description" content="Bloom DAW + 31 VST3/CLAP plugins, Neural Amp Modeler, hardware capture &amp; Claude MCP. Apple Silicon macOS + Windows &amp; Linux. $0.99 early access.">
+<meta name="twitter:description" content="Bloom DAW + 31 VST3/CLAP plugins, NAM, hardware capture &amp; MCP for macOS, Windows &amp; Linux. $19 Early Access, $29 racks, $39 Complete Studio.">
 <meta name="twitter:image" content="https://bitdepth.audio/img/og.png">
 <meta name="twitter:image:alt" content="Bloom, the future of the DAW. A DAW by Bitdepth Audio.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%230e1320'/%3E%3Cpath d='M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2' fill='none' stroke='%2337e3cf' stroke-width='1.8'/%3E%3C/svg%3E">
@@ -36,14 +36,23 @@
       "name": "Bitdepth Audio",
       "url": "https://bitdepth.audio/",
       "logo": "https://bitdepth.audio/img/apple-touch-icon.png",
-      "sameAs": ["https://www.youtube.com/@bitdepth_audio", "https://www.tiktok.com/@bitdepth.audio", "https://www.instagram.com/bitdepthaudio/", "https://github.com/bitdepth-audio", "https://www.reddit.com/r/bitdepth_audio/", "https://discord.com/invite/Pzs5bxfKk"]
+      "sameAs": [
+        "https://www.youtube.com/@bitdepth_audio",
+        "https://www.tiktok.com/@bitdepth.audio",
+        "https://www.instagram.com/bitdepthaudio/",
+        "https://github.com/bitdepth-audio",
+        "https://www.reddit.com/r/bitdepth_audio/",
+        "https://discord.com/invite/Pzs5bxfKk"
+      ]
     },
     {
       "@type": "WebSite",
       "@id": "https://bitdepth.audio/#website",
       "name": "Bitdepth Audio",
       "url": "https://bitdepth.audio/",
-      "publisher": { "@id": "https://bitdepth.audio/#org" },
+      "publisher": {
+        "@id": "https://bitdepth.audio/#org"
+      },
       "inLanguage": "en"
     },
     {
@@ -68,24 +77,73 @@
         "Local HTTP API, headless mode and offline rendering",
         "MCP server (bloom-mcp) with 44 tools"
       ],
-      "publisher": { "@id": "https://bitdepth.audio/#org" },
-      "author": { "@id": "https://bitdepth.audio/#org" },
+      "publisher": {
+        "@id": "https://bitdepth.audio/#org"
+      },
+      "author": {
+        "@id": "https://bitdepth.audio/#org"
+      },
       "offers": {
-        "@type": "Offer",
-        "url": "https://shop.bitdepth.audio/products/bloom",
+        "@type": "AggregateOffer",
         "priceCurrency": "USD",
-        "price": "0.99",
-        "availability": "https://schema.org/InStock",
-        "seller": { "@id": "https://bitdepth.audio/#org" }
+        "lowPrice": "19.00",
+        "highPrice": "39.00",
+        "offerCount": 2,
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Bloom DAW + All 31 Plugins (Early Access Founder Tier)",
+            "url": "https://shop.bitdepth.audio/products/bloom",
+            "priceCurrency": "USD",
+            "price": "19.00",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "Bitdepth Complete Studio (Bloom DAW + Halflife + All 31 Plugins)",
+            "url": "https://shop.bitdepth.audio/products/complete-studio",
+            "priceCurrency": "USD",
+            "price": "39.00",
+            "availability": "https://schema.org/InStock"
+          }
+        ]
       }
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "What is Bloom DAW?", "acceptedAnswer": { "@type": "Answer", "text": "Bloom is a low-latency digital audio workstation by Bitdepth Audio for Apple Silicon Macs with early Windows and Linux builds included, featuring docked VST3/CLAP hosting, native Neural Amp Modeler (.nam) support, hardware amp/pedal capture, 31 included Bitdepth plugins, and an MCP server for AI-assisted workflows." } },
-        { "@type": "Question", "name": "Which plugins are included with Bloom?", "acceptedAnswer": { "@type": "Answer", "text": "Bloom includes 31 Bitdepth Audio plugins on macOS (26 on early Windows and Linux builds)—including Anvil, Halo, Alnico, Strata, Fracture, Splinter, Streak, Ballast, Engram, Revenant, Replica, Opal, Chime, Aeolian, Dynamo, Vault, and Worldline—which also run in VST3 and CLAP hosts like Ableton Live, Reaper, Bitwig, and Studio One." } },
-        { "@type": "Question", "name": "How much does Bloom cost?", "acceptedAnswer": { "@type": "Answer", "text": "Bloom early access starts at $0.99 on the Bitdepth shop and includes every update through v1, with no subscription or iLok DRM." } },
-        { "@type": "Question", "name": "Does Bloom support Neural Amp Modeler and hardware capture?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Drag any .nam file and cab IR onto a track via Replica, or capture your own amp or pedal directly inside Bloom." } }
+        {
+          "@type": "Question",
+          "name": "What is Bloom DAW?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bloom is a low-latency digital audio workstation by Bitdepth Audio for Apple Silicon Macs with early Windows and Linux builds included, featuring docked VST3/CLAP hosting, native Neural Amp Modeler (.nam) support, hardware amp/pedal capture, 31 included Bitdepth plugins, and an MCP server for AI-assisted workflows."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which plugins are included with Bloom?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bloom includes 31 Bitdepth Audio plugins on macOS (26 on early Windows and Linux builds)—including Anvil, Halo, Alnico, Strata, Fracture, Splinter, Streak, Ballast, Engram, Revenant, Replica, Opal, Chime, Aeolian, Dynamo, Vault, and Worldline—which also run in VST3 and CLAP hosts like Ableton Live, Reaper, Bitwig, and Studio One."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does Bloom cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bloom DAW + All 31 Plugins is $19 during Early Access Founder Tier (regularly $79), and Bitdepth Complete Studio (Bloom + Halflife + All 31 Plugins) is $39 (regularly $149). Standalone VST3/CLAP plugins are $14.99–$19.99 and curated studio bundles are $29. Every license is a one-time purchase with no subscription and no iLok DRM."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Bloom support Neural Amp Modeler and hardware capture?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Drag any .nam file and cab IR onto a track via Replica, or capture your own amp or pedal directly inside Bloom."
+          }
+        }
       ]
     }
   ]
@@ -232,7 +290,7 @@ section.watch figcaption { font-size: 14px; margin-top: 8px; opacity: .8; }
 section.watch .more { margin-top: 16px; }
 
 
-/* Dry/Wet waveform cards, Halflife visual, & multi-offer grid */
+/* Dry/Wet waveform cards, Halflife visual, bundles, & multi-offer grid */
 .ab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; margin: 18px 0 12px; }
 .ab-card { --accent: var(--teal); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; transition: border-color .15s; }
 .ab-card:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
@@ -271,14 +329,32 @@ section.watch .more { margin-top: 16px; }
 .hl-shot { border-radius: 12px; border: 1px solid var(--line); background: #05070d; padding: 12px; display: block; }
 .hl-shot img { width: 100%; height: auto; display: block; border-radius: 8px; }
 .hl-demos { display: grid; gap: 10px; margin: 14px 0 16px; }
-.offers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.offers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
 .offer-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
 .offer-card.primary { border-color: color-mix(in srgb, var(--teal) 55%, var(--line)); background: linear-gradient(155deg, color-mix(in srgb, var(--teal) 9%, var(--panel)), var(--panel)); }
+.offer-card.studio { border-color: color-mix(in srgb, var(--amber) 55%, var(--line)); background: linear-gradient(155deg, color-mix(in srgb, var(--amber) 9%, var(--panel)), var(--panel)); }
 .offer-tag { font: 600 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--teal); }
+.offer-card.studio .offer-tag { color: var(--amber); }
 .offer-card h3 { margin: 0; font: 700 20px/1.2 var(--display); font-stretch: 112%; color: var(--fg); }
-.offer-price { font: 800 26px/1 var(--display); font-stretch: 112%; color: var(--amber); font-variant-numeric: tabular-nums; }
+.offer-price { font: 800 26px/1 var(--display); font-stretch: 112%; color: var(--amber); font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 8px; }
+.offer-price s { font: 500 13px/1 var(--mono); color: var(--dim); text-decoration: line-through; }
 .offer-card p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--dim); }
 .offer-card .offer-cta { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 6px; }
+.offer-card .offer-cta .btn { font-size: 13.5px; padding: 10px 14px; }
+.offer-card .offer-cta .ghost { font-size: 13.5px; padding: 9px 12px; }
+.bundle-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+.bundle-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.bundle-card:hover { border-color: color-mix(in srgb, var(--teal) 45%, var(--line)); }
+.bundle-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.bundle-head h3 { margin: 0; font: 700 18px/1.2 var(--display); font-stretch: 112%; color: var(--fg); }
+.bundle-price { font: 800 21px/1 var(--display); color: var(--amber); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bundle-price s { font: 500 12px/1 var(--mono); color: var(--dim); margin-left: 5px; }
+.bundle-card p { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--dim); }
+.bundle-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+.bundle-pills a { font: 500 11px/1 var(--mono); text-decoration: none; color: var(--fg); background: var(--raise); border: 1px solid var(--line); border-radius: 999px; padding: 4px 8px; }
+.bundle-pills a:hover { border-color: var(--teal); color: var(--teal); }
+.trust-strip { padding-top: 14px; border-top: 1px solid var(--line); font: 500 11.5px/1.5 var(--mono); letter-spacing: .04em; color: var(--dim); display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.trust-strip span::before { content: "✓ "; color: var(--teal); }
 @media (max-width: 820px) { .hl-split { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .wf-bars i { transition: none; } }
 
@@ -390,14 +466,17 @@ section.watch .more { margin-top: 16px; }
         </div>
       </div>
       <a href="learn/">Learn</a>
+      <a href="blog/">Blog</a>
       <div class="navdrop">
         <a class="navlink" href="https://shop.bitdepth.audio/">Shop</a>
         <button type="button" class="navtog" aria-expanded="false" aria-haspopup="true" aria-label="Shop submenu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
         <div class="navmenu">
-          <a href="https://shop.bitdepth.audio/">Storefront Home</a>
-          <a href="https://shop.bitdepth.audio/products/bloom">Bloom + 31 Plugins · $0.99</a>
+          <a href="https://shop.bitdepth.audio/products/complete-studio">Complete Studio · $39</a>
+          <a href="https://shop.bitdepth.audio/products/bloom">Bloom + 31 Plugins · $19</a>
+          <a href="https://shop.bitdepth.audio/collections/bundles">Studio Bundles · $29</a>
+          <a href="https://shop.bitdepth.audio/collections/plugins">Standalone Plugins · $14.99+</a>
           <a href="https://shop.bitdepth.audio/products/halflife">Halflife (Mac) · $9.99</a>
-          <a href="https://shop.bitdepth.audio/collections/all">All Software</a>
+          <a href="https://shop.bitdepth.audio/">Storefront Home</a>
           <a href="dashboard/">My Downloads &amp; Account</a>
         </div>
       </div>
@@ -416,22 +495,24 @@ section.watch .more { margin-top: 16px; }
     </nav>
     <nav class="cta">
       <a class="ghost" href="dashboard/">Downloads</a>
-      <a class="btn" id="buy" href="https://shop.bitdepth.audio/products/bloom">Buy early access <span>from $0.99</span></a>
+      <a class="ghost" href="https://shop.bitdepth.audio/products/complete-studio">Complete Studio · $39</a>
+      <a class="btn" id="buy" href="https://shop.bitdepth.audio/cart/72079486320662:1?payment=shop_pay">Bloom + 31 Plugins <span>· $19</span></a>
     </nav>
   </header>
 
   <main class="main">
     <section class="pitch">
-      <h1>Bloom <em>the future of the DAW</em></h1>
-      <p class="lede">Low-latency DAW for modern hardware, with 31 studio plugins, NAM &amp; capture, and no ads.</p>
+      <h1>Bloom <em>DAW + 31 plugins.</em></h1>
+      <p class="lede">Mac, Windows &amp; Linux. VST3, CLAP &amp; NAM. No DRM.</p>
       <div class="hero-actions" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
-        <a class="btn" href="https://shop.bitdepth.audio/products/bloom">Buy Bloom + 31 Plugins · $0.99</a>
+        <a class="btn" href="https://shop.bitdepth.audio/cart/72079486320662:1?payment=shop_pay">Bloom + 31 Plugins · $19</a>
+        <a class="ghost" href="https://shop.bitdepth.audio/products/complete-studio">Complete Studio · $39</a>
         <a class="ghost" href="bloom/try/">Try Live in Browser →</a>
         <a class="ghost" href="samples/">Free Samples</a>
       </div>
     </section>
 
-    <a class="daw-preview" href="bloom/try/" aria-label="Try Bloom DAW live in your browser">
+    <a class="daw-preview" href="bloom/try/" data-try-funnel aria-label="Try Bloom DAW live in your browser">
       <img src="img/bloom-preview.png" width="1408" height="824" alt="Bloom DAW running the Fault Glass multi-track session with Bitdepth Audio plugins">
     </a>
   </main>
@@ -443,18 +524,18 @@ section.watch .more { margin-top: 16px; }
     <a href="plugins/">View all 31 + upcoming →</a>
   </div>
   <div class="pstrip">
-    <a class="pitem" href="plugins/halo/"><img src="img/plugins/halo-card.webp" alt="Halo" loading="lazy"><span>Amp</span><b>Halo</b><small>High-headroom clean amp that blooms.</small></a>
-    <a class="pitem" href="plugins/anvil/"><img src="img/plugins/anvil-card.webp" alt="Anvil" loading="lazy"><span>Amp</span><b>Anvil</b><small>High-gain amp with Drop &amp; Collapse.</small></a>
-    <a class="pitem" href="plugins/alnico/"><img src="img/plugins/alnico-card.webp" alt="Alnico" loading="lazy"><span>0-In Guitar</span><b>Alnico</b><small>Waveguide electric guitar &amp; bass DI.</small></a>
-    <a class="pitem" href="plugins/engram/"><img src="img/plugins/engram-card.webp" alt="Engram" loading="lazy"><span>Reverb</span><b>Engram</b><small>Attention-memory reverb that answers.</small></a>
-    <a class="pitem" href="plugins/revenant/"><img src="img/plugins/revenant-card.webp" alt="Revenant" loading="lazy"><span>Neural FX</span><b>Revenant</b><small>96-neuron reservoir that learns live.</small></a>
-    <a class="pitem" href="plugins/fracture/"><img src="img/plugins/fracture-card.webp" alt="Fracture" loading="lazy"><span>Synth</span><b>Fracture</b><small>8-voice vowel &amp; stutter glitch synth.</small></a>
-    <a class="pitem" href="plugins/worldline/"><img src="img/plugins/worldline-card.webp" alt="Worldline" loading="lazy"><span>Time Warp</span><b>Worldline</b><small>Step-drawn temporal playhead warp.</small></a>
-    <a class="pitem" href="plugins/splinter/"><img src="img/plugins/splinter-card.webp" alt="Splinter" loading="lazy"><span>Percussion</span><b>Splinter</b><small>23 off-head rim, shell &amp; bell hits.</small></a>
-    <a class="pitem" href="plugins/strata/"><img src="img/plugins/strata-card.webp" alt="Strata" loading="lazy"><span>Fuzz</span><b>Strata</b><small>Circuit-modeled fuzz across 5 states.</small></a>
-    <a class="pitem" href="plugins/streak/"><img src="img/plugins/streak-card.webp" alt="Streak" loading="lazy"><span>Spectral</span><b>Streak</b><small>Pixel-sorted audio grain streaks.</small></a>
-    <a class="pitem" href="plugins/replica/"><img src="img/plugins/replica-card.webp" alt="Replica" loading="lazy"><span>NAM + IR</span><b>Replica</b><small>Neural Amp Modeler + cab IR loader.</small></a>
-    <a class="pitem" href="plugins/ballast/"><img src="img/plugins/ballast-card.webp" alt="Ballast" loading="lazy"><span>Bass</span><b>Ballast</b><small>Psychoacoustic sub harmonics.</small></a>
+    <a class="pitem" href="plugins/halo/"><img src="img/plugins/halo-card.webp" alt="Halo" loading="lazy"><span>Amp · $19.99</span><b>Halo</b><small>High-headroom clean amp that blooms.</small></a>
+    <a class="pitem" href="plugins/anvil/"><img src="img/plugins/anvil-card.webp" alt="Anvil" loading="lazy"><span>Amp · $19.99</span><b>Anvil</b><small>High-gain amp with Drop &amp; Collapse.</small></a>
+    <a class="pitem" href="plugins/alnico/"><img src="img/plugins/alnico-card.webp" alt="Alnico" loading="lazy"><span>0-In Guitar · $19.99</span><b>Alnico</b><small>Waveguide electric guitar &amp; bass DI.</small></a>
+    <a class="pitem" href="plugins/engram/"><img src="img/plugins/engram-card.webp" alt="Engram" loading="lazy"><span>Reverb · $19.99</span><b>Engram</b><small>Attention-memory reverb that answers.</small></a>
+    <a class="pitem" href="plugins/revenant/"><img src="img/plugins/revenant-card.webp" alt="Revenant" loading="lazy"><span>Neural FX · $19.99</span><b>Revenant</b><small>96-neuron reservoir that learns live.</small></a>
+    <a class="pitem" href="plugins/fracture/"><img src="img/plugins/fracture-card.webp" alt="Fracture" loading="lazy"><span>Synth · $19.99</span><b>Fracture</b><small>8-voice vowel &amp; stutter glitch synth.</small></a>
+    <a class="pitem" href="plugins/worldline/"><img src="img/plugins/worldline-card.webp" alt="Worldline" loading="lazy"><span>Time Warp · $19.99</span><b>Worldline</b><small>Step-drawn temporal playhead warp.</small></a>
+    <a class="pitem" href="plugins/splinter/"><img src="img/plugins/splinter-card.webp" alt="Splinter" loading="lazy"><span>Percussion · $14.99</span><b>Splinter</b><small>23 off-head rim, shell &amp; bell hits.</small></a>
+    <a class="pitem" href="plugins/strata/"><img src="img/plugins/strata-card.webp" alt="Strata" loading="lazy"><span>Fuzz · $19.99</span><b>Strata</b><small>Circuit-modeled fuzz across 5 states.</small></a>
+    <a class="pitem" href="plugins/streak/"><img src="img/plugins/streak-card.webp" alt="Streak" loading="lazy"><span>Spectral · $14.99</span><b>Streak</b><small>Pixel-sorted audio grain streaks.</small></a>
+    <a class="pitem" href="plugins/replica/"><img src="img/plugins/replica-card.webp" alt="Replica" loading="lazy"><span>NAM + IR · $19.99</span><b>Replica</b><small>Neural Amp Modeler + cab IR loader.</small></a>
+    <a class="pitem" href="plugins/ballast/"><img src="img/plugins/ballast-card.webp" alt="Ballast" loading="lazy"><span>Bass · $14.99</span><b>Ballast</b><small>Psychoacoustic sub harmonics.</small></a>
   </div>
 </section>
 
@@ -550,11 +631,11 @@ section.watch .more { margin-top: 16px; }
 </section>
 
 <section class="watch" id="halflife" aria-labelledby="halflife-h">
-  <h2 id="halflife-h">New: Halflife. <em>Paulstretch and tape decay.</em></h2>
+  <h2 id="halflife-h">Halflife. <em>100× Paulstretch and tape decay.</em></h2>
   <div class="hl-split">
     <a class="hl-shot" href="halflife/"><img src="img/halflife.webp" width="1040" height="650" alt="Halflife Mac app: paulstretch and seven tape decay effects" loading="lazy"></a>
     <div>
-      <p style="margin-top:0">Stretch any sound up to 100× per pass with seven switchable tape decay effects.</p>
+      <p style="margin-top:0">Stretch any sound up to 100× per pass with seven switchable tape decay effects. $9.99 standalone, or included in <b>Time, Tape &amp; Decay Suite ($29)</b> and <b>Complete Studio ($39)</b>.</p>
       <div class="hl-demos">
       <article class="ab-card" style="--accent:#ffb547" data-wet="audio/halflife/horns-glacier.mp3" data-wet-wf="14,30,40,46,55,69,75,96,79,82,87,79,76,82,73,85,80,74,73,73,77,78,77,76,76,71,72,72,79,73,73,71,72,77,72,77,74,81,68,70,70,75,73,85,73,73,72,80" data-dry="audio/halflife/horns-glacier-source.mp3" data-dry-wf="54,68,88,54,78,84,87,76,52,35,33,39,56,93,96,94,93,89,87,88,81,57,88,77,88,64,48,35,56,55,86,89,71,51,85,60,65,59,35,43,90,57,41,85,59,45,35,30">
         <div class="ab-head"><b>Horns Glacier (100× + Tape Wear)</b><a class="ab-plug" href="halflife/">Halflife</a></div>
@@ -576,37 +657,103 @@ section.watch .more { margin-top: 16px; }
       </article>
       </div>
       <div class="buyrow">
-        <a class="btn" href="https://shop.bitdepth.audio/products/halflife">Buy Halflife <span>$9.99</span></a>
-        <a class="ghost" href="halflife/">All 12 renders + free WAVs</a>
+        <a class="btn" href="https://shop.bitdepth.audio/cart/72079522496534:1?payment=shop_pay">Buy Halflife · $9.99</a>
+        <a class="ghost" href="halflife/">All 17 renders + free WAVs</a>
       </div>
     </div>
   </div>
 </section>
 
 <section class="why" id="why" aria-labelledby="why-h">
+  <div class="products-h" style="margin-bottom:0">
+    <h2 id="why-h" style="max-width:none;font-size:clamp(26px,3.6vw,40px)">One-time licenses. <em>No subscriptions. No iLok.</em></h2>
+    <a href="https://shop.bitdepth.audio/collections/plugins">Browse 31 standalone plugins ($14.99–$19.99) →</a>
+  </div>
   <div class="offers-grid">
     <article class="offer-card primary">
-      <span class="offer-tag">Early access · Everything included</span>
+      <span class="offer-tag">Best Value · Founder Tier</span>
       <h3>Bloom DAW + All 31 Plugins</h3>
-      <div class="offer-price">$0.99</div>
-      <p>Full DAW + all 31 VST3/CLAP plugins (macOS, Windows &amp; Linux), NAM &amp; capture, and updates through v1.</p>
-      <div class="offer-cta"><a class="btn" href="https://shop.bitdepth.audio/products/bloom">Buy Bloom · $0.99</a></div>
+      <div class="offer-price">$19 <s>$79</s></div>
+      <p>Full DAW + all 31 VST3/CLAP plugins (macOS notarized, Windows &amp; Linux), NAM &amp; hardware capture, 44-tool MCP, and all v1 updates.</p>
+      <div class="offer-cta"><a class="btn" href="https://shop.bitdepth.audio/cart/72079486320662:1?payment=shop_pay">1-Click Shop Pay · $19</a><a class="ghost" href="https://shop.bitdepth.audio/products/bloom">Details</a></div>
+    </article>
+    <article class="offer-card studio">
+      <span class="offer-tag">All-Access v1 Suite</span>
+      <h3>Bitdepth Complete Studio</h3>
+      <div class="offer-price">$39 <s>$149</s></div>
+      <p>Everything we make: Bloom DAW + Halflife (Mac) + all 31 VST3/CLAP plugins + 4 upcoming v1 plugins (Howl, Tails, Delta, Pull).</p>
+      <div class="offer-cta"><a class="btn" href="https://shop.bitdepth.audio/cart/72091844411414:1?payment=shop_pay">Complete Studio · $39</a><a class="ghost" href="https://shop.bitdepth.audio/products/complete-studio">Details</a></div>
     </article>
     <article class="offer-card">
       <span class="offer-tag">Standalone Mac App</span>
       <h3>Halflife</h3>
-      <div class="offer-price">$9.99</div>
-      <p>Extreme 100× paulstretch + seven tape effects for ambient beds, pads, and sound design.</p>
-      <div class="offer-cta"><a class="btn" href="https://shop.bitdepth.audio/products/halflife">Buy Halflife · $9.99</a></div>
+      <div class="offer-price">$9.99 <s>$19.99</s></div>
+      <p>Extreme 1×–100× paulstretch + seven switchable tape decay circuits for ambient beds, pads, and sound design.</p>
+      <div class="offer-cta"><a class="ghost" href="https://shop.bitdepth.audio/cart/72079522496534:1?payment=shop_pay">Buy Halflife · $9.99</a><a class="ghost" href="halflife/">Hear Demos</a></div>
     </article>
     <article class="offer-card">
       <span class="offer-tag">Free · No Signup</span>
       <h3>Try Live &amp; Free WAVs</h3>
       <div class="offer-price">$0</div>
-      <p>Run Bloom in WebAssembly or download 26 vetted, royalty-free 24-bit WAVs.</p>
+      <p>Run Bloom DAW &amp; all 31 plugins in WebAssembly or download 26 vetted, royalty-free 24-bit WAV renders.</p>
       <div class="offer-cta"><a class="ghost" href="bloom/try/">Try DAW</a><a class="ghost" href="samples/">Free WAVs</a></div>
     </article>
   </div>
+
+  <div>
+    <div class="products-h" style="margin-bottom:14px">
+      <h3 style="margin:0;font:700 22px/1.2 var(--display)">Curated Studio Racks · <span style="color:var(--amber)">$29 each</span></h3>
+      <a href="https://shop.bitdepth.audio/collections/bundles">View all bundles on shop.bitdepth.audio →</a>
+    </div>
+    <div class="bundle-grid">
+    <article class="bundle-card">
+      <div class="bundle-head"><h3>Heavy &amp; Physical Rig</h3><span class="bundle-price">$29<s>$115</s></span></div>
+      <p>Modern high-gain &amp; blooming clean amps, physical speaker cabinet modeling, 5-state ADAA fuzz, zero-sample waveguide guitar/bass DI, and NAM/capture playback.</p>
+      <div class="bundle-pills"><a href="plugins/anvil/">Anvil</a><a href="plugins/halo/">Halo</a><a href="plugins/tolex/">Tolex</a><a href="plugins/strata/">Strata</a><a href="plugins/replica/">Replica</a><a href="plugins/alnico/">Alnico</a></div>
+      <div class="offer-cta">
+        <a class="btn" href="https://shop.bitdepth.audio/cart/72092615082006:1?payment=shop_pay">1-Click Shop Pay · $29</a>
+        <a class="ghost" href="https://shop.bitdepth.audio/products/heavy-physical-rig">Details</a>
+      </div>
+    </article>
+    <article class="bundle-card">
+      <div class="bundle-head"><h3>Time, Tape &amp; Decay Suite</h3><span class="bundle-price">$29<s>$105</s></span></div>
+      <p>Halflife (100× paulstretch &amp; 7-circuit tape decay Mac app) plus 6 physical tape-loop, warped vinyl, clock-dive reverse, drawable time-warp, and audio pixel-sorting plugins.</p>
+      <div class="bundle-pills"><a href="halflife/">Halflife App</a><a href="plugins/ribbon/">Ribbon</a><a href="plugins/saga/">Saga</a><a href="plugins/heirloom/">Heirloom</a><a href="plugins/worldline/">Worldline</a><a href="plugins/eddy/">Eddy</a><a href="plugins/streak/">Streak</a></div>
+      <div class="offer-cta">
+        <a class="btn" href="https://shop.bitdepth.audio/cart/72092615376918:1?payment=shop_pay">1-Click Shop Pay · $29</a>
+        <a class="ghost" href="https://shop.bitdepth.audio/products/time-tape-decay-suite">Details</a>
+      </div>
+    </article>
+    <article class="bundle-card">
+      <div class="bundle-head"><h3>Living Space &amp; Neural FX</h3><span class="bundle-price">$29<s>$85</s></span></div>
+      <p>Softmax-attention memory reverb, 96-neuron online reservoir dreaming, 12-string sympathetic waveguide harp, coupled resonator gardens, and calibrated 8-line FDN space.</p>
+      <div class="bundle-pills"><a href="plugins/engram/">Engram</a><a href="plugins/revenant/">Revenant</a><a href="plugins/aeolian/">Aeolian</a><a href="plugins/smear/">Smear</a><a href="plugins/vault/">Vault</a></div>
+      <div class="offer-cta">
+        <a class="btn" href="https://shop.bitdepth.audio/cart/72092615507990:1?payment=shop_pay">1-Click Shop Pay · $29</a>
+        <a class="ghost" href="https://shop.bitdepth.audio/products/living-space-neural-fx">Details</a>
+      </div>
+    </article>
+    <article class="bundle-card">
+      <div class="bundle-head"><h3>Mastering &amp; Low-End Chain</h3><span class="bundle-price">$29<s>$105</s></span></div>
+      <p>40-band zero-latency auditory-masking auto-EQ, 8-band M/S dynamic resonance suppression, 4-topology multiband compression, psychoacoustic sub harmonics, and bit-exact spatial imaging.</p>
+      <div class="bundle-pills"><a href="plugins/lucid/">Lucid</a><a href="plugins/contour/">Contour</a><a href="plugins/multiband-comp/">Multiband</a><a href="plugins/ballast/">Ballast</a><a href="plugins/undertow/">Undertow</a><a href="plugins/meridian/">Meridian</a></div>
+      <div class="offer-cta">
+        <a class="btn" href="https://shop.bitdepth.audio/cart/72092615573526:1?payment=shop_pay">1-Click Shop Pay · $29</a>
+        <a class="ghost" href="https://shop.bitdepth.audio/products/zero-latency-mastering-chain">Details</a>
+      </div>
+    </article>
+    <article class="bundle-card">
+      <div class="bundle-head"><h3>Surreal Instrument Collection</h3><span class="bundle-price">$29<s>$120</s></span></div>
+      <p>8-voice vowel formant &amp; stutter choir, 23 off-head acoustic drum-stick articulations, impossible steam/rotor physical modeling, 4-op FM, zero-sample guitar/bass DI, and 7-mode spiral tremolo.</p>
+      <div class="bundle-pills"><a href="plugins/fracture/">Fracture</a><a href="plugins/splinter/">Splinter</a><a href="plugins/dynamo/">Dynamo</a><a href="plugins/opal/">Opal</a><a href="plugins/chime/">Chime</a><a href="plugins/alnico/">Alnico</a><a href="plugins/shiver/">Shiver</a></div>
+      <div class="offer-cta">
+        <a class="btn" href="https://shop.bitdepth.audio/cart/72092615639062:1?payment=shop_pay">1-Click Shop Pay · $29</a>
+        <a class="ghost" href="https://shop.bitdepth.audio/products/surreal-instrument-collection">Details</a>
+      </div>
+    </article>
+    </div>
+  </div>
+  <div class="trust-strip"><span>Apple-Notarized macOS + Windows &amp; Linux</span><span>VST3 &amp; CLAP Hosts (Ableton, Reaper, Bitwig, Studio One)</span><span>Zero DRM / No iLok</span><span>Instant Digital Delivery via Shop Pay</span></div>
 </section>
 <script>
 (function () {
@@ -685,27 +832,30 @@ section.watch .more { margin-top: 16px; }
   <div class="foot-inner">
     <div class="foot-brand">
       <a class="brand" href="./"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#0e1320" stroke="#222b3e"/><path d="M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2" fill="none" stroke="#37e3cf" stroke-width="1.8"/></svg> BITDEPTH AUDIO</a>
-      <p>Independent audio software. Bloom DAW and 31 studio plugins, built for modern hardware with no ads.</p>
+      <p>Independent audio software. Bloom DAW, Halflife, and 31 studio plugins — built for modern hardware with no subscriptions and no iLok.</p>
     </div>
     <div class="foot-col">
-      <h3>Products</h3>
+      <h3>Products &amp; Pricing</h3>
       <ul>
-        <li><a href="bloom/">Bloom DAW</a></li>
-        <li><a href="bloom/try/">Try Bloom Live</a></li>
-        <li><a href="plugins/">All 31 Plugins</a></li>
-        <li><a href="nam/">Neural Amp Modeler</a></li>
-        <li><a href="capture/">Hardware Capture</a></li>
-        <li><a href="samples/">Free Samples</a></li>
+        <li><a href="https://shop.bitdepth.audio/products/complete-studio">Complete Studio ($39)</a></li>
+        <li><a href="https://shop.bitdepth.audio/products/bloom">Bloom + 31 Plugins ($19)</a></li>
+        <li><a href="https://shop.bitdepth.audio/collections/bundles">Studio Bundles ($29)</a></li>
+        <li><a href="https://shop.bitdepth.audio/collections/plugins">Standalone Plugins ($14.99+)</a></li>
         <li><a href="halflife/">Halflife ($9.99)</a></li>
-        <li><a href="https://shop.bitdepth.audio/products/bloom">Early Access ($0.99)</a></li>
-        <li><a href="https://shop.bitdepth.audio/">Bitdepth Shop</a></li>
+        <li><a href="bloom/">Bloom DAW</a></li>
+        <li><a href="bloom/try/">Try Bloom Live ($0)</a></li>
+        <li><a href="plugins/">All 31 Plugins</a></li>
+        <li><a href="samples/">Free 24-bit WAVs</a></li>
       </ul>
     </div>
     <div class="foot-col">
-      <h3>Learn</h3>
+      <h3>Learn &amp; DSP</h3>
       <ul>
+        <li><a href="blog/">DSP &amp; Producer Blog</a></li>
         <li><a href="learn/">Learn Bloom</a></li>
         <li><a href="features/">Features</a></li>
+        <li><a href="nam/">Neural Amp Modeler</a></li>
+        <li><a href="capture/">Hardware Capture</a></li>
         <li><a href="how-it-works/">How It Works</a></li>
         <li><a href="mcp/">Claude &amp; MCP</a></li>
         <li><a href="faq/">FAQ</a></li>
@@ -714,7 +864,7 @@ section.watch .more { margin-top: 16px; }
     <div class="foot-col">
       <h3>Company</h3>
       <ul>
-        <li><a href="https://shop.bitdepth.audio/">Storefront</a></li>
+        <li><a href="https://shop.bitdepth.audio/">Bitdepth Storefront</a></li>
         <li><a href="dashboard/">Downloads &amp; Account</a></li>
         <li><a href="support/">Support &amp; Specs</a></li>
         <li><a href="privacy/">Privacy Policy</a></li>
@@ -810,6 +960,11 @@ section.watch .more { margin-top: 16px; }
   await ready;
   document.documentElement.classList.remove("wait");
 })();
+</script>
+
+<script type="module">
+import { initMarketingTryTriggers } from "./bloom/try/try-funnel.js?v=1";
+initMarketingTryTriggers();
 </script>
 
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "984f8078410a4974a9859e4779ce409d"}'></script><!-- End Cloudflare Web Analytics -->

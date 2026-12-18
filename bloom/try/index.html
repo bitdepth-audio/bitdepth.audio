@@ -67,8 +67,10 @@ html, body { height: 100%; margin: 0; background: var(--ground); color: var(--fg
 .btn { display: inline-flex; align-items: center; gap: 6px; border-radius: 7px; padding: 9px 14px; font: 600 13.5px/1 var(--body); text-decoration: none; background: var(--teal); color: #04110f; white-space: nowrap; box-shadow: 0 0 22px color-mix(in srgb, var(--teal) 30%, transparent); }
 .btn:hover { filter: brightness(1.08); }
 .daw { position: relative; min-height: 0; height: 100%; border: 1px solid color-mix(in srgb, var(--teal) 26%, var(--line)); border-radius: 10px; overflow: hidden; background: var(--panel); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
-#bloom-canvas { width: 100%; height: 100%; display: block; outline: none; cursor: pointer; opacity: 0; transition: opacity .3s ease; }
+#bloom-canvas { width: 100%; height: 100%; display: block; outline: none; cursor: pointer; opacity: 0; transition: opacity .3s ease, filter .22s ease; }
 #bloom-canvas.ready { opacity: 1; }
+.daw.is-locked #bloom-canvas { filter: blur(4px) brightness(.72); pointer-events: none; }
+.daw.is-locked .bloom-hint { opacity: 0; }
 .bloom-boot { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; font: 500 12.5px/1.5 var(--mono); color: var(--dim); background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--panel) 88%, #162036) 0%, var(--panel) 72%); pointer-events: none; transition: opacity .3s ease; }
 .bloom-boot.gone { opacity: 0; }
 .bloom-boot .spin { width: 15px; height: 15px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--teal) 18%, var(--line)); border-top-color: var(--teal); animation: bspin .8s linear infinite; }
@@ -91,8 +93,8 @@ html, body { height: 100%; margin: 0; background: var(--ground); color: var(--fg
     <nav class="cta">
       <a class="ghost" href="../">Bloom Overview</a>
       <a class="ghost" href="../../plugins/">31 Plugins</a>
-      <a class="ghost" href="https://shop.bitdepth.audio/">Shop</a>
-      <a class="btn" href="https://shop.bitdepth.audio/products/bloom">Buy early access · $0.99</a>
+      <a class="ghost" href="https://shop.bitdepth.audio/products/complete-studio">Complete Studio · $39</a>
+      <a class="btn" href="https://shop.bitdepth.audio/cart/72079486320662:1?payment=shop_pay">Unlock Desktop + 31 Plugins · $19</a>
     </nav>
   </header>
 
@@ -104,6 +106,8 @@ html, body { height: 100%; margin: 0; background: var(--ground); color: var(--fg
 </div>
 
 <script type="module">
+import { initTryPageGate } from "./try-funnel.js?v=1";
+initTryPageGate();
 (async function () {
   const boot = document.getElementById("bloom-boot");
   try {

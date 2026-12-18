@@ -29,6 +29,28 @@
   const boot = host.querySelector("[data-boot]");
   const fallback = host.querySelector("[data-fallback]");
   const playLabel = playBtn ? (playBtn.textContent || "▶ Play clip") : "▶ Play clip";
+  const plugName = host.dataset.name || (slug ? slug.charAt(0).toUpperCase() + slug.slice(1) : "Plugin");
+  const plugPrice = host.dataset.price || "19.99";
+  const plugHandle = host.dataset.handle || slug;
+  const plugVariant = host.dataset.variant || "";
+  let unlockShown = false;
+
+  function revealUnlockBar() {
+    if (unlockShown) return;
+    unlockShown = true;
+    const u = document.createElement("div");
+    u.className = "live-unlock";
+    u.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:9px 12px;background:#11192a;border-top:1px solid #222b3e;font:500 11.5px/1.35 'JetBrains Mono',monospace;color:#c9d0de";
+    const soloHref = plugVariant
+      ? `https://shop.bitdepth.audio/cart/${encodeURIComponent(plugVariant)}:1?payment=shop_pay`
+      : `https://shop.bitdepth.audio/products/${encodeURIComponent(plugHandle)}`;
+    u.innerHTML = `<span>Unlock <b>${plugName}</b> as VST3 &amp; CLAP (macOS, Win, Linux · no iLok)</span>` +
+      `<span style="display:flex;flex-wrap:wrap;gap:6px">` +
+      `<a href="${soloHref}" style="text-decoration:none;padding:6px 10px;border-radius:6px;border:1px solid #2a3448;color:#e3e8f2">Standalone · $${plugPrice}</a>` +
+      `<a href="https://shop.bitdepth.audio/cart/72079486320662:1?payment=shop_pay" style="text-decoration:none;padding:6px 10px;border-radius:6px;background:#37e3cf;color:#04110f;font-weight:700">All 31 Plugins + Bloom · $19 →</a>` +
+      `</span>`;
+    host.appendChild(u);
+  }
 
   let mod, plugin;
   try {
@@ -238,6 +260,7 @@
   });
 
   playBtn.addEventListener("click", async () => {
+    revealUnlockBar();
     playing = !playing;
     playBtn.classList.toggle("on", playing);
     playBtn.textContent = playing ? "■ Stop" : playLabel;
@@ -266,6 +289,7 @@
   });
 
   presetSel.addEventListener("change", () => {
+    revealUnlockBar();
     applyPreset(Number(presetSel.value), true);
   });
 
@@ -276,6 +300,7 @@
 
   let dragging = false;
   canvas.addEventListener("pointerdown", (e) => {
+    revealUnlockBar();
     dragging = true;
     try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
     const [x, y] = coords(e);

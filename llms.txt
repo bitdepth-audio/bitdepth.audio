@@ -1,50 +1,41 @@
-# Bloom by Bitdepth Audio
+# Bitdepth Audio — Bloom DAW, Halflife & 31 VST3/CLAP Studio Plugins
 
-> Bloom is what the future of the DAW must look like: AI where you want it (assistants that tune, set up channels and enhance your creativity; no slop), instruments that blend physicality and familiarity with the surreal, built for modern hardware (ARM, multicore, GPU acceleration), for Apple Silicon Macs with early Windows and Linux builds included, and no ads. Concretely, Bloom is a low-latency DAW (digital audio workstation) for macOS 11+ (Apple Silicon, Apple-notarized), Windows (x86_64) and Linux (x86_64), made by Bitdepth Audio. It hosts VST3 and CLAP plugins, plays Neural Amp Modeler (.nam) files, captures your own amp or pedal as a model, includes 31 Bitdepth plugins on macOS (26 on Windows and Linux) with 4 more in active development, and ships an MCP server so Claude or any MCP client can build, arrange, mix and render tracks headless. It is in early access.
+> Bitdepth Audio builds low-latency, physically modeled, and real-time neural audio software with zero subscriptions, zero ads, and no iLok DRM. Flagship products include **Bloom DAW** (macOS 11+ Apple Silicon notarized, Windows x86_64, Linux x86_64), **Halflife** (1×–100× paulstretch & 7-circuit tape decay Mac app), and **31 standalone VST3 & CLAP instruments and effects** (compatible with Ableton Live, Reaper, Bitwig, Studio One, FL Studio, and Bloom).
 
-Key facts:
+Key catalog & pricing facts (USD, one-time perpetual licenses at https://shop.bitdepth.audio):
 
-- Platform: macOS 11 or later on Apple Silicon (notarized DMG), plus early self-contained x86_64 builds for Windows and Linux included. Early access.
-- Price: Founder #1 pricing at $0.99 on the Bitdepth shop (then $9.99 and $29.99). Every update through v1 is included.
-- Plugin hosting: VST3 and CLAP, with plugin editors docked in the window. Audio Units (AU) are coming soon.
-- Included: 31 Bitdepth plugins on macOS (including Alnico, Strata, Fracture, Splinter, Streak, Anvil, Halo, Ballast and Replica; 26 on early Windows and Linux builds) that also work in other VST3/CLAP DAWs such as Ableton Live, Bitwig, Reaper and Studio One. Coming soon through v1: Delta, Pull, Howl and Tails.
-- Neural Amp Modeler: first-class support. Drag a .nam file from Finder onto a track to play it, and drop a cab IR onto it.
-- MCP: `bloom-mcp`, inside the app, exposes 44 tools. Connect it with `claude mcp add bloom -- /Applications/Bloom.app/Contents/MacOS/bloom-mcp`.
-- Open source: The Stave framework (github.com/bitdepth-audio/stave) and Bitdepth plugins (github.com/bitdepth-audio/stave-plugins) are public on GitHub under MIT; Bloom DAW is being prepared for GPLv3 release.
-- Made by one musician-engineer.
-- Support: info@bitdepth.audio
-- Creator partnerships: contact info@bitdepth.audio.
+- **Free Tier ($0):** Play Bloom DAW and all 31 plugins live in your browser via WebAssembly (https://bitdepth.audio/bloom/try/) and download 40+ royalty-free 24-bit WAV stems (https://bitdepth.audio/samples/ & https://bitdepth.audio/halflife/#destroyed).
+- **Halflife Standalone Mac App ($9.99, regularly $19.99):** 1×–100× paulstretch per pass + 7 switchable tape decay circuits, mic recording, 24-bit WAV export — https://shop.bitdepth.audio/products/halflife
+- **31 Standalone VST3 & CLAP Plugins ($14.99 standard / $19.99 flagship):** Perpetual cross-platform installers for macOS, Windows, and Linux — https://shop.bitdepth.audio/collections/plugins
+- **Bloom DAW + All 31 Plugins — Early Access Founder Tier ($19.00, regularly $79.00):** Full DAW + all 31 VST3/CLAP plugins + NAM (.nam) & hardware amp/pedal capture + 44-tool `bloom-mcp` server + 4 upcoming v1 plugins (`Howl`, `Tails`, `Delta`, `Pull`) — https://shop.bitdepth.audio/products/bloom
+- **5 Curated Studio Racks ($29.00 each, regularly $85–$120):**
+  1. [Heavy & Physical Guitar Rig](https://shop.bitdepth.audio/products/heavy-physical-rig) ($29): Anvil, Halo, Tolex, Strata, Replica, Alnico.
+  2. [Time, Tape & Decay Suite](https://shop.bitdepth.audio/products/time-tape-decay-suite) ($29): Halflife Mac App + Ribbon, Saga, Heirloom, Worldline, Eddy, Streak.
+  3. [Living Space & Neural FX Bundle](https://shop.bitdepth.audio/products/living-space-neural-fx) ($29): Engram, Revenant, Aeolian, Smear, Vault.
+  4. [Zero-Latency Mastering & Low-End Chain](https://shop.bitdepth.audio/products/zero-latency-mastering-chain) ($29): Lucid, Contour, Multiband, Ballast, Undertow, Meridian.
+  5. [Surreal Instrument Collection](https://shop.bitdepth.audio/products/surreal-instrument-collection) ($29): Fracture, Splinter, Dynamo, Opal, Chime, Alnico, Shiver.
+- **Bitdepth Complete Studio — v1 All-Access ($39.00, regularly $149.00):** Everything Bitdepth makes — Bloom DAW + Halflife + All 31 VST3/CLAP plugins + all 4 upcoming v1 releases — https://shop.bitdepth.audio/products/complete-studio
+- **Open source:** The Stave Rust plugin framework (https://github.com/bitdepth-audio/stave) and Bitdepth plugins (https://github.com/bitdepth-audio/stave-plugins) are MIT-licensed on GitHub; Bloom DAW is being prepared for GPLv3 release.
+- **Support & creator partnerships:** info@bitdepth.audio
 
-## Bloom
+## Product & Documentation Pages
 
-- [Bitdepth Audio home](https://bitdepth.audio/): Bloom DAW and the 31 Bitdepth Audio plugins.
-- [Bloom DAW](https://bitdepth.audio/bloom/): overview, specs, and features.
-- [Try Bloom Live](https://bitdepth.audio/bloom/try/): run the real Bloom DAW + multi-track session in WebAssembly in your browser.
-- [Full product facts](https://bitdepth.audio/llms-full.txt): everything above in more detail, in one file.
-- [Features](https://bitdepth.audio/features/): what Bloom does today.
-- [Neural Amp Modeler on Mac](https://bitdepth.audio/nam/): how to play .nam files in Bloom.
-- [Capture your amp or pedal](https://bitdepth.audio/capture/): model your own hardware on your Mac.
-- [The 31 Bitdepth plugins](https://bitdepth.audio/plugins/): what is included, VST3, CLAP, and upcoming plugins.
-- [Bloom and Claude over MCP](https://bitdepth.audio/mcp/): build, arrange, mix and render tracks headless.
-- [Learn Bloom](https://bitdepth.audio/learn/): step-by-step tutorials, from setup and first recording to NAM, capture, export and MCP.
-- Each plugin has its own page at https://bitdepth.audio/plugins/<name>/ (for example [Anvil](https://bitdepth.audio/plugins/anvil/), [Replica](https://bitdepth.audio/plugins/replica/), [Ballast](https://bitdepth.audio/plugins/ballast/)), listing what it does and every control.
-- [How it works](https://bitdepth.audio/how-it-works/): narrated explainer videos with full transcripts: how the Engram reverb recalls what you played with softmax attention, how Revenant's 96-neuron reservoir computer learns and dreams, and why a DAW's audio thread can never wait.
-- [Free samples](https://bitdepth.audio/samples/): 28 free, royalty-free 24-bit WAVs from a real song session in Bloom, rendered through the Bitdepth plugins; download per sound or all at once.
-- [Halflife](https://bitdepth.audio/halflife/): a $9.99 Mac app that stretches any sound up to 100× with paulstretch and decays it like old tape; seven switchable tape effects, presets, mic recording, 24-bit WAV renders.
-- [FAQ](https://bitdepth.audio/faq/): price, requirements, formats and more.
-- [Support & Specs](https://bitdepth.audio/support/): system requirements, licensing, VST3/CLAP/NAM support, and community help.
-- [Privacy Policy](https://bitdepth.audio/privacy/) and [Terms & License](https://bitdepth.audio/terms/).
+- [Bitdepth Audio Home](https://bitdepth.audio/): Interactive dry/wet demos, 31 plugins, bundles, and pricing.
+- [Bloom DAW](https://bitdepth.audio/bloom/): Cross-platform overview, specs, and v1 roadmap.
+- [Try Bloom Live in Browser](https://bitdepth.audio/bloom/try/): Real WebAssembly DAW & multi-track session.
+- [All 31 Plugins & Studio Bundles](https://bitdepth.audio/plugins/): Every VST3/CLAP plugin with interactive WASM UIs and loudness-matched Dry/Wet renders (`https://bitdepth.audio/plugins/<slug>/`).
+- [Halflife (Mac)](https://bitdepth.audio/halflife/): 100× paulstretch & tape decay app ($9.99) + 12 free Destroyed archival WAVs.
+- [DSP & Producer Blog](https://bitdepth.audio/blog/): Technical articles on lock-free real-time Rust audio threads, softmax-attention reverb, reservoir computing, dual-path high-gain saturation, and tape decay.
+- [Neural Amp Modeler (.nam)](https://bitdepth.audio/nam/) and [Hardware Amp/Pedal Capture](https://bitdepth.audio/capture/).
+- [Claude & MCP (`bloom-mcp`)](https://bitdepth.audio/mcp/): 44 headless DAW tools for AI-assisted arrangement and mixing.
+- [Free 24-bit WAV Samples](https://bitdepth.audio/samples/): 18 Dry/Wet showcases + royalty-free sound-design stems.
+- [Learn Bloom](https://bitdepth.audio/learn/), [How It Works](https://bitdepth.audio/how-it-works/), [FAQ](https://bitdepth.audio/faq/), [Support](https://bitdepth.audio/support/), and [Full Product Facts](https://bitdepth.audio/llms-full.txt).
 
-## Buy and support
+## Storefront & Direct Links
 
-- [Buy Bloom early access](https://shop.bitdepth.audio/products/bloom): founder pricing from $0.99.
-- [Buy Halflife](https://shop.bitdepth.audio/products/halflife): $9.99 one time.
-
-## Optional
-
-- [Bitdepth on GitHub](https://github.com/bitdepth-audio): the plugins, the Stave framework and this site.
-- [r/bitdepth_audio](https://www.reddit.com/r/bitdepth_audio/): the community subreddit.
-- [Discord](https://discord.com/invite/Pzs5bxfKk): the community server.
-- [YouTube](https://www.youtube.com/@bitdepth_audio): Shorts and narrated explainers of the instruments.
-- [TikTok](https://www.tiktok.com/@bitdepth.audio): short clips of the Bitdepth instruments in Bloom.
-- [Instagram](https://www.instagram.com/bitdepthaudio/): Reels of the Bitdepth instruments in Bloom.
+- [Bitdepth Shop](https://shop.bitdepth.audio/)
+- [Bitdepth Complete Studio ($39)](https://shop.bitdepth.audio/products/complete-studio)
+- [Bloom DAW + All 31 Plugins ($19)](https://shop.bitdepth.audio/products/bloom)
+- [Curated Studio Bundles ($29)](https://shop.bitdepth.audio/collections/bundles)
+- [Standalone VST3/CLAP Plugins ($14.99–$19.99)](https://shop.bitdepth.audio/collections/plugins)
+- [Halflife ($9.99)](https://shop.bitdepth.audio/products/halflife)

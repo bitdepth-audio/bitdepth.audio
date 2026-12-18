@@ -187,7 +187,8 @@ _body = f"""  <p class="answer">18 loudness-matched <b>Full Wet ↔ Dry</b> plug
   <p style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 28px">
     <a class="btn" href="{_SIG_REL}">Download {len(_sig_items)} Signature WAVs <span>24-bit · Free</span></a>
     <a class="ghost" href="{_SES_REL}">Download Session WAVs</a>
-    <a class="ghost" href="{BUY}">Buy Bloom + 31 Plugins · $0.99</a>
+    <a class="ghost" href="https://shop.bitdepth.audio/cart/72079486320662:1?payment=shop_pay">Bloom + 31 Plugins · $19</a>
+    <a class="ghost" href="https://shop.bitdepth.audio/products/complete-studio">Complete Studio · $39</a>
   </p>
   <h2>Full-Wet Plugin Showcase (18 Stems · Instant Dry ↔ Wet)</h2>
   <div class="ab-grid">
@@ -209,18 +210,25 @@ _body = f"""  <p class="answer">18 loudness-matched <b>Full Wet ↔ Dry</b> plug
 {qa_html(_faq)}
   <div class="offers-grid">
     <article class="offer-card primary">
-      <span class="offer-tag">Early access</span>
+      <span class="offer-tag">Best Value · Founder Tier</span>
       <h3>Bloom DAW + All 31 Plugins</h3>
-      <div class="offer-price">$0.99</div>
-      <p>Every plugin you just auditioned (VST3 &amp; CLAP) plus Bloom DAW, through v1.</p>
-      <div class="offer-cta"><a class="btn" href="{BUY}">Buy Everything · $0.99</a></div>
+      <div class="offer-price">$19 <s>$79</s></div>
+      <p>Every plugin you just auditioned (VST3 &amp; CLAP) plus Bloom DAW on macOS, Windows &amp; Linux, through v1.</p>
+      <div class="offer-cta"><a class="btn" href="https://shop.bitdepth.audio/cart/72079486320662:1?payment=shop_pay">1-Click Shop Pay · $19</a><a class="ghost" href="{BUY}">Details</a></div>
+    </article>
+    <article class="offer-card studio">
+      <span class="offer-tag">All-Access v1 Suite</span>
+      <h3>Bitdepth Complete Studio</h3>
+      <div class="offer-price">$39 <s>$149</s></div>
+      <p>Bloom DAW + Halflife (Mac) + All 31 VST3/CLAP plugins + 4 upcoming v1 instruments &amp; FX.</p>
+      <div class="offer-cta"><a class="btn" href="https://shop.bitdepth.audio/cart/72091844411414:1?payment=shop_pay">Complete Studio · $39</a></div>
     </article>
     <article class="offer-card">
-      <span class="offer-tag">Mac App</span>
-      <h3>Halflife</h3>
-      <div class="offer-price">$9.99</div>
-      <p>100× paulstretch per pass with seven switchable tape decay effects.</p>
-      <div class="offer-cta"><a class="ghost" href="{_BUY_HL}">Buy Halflife · $9.99</a></div>
+      <span class="offer-tag">Curated Racks &amp; Standalone</span>
+      <h3>Studio Bundles &amp; Halflife</h3>
+      <div class="offer-price">$9.99–$29</div>
+      <p>Halflife ($9.99), standalone VST3/CLAP plugins ($14.99–$19.99), or 5 curated genre racks ($29).</p>
+      <div class="offer-cta"><a class="ghost" href="https://shop.bitdepth.audio/collections/bundles">Bundles · $29</a><a class="ghost" href="{_BUY_HL}">Halflife · $9.99</a></div>
     </article>
   </div>"""
 

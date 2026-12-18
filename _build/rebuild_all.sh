@@ -18,5 +18,11 @@ python3 "$ROOT/_build/samples_page.py"
 echo "==> Updating homepage & core SEO..."
 python3 "$ROOT/_build/update_home.py"
 
+echo "==> Syncing catalog, pricing, bundles & AI facts across reading pages..."
+python3 "$ROOT/_build/sync_site_catalog.py"
+
+echo "==> Building /blog/ articles, RSS feed & sitemap.xml..."
+python3 "$ROOT/_build/blog_pages.py"
+
 echo "==> Running full site verification..."
 python3 "$ROOT/_build/verify_site.py"

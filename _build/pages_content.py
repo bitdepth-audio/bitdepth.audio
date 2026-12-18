@@ -80,7 +80,7 @@ write("nam", page(
     slug="nam", crumb="Neural Amp Modeler",
     title="Neural Amp Modeler DAW for Mac: play .nam files in Bloom",
     og_title="Neural Amp Modeler on Mac: play .nam files in Bloom",
-    desc="Play Neural Amp Modeler (.nam) files and cab IRs natively in Bloom on Mac, or load Replica as VST3/CLAP. Drag-and-drop workflow and model browser.",
+    desc="Play Neural Amp Modeler (.nam) files and cab IRs natively in Bloom on Mac, or load Replica as VST3/CLAP ($19.99 standalone or $19 w/ Bloom + 31 plugins).",
     h1="Neural Amp Modeler", h1em="play .nam files on your Mac", body=nam_body,
     ld=[howto("How to play a Neural Amp Modeler .nam file on a Mac in Bloom",
               "Load a .nam model onto a track in Bloom and add a cabinet IR.", nam_steps), faq_ld(nam_qas)]))
@@ -229,7 +229,7 @@ faq = [
     ("Is Bloom available on Windows or Linux?",
      "Not yet. Mac is the first target, and Early x86_64 builds for Windows and Linux are included."),
     ("How much does Bloom cost?",
-     "Bloom is in early access with Founder #1 pricing at $0.99 on the Bitdepth shop (then $9.99 and $29.99). Every update through v1 is included."),
+     "Bloom is in early access with Early Access Founder Tier pricing at $19 on the Bitdepth shop ($39 Complete Studio with Halflife). Every update through v1 is included."),
     ("Where do I buy Bloom?",
      "On the Bitdepth shop, at shop.bitdepth.audio/products/bloom."),
     ("Can I support development without buying?",
@@ -259,7 +259,7 @@ faq = [
     ("Who makes Bloom?",
      "One musician-engineer, under the name Bitdepth Audio."),
 ]
-faq_body = f"""  <p class="answer">Bloom is the future of the DAW: a low-latency DAW with AI where you want it, surreal instruments and no ads, made by Bitdepth Audio and in early access from $0.99. Here are short answers to the common questions.</p>
+faq_body = f"""  <p class="answer">Bloom is the future of the DAW: a low-latency DAW with AI where you want it, surreal instruments and no ads, made by Bitdepth Audio and in early access from $19. Here are short answers to the common questions.</p>
 {qa_html(faq)}
   <p>More detail: <a href="../features/">features</a>, <a href="../nam/">Neural Amp Modeler</a>, <a href="../capture/">capture</a>, <a href="../plugins/">plugins</a> and <a href="../mcp/">MCP</a>.</p>"""
 write("faq", page(
@@ -276,7 +276,7 @@ write("bloom", page(
     body=f"""  <p class="answer">Bloom is a low-latency DAW built for modern hardware (ARM, multicore, GPU), with AI where you want it, surreal physical instruments, 31 included Bitdepth plugins, and no ads.</p>
   <p style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:20px 0 28px">
     <a class="btn" href="try/">Try Bloom in Browser →</a>
-    <a class="ghost" href="{BUY}">Buy early access · $0.99+</a>
+    <a class="ghost" href="{BUY}">Buy early access · $19+</a>
   </p>
   <ul class="specs">
     <li>macOS 11+ (Apple Silicon)</li>
@@ -301,7 +301,7 @@ write("bloom", page(
         "url": f"{SITE}/bloom/", "applicationCategory": "MultimediaApplication",
         "applicationSubCategory": "Digital audio workstation",
         "operatingSystem": "macOS 11 or later (Apple Silicon)",
-        "offers": {"@type": "Offer", "url": BUY, "priceCurrency": "USD", "price": "0.99", "availability": "https://schema.org/InStock"},
+        "offers": {"@type": "Offer", "url": BUY, "priceCurrency": "USD", "price": "19.00", "availability": "https://schema.org/InStock"},
     }]))
 
 # ---------------------------------------------------------------- halflife
@@ -324,7 +324,7 @@ hl_qas = [
     ("How much is it?",
      "$9.99, one time."),
 ]
-hl_body = f"""  <p class="answer">Halflife is a small Mac app that stretches any sound up to 100 times longer with paulstretch and lets it slowly come apart like old tape. $9.99, one time.</p>
+hl_body = f"""  <p class="answer">Stretch any sound up to 100× with seven switchable tape decay effects. macOS, $9.99 one-time.</p>
   <figure class="stage" style="--accent:#b78cff"><img src="../img/halflife.webp" width="1960" height="1490" alt="The Halflife app: source and output waveforms, stretch, decay and tape controls"></figure>
   <p><a class="btn" href="{HALFLIFE_BUY}">Buy Halflife <span>$9.99</span></a></p>
   <p>It uses the same hardware-style panel as the Bitdepth plugins: the source waveform on one screen, the render on the other, and every tape effect on its own switch. Renders are 24-bit WAV files you can drop into Bloom or any DAW.</p>
@@ -336,7 +336,7 @@ write("halflife", page(
     title="Halflife: paulstretch and tape decay for Mac, $9.99",
     og_title="Halflife — stretch any sound 100× and let it decay like tape",
     desc="Halflife stretches any sound up to 100× with paulstretch and decays it like old tape: seven switchable tape effects, presets, mic recording, 24-bit WAV renders. Mac, $9.99.",
-    h1="Halflife", h1em="paulstretch and tape decay, for sounds that refuse to end", body=hl_body,
+    h1="Halflife", h1em="100× stretch & tape decay.", body=hl_body,
     ld=[{
         "@type": "SoftwareApplication", "@id": f"{SITE}/#halflife",
         "name": "Halflife", "url": f"{SITE}/halflife/", "applicationCategory": "MultimediaApplication",
@@ -353,7 +353,7 @@ support_qas = [
     ("What plugin formats does Bloom host and ship?",
      "Bloom hosts VST3 and CLAP plugins and Neural Amp Modeler (.nam) files. The 31 included Bitdepth plugins also ship as VST3 and CLAP for Ableton Live, Reaper, Bitwig, and Studio One."),
     ("How do updates and licensing work?",
-     "Early access is $0.99 on the Bitdepth shop (shop.bitdepth.audio) and includes every update through v1. No subscription, no iLok, and no always-online DRM."),
+     "Early access is $19 on the Bitdepth shop (shop.bitdepth.audio) and includes every update through v1. No subscription, no iLok, and no always-online DRM."),
     ("Where do I get help or report a bug?",
      "Email info@bitdepth.audio, join the Bitdepth Audio Discord (discord.com/invite/Pzs5bxfKk), or open an issue on GitHub (github.com/bitdepth-audio/stave-plugins)."),
 ]

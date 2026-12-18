@@ -56,50 +56,59 @@ def page(*, slug, title, desc, h1, h1em, crumb, body, ld=(), root="../", og_titl
 <link rel="apple-touch-icon" href="{root}img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="{FONTS}">
-<link rel="stylesheet" href="{root}site.css?v=4">
+<link rel="stylesheet" href="{root}site.css?v=5">
 <script>/* Visit counter: page views only, no cookies or personal data; counts total, per page and the referring site's category. */(function(){{try{{var b="https://abacus.jasoncameron.dev/hit/bitdepth-audio-site/",p=(location.pathname.replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"home").toLowerCase().slice(0,60),h="";try{{h=document.referrer?new URL(document.referrer).hostname:""}}catch(e){{}}var r="";if(h&&h!==location.hostname){{var m=[["reddit","reddit"],["youtube","youtube"],["youtu.be","youtube"],["indiehackers","indiehackers"],["dev.to","devto"],["google","google"],["bing","bing"],["duckduckgo","duckduckgo"],["discord","discord"],["github","github"],["t.co","x"],["x.com","x"],["twitter","x"],["bsky","bluesky"],["news.ycombinator","hackernews"],["chatgpt","chatgpt"],["perplexity","perplexity"],["claude.ai","claude"]];r="other";for(var i=0;i<m.length;i++){{if(h.indexOf(m[i][0])>=0){{r=m[i][1];break}}}}}}var k=["total","page-"+p];if(r)k.push("ref-"+r);k.forEach(function(x){{fetch(b+x,{{mode:"no-cors",keepalive:true}}).catch(function(){{}})}})}}catch(e){{}}}})();</script>
 {ldblock}</head>
 <body>
 <header class="top">
   <a class="brand" href="{root}">{LOGO} BITDEPTH AUDIO</a>
   <nav class="cta" aria-label="Buy">
-    <a class="btn" href="{BUY}">Buy Bloom + 31 Plugins · $0.99</a> <a class="ghost" href="https://shop.bitdepth.audio/">Shop</a> <a class="ghost" href="{root}dashboard/">Downloads</a>
+    <a class="btn" href="{BUY}">Bloom + 31 Plugins · $19</a> <a class="ghost" href="https://shop.bitdepth.audio/products/complete-studio">Complete Studio · $39</a> <a class="ghost" href="https://shop.bitdepth.audio/">Shop</a> <a class="ghost" href="{root}blog/">Blog</a> <a class="ghost" href="{root}dashboard/">Downloads</a>
   </nav>
 </header>
 <main class="wrap">
   <p class="crumbs"><a href="{root}">Bloom</a> / {"".join(f'<a href="{root}{ps}/">{e(n)}</a> / ' for n, ps in parents)}{e(crumb)}</p>
   <h1>{h1}{f" <em>{h1em}</em>" if h1em else ""}</h1>
 {body}
-  <section class="buy" aria-label="Get Bloom">
-    <p><strong>Bloom is in early access.</strong> $0.99 on the Bitdepth shop, with every update through v1 included. Runs on Apple Silicon Macs (macOS 11+), with early Windows and Linux builds included.</p>
-    <a class="btn" href="{BUY}">Buy Bloom + 31 Plugins · $0.99</a> <a class="ghost" href="https://shop.bitdepth.audio/products/halflife">Halflife · $9.99</a> <a class="ghost" href="{root}samples/">Free Samples</a>
+  <section class="buy" aria-label="Get Bitdepth Studio Software">
+    <p><strong>One-time licenses. Zero subscriptions, zero iLok.</strong> Get <strong>Bloom DAW + All 31 Plugins</strong> for <strong>$19</strong> (Early Access Founder Tier, regularly $79), <strong>Complete Studio</strong> with Halflife for <strong>$39</strong> (regularly $149), curated studio racks for <strong>$29</strong>, or individual VST3/CLAP plugins from <strong>$14.99</strong>.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <a class="btn" href="https://shop.bitdepth.audio/cart/72079486320662:1?payment=shop_pay">Bloom + 31 Plugins · $19</a>
+      <a class="ghost" style="margin-left:0" href="https://shop.bitdepth.audio/cart/72091844411414:1?payment=shop_pay">Complete Studio · $39</a>
+      <a class="ghost" style="margin-left:0" href="https://shop.bitdepth.audio/collections/bundles">Bundles · $29</a>
+      <a class="ghost" style="margin-left:0" href="https://shop.bitdepth.audio/products/halflife">Halflife · $9.99</a>
+    </div>
+    <div class="trust-strip"><span>Apple-Notarized macOS + Win &amp; Linux</span><span>VST3 &amp; CLAP</span><span>No iLok / Zero DRM</span><span>All Updates Through v1</span></div>
   </section>
 </main>
 <footer class="sitefoot">
   <div class="foot-inner">
     <div class="foot-brand">
       <a class="brand" href="{root}">{LOGO} BITDEPTH AUDIO</a>
-      <p>Independent audio software. Bloom DAW and 31 studio plugins, built for modern hardware with no ads.</p>
+      <p>Independent audio software. Bloom DAW, Halflife, and 31 studio plugins — built for modern hardware with no subscriptions and no iLok.</p>
     </div>
     <div class="foot-col">
-      <h3>Products</h3>
+      <h3>Products &amp; Pricing</h3>
       <ul>
-        <li><a href="{root}bloom/">Bloom DAW</a></li>
-        <li><a href="{root}bloom/try/">Try Bloom Live</a></li>
-        <li><a href="{root}plugins/">All 31 Plugins</a></li>
-        <li><a href="{root}nam/">Neural Amp Modeler</a></li>
-        <li><a href="{root}capture/">Hardware Capture</a></li>
-        <li><a href="{root}samples/">Free Samples</a></li>
+        <li><a href="https://shop.bitdepth.audio/products/complete-studio">Complete Studio ($39)</a></li>
+        <li><a href="{BUY}">Bloom + 31 Plugins ($19)</a></li>
+        <li><a href="https://shop.bitdepth.audio/collections/bundles">Studio Bundles ($29)</a></li>
+        <li><a href="https://shop.bitdepth.audio/collections/plugins">Standalone Plugins ($14.99+)</a></li>
         <li><a href="{root}halflife/">Halflife ($9.99)</a></li>
-        <li><a href="{BUY}">Early Access ($0.99)</a></li>
-        <li><a href="https://shop.bitdepth.audio/">Bitdepth Shop</a></li>
+        <li><a href="{root}bloom/">Bloom DAW</a></li>
+        <li><a href="{root}bloom/try/">Try Bloom Live ($0)</a></li>
+        <li><a href="{root}plugins/">All 31 Plugins</a></li>
+        <li><a href="{root}samples/">Free 24-bit WAVs</a></li>
       </ul>
     </div>
     <div class="foot-col">
-      <h3>Learn</h3>
+      <h3>Learn &amp; DSP</h3>
       <ul>
+        <li><a href="{root}blog/">DSP &amp; Producer Blog</a></li>
         <li><a href="{root}learn/">Learn Bloom</a></li>
         <li><a href="{root}features/">Features</a></li>
+        <li><a href="{root}nam/">Neural Amp Modeler</a></li>
+        <li><a href="{root}capture/">Hardware Capture</a></li>
         <li><a href="{root}how-it-works/">How It Works</a></li>
         <li><a href="{root}mcp/">Claude &amp; MCP</a></li>
         <li><a href="{root}faq/">FAQ</a></li>
@@ -108,7 +117,7 @@ def page(*, slug, title, desc, h1, h1em, crumb, body, ld=(), root="../", og_titl
     <div class="foot-col">
       <h3>Company</h3>
       <ul>
-        <li><a href="https://shop.bitdepth.audio/">Storefront</a></li>
+        <li><a href="https://shop.bitdepth.audio/">Bitdepth Storefront</a></li>
         <li><a href="{root}dashboard/">Downloads &amp; Account</a></li>
         <li><a href="{root}support/">Support &amp; Specs</a></li>
         <li><a href="{root}privacy/">Privacy Policy</a></li>

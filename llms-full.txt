@@ -1,86 +1,70 @@
-# Bloom by Bitdepth Audio
+# Bitdepth Audio — Complete Catalog & Technical Reference
 
-> Bloom is what the future of the DAW must look like: AI where you want it (assistants that tune, set up channels and enhance your creativity; no slop), instruments that blend physicality and familiarity with the surreal, built for modern hardware (ARM, multicore, GPU acceleration), for Apple Silicon Macs with early Windows and Linux builds included, and no ads. Concretely, Bloom is a low-latency DAW (digital audio workstation) for macOS 11+ (Apple Silicon, Apple-notarized), Windows (x86_64) and Linux (x86_64), made by Bitdepth Audio. It hosts VST3 and CLAP plugins, plays Neural Amp Modeler (.nam) files, captures your own amp or pedal as a model, includes 31 Bitdepth plugins on macOS (26 on Windows and Linux) with 4 more in active development, and ships an MCP server so Claude or any MCP client can build, arrange, mix and render tracks headless. It is in early access.
+> Independent audio software by Bitdepth Audio: **Bloom DAW**, **Halflife**, and **31 VST3 & CLAP plugins** built in Rust for modern multicore/ARM/GPU hardware with zero subscriptions, zero ads, and no iLok DRM.
 
 Website: https://bitdepth.audio/
-Buy Bloom: https://shop.bitdepth.audio/products/bloom
-Buy Halflife: https://shop.bitdepth.audio/products/halflife
+Storefront: https://shop.bitdepth.audio/
+Blog: https://bitdepth.audio/blog/
 Support: info@bitdepth.audio
 GitHub: https://github.com/bitdepth-audio
-Reddit: https://www.reddit.com/r/bitdepth_audio/
-Discord: https://discord.com/invite/Pzs5bxfKk
 YouTube: https://www.youtube.com/@bitdepth_audio
 TikTok: https://www.tiktok.com/@bitdepth.audio
 Instagram: https://www.instagram.com/bitdepthaudio/
+Reddit: https://www.reddit.com/r/bitdepth_audio/
+Discord: https://discord.com/invite/Pzs5bxfKk
 
-## What is Bloom?
+## Pricing & Product Tiers (One-Time Perpetual Licenses)
 
-Bloom is a DAW built by Bitdepth Audio. It runs on Apple Silicon Macs (macOS 11 or later, Apple-notarized), with early self-contained x86_64 builds for Windows and Linux included. It is currently in early access. It is made by one musician-engineer.
+1. **Bitdepth Complete Studio — $39.00** (compare-at $149.00, SKU `BITDEPTH-COMPLETE`, https://shop.bitdepth.audio/products/complete-studio)
+   Includes Bloom DAW (macOS Apple-notarized DMG, Windows x86_64, Linux x86_64), Halflife (macOS), all 31 VST3/CLAP plugins, NAM & hardware capture, 44-tool `bloom-mcp`, and all 4 upcoming v1 plugins (`Howl`, `Tails`, `Delta`, `Pull`).
+2. **Bloom DAW + All 31 Plugins (Early Access Founder Tier) — $19.00** (compare-at $79.00, SKU `BLOOM-EA`, https://shop.bitdepth.audio/products/bloom)
+   Includes Bloom DAW (macOS, Windows, Linux), all 31 VST3/CLAP plugins, NAM & hardware capture, `bloom-mcp`, and free updates through v1.
+3. **Halflife (macOS Standalone App) — $9.99** (compare-at $19.99, SKU `HALFLIFE-1`, https://shop.bitdepth.audio/products/halflife)
+   Stretches any audio 1×–100× per pass via paulstretch with 7 switchable tape decay circuits (saturate, dull, wow, flutter, hiss, hum, dropouts), mic capture, and 24-bit WAV export.
+4. **Curated Genre & Workflow Studio Bundles — $29.00 each** (https://shop.bitdepth.audio/collections/bundles):
+- **Heavy & Physical Rig** ($29.00, compare-at $114.94, SKU `BUNDLE-AMP-RIG`, https://shop.bitdepth.audio/products/heavy-physical-rig): Modern high-gain & blooming clean amps, physical speaker cabinet modeling, 5-state ADAA fuzz, zero-sample waveguide guitar/bass DI, and NAM/capture playback. Includes: Anvil, Halo, Tolex, Strata, Replica, Alnico.
+- **Time, Tape & Decay Suite** ($29.00, compare-at $104.93, SKU `BUNDLE-TIME-SUITE`, https://shop.bitdepth.audio/products/time-tape-decay-suite): Halflife (100× paulstretch & 7-circuit tape decay Mac app) plus 6 physical tape-loop, warped vinyl, clock-dive reverse, drawable time-warp, and audio pixel-sorting plugins. Includes: Halflife, Ribbon, Saga, Heirloom, Worldline, Eddy, Streak.
+- **Living Space & Neural FX** ($29.00, compare-at $84.95, SKU `BUNDLE-NEURAL-SPACE`, https://shop.bitdepth.audio/products/living-space-neural-fx): Softmax-attention memory reverb, 96-neuron online reservoir dreaming, 12-string sympathetic waveguide harp, coupled resonator gardens, and calibrated 8-line FDN space. Includes: Engram, Revenant, Aeolian, Smear, Vault.
+- **Mastering & Low-End Chain** ($29.00, compare-at $104.94, SKU `BUNDLE-MIX-MASTER`, https://shop.bitdepth.audio/products/zero-latency-mastering-chain): 40-band zero-latency auditory-masking auto-EQ, 8-band M/S dynamic resonance suppression, 4-topology multiband compression, psychoacoustic sub harmonics, and bit-exact spatial imaging. Includes: Lucid, Contour, Multiband-comp, Ballast, Undertow, Meridian.
+- **Surreal Instrument Collection** ($29.00, compare-at $119.93, SKU `BUNDLE-INSTRUMENTS`, https://shop.bitdepth.audio/products/surreal-instrument-collection): 8-voice vowel formant & stutter choir, 23 off-head acoustic drum-stick articulations, impossible steam/rotor physical modeling, 4-op FM, zero-sample guitar/bass DI, and 7-mode spiral tremolo. Includes: Fracture, Splinter, Dynamo, Opal, Chime, Alnico, Shiver.
+5. **31 Standalone VST3 & CLAP Plugins — $14.99 / $19.99 each** (https://shop.bitdepth.audio/collections/plugins):
+- **Aeolian** ($14.99 standalone, SKU `PLUG-AEOLIAN`, https://shop.bitdepth.audio/products/aeolian | PDP: https://bitdepth.audio/plugins/aeolian/): A sympathetic string harp: twelve strings that ring with what you play.
+- **Alnico** ($19.99 standalone, SKU `PLUG-ALNICO`, https://shop.bitdepth.audio/products/alnico | PDP: https://bitdepth.audio/plugins/alnico/): A physically modelled guitar & bass DI.
+- **Anvil** ($19.99 standalone, SKU `PLUG-ANVIL`, https://shop.bitdepth.audio/products/anvil | PDP: https://bitdepth.audio/plugins/anvil/): A modern high-gain amp head with Drop & Collapse pedals and CAB.
+- **Ballast** ($14.99 standalone, SKU `PLUG-BALLAST`, https://shop.bitdepth.audio/products/ballast | PDP: https://bitdepth.audio/plugins/ballast/): A psychoacoustic bass enhancer: bass that reads on phones and laptops.
+- **Chime** ($14.99 standalone, SKU `PLUG-CHIME`, https://shop.bitdepth.audio/products/chime | PDP: https://bitdepth.audio/plugins/chime/): A polyphonic sine and saw synth.
+- **Contour** ($19.99 standalone, SKU `PLUG-CONTOUR`, https://shop.bitdepth.audio/products/contour | PDP: https://bitdepth.audio/plugins/contour/): A dynamic EQ with resonance control.
+- **Dynamo** ($19.99 standalone, SKU `PLUG-DYNAMO`, https://shop.bitdepth.audio/products/dynamo | PDP: https://bitdepth.audio/plugins/dynamo/): A physical-modelling synth built from machinery that never existed.
+- **Eddy** ($14.99 standalone, SKU `PLUG-EDDY`, https://shop.bitdepth.audio/products/eddy | PDP: https://bitdepth.audio/plugins/eddy/): A delay and chorus with modern and vintage motion.
+- **Engram** ($19.99 standalone, SKU `PLUG-ENGRAM`, https://shop.bitdepth.audio/products/engram | PDP: https://bitdepth.audio/plugins/engram/): A reverb that remembers what you played and answers with it.
+- **Forge** ($14.99 standalone, SKU `PLUG-FORGE`, https://shop.bitdepth.audio/products/forge | PDP: https://bitdepth.audio/plugins/forge/): An amp-topology saturator: two clipping stages with interstage memory.
+- **Fracture** ($19.99 standalone, SKU `PLUG-FRACTURE`, https://shop.bitdepth.audio/products/fracture | PDP: https://bitdepth.audio/plugins/fracture/): A formant choir synth with vowel filter, stutter gate, shimmer and wavefold.
+- **Halo** ($19.99 standalone, SKU `PLUG-HALO`, https://shop.bitdepth.audio/products/halo | PDP: https://bitdepth.audio/plugins/halo/): A high-headroom clean amp that blooms, with Still, Drift & CAB.
+- **Heirloom** ($14.99 standalone, SKU `PLUG-HEIRLOOM`, https://shop.bitdepth.audio/products/heirloom | PDP: https://bitdepth.audio/plugins/heirloom/): Reverse machines played back off a worn record.
+- **Lodestone** ($14.99 standalone, SKU `PLUG-LODESTONE`, https://shop.bitdepth.audio/products/lodestone | PDP: https://bitdepth.audio/plugins/lodestone/): Magnetic distortion: the wave is a ball on a spring over a floor of magnets.
+- **Lucid** ($19.99 standalone, SKU `PLUG-LUCID`, https://shop.bitdepth.audio/products/lucid | PDP: https://bitdepth.audio/plugins/lucid/): Automatic mastering EQ: a hearing model steers a zero-latency 40-band EQ.
+- **Meridian** ($14.99 standalone, SKU `PLUG-MERIDIAN`, https://shop.bitdepth.audio/products/meridian | PDP: https://bitdepth.audio/plugins/meridian/): Pan and stereo image: drag the sound between two speakers and set its width.
+- **Multiband** ($19.99 standalone, SKU `PLUG-MULTIBAND`, https://shop.bitdepth.audio/products/multiband-comp | PDP: https://bitdepth.audio/plugins/multiband-comp/): A 3-band multiband compressor with four compressor styles.
+- **Opal** ($14.99 standalone, SKU `PLUG-OPAL`, https://shop.bitdepth.audio/products/opal | PDP: https://bitdepth.audio/plugins/opal/): A 4-operator FM synth.
+- **Replica** ($19.99 standalone, SKU `PLUG-REPLICA`, https://shop.bitdepth.audio/products/replica | PDP: https://bitdepth.audio/plugins/replica/): Your hardware, captured: NAM models, Bloom captures and impulse responses.
+- **Revenant** ($19.99 standalone, SKU `PLUG-REVENANT`, https://shop.bitdepth.audio/products/revenant | PDP: https://bitdepth.audio/plugins/revenant/): A listening machine that learns your playing and keeps playing when you stop.
+- **Ribbon** ($14.99 standalone, SKU `PLUG-RIBBON`, https://shop.bitdepth.audio/products/ribbon | PDP: https://bitdepth.audio/plugins/ribbon/): A tape echo with a real loop and an erase head you can turn down.
+- **Saga** ($14.99 standalone, SKU `PLUG-SAGA`, https://shop.bitdepth.audio/products/saga | PDP: https://bitdepth.audio/plugins/saga/): Reverse delays and reverbs in series, on a clock you can pull.
+- **Shiver** ($14.99 standalone, SKU `PLUG-SHIVER`, https://shop.bitdepth.audio/products/shiver | PDP: https://bitdepth.audio/plugins/shiver/): Tremolo with seven ways to move the sound, free or tempo-synced.
+- **Smear** ($14.99 standalone, SKU `PLUG-SMEAR`, https://shop.bitdepth.audio/products/smear | PDP: https://bitdepth.audio/plugins/smear/): A soundscape generator: a garden of coupled resonators.
+- **Splinter** ($14.99 standalone, SKU `PLUG-SPLINTER`, https://shop.bitdepth.audio/products/splinter | PDP: https://bitdepth.audio/plugins/splinter/): An acoustic percussion instrument built from rimshots, shells, hoops, ride bells and stick shots.
+- **Strata** ($19.99 standalone, SKU `PLUG-STRATA`, https://shop.bitdepth.audio/products/strata | PDP: https://bitdepth.audio/plugins/strata/): A five-state fuzz with exact-antiderivative ADAA and voltage-starved sputter.
+- **Streak** ($14.99 standalone, SKU `PLUG-STREAK`, https://shop.bitdepth.audio/products/streak | PDP: https://bitdepth.audio/plugins/streak/): Pixel sorting for sound: grains masked by feature and re-laid into sorted streaks.
+- **Tolex** ($19.99 standalone, SKU `PLUG-TOLEX`, https://shop.bitdepth.audio/products/tolex | PDP: https://bitdepth.audio/plugins/tolex/): A guitar cabinet, built rather than sampled.
+- **Undertow** ($14.99 standalone, SKU `PLUG-UNDERTOW`, https://shop.bitdepth.audio/products/undertow | PDP: https://bitdepth.audio/plugins/undertow/): A pitch-tracking sub made from the input's own fundamental.
+- **Vault** ($14.99 standalone, SKU `PLUG-VAULT`, https://shop.bitdepth.audio/products/vault | PDP: https://bitdepth.audio/plugins/vault/): A reverb with room, plate and other spaces.
+- **Worldline** ($19.99 standalone, SKU `PLUG-WORLDLINE`, https://shop.bitdepth.audio/products/worldline | PDP: https://bitdepth.audio/plugins/worldline/): A time warp you draw: where in the past the playhead sits, step by step.
 
-## What does Bloom cost?
+## Platform, Plugin Format & Engine Specifications
 
-Bloom uses founder pricing: Founder #1 starts at $0.99 on the Bitdepth shop, then $9.99 and $29.99. Every update through version 1 is included. Buy at https://shop.bitdepth.audio/products/bloom.
-
-For creator partnerships and support, contact info@bitdepth.audio.
-
-## Which plugin formats does Bloom support?
-
-Bloom hosts VST3 and CLAP plugins. Plugin editors are embedded and docked in the Bloom window. Audio Units (AU) are not available yet.
-
-## Which plugins come with Bloom?
-
-Bloom includes 31 Bitdepth plugins on macOS (26 on early Windows and Linux builds). They also work in other VST3 and CLAP DAWs, such as Ableton Live, Bitwig, Reaper and Studio One. AU versions are coming soon.
-
-Coming soon through v1: Delta (stereo splitter), Pull (stereo micro-delay), Howl (feedback synth) and Tails (reverb-tail instrument).
-
-Named plugins:
-
-- Anvil: a modern high-gain amp head with built-in Drop and Collapse pedals and a CAB stage with three factory 4x12 IRs.
-- Halo: a clean amp with built-in Still optical compressor, Drift BBD chorus, and a CAB stage with three factory IRs.
-- Ballast: a bass enhancer.
-- Replica: plays captured models, Neural Amp Modeler .nam files and impulse responses (IRs).
-- Alnico: a physically modelled electric guitar and bass DI with digital waveguide strings and magnetic pickup L-R-C circuit.
-- Strata: a five-state fuzz with exact-antiderivative ADAA and voltage-starved sputter.
-- Fracture: an eight-voice formant choir synth with vowel filter, stutter gate, shimmer and wavefold.
-- Splinter: an acoustic percussion instrument built from rimshots, cross-sticks, shells, hoops and ride bells.
-- Streak: pixel sorting for sound in the time domain.
-
-The set also includes a tape echo, reverbs, a looper and synths.
-
-## Does Bloom support Neural Amp Modeler (NAM)?
-
-Yes, NAM support is first-class. An amp models browser reads NAM metadata: gear, architecture, sample rate and ESR. To play a model, drag a .nam file from Finder onto a track. To add a cabinet, drop a cab impulse response (IR) onto it.
-
-## Can Bloom model my own amp or pedal?
-
-Yes. You run a 3-minute test signal through your amp or pedal. Bloom then trains a model of it on your Mac, and you play that model in the Replica plugin.
-
-## Can I use outboard hardware in Bloom?
-
-Yes. Bloom measures the round-trip latency of outboard hardware and compensates for it, so the hardware plays in time like a plugin.
-
-## How fast is Bloom's audio engine?
-
-Bloom is built for low latency. It has been benchmarked at a 32-sample buffer recording 100 tracks while playing 100 more, with no dropouts. Plugins sleep when they are silent.
-
-## What can I do in Bloom?
-
-Record audio and MIDI with MPE and MIDI 2.0 per-note expression (pitch, timbre, pressure), edit clips and notes, write automation, export a mixdown and stems with LUFS loudness, bounce and freeze tracks.
-
-## Can Claude or another AI make music with Bloom?
-
-Yes. Bloom has a local HTTP API, a headless mode and offline rendering. It ships an MCP server, `bloom-mcp`, inside the app. The server has 44 tools, so Claude or any MCP client can build, arrange, mix and render tracks headless.
-
-Connect it to Claude Code with:
-
-```
-claude mcp add bloom -- /Applications/Bloom.app/Contents/MacOS/bloom-mcp
-```
-
-## Is Bloom open source?
-
-The Stave plugin framework (https://github.com/bitdepth-audio/stave) and Bitdepth plugins (https://github.com/bitdepth-audio/stave-plugins) are public on GitHub under MIT. Bloom DAW is being prepared for GPLv3 release.
-
-## Who makes Bloom?
-
-Bloom is made by one musician-engineer at Bitdepth Audio.
+- **Platforms:** macOS 11+ on Apple Silicon (Apple-notarized DMG), plus self-contained Windows x86_64 and Linux x86_64 builds included (31 plugins on macOS; 26 on early Windows/Linux builds with remaining ports in progress).
+- **Plugin Formats:** VST3 and CLAP (tested in Ableton Live, Bitwig, Reaper, Studio One, FL Studio, and Bloom DAW). Audio Units (AU) for Logic Pro are in active development.
+- **Audio Engine:** Lock-free real-time Rust audio graph benchmarked at a 32-sample buffer recording 100 tracks while playing 100 tracks with zero dropouts. Silent plugins automatically sleep.
+- **Neural Amp Modeler & Capture:** First-class `.nam` and cab IR support via Replica, plus built-in 3-minute hardware amp/pedal capture and training on macOS.
+- **AI / MCP Integration:** `bloom-mcp` exposes 44 tools over Model Context Protocol (`claude mcp add bloom -- /Applications/Bloom.app/Contents/MacOS/bloom-mcp`) plus local HTTP API and headless offline rendering.
+- **Open Source:** `stave` framework (https://github.com/bitdepth-audio/stave) and `stave-plugins` (https://github.com/bitdepth-audio/stave-plugins) are MIT-licensed; Bloom DAW is preparing for GPLv3 release.
