@@ -1,11 +1,13 @@
 // Frostlight world service: voice signaling, village stats, paid weather, the Frozen Lake
 // community meter and 1:1 Voice Pass calls. Audio travels peer to peer over WebRTC and is never recorded.
 import http from 'node:http';
+import {badgeService} from './identity.mjs';
 import {handleBox} from './box-submissions.mjs';
 import {randomBytes} from 'node:crypto';
 import {verifyPass, signPass, PRODUCTS} from './passes.mjs';
 import {createStore} from './state-store.mjs';
 
+const badge=badgeService();
 const port=Number(process.env.PORT||8767);
 const allowed=new Set((process.env.VOICE_ORIGINS||'https://bitdepth.audio,http://127.0.0.1:8766,http://localhost:8766,http://127.0.0.1:8811').split(','));
 const passSecret=process.env.FROSTLIGHT_PASS_SECRET||(process.env.HOST&&process.env.HOST!=='127.0.0.1'?'':'dev-only-frostlight-secret');
@@ -61,6 +63,10 @@ export const server=http.createServer(async(req,res)=>{
  let ip=(process.env.FLY_APP_NAME&&String(req.headers['fly-client-ip']||''))||(process.env.K_SERVICE&&String(req.headers['x-forwarded-for']||'').split(',').map(s=>s.trim()).filter(Boolean).pop())||req.socket.remoteAddress||'unknown',now=Date.now();
  const limited=(n)=>{let a=attempts.get(ip)||{start:now,count:0};if(now-a.start>60000)a={start:now,count:0};a.count++;attempts.set(ip,a);if(attempts.size>2000)for(let [k,v] of attempts)if(now-v.start>60000)attempts.delete(k);return a.count>n};
 
+ if(path==='/identity/start'||path==='/identity/status'){
+  if(limited(12)){reply(429,{});return}
+  reply(200,await badge({operation:path.split('/')[2],auth:req.headers.authorization||'',origin,data}));return;
+ }
  if(path==='/world-stats'){
   for(let [k,v] of visitors)if(now-v.seen>45000)visitors.delete(k);
   let key=(req.headers.authorization||'').replace(/^Bearer /,''),visitor=visitors.get(key);
