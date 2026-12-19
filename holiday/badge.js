@@ -1,5 +1,5 @@
 // Verification stays separate from gameplay. Only the optional panel contacts this service.
-const api=location.hostname==='127.0.0.1'?'http://127.0.0.1:8767':'https://frostlight-world.fly.dev';
+const api=['127.0.0.1','localhost'].includes(location.hostname)?'http://127.0.0.1:8767':'https://frostlight-world.fly.dev';
 const status=document.getElementById('identityStatus'),button=document.getElementById('verify');
 const storageKey='frostlight-badge-v1';
 const unavailable='Verification is currently unavailable. All game features are open.';

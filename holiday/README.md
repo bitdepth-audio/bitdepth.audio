@@ -1,6 +1,16 @@
 # Frostlight Village
 
-A guest-first browser holiday world. Serve this directory over HTTPS (localhost also works) at /holiday/. Walk with WASD, arrows, touch controls or click the ground. GPS is opt-in and coordinates stay in memory. The scene uses a projected 3D scene graph and Canvas 2D.
+The public game runs in the browser. Serve the site root and open `/holiday/`. The game starts immediately. The full map, character creator, quests and local sky controls are free. The soundtrack **Light on the Lake** uses the New Life instrumental and synthesized vocals in Ryan Bahan’s voice. The original pass entry is retained for existing links only.
+
+## Optional document badge
+
+This is a private, device-bound document check for adults. It never unlocks game features, proves age or establishes who is using the browser. Clearing site data loses the link. The game does not collect ID images, identity fields or Stripe secrets. A bearer token stays in browser storage. The server saves an opaque digest, mode, timestamp and Stripe session reference on a single durable volume. The browser only gets a status and, after confirmation, a Stripe-hosted redirect. Stripe processes documents and authorized dashboard users may access results.
+
+The default state is off. Run `node --test identity.test.mjs` on Node 24 for mock tests. For local Stripe tests, serve the site on 127.0.0.1 port 8766 and run `node voice-server.mjs` with a restricted sandbox key in `STRIPE_IDENTITY_KEY`, `STRIPE_IDENTITY_MODE=test`, a local private SQLite file outside the web root in `STRIPE_IDENTITY_DB`, and a positive integer `STRIPE_IDENTITY_SESSION_LIMIT`. Use synthetic test data only.
+
+Real checks incur Stripe costs. Keep live mode disabled until the operator has enabled Stripe Identity, reviewed the use case, privacy and retention terms, and funded the cost. Live mode requires a restricted live key in the server secret store, `STRIPE_IDENTITY_MODE=live`, a database under `/data/` and a finite lifetime session allocation. The limit caps distinct reserved sessions on the single persistent machine. It is not a dollar limit. Never reset the database to renew the allocation. Budget exhaustion leaves play open. Use the Stripe Dashboard to redact a verification on a validated deletion request and refer players to Stripe support for Stripe's own copy.
+
+## Legacy pass and music system
 
 Bloom Mini is an independent, compact Rust synthesizer inspired by Bloom's transport and track model. Its AudioWorklet runs sample-clocked synthesis in WebAssembly. Rebuild the checked-in binary with:
 
