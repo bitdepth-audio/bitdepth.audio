@@ -1,0 +1,127 @@
+import {createWorld} from './world.js?v=free3';
+const $=id=>document.getElementById(id);
+const world=createWorld($('scene'),$('markers'),interact,true);
+const hud=document.querySelector('.hud-actions');
+function action(id,label,run){
+ const b=document.createElement('button');
+ b.id=id;b.textContent=label;b.onclick=run;hud.append(b);return b;
+}
+const skies={clear:'Snow',aurora:'Aurora',golden:'Sunset',starry:'Stars',blizzard:'Blizzard'};
+const weather=action('sky','',()=>{
+ const keys=Object.keys(skies);
+ sky(keys[(keys.indexOf(document.querySelector('.world').dataset.weather)+1)%keys.length]);
+});
+function sky(key){
+ world.setWeather(key);weather.textContent='✧  '+skies[key];
+ weather.setAttribute('aria-label','Change sky · '+skies[key]);
+}
+sky('aurora');
+action('travel','⛸  Frozen Lake',()=>{
+ const near=world.position.x>24;
+ world.setPosition(near?0:36,near?6:1);
+ world.setOverview(true);
+ world.say(near?'Town square':'Frozen Lake · Skaters under the northern lights');
+});
+window.addEventListener('holiday-position',e=>{
+ const label=e.detail.x>24?'⌂  Village':'⛸  Frozen Lake';
+ if($('travel').textContent!==label)$('travel').textContent=label;
+});
+const song=document.createElement('audio');
+song.loop=true;song.preload='none';song.src='audio/light-on-the-lake.mp3';song.volume=.65;
+let muted=false,first=true,ctx;
+const music=action('tune','♫  Music',()=>{
+ first=false;
+ if(!song.paused){song.pause();muted=true}
+ else play();
+});
+music.title='Light on the Lake · New Life with AI vocals using Ryan Bahan’s voice';
+function play(){
+ muted=false;
+ song.play().catch(()=>{if(song.paused)music.textContent='♫  Play music'});
+}
+song.onplaying=()=>{music.textContent='Ⅱ  Light on the Lake';music.setAttribute('aria-label','Pause music')};
+song.onpause=()=>{music.textContent='♫  Music';music.setAttribute('aria-label','Play music')};
+function wake(e){
+ if(!first||e.target.closest('button,dialog')||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.type==='keydown'&&!/^(w|a|s|d|e|arrow(up|left|right|down))$/i.test(e.key))return;
+ first=false;play();
+}
+window.addEventListener('keydown',wake);
+$('scene').addEventListener('pointerdown',wake);
+function ring(notes){
+ if(muted||!window.AudioContext)return;
+ try{
+  ctx??=new AudioContext();ctx.resume().catch(()=>{});
+  notes.forEach((hz,i)=>{
+   const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.16;
+   o.frequency.value=hz;g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.08,t+.012);
+   g.gain.exponentialRampToValueAtTime(.0001,t+1.4);o.connect(g).connect(ctx.destination);
+   o.start(t);o.stop(t+1.5);
+  });
+ }catch{}
+}
+let celebrate=false;
+window.addEventListener('frostlight-quest',()=>{if(document.querySelectorAll('[data-quest].done').length===3)celebrate=true});
+function interact(kind){
+ const scenes={
+  gift:['A handful of starlight spills over the rooftops.','starry'],
+  snow:['The snowman shakes up a blizzard.','blizzard'],
+  santa:['Santa lights the sky over the village.','aurora'],
+  lodge:['Warm light spills out of the lodge.','golden'],
+  lighthouse:['The lighthouse beams through the snowfall.','clear'],
+  bells:['Four notes ring across the square.'],
+  lake:['Fireworks over the ice.','starry'],
+  studio:['Studio · Light on the Lake · AI vocals in Ryan Bahan’s voice'],
+  computer:['Now playing · Light on the Lake'],
+  hall:['Music Hall · Light on the Lake · AI vocals in Ryan Bahan’s voice']
+ };
+ const [msg,preset]=scenes[kind]||['Frostlight Village'];
+ if(['studio','hall','computer'].includes(kind)){first=false;play()}
+ else if(first){first=false;play()}
+ if(celebrate){
+  sky('aurora');ring([587,740,880,1109,1319,1760]);
+  world.say('✦ All three quests complete · The northern lights are dancing!');
+  celebrate=false;
+ }else{
+  if(preset)sky(preset);
+  if(kind==='bells'||preset)ring(kind==='bells'?[587,740,880,1175]:[880,1175]);
+  world.say(msg);
+ }
+}
+
+const wardrobe={
+ coat:['Coat',['Spruce','#338c80'],['Cranberry','#c44654'],['Cobalt','#526dbd'],['Honey','#d28a30'],['Plum','#9c537e']],
+ hat:['Hat',['Berry','#d24150'],['Snow','#e4eee6'],['Ocean','#35749c'],['Pine','#287663'],['Night','#383956']],
+ scarf:['Scarf',['Amber','#ffc25e'],['Mint','#89e4cf'],['Sky','#83bfea'],['Rose','#ff889a'],['Cream','#f7efd9']],
+ skin:['Skin',['Sand','#f0bc91'],['Umber','#673f31'],['Bronze','#9d6043'],['Caramel','#cd8f60'],['Peach','#ffe0bf']]
+};
+let look={};
+try{look=JSON.parse(localStorage.getItem('frostlight-look')||'{}')||{}}catch{}
+function dress(){
+ for(const key of Object.keys(wardrobe))$('portrait').style.setProperty('--'+key,look[key]);
+ for(const b of $('palette').querySelectorAll('button'))b.setAttribute('aria-pressed',String(look[b.dataset.part]===b.value));
+ world.dress(look);
+ try{localStorage.setItem('frostlight-look',JSON.stringify(look))}catch{$('saveNote').textContent='Your outfit stays until you leave this page.'}
+}
+for(const [key,[label,...colors]] of Object.entries(wardrobe)){
+ if(!colors.some(([,c])=>look[key]===c))look[key]=colors[0][1];
+ const row=document.createElement('fieldset'),legend=document.createElement('legend');
+ legend.textContent=label;row.append(legend);
+ for(const [name,c] of colors){
+  const b=document.createElement('button');b.title=name+' '+label.toLowerCase();
+  b.setAttribute('aria-label',b.title);b.value=c;b.dataset.part=key;
+  b.style.background=c;b.onclick=()=>{look[key]=c;dress()};row.append(b);
+ }
+ $('palette').append(row);
+}
+dress();
+$('wardrobe').onclick=()=>$('closet').showModal();
+$('back').onclick=()=>$('closet').close();
+$('wear').onclick=()=>{$('closet').close();world.setOverview(true);world.say('Your character · Tap a patch of snow to walk there.')};
+$('verification').ontoggle=()=>{
+ if($('verification').open)import('./badge.js?v=1').then(m=>m.checkBadge()).catch(()=>{});
+};
+if(location.hash==='#badge'){
+ history.replaceState(null,'',location.pathname+location.search);
+ $('closet').showModal();$('verification').open=true;
+}

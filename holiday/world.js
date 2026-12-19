@@ -1,6 +1,6 @@
 import {makeWorldRules} from './world-rules.js';
 // Frostlight Village: a compact scene graph rendered with WebGL (Canvas 2D fallback).
-export function createWorld(canvas, markerRoot, interact) {
+export function createWorld(canvas, markerRoot, interact, free = false) {
  const keys=new Set(), player={x:0,z:6}, faces=[];
  let seed=71,w=1,h=1,dpr=1,clock=0,last=0,gps=null,target=null,yaw=0,pitch=-.03,overview=false,autoInteract=null,dragging=false,px=0,py=0,walk=0,visible=true,raf=0,updates=0;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -87,13 +87,22 @@ export function createWorld(canvas, markerRoot, interact) {
   for(let j=0;j<7;j++){let a=j*2*Math.PI/7;pts.push([x+Math.cos(a)*r,.04,z+Math.sin(a)*r*.42])}
   add(pts,rand()>.5?'#c8e0dc':'#a5c7cc');
  }
- function person(x,z,kind){
-  let start=faces.length,coat=kind==='santa'?'#b63837':kind==='snow'?'#e3ede5':kind==='skater'?'#9c537e':'#427d76';
+ function person(x,z,kind,look={}){
+  let start=faces.length,coat=kind==='santa'?'#b63837':kind==='snow'?'#e3ede5':kind==='skater'?'#9c537e':look.coat||'#427d76';
   if(kind==='snow'){ball(x,.62,z,.63,'#dfede6');ball(x,1.42,z,.43,'#edf3eb');cone(x,1.77,z,.38,.3,'#284352');box(x,1.42,z+.42,.06,.06,.12,'#e8894a')}
   else{
    box(x-.22,0,z,.17,.65,.22,'#30404a');box(x+.22,0,z,.17,.65,.22,'#30404a');
-   cone(x,.55,z,.54,.85,coat);ball(x,1.55,z,.35,'#f1bb91');
-   cone(x,1.72,z,.42,.53,coat);ball(x,2.22,z,.12,'#f0ebd9');
+   cone(x,.55,z,.54,.85,coat);ball(x,1.55,z,.35,look.skin||'#f1bb91');
+   cone(x,1.78,z,.42,.53,look.hat||coat);ball(x,2.28,z,.12,'#f0ebd9');
+   if(kind==='player'){
+    box(x,1.17,z,.42,.15,.4,look.scarf||gold);
+    box(x+.24, .84,z+.42,.085,.44,.05,look.scarf||gold);
+    for(const dir of [-1,1]){
+     box(x+dir*.15,1.54,z+.35,.036,.07,.03,'#302625');
+     box(x+dir*.46,.78,z,.11,.42,.18,coat);
+     box(x+dir*.46,.69,z,.115,.16,.19,look.hat||coat);
+    }
+   }
    if(kind==='santa')ball(x,1.35,z+.22,.29,'#f1e9d6');
   }
   return faces.splice(start);
@@ -122,6 +131,7 @@ export function createWorld(canvas, markerRoot, interact) {
  box(-8,1.84,-6.8,1.12,.12,.13,'#e4ae5e');
  const santa=person(-6,-5,'santa'),snow=person(7,-8,'snow'),avatar=person(0,0,'player'),skaterA=person(0,0,'skater'),skaterB=person(0,0,'santa');
  gift(-3,-3,'#b7474a');gift(4,-4,'#38877e');gift(2,-9,'#9c537e');gift(-5,-10,'#c15848');
+ let avatarDirty=false;
  const statics=[...faces,...santa,...snow];
  // Frozen Lake district (expansion): always visible from the village; walkable once unlocked.
  faces.length=0;
@@ -172,6 +182,7 @@ export function createWorld(canvas, markerRoot, interact) {
 
  // Interactive points: [x,z,label height,label,kind].
  const points=[[0,-7,4.8,'♫ Town bells','bells'],[-8,-7,2.6,'🎧 Listening computer','computer'],[-6,-5,2.8,'🎅 Santa','santa'],[7,-8,2.3,'☃ Snow friend','snow'],[-3,-3,1.5,'🎁 Gift','gift'],[4,-4,1.5,'🎁 Gift','gift'],[0,-15,6.2,'Lodge','lodge'],[16,-13,6.8,'♫ Music hall','hall'],[-17,-12,6.8,'♫ Studio','studio'],[24,-6,2.7,'🔒 Frozen Lake','lake-locked','locked'],[36,-10,2.2,'⛸ Frozen Lake','lake','open'],[44,-1,10.3,'🗼 Lighthouse','lighthouse','open']];
+ if(free)points.splice(points.findIndex(p=>p[5]==='locked'),1);
  const marks=points.map(p=>{let el=document.createElement('button');el.className='marker';el.textContent=p[3];el.onclick=()=>{mark(p[4]);interact(p[4])};markerRoot.append(el);return el});
 
  // Weather presets, eased toward the active target every frame.
@@ -180,7 +191,7 @@ export function createWorld(canvas, markerRoot, interact) {
   starry:{fog:[.3,.43,.52],tint:[.66,.74,.88],fd:.75,snow:.12,sp:.5,wind:0,aur:.5,star:2.6,warm:0},
   aurora:{fog:[.42,.62,.66],tint:[.8,.93,.94],fd:.8,snow:.3,sp:.7,wind:0,aur:3,star:1.6,warm:0},
   golden:{fog:[.96,.8,.63],tint:[1.12,.97,.84],fd:.95,snow:.35,sp:.7,wind:.4,aur:0,star:.25,warm:1}};
- let wx=structuredClone(WX.clear),wxTarget=WX.clear,expanded=false;
+ let wx=structuredClone(WX.clear),wxTarget=WX.clear,expanded=free;
  function easeWeather(dt){let k=1-Math.exp(-dt*.9);for(const key in wx){if(Array.isArray(wx[key]))wx[key]=wx[key].map((v,i)=>v+(wxTarget[key][i]-v)*k);else wx[key]+=(wxTarget[key]-wx[key])*k}}
  const maxX=()=>expanded?47:23.4;
  // Camera: a pinhole projection shared by WebGL, Canvas 2D and the HTML labels.
@@ -257,6 +268,7 @@ export function createWorld(canvas, markerRoot, interact) {
   function drawMesh(b,off){gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.vertexAttribPointer(P.a.p,3,gl.FLOAT,false,28,0);gl.vertexAttribPointer(P.a.c,3,gl.FLOAT,false,28,12);gl.vertexAttribPointer(P.a.e,1,gl.FLOAT,false,28,24);gl.uniform3fv(P.u.off,off);gl.drawArrays(gl.TRIANGLES,0,b.n)}
   return {gl:true,draw(){
    if(gl.isContextLost())return;
+   if(avatarDirty){bufs.up('avatar',mesh(avatar));avatarDirty=false}
    if(evolvedDirty){bufs.up('evolved',mesh(evolved));evolvedDirty=false}
    gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.DEPTH_BUFFER_BIT);
    // Sky.
@@ -333,7 +345,7 @@ export function createWorld(canvas, markerRoot, interact) {
    // Labels: nearest first; skip any that would overlap the HUD or a nearer label.
    let placed=[],order=points.map((p,i)=>({i,v:project([p[0],p[2],p[1]])})).sort((a,b)=>a.v[2]-b.v[2]);
    for(const {i,v} of order){let el=marks[i],s=Math.max(.78,Math.min(1.08,14/v[2])),bw=(markW[i]||p0w(i))*s/2+4,bh=36*s;
-    let hide=(p5(i)==='locked'&&expanded)||(p5(i)==='open'&&!expanded)||!(v[2]>1&&v[0]>20&&v[0]<w-20&&v[1]>56&&v[1]<h-20)||blockers.some(r=>v[0]>r[0]&&v[0]<r[2]&&v[1]>r[1]&&v[1]<r[3])||placed.some(r=>v[0]+bw>r[0]&&v[0]-bw<r[2]&&v[1]>r[1]&&v[1]-bh<r[3]);
+    let hide=(p5(i)==='locked'&&expanded)||(p5(i)==='open'&&!expanded)||!(v[2]>1&&v[0]>bw&&v[0]<w-bw&&v[1]>56&&v[1]<h-20)||blockers.some(r=>v[0]>r[0]&&v[0]<r[2]&&v[1]>r[1]&&v[1]<r[3])||placed.some(r=>v[0]+bw>r[0]&&v[0]-bw<r[2]&&v[1]>r[1]&&v[1]-bh<r[3]);
     if(hide!==markerHidden[i]){el.classList.toggle('off',hide);markerHidden[i]=hide}
     if(!hide){placed.push([v[0]-bw,v[1]-bh,v[0]+bw,v[1]]);el.style.transform='translate3d('+v[0].toFixed(1)+'px,'+v[1].toFixed(1)+'px,0) translate(-50%,-100%) scale('+s.toFixed(3)+')'}
    }
@@ -349,7 +361,7 @@ export function createWorld(canvas, markerRoot, interact) {
  worldEl.append(quest);
  quest.querySelector('strong').onclick=()=>{quest.classList.toggle('collapsed');measureHud()};
  quest.querySelector('strong').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();quest.querySelector('strong').click()}};
- if(innerWidth<760)quest.classList.add('collapsed');
+ if(innerWidth<760||innerHeight<520)quest.classList.add('collapsed');
  const controls=document.createElement('div');controls.className='game-controls';
  controls.innerHTML='<button id="viewToggle" aria-pressed="false" aria-label="Map view"><span aria-hidden="true">◱</span><span class="lbl"> Map view</span></button><button id="useWorld" aria-label="Interact"><span aria-hidden="true">✦</span><span class="lbl"> Interact</span><kbd>E</kbd></button><button id="fullGame" aria-label="Fullscreen">⛶</button>';
  worldEl.append(controls);
@@ -357,12 +369,12 @@ export function createWorld(canvas, markerRoot, interact) {
  const guide=document.createElement('div');guide.className='game-guide';guide.setAttribute('role','status');
  const say=(msg,sticky)=>{guide.textContent=msg;guide.classList.remove('faded');clearTimeout(say.t);if(!sticky)say.t=setTimeout(()=>guide.classList.add('faded'),6000)};
  worldEl.querySelector('.world-bottom')?.prepend(guide);
- say(matchMedia('(pointer: coarse)').matches?'Drag to look · use the arrows to walk · tap a label':'Drag to look · WASD to walk · click a glowing label');
+ say(matchMedia('(pointer: coarse)').matches?'Tap the snow to walk · Drag to look':'Click the snow or use WASD to walk · Drag to look');
  const done=new Set();
  function mark(kind){if(kind==='studio')kind='hall';if(!['santa','hall','gift'].includes(kind))return;done.add(kind);
   let row=quest.querySelector('[data-quest="'+kind+'"]');if(row&&!row.classList.contains('done')){row.classList.add('done');row.textContent='✓ '+row.textContent.slice(2);window.dispatchEvent(new CustomEvent('frostlight-quest',{detail:kind}))}
   quest.querySelector('.quest-count').textContent=done.size+'/3';
-  if(done.size===3){quest.classList.add('complete');say('Quest complete! Explore the village or sing in the choir.')}
+  if(done.size===3){quest.classList.add('complete');say('All three quests complete ✦ The sky fills with light.')}
  }
  quest.querySelectorAll('[data-quest]').forEach(b=>b.onclick=()=>{
   let kind=b.dataset.quest,p=points.find(v=>v[4]===kind);if(!p)return;
@@ -383,21 +395,54 @@ export function createWorld(canvas, markerRoot, interact) {
   else say('Walk toward a glowing label, then select Interact.');
  }
  controls.querySelector('#useWorld').onclick=useNearby;
+ if(free){
+  worldEl.classList.add('expanded');
+  const action=document.createElement('button');action.textContent='Character';action.id='wardrobe';
+  controls.prepend(action);
+ }
  const typing=e=>/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||document.querySelector('dialog[open]');
  const inView=()=>{let r=worldEl.getBoundingClientRect();return r.top<innerHeight*.5&&r.bottom>innerHeight*.5};
  function key(e,on){let k=e.key.toLowerCase();if(!['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k))return;if(!on){keys.delete(k);return}if(typing(e)||e.metaKey||e.ctrlKey||e.altKey||!inView())return;e.preventDefault();keys.add(k)}
- window.addEventListener('keydown',e=>{key(e,true);if(e.key.toLowerCase()==='e'&&!typing(e))useNearby()});window.addEventListener('keyup',e=>key(e,false));window.addEventListener('blur',()=>keys.clear());
+ window.addEventListener('keydown',e=>{key(e,true);if(e.key.toLowerCase()==='e'&&!typing(e)&&!e.repeat&&!e.metaKey&&!e.ctrlKey&&!e.altKey)useNearby()});window.addEventListener('keyup',e=>key(e,false));window.addEventListener('blur',()=>keys.clear());
  document.querySelectorAll('[data-key]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(b.dataset.key)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys.delete(b.dataset.key);b.oncontextmenu=e=>e.preventDefault()});
  canvas.tabIndex=0;
- canvas.addEventListener('pointerdown',e=>{if(overview)return;dragging=true;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId);worldEl.classList.add('dragging')});
- canvas.addEventListener('pointermove',e=>{if(overview||document.pointerLockElement===canvas||!dragging)return;let k=e.pointerType==='touch'?.0075:.005;yaw+=(e.clientX-px)*k;pitch=Math.max(-1.1,Math.min(1.1,pitch-(e.clientY-py)*k));px=e.clientX;py=e.clientY});
- const stop=()=>{dragging=false;worldEl.classList.remove('dragging')};canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);
- document.addEventListener('mousemove',e=>{if(document.pointerLockElement===canvas&&!overview){yaw+=e.movementX*.003;pitch=Math.max(-1.1,Math.min(1.1,pitch-e.movementY*.003))}});
- canvas.addEventListener('dblclick',()=>{if(!overview&&canvas.requestPointerLock)try{canvas.requestPointerLock()}catch{}});
- document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement===canvas)say('Mouse look active · E to interact · Esc to release',true);else say('Drag to look · WASD to walk')});
+ // Project a tap onto the snow. Dragging turns the camera without locking the cursor.
+ let origin=null;
+ canvas.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  origin={x:e.clientX,y:e.clientY,id:e.pointerId};px=e.clientX;py=e.clientY;
+  canvas.setPointerCapture(e.pointerId);
+ });
+ canvas.addEventListener('pointermove',e=>{
+  if(e.pointerId!==origin?.id)return;
+  if(Math.hypot(e.clientX-origin.x,e.clientY-origin.y)>5)dragging=true;
+  if(!dragging||overview)return;
+  worldEl.classList.add('dragging');
+  const k=e.pointerType==='touch'?.0075:.005;
+  yaw+=(e.clientX-px)*k;pitch=Math.max(-1.1,Math.min(1.1,pitch-(e.clientY-py)*k));
+  px=e.clientX;py=e.clientY;
+ });
+ function stop(){origin=null;dragging=false;worldEl.classList.remove('dragging')}
+ canvas.addEventListener('pointerup',e=>{
+  if(e.pointerId!==origin?.id)return;
+  if(!dragging){
+   const r=canvas.getBoundingClientRect(),u=(e.clientX-r.left-w/2)/C.scale,v=(h*C.cy-e.clientY+r.top)/C.scale;
+   const ray=C.forward.map((f,i)=>f+u*C.right[i]+v*C.up[i]);
+   if(ray[1]<-.01){
+    const dist=Math.min(95,-C.cam[1]/ray[1]);
+    target={x:Math.max(-24,Math.min(maxX(),C.cam[0]+dist*ray[0])),z:Math.max(-30,Math.min(20,C.cam[2]+dist*ray[2]))};
+    autoInteract=null;
+   }
+  }
+  stop();
+ });
+ for(const type of ['pointercancel','lostpointercapture'])canvas.addEventListener(type,stop);
+ window.addEventListener('blur',stop);
  schedule();
- return {position:player,setGPS(v){gps=v;target=null},setPosition(x,z){player.x=Math.max(-24,Math.min(maxX(),x));player.z=Math.max(-30,Math.min(20,z))},
+ return {position:player,say,setOverview,
+  dress(look){avatar.splice(0,avatar.length,...person(0,0,'player',look));avatarDirty=true},
+  setGPS(v){gps=v;target=null},setPosition(x,z){player.x=Math.max(-24,Math.min(maxX(),x));player.z=Math.max(-30,Math.min(20,z))},
   setWeather(kind){wxTarget=WX[kind]||WX.clear;worldEl.dataset.weather=WX[kind]?kind:'clear'},
-  setExpanded(on){if(expanded===!!on)return;expanded=!!on;worldEl.classList.toggle('expanded',expanded);if(expanded)say('The Frozen Lake is open! Head east past the music hall.')},
-  walkTo(kind){let p=points.find(v=>v[4]===kind);if(!p)return;let dx=p[0]-player.x,dz=p[1]-player.z,d=Math.hypot(dx,dz)||1;yaw=Math.atan2(dx,-dz);pitch=0;setOverview(false);target={x:Math.min(maxX(),p[0]-dx/d*2.5),z:p[1]-dz/d*2.5};say('Walking to '+p[3].replace(/^\S+ /,'')+'…')}};
+  setExpanded(on){if(free||expanded===!!on)return;expanded=!!on;worldEl.classList.toggle('expanded',expanded);if(expanded)say('The Frozen Lake is open! Head east past the music hall.')},
+  walkTo(kind){let p=points.find(v=>v[4]===kind);if(!p)return;let dx=p[0]-player.x,dz=p[1]-player.z,d=Math.hypot(dx,dz)||1;yaw=Math.atan2(dx,-dz);pitch=0;setOverview(false);autoInteract=kind;target={x:Math.min(maxX(),p[0]-dx/d*2.5),z:p[1]-dz/d*2.5};say('Walking to '+p[3].replace(/^\S+ /,'')+'…')}};
 }
