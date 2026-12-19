@@ -1,0 +1,35 @@
+# Frostlight world service on Fly.io: one machine (voice signaling state lives in memory),
+# durable game state on a volume. Deploy: fly deploy --ha=false (from this directory).
+app = "frostlight-world"
+primary_region = "sjc"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  HOST = "0.0.0.0"
+  PORT = "8080"
+  STATE_FILE = "/data/frostlight-state.json"
+  VOICE_ORIGINS = "https://bitdepth.audio,https://www.bitdepth.audio"
+
+[mounts]
+  source = "frostlight_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    grace_period = "5s"
+    interval = "30s"
+    method = "GET"
+    path = "/healthz"
+    timeout = "3s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

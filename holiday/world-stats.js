@@ -6,7 +6,7 @@ try{let saved=JSON.parse(localStorage.getItem(storageKey)||'{}');stats={...stats
 const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(stats))}catch{}};
 let first=true;try{first=!sessionStorage.getItem('frostlight-visited');sessionStorage.setItem('frostlight-visited','1')}catch{}
 if(first){stats.visits++;save()}
-const toggle=document.createElement('button');toggle.className='world-stats-toggle';toggle.textContent='✦ Village live';toggle.setAttribute('aria-haspopup','dialog');world.append(toggle);
+const toggle=document.createElement('button');toggle.className='world-stats-toggle';toggle.textContent='✦ Village live';toggle.setAttribute('aria-haspopup','dialog');(world.querySelector('.hud-actions')||world).append(toggle);
 const dialog=document.createElement('dialog');dialog.className='world-stats-dialog';
 dialog.innerHTML='<div class="dialog-head"><h2>Village live</h2><button class="stats-close" aria-label="Close village live">×</button></div><p class="live-number" aria-live="polite">Live count unavailable</p><p class="stats-note" id="liveTotals">Connect to see village activity.</p><hr><p class="eyebrow">YOUR HOLIDAY WRAPPED</p><canvas width="1080" height="1350" aria-label="Your holiday recap card"></canvas><div class="wrapped-actions"><button class="share-card">Share recap</button><button class="save-card">Save image</button><button class="copy-world">Copy game link</button></div><p class="social-links"><a class="share-x" target="_blank" rel="noopener noreferrer">Share game on X ↗</a> <a class="share-facebook" target="_blank" rel="noopener noreferrer">Share on Facebook ↗</a></p><p class="stats-note card-status" role="status"></p>';
 world.append(dialog);
@@ -42,7 +42,7 @@ window.addEventListener('frostlight-quest',e=>{if(!stats.quests.includes(e.detai
 async function poll(){
  if(!base||busy)return;busy=true;let action=queue.shift();
  try{let r=await fetch(base.replace(/\/$/,'')+'/world-stats',{method:'POST',headers:{'Content-Type':'application/json',...(key?{Authorization:'Bearer '+key}:{})},body:JSON.stringify(action?{event:action}:{}),signal:AbortSignal.timeout(5000)});
- if(!r.ok)throw Error();let data=await r.json();key=data.key;
+ if(!r.ok)throw Error();let data=await r.json();key=data.key;window.dispatchEvent(new CustomEvent('frostlight-world',{detail:data}));
  toggle.textContent='✦ Village live · '+data.online;
  q('.live-number').textContent=data.online+(data.online===1?' visitor online':' visitors online');
  q('#liveTotals').textContent=data.gifts+' gifts created · '+data.shares+' shares since the service started. Counts are approximate.';

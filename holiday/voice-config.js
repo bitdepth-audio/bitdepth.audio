@@ -1,2 +1,1 @@
-// Set to the HTTPS URL of the voice signaling service for public hosting.
-window.BITDEPTH_VOICE_URL = '';
+window.BITDEPTH_VOICE_URL = "https://frostlight-world.fly.dev";

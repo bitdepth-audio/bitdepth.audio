@@ -1,5 +1,29 @@
 [
   {
+    "id": "frostlight-weather",
+    "name": "Frostlight Weather Change",
+    "type": "frostlight",
+    "price": "0.99",
+    "description": "Change the village weather for everyone for 10 minutes, with your name in the sky",
+    "handle": "frostlight-weather"
+  },
+  {
+    "id": "frostlight-expansion",
+    "name": "Frozen Lake Expansion",
+    "type": "frostlight",
+    "price": "2.99",
+    "description": "Unlock the Frozen Lake district forever: ice rink, lighthouse and fireworks",
+    "handle": "frostlight-expansion"
+  },
+  {
+    "id": "frostlight-voice",
+    "name": "Frostlight Voice Pass",
+    "type": "frostlight",
+    "price": "0.99",
+    "description": "7 days of 1:1 voice calls with visitors who accept",
+    "handle": "frostlight-voice"
+  },
+  {
     "id": "72079486320662",
     "name": "Bloom DAW + All 31 Plugins",
     "type": "core",
@@ -12,7 +36,7 @@
     "name": "Halflife",
     "type": "core",
     "price": "9.99",
-    "description": "100\u00d7 Paulstretch & Tape Decay App (macOS)",
+    "description": "100× Paulstretch & Tape Decay App (macOS)",
     "handle": "halflife"
   },
   {

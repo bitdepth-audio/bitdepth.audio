@@ -19,7 +19,7 @@ Run `node voice-server.mjs` for the local preview. The browser connects to port 
 Art, music, artwork downloads and gift links are free. Optional $0.99 contributions support Bitdepth Audio and do not purchase a commission or qualify as charitable donations. The old commission product is archived as a draft to preserve existing orders. Shopify gift cards remain optional at USD 10, 25 and 50.
 
 
-For Google Cloud Run, `./deploy-voice.sh` deploys the signaling service and writes its HTTPS URL to `voice-config.js`. The command requires an authenticated Google Cloud account with deployment permissions and can incur hosting charges. Publish the updated configuration with the site after deployment. The default project and region can be overridden with `GOOGLE_CLOUD_PROJECT` and `VOICE_REGION`. Set up TURN and operational monitoring before opening voice to a broad public audience.
+The world service runs on Fly.io as `frostlight-world` (https://frostlight-world.fly.dev), one machine with a volume for durable game state. `./deploy-voice.sh` deploys it and writes `voice-config.js`. Set up TURN and operational monitoring before opening voice to a broad public audience.
 
 ## Village live and Holiday Wrapped
 
@@ -59,3 +59,28 @@ destination. The token stays on the server. Files are limited to 25 MB.
 Before opening uploads to the public, add authenticated access, rate limits,
 content scanning and a retention policy. The included endpoint is disabled by
 default. A Box token and folder have not been configured.
+
+## Rendering
+
+`world.js` renders the village with WebGL: one static vertex buffer with baked per-face lighting, a depth
+buffer, distance fog, a procedural sky (aurora, stars, moon), GPU snow and fireworks. Labels are HTML,
+decluttered nearest-first and hidden under HUD panels. Pixel density drops automatically on slow devices,
+and rendering pauses when the world is off screen or the tab is hidden. Canvas 2D is the fallback.
+
+## Paid passes: weather, Frozen Lake, Voice Pass
+
+Three Shopify products (`shopify-frostlight-products.csv`, SKUs `FROSTLIGHT-WEATHER`, `FROSTLIGHT-EXPANSION`,
+`FROSTLIGHT-VOICE`) are delivered by bloom-delivery as pass links on the thank-you and order-status pages:
+`https://bitdepth.audio/holiday/#pass=<payload>.<hmac>`. bloom-delivery signs them, and the world service verifies them with
+the shared `FROSTLIGHT_PASS_SECRET` (a Fly secret on both apps).
+
+- Weather Change ($0.99): one change per unit bought. Everyone online sees blizzard, starry night, aurora storm or
+  golden hour for 10 minutes, with the buyer's name. Changes queue when one is already running.
+- Frozen Lake ($2.99): unlocks the lake district on the buyer's device for good. Each order also counts toward the
+  community meter (`EXPANSION_GOAL`, default 50), which opens the lake for everyone.
+- Voice Pass ($0.99): 7 days of 1:1 calls. Callers need a pass and receiving is free and opt-in. Every call is
+  requested and must be accepted. Anyone can decline, hang up or block. Adults only. Audio is peer to peer and never recorded.
+
+Wish lists can include passes, and shared wish lists let friends buy them as gifts. Unused passes can be given
+away with a link, or put in Santa's sack. Dropping a pass in the sack revokes the giver's link and mints a fresh one
+for a stranger to claim, limited to one claim per visitor every 12 hours.

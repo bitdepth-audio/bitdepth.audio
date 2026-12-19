@@ -1,7 +1,7 @@
 const root=document.createElement('details');root.className='midi-panel connections';
 root.innerHTML='<summary>🎹 Play Bloom with MIDI</summary><p>Connect a MIDI keyboard or use the keys below. MIDI access is optional.</p><label><input type="checkbox" id="sysex"> Allow system exclusive messages</label><p><button id="midiConnect" class="panel-btn">Connect MIDI devices</button></p><label class="field">Input<select id="midiInput"></select></label><label class="field">Output / MIDI thru<select id="midiOutput"></select></label><label class="field">Bloom instrument<select id="instrument"><option value="0">Piano</option><option value="10">Glass bells</option><option value="48">Strings</option><option value="80">Synth</option></select></label><p id="midiStatus" role="status"></p><div id="piano"></div>';
 document.querySelector('.world').append(root);
-const launch=document.createElement('button');launch.textContent='🎹 MIDI';launch.onclick=()=>{root.open=!root.open};
+const launch=document.createElement('button');launch.innerHTML='<span aria-hidden="true">🎹</span><span class="lbl"> MIDI</span>';launch.setAttribute('aria-label','MIDI');launch.onclick=()=>{root.open=!root.open};
 document.querySelector('.game-controls').append(launch);
 const $=id=>document.getElementById(id);let access,input,output;
 function send(bytes){let [s,a=0,b=0]=bytes;window.dispatchEvent(new CustomEvent('bloom-midi',{detail:[s,a,b]}))}

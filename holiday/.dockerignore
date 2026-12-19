@@ -1,0 +1,6 @@
+*
+!Dockerfile
+!voice-server.mjs
+!box-submissions.mjs
+!passes.mjs
+!state-store.mjs

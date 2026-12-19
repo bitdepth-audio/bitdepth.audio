@@ -2,7 +2,7 @@ const world=document.querySelector('.world');
 const dialog=document.createElement('dialog');dialog.className='world-stats-dialog sound-station';
 dialog.innerHTML='<div class="dialog-head"><h2 id="stationTitle">Town bells</h2><button class="station-close" aria-label="Close sound station">×</button></div><p id="stationDescription"></p><button class="station-play">▶ Play</button><label>Volume <input class="station-volume" type="range" min="0" max="100" value="55"></label><hr><h3>Discover sound</h3><p>Higher notes vibrate faster. Try a low or high bell.</p><button class="low-note">Low bell</button> <button class="high-note">High bell</button><p class="station-feedback" role="status"></p><details><summary>Advanced listening room</summary><label>Brightness <input class="brightness" type="range" min="300" max="16000" value="12000"></label><label>Pan <input class="pan" type="range" min="-100" max="100" value="0"></label></details>';
 world.append(dialog);
-const q=s=>dialog.querySelector(s),tracks={bells:new Audio('./audio/christmas-bells.wav'),computer:new Audio('./audio/circuit-holiday-mix.mp3')};
+const q=s=>dialog.querySelector(s),tracks={bells:new Audio('./audio/christmas-bells.mp3'),computer:new Audio('./audio/circuit-holiday-mix.mp3')};
 let kind='bells',ctx,filter,pan,volume,graph=new Map();
 for(let a of Object.values(tracks)){a.loop=true;a.preload='none';a.onpause=()=>{if(a===tracks[kind])q('.station-play').textContent='▶ Play'};a.onplay=()=>{if(a===tracks[kind])q('.station-play').textContent='Ⅱ Pause'}}
 function audioGraph(){

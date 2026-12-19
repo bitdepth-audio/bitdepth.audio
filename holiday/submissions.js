@@ -46,4 +46,4 @@ q('.download').onclick=()=>{if(!blob)return;let u=URL.createObjectURL(blob),a=do
 q('.upload').onclick=async()=>{if(!consent()||!blob||!boxReady)return;
  try{let r=await fetch(base+'/submit-media?'+new URLSearchParams({name}),{method:'POST',headers:{'X-Media-Consent':'yes','Content-Type':blob.type||'application/octet-stream'},body:blob});if(!r.ok)throw Error();say('Uploaded to Box.')}catch{say('Upload failed. Save a copy or try again.')}
 };
-const b=document.createElement('button');b.textContent='● Studio submissions';b.className='submission-open';b.onclick=open;world.append(b);
+const b=document.createElement('button');b.textContent='● Studio submissions';b.className='submission-open';b.onclick=open;(world.querySelector('.hud-actions')||world).append(b);

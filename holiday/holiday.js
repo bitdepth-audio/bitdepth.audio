@@ -25,6 +25,7 @@ function market(){
  root.append(el('p','Make a personal art and sound gift, save the artwork or share a link for free.','subtle'),
   button('Make a free gift ↗',()=>makeGift()),button('Gift ideas',()=>{$('panel').close();document.querySelector('#gift-guide').scrollIntoView({behavior:'smooth'})}),
   el('p','Optional Bitdepth products are available in the shop catalog below.','subtle'),
+  button('✦ Village shop: weather, Frozen Lake, Voice Pass',()=>{$('panel').close();window.frostlightPasses?.open()}),
   button('Browse optional shop catalog',()=>listing(products,'Bitdepth shop catalog','OPTIONAL SHOPPING')));
 }
 function wishes(){listing(products.filter(p=>wish.includes(p.id)),'Your wish list','PERSONAL COLLECTION',root=>{
@@ -32,7 +33,7 @@ function wishes(){listing(products.filter(p=>wish.includes(p.id)),'Your wish lis
  let label=el('label','Name on shared list','field');label.append(name);root.append(label);
  let share=button('Share wish list ↗',async()=>{save('holiday-name',name.value);let u=new URL(location.href);u.search='';u.hash=new URLSearchParams({name:name.value||'A wanderer',w:wish.join(',')}).toString();try{await navigator.clipboard.writeText(u.href);notify('Wish list link copied')}catch{let a=el('a','Open share link');a.href=u.href;root.append(a)}});share.disabled=!wish.length;root.append(share);
  })}
-function checkout(p){let root=panel('Send a gift','SHOPIFY CHECKOUT');root.append(el('p',p.name+' · $'+p.price,'subtle'));
+function checkout(p){if(p.type==='frostlight'){$('panel').close();window.frostlightBuy?.(p);return}let root=panel('Send a gift','SHOPIFY CHECKOUT');root.append(el('p',p.name+' · $'+p.price,'subtle'));
  let mode=el('select');for(let [v,t] of [['self','For myself'],['gift','For someone else']]){let o=el('option',t);o.value=v;mode.append(o)}
  let l=el('label','Purchase for','field');l.append(mode);root.append(l);
  let fields=el('div');root.append(fields);
@@ -45,6 +46,7 @@ function checkout(p){let root=panel('Send a gift','SHOPIFY CHECKOUT');root.appen
  location.href=u.href}));
 }
 $('market').onclick=$('marketNav').onclick=market;$('wishNav').onclick=wishes;count();
+window.frostlightWish={has:id=>wish.includes(id),toggle};
 function interact(kind){if(kind==='bells'||kind==='computer'){window.dispatchEvent(new CustomEvent('open-sound-station',{detail:kind}));return}spark();if(kind==='hall'||kind==='studio'){let root=panel(kind==='hall'?'Christmas Music Hall':'Holiday Recording Studio','MUSIC WORLD');root.append(el('p',kind==='hall'?'Gather for a holiday carol. Start the music and sing along together.':'Play a live Bloom instrument or start the holiday soundtrack.','subtle'));root.append(el('p',kind==='hall'?'Dashing through the snow, in a one horse open sleigh…':'Create a melody with a MIDI keyboard.','subtle'),button('♫ Sing a carol',()=>window.dispatchEvent(new Event('open-carol'))),button('▶ Play music',()=>$('audio').click()),button('MIDI controls',()=>{ $('panel').close();let m=document.querySelector('.midi-panel');if(m)m.open=true }));return}if(kind==='santa'||kind==='snow'||kind==='gift'){
  let title=kind==='santa'?'Santa has a gift for you':kind==='snow'?'Snow friend’s gift studio':'You found a holiday gift';
  let root=panel(title,'FREE HOLIDAY GIFT');
@@ -59,16 +61,19 @@ function interact(kind){if(kind==='bells'||kind==='computer'){window.dispatchEve
   let support=el('a','Optional $0.99 support for Bitdepth Audio ↗','panel-btn');
   support.href='https://shop.bitdepth.audio/products/frostlight-community-support';
   support.target='_blank';support.rel='noopener noreferrer';root.append(support);
+  window.dispatchEvent(new CustomEvent('frostlight-santa-panel',{detail:root}));
  }
 }else if(kind==='lodge')market();
+else if(kind==='lake-locked')window.dispatchEvent(new CustomEvent('frostlight-shop',{detail:{key:'frostlight-expansion'}}));
+else if(kind==='lake'||kind==='lighthouse'){let root=panel(kind==='lake'?'The Frozen Lake':'Frostlight Lighthouse','FROZEN LAKE DISTRICT');root.append(el('p',kind==='lake'?'Skaters glide under the fireworks. Thanks to everyone who helped open the lake.':'The lighthouse lamp guides wanderers home across the ice.','subtle'),button('❄ Change the weather',()=>{$('panel').close();window.frostlightPasses?.open('frostlight-weather')}),button('🎁 Gift the lake to a friend',()=>{$('panel').close();window.dispatchEvent(new CustomEvent('frostlight-shop',{detail:{key:'frostlight-expansion',mode:'gift'}}))}))}
 }
 
-world=createWorld($('scene'),$('markers'),interact);
+world=createWorld($('scene'),$('markers'),interact);window.frostlightWorld=world;
 async function loadCatalog(){
  try{let r=await fetch('./catalog.json');if(r.ok)products=await r.json()}catch{}
  let hash=new URLSearchParams(location.hash.slice(1));if(hash.has('w')){shared={name:hash.get('name')||'A wanderer',ids:hash.get('w').split(',')};listing(products.filter(p=>shared.ids.includes(p.id)),shared.name+'’s wish list','SHARED HOLIDAY WISHES')}
  // The public Shopify feed can be unavailable or blocked by browser CORS.
- try{let r=await fetch('https://shop.bitdepth.audio/products.json?limit=250',{signal:AbortSignal.timeout(5000)});if(!r.ok)return;let data=await r.json();
+ try{let data=await (window.__shopFeed||=fetch('https://shop.bitdepth.audio/products.json?limit=250',{signal:AbortSignal.timeout(5000)}).then(r=>r.ok?r.json():Promise.reject(r.status)));
  if(!Array.isArray(data.products))return;
  let live=new Map(data.products.flatMap(p=>(p.variants||[]).map(v=>[String(v.id),v])));
  products=products.filter(p=>!live.has(p.id)||live.get(p.id).available!==false).map(p=>live.has(p.id)?{...p,price:Number(live.get(p.id).price).toFixed(2)}:p);

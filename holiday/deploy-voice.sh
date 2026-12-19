@@ -1,16 +1,11 @@
 #!/usr/bin/env bash
+# Deploys the Frostlight world service (voice signaling, village stats, weather, Frozen Lake meter,
+# Santa's sack) to Fly.io and points the site at it. One machine only: voice signaling lives in memory.
+# One-time setup: fly apps create frostlight-world && fly volumes create frostlight_data -a frostlight-world -r sjc -s 1
+# and the pass secret shared with bloom-delivery, staged into both apps without printing it:
+#   S=$(openssl rand -hex 32); for a in frostlight-world bloom-delivery; do printf 'FROSTLIGHT_PASS_SECRET=%s\n' "$S" | fly secrets import -a $a --stage; done; unset S
 set -euo pipefail
 cd "$(dirname "$0")"
-project="${GOOGLE_CLOUD_PROJECT:-cmd-ctrl-516714}"
-region="${VOICE_REGION:-us-central1}"
-service="${VOICE_SERVICE:-bitdepth-holiday-voice}"
-gcloud run deploy "$service" --source . --project "$project" --region "$region" --allow-unauthenticated --max-instances 1 --concurrency 80 --memory 256Mi --set-env-vars HOST=0.0.0.0
-voice_url="$(gcloud run services describe "$service" --project "$project" --region "$region" --format='value(status.url)')"
-VOICE_URL="$voice_url" python3 - <<'PY'
-import json,os
-from pathlib import Path
-url=os.environ['VOICE_URL']
-if not url.startswith('https://'):
-    raise SystemExit('Expected HTTPS service URL')
-Path('voice-config.js').write_text('window.BITDEPTH_VOICE_URL = '+json.dumps(url)+';\n')
-PY
+fly deploy --ha=false --remote-only
+printf 'window.BITDEPTH_VOICE_URL = "https://frostlight-world.fly.dev";\n' > voice-config.js
+echo "World service: https://frostlight-world.fly.dev (publish voice-config.js with the site)"
