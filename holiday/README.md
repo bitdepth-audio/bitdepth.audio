@@ -37,3 +37,25 @@ share composers for the game URL only. Configure the HTTPS service URL in
 `voice-config.js` for public counts. The popup remains usable for local
 recaps when the service is unavailable. Multiple service instances need shared
 state for accurate global counts.
+
+## Listening stations and world changes
+
+The town bell tower and headphone computer play looping audio. The sound station
+includes pitch demonstrations and optional filter and pan controls. Santa's bag
+accepts free stars and links to the optional Bitdepth support product.
+
+The voxel decorations evolve every 90 seconds without reloading the page.
+World rules are bounded and generated locally. Run `node evolve-world.mjs` to
+also write generated JavaScript and JSON snapshots into `.generated/` using
+atomic file replacement.
+
+## Studio submissions
+
+Adults can record audio, video and MIDI or select a media file. Recording
+requires explicit consent and browser permissions. Local downloads work without
+Box. To enable uploads on the server, configure `BOX_SUBMISSIONS_ENABLED=true`,
+`BOX_ACCESS_TOKEN` and `BOX_FOLDER_ID` with a service identity authorized for the
+destination. The token stays on the server. Files are limited to 25 MB.
+Before opening uploads to the public, add authenticated access, rate limits,
+content scanning and a retention policy. The included endpoint is disabled by
+default. A Box token and folder have not been configured.

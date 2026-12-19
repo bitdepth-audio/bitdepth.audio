@@ -1,5 +1,6 @@
 // Ephemeral signaling only. Audio travels over WebRTC.
 import http from 'node:http';
+import {handleBox} from './box-submissions.mjs';
 import {randomBytes} from 'node:crypto';
 const visitors=new Map(), totals={gifts:0,shares:0};
 const clients=new Map(), attempts=new Map(), port=Number(process.env.PORT||8767);
@@ -12,11 +13,13 @@ http.createServer(async(req,res)=>{
  const origin=req.headers.origin;
  if(!allowed.has(origin)){res.writeHead(403).end();return}
  res.setHeader('Access-Control-Allow-Origin',origin);res.setHeader('Vary','Origin');
- res.setHeader('Access-Control-Allow-Headers','Content-Type, Authorization');res.setHeader('Access-Control-Allow-Methods','POST, OPTIONS');
+ res.setHeader('Access-Control-Allow-Headers','Content-Type, Authorization, X-Media-Consent');res.setHeader('Access-Control-Allow-Methods','POST, OPTIONS');
  res.setHeader('Content-Type','application/json');res.setHeader('Cache-Control','no-store');
  if(req.method==='OPTIONS'){res.writeHead(204).end();return}
  const reply=(code,data)=>{res.writeHead(code);res.end(JSON.stringify(data))};
  if(req.method!=='POST'){reply(405,{});return}
+ const route=new URL(req.url,'http://localhost').pathname;
+ if(await handleBox(req,res,route,reply))return;
  let body='';for await(let chunk of req){body+=chunk;if(body.length>100000){reply(413,{});return}}
  let data;try{data=JSON.parse(body||'{}')}catch{reply(400,{});return}
  if(!data||typeof data!=='object'||Array.isArray(data)){reply(400,{});return}

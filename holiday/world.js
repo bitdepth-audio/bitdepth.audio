@@ -1,3 +1,4 @@
+import {makeWorldRules} from './world-rules.js';
 // A compact scene graph: terrain, props, characters and interactive markers.
 export function createWorld(canvas, markerRoot, interact) {
  const ctx=canvas.getContext('2d'), keys=new Set(), player={x:0,z:0}, faces=[], marks=[];
@@ -14,12 +15,9 @@ export function createWorld(canvas, markerRoot, interact) {
    add([[x+r*Math.cos(a),y,z+r*Math.sin(a)],[x+r*Math.cos(b),y,z+r*Math.sin(b)],[x,y+height,z]],col);
   }
  }
- function ball(x,y,z,r,col) {
-  for(let k=0;k<4;k++)for(let j=0;j<8;j++){
-   const p=(a,b)=>[x+r*Math.cos(a)*Math.cos(b),y+r*Math.sin(a),z+r*Math.cos(a)*Math.sin(b)];
-   let a=-Math.PI/2+k*Math.PI/4,b=j*Math.PI/4;
-   add([p(a,b),p(a,b+Math.PI/4),p(a+Math.PI/4,b+Math.PI/4),p(a+Math.PI/4,b)],col);
-  }
+ function ball(x,y,z,r,col){box(x,y-r,z,r,r*2,r,col)}
+ function cone(x,y,z,r,height,col,n=8){
+  for(let i=0;i<4;i++){let a=r*(1-i*.21);box(x,y+i*height/4,z,a,height/4,a,col)}
  }
  function tree(x,z,s){
   box(x,0,z,.19*s,.85*s,.19*s,'#785740');
@@ -42,7 +40,7 @@ export function createWorld(canvas, markerRoot, interact) {
   let x=-95+i*8,z=-65-rand()*24,r=8+rand()*11,ht=10+rand()*21;
   cone(x,-1,z,r,ht,'#385e70',5);cone(x,ht*.54-1,z,r*.46,ht*.46,'#a9cbd1',5);
  }
- for(let i=0;i<120;i++){
+ for(let i=0;i<70;i++){
   let x=(rand()-.5)*90,z=(rand()-.68)*80;
   if(Math.abs(x)<10&&z>-23&&z<8)continue;
   tree(x,z,.55+rand()*.85);
@@ -126,10 +124,32 @@ export function createWorld(canvas, markerRoot, interact) {
   box(x+width,2.1,z+3.35,.14,1.5,.08,'#aa3e40');
  }
  hall(16,-13,false);hall(-17,-12,true);
+ box(0,.01,-7,1.35,.22,1.35,'#8e7257');
+ for(let x of [-.95,.95])for(let z of [-7.95,-6.05])box(x,.23,z,.16,3.3,.16,'#865239');
+ box(0,3.5,-7,1.35,.22,1.35,'#c79758');
+ for(let i=0;i<4;i++)box(0,3.72+i*.23,-7,1.38-i*.27,.23,1.38-i*.27,'#d4e6df');
+ box(0,1.7,-7,.52,.85,.52,'#e7b557');box(0,1.6,-7,.67,.16,.67,'#f6cc6d');
+ box(-8,.02,-7,1.05,.24,.8,'#79614b');box(-8,.26,-7,.23,1,.23,'#637b78');
+ box(-8,1.25,-7,1.05,.18,.72,'#956d48');box(-8,1.43,-7.3,.74,.91,.13,'#273e48');
+ box(-8,1.58,-7.15,.60,.60,.025,'#66cfbd');box(-8,1.44,-6.7,.61,.07,.27,'#b4c9bf');
+ for(let x of [-9,-7])box(x,1.44,-6.8,.13,.42,.17,'#e4ae5e');
+ box(-8,1.84,-6.8,1.12,.12,.13,'#e4ae5e');
+
  let santa=person(-6,-5,'santa'), snow=person(7,-8,'snow');
  gift(-3,-3,'#b7474a');gift(4,-4,'#38877e');gift(2,-9,'#9c537e');gift(-5,-10,'#c15848');
- const points=[[-6,-5,2.8,'Santa','santa'],[7,-8,2.3,'Snow friend','snow'],[-3,-3,1.5,'Gift','gift'],[4,-4,1.5,'Gift','gift'],[0,-15,6.2,'Lodge','lodge'],[16,-13,6.8,'♫ Music hall','hall'],[-17,-12,6.8,'♫ Studio','studio']];
+ const points=[[0,-7,4.8,'♫ Town bells','bells'],[-8,-7,2.6,'🎧 Listening computer','computer'],[-6,-5,2.8,'Santa','santa'],[7,-8,2.3,'Snow friend','snow'],[-3,-3,1.5,'Gift','gift'],[4,-4,1.5,'Gift','gift'],[0,-15,6.2,'Lodge','lodge'],[16,-13,6.8,'♫ Music hall','hall'],[-17,-12,6.8,'♫ Studio','studio']];
  for(const p of points){let el=document.createElement('button');el.className='marker';el.textContent=p[3];el.onclick=()=>interact(p[4]);markerRoot.append(el);marks.push(el);}
+ let evolved=[],evolutionEpoch=-1;
+ function updateVillage(){
+  try{
+   let v=makeWorldRules(Math.floor(Date.now()/90000));
+   if(v.epoch===evolutionEpoch)return;
+   let at=faces.length;
+   for(let b of v.blocks){box(b.x,0,b.z,.35,b.height*.45,.35,b.color);box(b.x,b.height*.45,b.z,.43,.16,.43,'#d8e9e5')}
+   evolved=faces.splice(at);evolutionEpoch=v.epoch;
+  }catch{}
+ }
+ updateVillage();setInterval(updateVillage,15000);
  const stars=Array.from({length:150},()=>[rand(),rand()*.54,rand()*1.6+.3]);
  const flakes=Array.from({length:85},()=>[rand(),rand(),rand()*1.8+.5]);
  const shadeCache=new Map();
@@ -169,7 +189,7 @@ export function createWorld(canvas, markerRoot, interact) {
   }
   right=norm(cross(forward,[0,1,0]));up=cross(right,forward);
   let live=overview?person(player.x,player.z,'player'):[];
-  let dynamic=[...faces,...santa,...snow,...live], projected=[];
+  let dynamic=[...faces,...evolved,...santa,...snow,...live], projected=[];
   for(let f of dynamic){
    // Clip polygons against the camera plane so nearby walls and snow remain visible.
    let clipped=[],near=.15;

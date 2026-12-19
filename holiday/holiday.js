@@ -45,12 +45,21 @@ function checkout(p){let root=panel('Send a gift','SHOPIFY CHECKOUT');root.appen
  location.href=u.href}));
 }
 $('market').onclick=$('marketNav').onclick=market;$('wishNav').onclick=wishes;count();
-function interact(kind){spark();if(kind==='hall'||kind==='studio'){let root=panel(kind==='hall'?'Christmas Music Hall':'Holiday Recording Studio','MUSIC WORLD');root.append(el('p',kind==='hall'?'Gather for a holiday carol. Start the music and sing along together.':'Play a live Bloom instrument or start the holiday soundtrack.','subtle'));root.append(el('p',kind==='hall'?'Dashing through the snow, in a one horse open sleigh…':'Create a melody with a MIDI keyboard.','subtle'),button('♫ Sing a carol',()=>window.dispatchEvent(new Event('open-carol'))),button('▶ Play music',()=>$('audio').click()),button('MIDI controls',()=>{ $('panel').close();let m=document.querySelector('.midi-panel');if(m)m.open=true }));return}if(kind==='santa'||kind==='snow'||kind==='gift'){
+function interact(kind){if(kind==='bells'||kind==='computer'){window.dispatchEvent(new CustomEvent('open-sound-station',{detail:kind}));return}spark();if(kind==='hall'||kind==='studio'){let root=panel(kind==='hall'?'Christmas Music Hall':'Holiday Recording Studio','MUSIC WORLD');root.append(el('p',kind==='hall'?'Gather for a holiday carol. Start the music and sing along together.':'Play a live Bloom instrument or start the holiday soundtrack.','subtle'));root.append(el('p',kind==='hall'?'Dashing through the snow, in a one horse open sleigh…':'Create a melody with a MIDI keyboard.','subtle'),button('♫ Sing a carol',()=>window.dispatchEvent(new Event('open-carol'))),button('▶ Play music',()=>$('audio').click()),button('MIDI controls',()=>{ $('panel').close();let m=document.querySelector('.midi-panel');if(m)m.open=true }));return}if(kind==='santa'||kind==='snow'||kind==='gift'){
  let title=kind==='santa'?'Santa has a gift for you':kind==='snow'?'Snow friend’s gift studio':'You found a holiday gift';
  let root=panel(title,'FREE HOLIDAY GIFT');
  root.append(el('p','Create a free art and sound card for someone. Share the link or save the artwork.','subtle'),
   button('Make a free gift ↗',()=>makeGift(kind==='santa'?'Winter magic':'Family celebration')),
   button('Sing a carol',()=>window.dispatchEvent(new Event('open-carol'))));
+ if(kind==='santa'){
+  root.append(button('⭐ Put a free star in Santa’s bag',()=>{
+   let stars=read('frostlight-santa-stars',0)+1;save('frostlight-santa-stars',stars);
+   notify('Santa’s bag has '+stars+' stars');spark();
+  }));
+  let support=el('a','Optional $0.99 support for Bitdepth Audio ↗','panel-btn');
+  support.href='https://shop.bitdepth.audio/products/frostlight-community-support';
+  support.target='_blank';support.rel='noopener noreferrer';root.append(support);
+ }
 }else if(kind==='lodge')market();
 }
 
