@@ -20,3 +20,20 @@ Art, music, artwork downloads and gift links are free. Optional $0.99 contributi
 
 
 For Google Cloud Run, `./deploy-voice.sh` deploys the signaling service and writes its HTTPS URL to `voice-config.js`. The command requires an authenticated Google Cloud account with deployment permissions and can incur hosting charges. Publish the updated configuration with the site after deployment. The default project and region can be overridden with `GOOGLE_CLOUD_PROJECT` and `VOICE_REGION`. Set up TURN and operational monitoring before opening voice to a broad public audience.
+
+## Village live and Holiday Wrapped
+
+The in-game Village live popup connects to the same service as voice at
+`/world-stats`. Guest tabs send a heartbeat every 15 seconds while visible.
+The service reports approximate active tabs and gift and share events since
+its last restart. Counts are in memory and reset when the instance restarts.
+The service uses short-lived random tokens and receives no names, GPS
+coordinates or audio from the stats client. Native shares and copied gift
+links count as shares, so the number does not verify social posts.
+
+Holiday Wrapped keeps personal visit, gift, share and quest counts in browser
+storage. Players can share or save a PNG recap. The X and Facebook links open
+share composers for the game URL only. Configure the HTTPS service URL in
+`voice-config.js` for public counts. The popup remains usable for local
+recaps when the service is unavailable. Multiple service instances need shared
+state for accurate global counts.

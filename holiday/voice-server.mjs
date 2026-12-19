@@ -1,6 +1,7 @@
 // Ephemeral signaling only. Audio travels over WebRTC.
 import http from 'node:http';
 import {randomBytes} from 'node:crypto';
+const visitors=new Map(), totals={gifts:0,shares:0};
 const clients=new Map(), attempts=new Map(), port=Number(process.env.PORT||8767);
 const allowed=new Set((process.env.VOICE_ORIGINS||'https://bitdepth.audio,http://127.0.0.1:8766,http://localhost:8766').split(','));
 const token=()=>randomBytes(24).toString('hex');
@@ -18,7 +19,22 @@ http.createServer(async(req,res)=>{
  if(req.method!=='POST'){reply(405,{});return}
  let body='';for await(let chunk of req){body+=chunk;if(body.length>100000){reply(413,{});return}}
  let data;try{data=JSON.parse(body||'{}')}catch{reply(400,{});return}
+ if(!data||typeof data!=='object'||Array.isArray(data)){reply(400,{});return}
  clean();let path=new URL(req.url,'http://localhost').pathname;
+ if(path==='/world-stats'){
+  let now=Date.now();
+  for(let [k,v] of visitors)if(now-v.seen>45000)visitors.delete(k);
+  let key=(req.headers.authorization||'').replace(/^Bearer /,''),visitor=visitors.get(key);
+  if(!visitor){
+   if(visitors.size>=5000){reply(503,{error:'World stats are busy'});return}
+   key=token();visitor={seen:now,gifts:0,shares:0};visitors.set(key,visitor);
+  }
+  visitor.seen=now;
+  if((data.event==='gifts'||data.event==='shares')&&visitor[data.event]<100){
+   visitor[data.event]++;totals[data.event]++;
+  }
+  reply(200,{key,online:visitors.size,...totals});return;
+ }
  if(path==='/join'){
   let ip=req.socket.remoteAddress||'unknown',now=Date.now(),a=attempts.get(ip)||{start:now,count:0};
   if(now-a.start>60000)a={start:now,count:0};a.count++;attempts.set(ip,a);

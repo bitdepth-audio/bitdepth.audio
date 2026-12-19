@@ -198,7 +198,7 @@ export function createWorld(canvas, markerRoot, interact) {
  const quest=document.createElement('div');quest.className='quest-tracker';quest.innerHTML='<strong>✦ Village quests</strong><button data-quest="santa">○ Meet Santa</button><button data-quest="hall">○ Visit the music hall</button><button data-quest="gift">○ Discover a gift</button>';canvas.parentElement.append(quest);
  const done=new Set();
  function mark(kind){if(kind==='studio')kind='hall';if(!['santa','hall','gift'].includes(kind))return;done.add(kind);
-  let row=quest.querySelector('[data-quest="'+kind+'"]');if(row&&!row.textContent.startsWith('✓'))row.textContent='✓ '+row.textContent.slice(2);
+  let row=quest.querySelector('[data-quest="'+kind+'"]');if(row&&!row.textContent.startsWith('✓')){row.textContent='✓ '+row.textContent.slice(2);window.dispatchEvent(new CustomEvent('frostlight-quest',{detail:kind}))}
   if(done.size===3)guide.textContent='Quest complete! Explore the village or sing in the choir.';
  }
  quest.querySelectorAll('[data-quest]').forEach(b=>b.onclick=()=>{

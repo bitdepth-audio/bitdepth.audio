@@ -25,18 +25,19 @@ for(let i=0;i<40;i++)for(let j=0;j<20;j++){let a=i*Math.PI/20,b=-Math.PI/2+j*Mat
 faces.sort((a,b)=>a.z-b.z);for(let f of faces){g.beginPath();g.moveTo(f.p[0][0],f.p[0][1]);for(let p of f.p.slice(1))g.lineTo(p[0],p[1]);g.closePath();g.fillStyle='hsl('+f.hue+' 55% '+(48+f.z*18)+'%)';g.fill();g.strokeStyle='rgba(215,250,230,.24)';g.lineWidth=.6;g.stroke()}
 g.fillStyle='#d5e9e6';g.font='14px system-ui';g.fillText('BITDEPTH • '+$('occasion').value.toUpperCase(),22,h-22);let recipient=$('recipient').value.trim();if(recipient){g.font='22px Georgia';g.fillText('For '+recipient,22,36,w-44)}requestAnimationFrame(draw)}
 c.onpointerdown=e=>{down=true;c.setPointerCapture(e.pointerId)};c.onpointerup=c.onpointercancel=()=>down=false;c.onpointermove=e=>{if(down)drag+=e.movementX*.012};
-$('remix').onclick=()=>{seed=Math.floor(Math.random()*1000000);updateMusic();$('artStatus').textContent='New sculpture generated.'};
+$('remix').onclick=()=>{window.dispatchEvent(new CustomEvent('frostlight-activity',{detail:'gifts'}));seed=Math.floor(Math.random()*1000000);updateMusic();$('artStatus').textContent='New sculpture generated.'};
 $('listenArt').onclick=()=>document.getElementById('audio').click();
 function giftUrl(){
  let u=new URL(location.href);u.search='';u.hash=new URLSearchParams({seed,occasion:$('occasion').value,for:$('recipient').value}).toString();return u.href
 }
 $('shareArt').onclick=async()=>{let url=giftUrl();
- if(navigator.share){try{await navigator.share({title:'A Frostlight gift',text:'A holiday art and sound gift for you',url});$('artStatus').textContent='Gift shared.';return}catch(e){if(e.name==='AbortError')return}}
- try{await navigator.clipboard.writeText(url);$('artStatus').textContent='Gift link copied. Send it to someone you love.'}
+ if(navigator.share){try{await navigator.share({title:'A Frostlight gift',text:'A holiday art and sound gift for you',url});window.dispatchEvent(new CustomEvent('frostlight-activity',{detail:'shares'}));$('artStatus').textContent='Gift shared.';return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(url);window.dispatchEvent(new CustomEvent('frostlight-activity',{detail:'shares'}));$('artStatus').textContent='Gift link copied. Send it to someone you love.'}
  catch{let field=document.createElement('input');field.value=url;field.readOnly=true;$('artStatus').replaceChildren(field);field.select()}
 };
 $('saveArt').onclick=()=>{c.toBlob(blob=>{if(!blob)return;let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='frostlight-gift.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);$('artStatus').textContent='Artwork saved.'},'image/png')};
 window.addEventListener('make-free-gift',e=>{
+ window.dispatchEvent(new CustomEvent('frostlight-activity',{detail:'gifts'}));
  let requested=e.detail||'Winter magic';if(modes.includes(requested))$('occasion').value=requested;
  seed=Math.floor(Math.random()*1000000);updateMusic();
  $('artStatus').textContent='Your free gift is ready. Add a name and share it.';
