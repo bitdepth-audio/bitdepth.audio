@@ -39,3 +39,7 @@ Key catalog & pricing facts (USD, one-time perpetual licenses at https://shop.bi
 - [Curated Studio Bundles ($29)](https://shop.bitdepth.audio/collections/bundles)
 - [Standalone VST3/CLAP Plugins ($14.99–$19.99)](https://shop.bitdepth.audio/collections/plugins)
 - [Halflife ($9.99)](https://shop.bitdepth.audio/products/halflife)
+
+## Holiday world
+
+- [Frostlight Village](https://bitdepth.audio/holiday/): Guest browser game with 3D exploration, generative art, Bloom Mini music and digital gifting. GPS is optional.

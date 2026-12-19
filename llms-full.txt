@@ -68,3 +68,7 @@ Discord: https://discord.com/invite/Pzs5bxfKk
 - **Neural Amp Modeler & Capture:** First-class `.nam` and cab IR support via Replica, plus built-in 3-minute hardware amp/pedal capture and training on macOS.
 - **AI / MCP Integration:** `bloom-mcp` exposes 44 tools over Model Context Protocol (`claude mcp add bloom -- /Applications/Bloom.app/Contents/MacOS/bloom-mcp`) plus local HTTP API and headless offline rendering.
 - **Open Source:** `stave` framework (https://github.com/bitdepth-audio/stave) and `stave-plugins` (https://github.com/bitdepth-audio/stave-plugins) are MIT-licensed; Bloom DAW is preparing for GPLv3 release.
+
+## Holiday world
+
+- [Frostlight Village](https://bitdepth.audio/holiday/): Guest browser game with 3D exploration, generative art, Bloom Mini music and digital gifting. GPS is optional.

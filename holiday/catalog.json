@@ -1,0 +1,314 @@
+[
+  {
+    "id": "72079486320662",
+    "name": "Bloom DAW + All 31 Plugins",
+    "type": "core",
+    "price": "19.00",
+    "description": "Bitdepth Audio (Early Access)",
+    "handle": "bloom"
+  },
+  {
+    "id": "72079522496534",
+    "name": "Halflife",
+    "type": "core",
+    "price": "9.99",
+    "description": "100\u00d7 Paulstretch & Tape Decay App (macOS)",
+    "handle": "halflife"
+  },
+  {
+    "id": "72091844411414",
+    "name": "Bitdepth Complete Studio",
+    "type": "core",
+    "price": "39.00",
+    "description": "Bloom DAW + Halflife + All 31 Plugins",
+    "handle": "complete-studio"
+  },
+  {
+    "id": "72092615082006",
+    "name": "Heavy & Physical Guitar Rig (6 Plugins)",
+    "type": "bundles",
+    "price": "29.00",
+    "description": "Bitdepth Audio",
+    "handle": "heavy-physical-rig"
+  },
+  {
+    "id": "72092615376918",
+    "name": "Time, Tape & Decay Suite (Halflife + 6 Plugins)",
+    "type": "bundles",
+    "price": "29.00",
+    "description": "Bitdepth Audio",
+    "handle": "time-tape-decay-suite"
+  },
+  {
+    "id": "72092615507990",
+    "name": "Living Space & Neural FX Bundle (5 Plugins)",
+    "type": "bundles",
+    "price": "29.00",
+    "description": "Bitdepth Audio",
+    "handle": "living-space-neural-fx"
+  },
+  {
+    "id": "72092615573526",
+    "name": "Zero-Latency Mastering & Low-End Chain (6 Plugins)",
+    "type": "bundles",
+    "price": "29.00",
+    "description": "Bitdepth Audio",
+    "handle": "zero-latency-mastering-chain"
+  },
+  {
+    "id": "72092615639062",
+    "name": "Surreal Instrument Collection (7 Plugins)",
+    "type": "bundles",
+    "price": "29.00",
+    "description": "Bitdepth Audio",
+    "handle": "surreal-instrument-collection"
+  },
+  {
+    "id": "72092615737366",
+    "name": "Aeolian",
+    "type": "plugins",
+    "price": "14.99",
+    "description": "Sympathetic String Reverb Plugin (VST3/CLAP)",
+    "handle": "aeolian"
+  },
+  {
+    "id": "72092615802902",
+    "name": "Alnico",
+    "type": "plugins",
+    "price": "19.99",
+    "description": "Guitar & Bass DI Plugin (VST3/CLAP)",
+    "handle": "alnico"
+  },
+  {
+    "id": "72092615901206",
+    "name": "Anvil",
+    "type": "plugins",
+    "price": "19.99",
+    "description": "High-Gain Amp Head Plugin (VST3/CLAP)",
+    "handle": "anvil"
+  },
+  {
+    "id": "72092615933974",
+    "name": "Ballast",
+    "type": "plugins",
+    "price": "14.99",
+    "description": "Psychoacoustic Bass Enhancer Plugin (VST3/CLAP)",
+    "handle": "ballast"
+  },
+  {
+    "id": "72092616065046",
+    "name": "Chime",
+    "type": "plugins",
+    "price": "14.99",
+    "description": "Polyphonic Synth Plugin (VST3/CLAP)",
+    "handle": "chime"
+  },
+  {
+    "id": "72092616163350",
+    "name": "Contour",
+    "type": "plugins",
+    "price": "19.99",
+    "description": "Dynamic Resonance EQ Plugin (VST3/CLAP)",
+    "handle": "contour"
+  },
+  {
+    "id": "72092616228886",
+    "name": "Dynamo",
+    "type": "plugins",
+    "price": "19.99",
+    "description": "Physical Modeling Synth Plugin (VST3/CLAP)",
+    "handle": "dynamo"
+  },
+  {
+    "id": "72092616294422",
+    "name": "Eddy",
+    "type": "plugins",
+    "price": "14.99",
+    "description": "Delay & Chorus Plugin (VST3/CLAP)",
+    "handle": "eddy"
+  },
+  {
+    "id": "72092616425494",
+    "name": "Engram",
+    "type": "plugins",
+    "price": "19.99",
+    "description": "Associative Reverb Plugin (VST3/CLAP)",
+    "handle": "engram"
+  },
+  {
+    "id": "72092616491030",
+    "name": "Forge",
+    "type": "plugins",
+    "price": "14.99",
+    "description": "Amp Saturator Plugin (VST3/CLAP)",
+    "handle": "forge"
+  },
+  {
+    "id": "72092616622102",
+    "name": "Fracture",
+    "type": "plugins",
+    "price": "19.99",
+    "description": "Formant & Glitch Synth Plugin (VST3/CLAP)",
+    "handle": "fracture"
+  },
+  {
+    "id": "72092616687638",
+    "name": "Halo",
+    "type": "plugins",
+    "price": "19.99",
+    "description": "Clean Amp Head Plugin (VST3/CLAP)",
+    "handle": "halo"
+  },
+  {
+    "id": "72092616785942",
+    "name": "Heirloom",
+    "type": "plugins",
+    "price": "14.99",
+    "description": "Lo-Fi Tape & Vinyl Plugin (VST3/CLAP)",
+    "handle": "heirloom"
+  },
+  {
+    "id": "72092617146390",
+    "name": "Lodestone",
+    "type": "plugins",
+    "price": "14.99",
+    "description": "Magnetic Distortion Plugin (VST3/CLAP)",
+    "handle": "lodestone"
+  },
+  {
+    "id": "72092617211926",
+    "name": "Lucid",
+    "type": "plugins",
+    "price": "19.99",
+    "description": "Automatic Mastering EQ Plugin (VST3/CLAP)",
+    "handle": "lucid"
+  },
+  {
+    "id": "72092617310230",
+    "name": "Meridian",
+    "type": "plugins",
+    "price": "14.99",
+    "description": "Stereo Image & Pan Plugin (VST3/CLAP)",
+    "handle": "meridian"
+  },
+  {
+    "id": "72092617408534",
+    "name": "Multiband",
+    "type": "plugins",
+    "price": "19.99",
+    "description": "Multiband Compressor Plugin (VST3/CLAP)",
+    "handle": "multiband-comp"
+  },
+  {
+    "id": "72092617637910",
+    "name": "Opal",
+    "type": "plugins",
+    "price": "14.99",
+    "description": "4-Op FM Synth Plugin (VST3/CLAP)",
+    "handle": "opal"
+  },
+  {
+    "id": "72092617703446",
+    "name": "Replica",
+    "type": "plugins",
+    "price": "19.99",
+    "description": "NAM & IR Loader Plugin (VST3/CLAP)",
+    "handle": "replica"
+  },
+  {
+    "id": "72092617736214",
+    "name": "Revenant",
+    "type": "plugins",
+    "price": "19.99",
+    "description": "Neural Learning FX Plugin (VST3/CLAP)",
+    "handle": "revenant"
+  },
+  {
+    "id": "72092617867286",
+    "name": "Ribbon",
+    "type": "plugins",
+    "price": "14.99",
+    "description": "Tape Echo Plugin (VST3/CLAP)",
+    "handle": "ribbon"
+  },
+  {
+    "id": "72092617965590",
+    "name": "Saga",
+    "type": "plugins",
+    "price": "14.99",
+    "description": "Reverse Delay & Reverb Plugin (VST3/CLAP)",
+    "handle": "saga"
+  },
+  {
+    "id": "72092618031126",
+    "name": "Shiver",
+    "type": "plugins",
+    "price": "14.99",
+    "description": "Tube & Harmonic Tremolo Plugin (VST3/CLAP)",
+    "handle": "shiver"
+  },
+  {
+    "id": "72092618096662",
+    "name": "Smear",
+    "type": "plugins",
+    "price": "14.99",
+    "description": "Resonator Soundscape Plugin (VST3/CLAP)",
+    "handle": "smear"
+  },
+  {
+    "id": "72092618162198",
+    "name": "Splinter",
+    "type": "plugins",
+    "price": "14.99",
+    "description": "Acoustic Percussion Plugin (VST3/CLAP)",
+    "handle": "splinter"
+  },
+  {
+    "id": "72092618260502",
+    "name": "Strata",
+    "type": "plugins",
+    "price": "19.99",
+    "description": "Circuit-Modeled Fuzz Plugin (VST3/CLAP)",
+    "handle": "strata"
+  },
+  {
+    "id": "72092618620950",
+    "name": "Streak",
+    "type": "plugins",
+    "price": "14.99",
+    "description": "Spectral Grain Shifter Plugin (VST3/CLAP)",
+    "handle": "streak"
+  },
+  {
+    "id": "72092618653718",
+    "name": "Tolex",
+    "type": "plugins",
+    "price": "19.99",
+    "description": "Physical Guitar Cabinet Plugin (VST3/CLAP)",
+    "handle": "tolex"
+  },
+  {
+    "id": "72092618850326",
+    "name": "Undertow",
+    "type": "plugins",
+    "price": "14.99",
+    "description": "Pitch-Tracking Sub Plugin (VST3/CLAP)",
+    "handle": "undertow"
+  },
+  {
+    "id": "72092618948630",
+    "name": "Vault",
+    "type": "plugins",
+    "price": "14.99",
+    "description": "Physical Space Reverb Plugin (VST3/CLAP)",
+    "handle": "vault"
+  },
+  {
+    "id": "72092619014166",
+    "name": "Worldline",
+    "type": "plugins",
+    "price": "19.99",
+    "description": "Temporal Time Warp Plugin (VST3/CLAP)",
+    "handle": "worldline"
+  }
+]

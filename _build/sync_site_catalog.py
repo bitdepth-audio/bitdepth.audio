@@ -377,6 +377,7 @@ Key catalog & pricing facts (USD, one-time perpetual licenses at https://shop.bi
 ## Product & Documentation Pages
 
 - [Bitdepth Audio Home](https://bitdepth.audio/): Interactive dry/wet demos, 31 plugins, bundles, and pricing.
+- [Frostlight Village](https://bitdepth.audio/holiday/): A free holiday game with generative art, live Bloom music and digital gifts.
 - [Bloom DAW](https://bitdepth.audio/bloom/): Cross-platform overview, specs, and v1 roadmap.
 - [Try Bloom Live in Browser](https://bitdepth.audio/bloom/try/): Real WebAssembly DAW & multi-track session.
 - [All 31 Plugins & Studio Bundles](https://bitdepth.audio/plugins/): Every VST3/CLAP plugin with interactive WASM UIs and loudness-matched Dry/Wet renders (`https://bitdepth.audio/plugins/<slug>/`).
@@ -443,6 +444,10 @@ Discord: https://discord.com/invite/Pzs5bxfKk
 {chr(10).join(bundle_lines)}
 5. **31 Standalone VST3 & CLAP Plugins — $14.99 / $19.99 each** ({SHOP}/collections/plugins):
 {chr(10).join(plug_lines)}
+
+## Holiday world
+
+- [Frostlight Village](https://bitdepth.audio/holiday/): Guest browser game with 3D exploration, generative art, Bloom Mini music and digital gifting. GPS is optional.
 
 ## Platform, Plugin Format & Engine Specifications
 
