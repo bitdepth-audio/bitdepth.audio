@@ -16,7 +16,17 @@ function toggle(id){wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];s
 function card(p,root,refresh){let c=el('article',undefined,'product');c.append(el('div',p.type.toUpperCase(),'type'),el('h3',p.name),el('p',p.description),el('div','$'+p.price,'price'));
  c.append(button(wish.includes(p.id)?'♥ Wished':'♡ Wish',()=>{toggle(p.id);refresh()},'product-btn'),button('Gift / buy',()=>checkout(p),'product-btn'));root.append(c)}
 function listing(list,title,tag,extra){let root=panel(title,tag);if(extra)extra(root);if(!list.length){root.append(el('p','No gifts yet. Explore the market to add a wish.','subtle'));return}let grid=el('div',undefined,'products');root.append(grid);for(let p of list)card(p,grid,()=>listing(list.filter(q=>q),title,tag,extra))}
-function market(){listing(products,'Holiday market','BITDEPTH GIFT CATALOG')}
+function makeGift(occasion='Winter magic'){
+ if($('panel').open)$('panel').close();
+ window.dispatchEvent(new CustomEvent('make-free-gift',{detail:occasion}));
+}
+function market(){
+ let root=panel('Free holiday gifts','GIVE SOMEONE A MOMENT');
+ root.append(el('p','Make a personal art and sound gift, save the artwork or share a link for free.','subtle'),
+  button('Make a free gift ↗',()=>makeGift()),button('Gift ideas',()=>{$('panel').close();document.querySelector('#gift-guide').scrollIntoView({behavior:'smooth'})}),
+  el('p','Optional Bitdepth products are available in the shop catalog below.','subtle'),
+  button('Browse optional shop catalog',()=>listing(products,'Bitdepth shop catalog','OPTIONAL SHOPPING')));
+}
 function wishes(){listing(products.filter(p=>wish.includes(p.id)),'Your wish list','PERSONAL COLLECTION',root=>{
  let name=el('input');name.placeholder='Your display name';name.maxLength=40;name.value=read('holiday-name','');
  let label=el('label','Name on shared list','field');label.append(name);root.append(label);
@@ -35,7 +45,15 @@ function checkout(p){let root=panel('Send a gift','SHOPIFY CHECKOUT');root.appen
  location.href=u.href}));
 }
 $('market').onclick=$('marketNav').onclick=market;$('wishNav').onclick=wishes;count();
-function interact(kind){spark();if(kind==='hall'||kind==='studio'){let root=panel(kind==='hall'?'Christmas Music Hall':'Holiday Recording Studio','MUSIC WORLD');root.append(el('p',kind==='hall'?'Gather for a holiday carol. Start the music and sing along together.':'Play a live Bloom instrument or start the holiday soundtrack.','subtle'));root.append(el('p',kind==='hall'?'Dashing through the snow, in a one horse open sleigh…':'Create a melody with a MIDI keyboard.','subtle'),button('♫ Sing a carol',()=>window.dispatchEvent(new Event('open-carol'))),button('▶ Play music',()=>$('audio').click()),button('MIDI controls',()=>{ $('panel').close();let m=document.querySelector('.midi-panel');if(m)m.open=true }));return}if(kind==='santa'){listing(products.slice(0,4),'Santa’s picks','NORTH POLE COLLECTION')}else if(kind==='snow'){wishes()}else if(kind==='lodge'){market()}else if(products.length){checkout(products[Math.floor(Math.random()*products.length)])}else market()}
+function interact(kind){spark();if(kind==='hall'||kind==='studio'){let root=panel(kind==='hall'?'Christmas Music Hall':'Holiday Recording Studio','MUSIC WORLD');root.append(el('p',kind==='hall'?'Gather for a holiday carol. Start the music and sing along together.':'Play a live Bloom instrument or start the holiday soundtrack.','subtle'));root.append(el('p',kind==='hall'?'Dashing through the snow, in a one horse open sleigh…':'Create a melody with a MIDI keyboard.','subtle'),button('♫ Sing a carol',()=>window.dispatchEvent(new Event('open-carol'))),button('▶ Play music',()=>$('audio').click()),button('MIDI controls',()=>{ $('panel').close();let m=document.querySelector('.midi-panel');if(m)m.open=true }));return}if(kind==='santa'||kind==='snow'||kind==='gift'){
+ let title=kind==='santa'?'Santa has a gift for you':kind==='snow'?'Snow friend’s gift studio':'You found a holiday gift';
+ let root=panel(title,'FREE HOLIDAY GIFT');
+ root.append(el('p','Create a free art and sound card for someone. Share the link or save the artwork.','subtle'),
+  button('Make a free gift ↗',()=>makeGift(kind==='santa'?'Winter magic':'Family celebration')),
+  button('Sing a carol',()=>window.dispatchEvent(new Event('open-carol'))));
+}else if(kind==='lodge')market();
+}
+
 world=createWorld($('scene'),$('markers'),interact);
 async function loadCatalog(){
  try{let r=await fetch('./catalog.json');if(r.ok)products=await r.json()}catch{}

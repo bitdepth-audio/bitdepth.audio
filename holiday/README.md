@@ -16,7 +16,7 @@ Run `node voice-server.mjs` for the local preview. The browser connects to port 
 
 ## Commerce
 
-The Shopify product is Frostlight Magic Experience at USD 0.99. It is a digital commission fulfilled by email using the theme and link in the order note. The gift card product uses Shopify gift cards with USD 10, 25 and 50 values. Set up a fulfillment workflow for the commission before accepting orders at scale.
+Art, music, artwork downloads and gift links are free. Optional $0.99 contributions support Bitdepth Audio and do not purchase a commission or qualify as charitable donations. The old commission product is archived as a draft to preserve existing orders. Shopify gift cards remain optional at USD 10, 25 and 50.
 
 
 For Google Cloud Run, `./deploy-voice.sh` deploys the signaling service and writes its HTTPS URL to `voice-config.js`. The command requires an authenticated Google Cloud account with deployment permissions and can incur hosting charges. Publish the updated configuration with the site after deployment. The default project and region can be overridden with `GOOGLE_CLOUD_PROJECT` and `VOICE_REGION`. Set up TURN and operational monitoring before opening voice to a broad public audience.
