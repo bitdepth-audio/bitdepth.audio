@@ -19,5 +19,6 @@ All scripts, manifests, and temporary work files live under `_build/` (ignored b
 - `update_pdps.py`: Syncs `_build/plugin_media.json` and updates all 31 `/plugins/<slug>/index.html` pages with vetted demos, interactive Dry/Wet waveform bars, SEO metadata, and multi-offer buy cards (preserving `live-plug` WASM and `pdp-buy` blocks).
 - `samples_page.py`: Rebuilds `/samples/index.html` from `_build/demo_manifest.json`.
 - `update_home.py`: Updates `index.html`, `nam/`, `how-it-works/`, and `_build/` templates.
+- `go_pages.py`: Writes a `/go/<handle>/` page (and `/go/<handle>/checkout/`, `/go/shop/`, `/go/collections/<name>/`) for every product in `_build/shopify_catalog.json`, then rewrites every Shopify link in the site's HTML and JS to it. Each page loads the Cloudflare beacon and then redirects to Shopify with `utm_source=bitdepth.audio&utm_content=<referring page>`, so a buy click is counted as a page view. Run it after the other generators (`rebuild_all.sh` does).
 - `verify_site.py`: Verifies all 31 PDPs, audio LUFS/TP bounds, internal links, sitemap completeness, meta description lengths, and absence of stale URLs or hardcoded external scratch paths.
 - `build_pages.py` / `pages_content.py` / `learn_pages.py` / `how_it_works.py`: Core reading-page templates and generators.
