@@ -39,3 +39,21 @@ test('all three trails can be completed while following stars and jumping',()=>{
   assert.equal(r.phase,'finished');assert.ok(r.stars>=r.course.goal);
  }
 });
+test('gold, hit counts and pickups remain consistent at different display rates',()=>{
+ for(const fps of [20,60,120]){
+  const r=newRide();startRide(r);
+  r.items=['star','star','star','star','star','frost','heart'].map((kind,i)=>({kind,z:1+i*2,x:0}));
+  let ended=0;
+  for(let n=0;n<fps*60;n++)advanceRide(r,idle,1/fps,kind=>{if(kind==='end')ended++});
+  assert.equal(ended,1);assert.equal(r.hits,1);assert.equal(r.lives,3);
+  assert.equal(r.combo,0);assert.equal(r.peak,5);assert.equal(r.stars,5);
+  assert.equal(r.phase,'finished');
+ }
+});
+test('steering stays inside the rail and a miss breaks the star streak',()=>{
+ const r=newRide();startRide(r);
+ r.items=[{kind:'star',x:0,z:1},{kind:'star',x:0,z:9}];
+ tick(r,12);assert.equal(r.combo,1);
+ tick(r,60,{steer:1,aim:null});assert.equal(r.x,3.65);assert.equal(r.combo,0);
+ tick(r,100,{steer:0,aim:-30});assert.equal(r.x,-3.65);
+});

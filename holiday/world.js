@@ -380,6 +380,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    let sk=ctx.createLinearGradient(0,0,0,h);sk.addColorStop(0,'#102b3b');sk.addColorStop(.42,'#39777e');sk.addColorStop(.7,'#91b8bc');sk.addColorStop(1,'#bddbda');ctx.fillStyle=sk;ctx.fillRect(0,0,w,h);
    ctx.fillStyle='#ddf6e9';for(let s of stars){ctx.globalAlpha=.35+s[2]*.3;ctx.fillRect(s[0]*w,s[1]*h,s[2],s[2])}ctx.globalAlpha=1;
    let list=[...statics,...lake,...(expanded?[]:gate),...evolved,...((overview||!firstPerson)?avatar.map(f=>({...f,pts:f.pts.map(p=>[p[0]+player.x,p[1],p[2]+player.z])})):[])],out=[];
+   if(carrying)for(const f of carryMesh)list.push({color:f.color,pts:f.pts.map(([x,y,z])=>[player.x+x,2.55+y,player.z+z])});
    for(const st of STARS)if(!gotStars.has(st.i)){
     list.push(...starMesh.map(f=>({color:f.color,pts:f.pts.map(([x,y,z])=>[st.x+x,1.25+y+.18*Math.sin(clock*2+st.i),st.z+z])})));
    }
@@ -400,6 +401,13 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    }
    out.sort((a,b)=>b.z-a.z);
    for(let f of out){ctx.beginPath();ctx.moveTo(f.ps[0][0],f.ps[0][1]);for(let i=1;i<f.ps.length;i++)ctx.lineTo(f.ps[i][0],f.ps[i][1]);ctx.closePath();ctx.fillStyle=ctx.strokeStyle=f.col;ctx.fill();ctx.lineWidth=.6;ctx.stroke()}
+   for(const b of beacons){
+    const [x,y,d]=project([b.x,b.y??1.2,b.z]);
+    if(d<.3)continue;
+    const s=(b.s||2)*C.scale/d;
+    ctx.globalAlpha=b.a??.7;ctx.strokeStyle='rgb('+[b.r,b.g,b.b].map(a=>Math.round(255*a)).join(',')+')';
+    ctx.beginPath();ctx.arc(x,y,s*.35,0,Math.PI*2);ctx.lineWidth=Math.max(2,s*.06);ctx.stroke();
+   }
    ctx.fillStyle='#fff';for(let f of flakes){let x=(f[0]*w+Math.sin(clock*.5+f[1]*15)*20+w)%w,y=(f[1]*h+clock*(12+f[2]*12))%h;ctx.globalAlpha=.35+f[2]*.2;ctx.beginPath();ctx.arc(x,y,f[2],0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
   }};
  }
@@ -415,9 +423,11 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  let markerHidden=points.map(()=>null),blockers=[],markW=[];
  const p0w=i=>{let el=marks[i],off=el.classList.contains('off');if(off)el.classList.remove('off');let v=el.offsetWidth;if(off)el.classList.add('off');return markW[i]=v||p0wGuess(i)};
  const p0wGuess=i=>points[i][3].length*8+26,p5=i=>points[i][5];
- function measureHud(){let b=canvas.getBoundingClientRect();blockers=[...canvas.parentElement.querySelectorAll('.g-badge,.g-mission:not([hidden]),.g-menu,.quest-tracker,.game-controls,.hud-actions,.world-title h1,.world-bottom>*:not(.faded)')].map(e=>{let r=e.getBoundingClientRect();return [r.left-b.left-50,r.top-b.top-6,r.right-b.left+50,r.bottom-b.top+36]}).filter(r=>r[2]-r[0]>100)}
+ function measureHud(){let b=canvas.getBoundingClientRect();blockers=[...canvas.parentElement.querySelectorAll('.g-badge,.g-mission:not([hidden]),.g-menu,#toSlope,.quest-tracker,.game-controls,.hud-actions,.world-title h1,.world-bottom>*:not(.faded)')].map(e=>{let r=e.getBoundingClientRect();return [r.left-b.left-50,r.top-b.top-6,r.right-b.left+50,r.bottom-b.top+36]}).filter(r=>r[2]-r[0]>100)}
  function draw(t){
   raf=0;if(suspended||!visible||document.hidden)return;
+  // Wardrobe and achievements must not consume delivery or lap time.
+  if(document.querySelector('dialog[open]')){keys.clear();last=0;schedule();return}
   let dt=last?Math.min(.05,(t-last)/1000):0.016;last=t;clock+=dt;easeWeather(dt);
   if(dt>.026){if(++slow>45&&dpr>1){dpr=Math.max(1,dpr-.25);slow=0;resize()}}else slow=Math.max(0,slow-1);
   let dx=(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0);

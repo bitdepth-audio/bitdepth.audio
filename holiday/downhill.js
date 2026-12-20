@@ -15,7 +15,7 @@ const icons={
 };
 const glyph=name=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>';
 
-export function downhill({world,outfit,sound,startAudio,mute,muted}){
+export function downhill({world,outfit,sound,startAudio,mute,muted,finish,trail}){
  const host=document.querySelector('.world'),dialog=document.querySelector('#closet');
  const section=document.createElement('section');section.id='downhill';
  section.setAttribute('aria-label','Frostlight Star Run');
@@ -46,13 +46,15 @@ export function downhill({world,outfit,sound,startAudio,mute,muted}){
  <button id="leap" class="glass" aria-label="Jump" hidden>${glyph('jump')} Jump</button>
  <div id="recap" class="glass" hidden>
   <div class="run-label" id="resultCourse"></div><h2 id="result"></h2>
-  <div id="stats"></div><p id="best"></p>
+  <div id="stats"></div><div id="earned"></div><p id="best"></p>
   <button id="again" class="gold"></button>
   <div class="secondary"><button id="retry">Restart</button><button id="routes">Courses</button></div>
  </div>`;
  host.append(section);
- const el=id=>section.querySelector('#'+id),canvas=el('slope'),paint=makeView(canvas);
+ const parts=new Map([...section.querySelectorAll('[id]')].map(node=>[node.id,node]));
+ const el=id=>parts.get(id),canvas=el('slope'),paint=makeView(canvas);
  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const meter=el('progress').querySelector('i');
  const sparks=[],down=new Set(),control={steer:0,aim:null};
  let r=newRide(),active=false,raf=0,prev=0,time=0,finger=null,message='',until=0,record=false;
  const bests=pistes.map((_,i)=>{
@@ -74,11 +76,11 @@ export function downhill({world,outfit,sound,startAudio,mute,muted}){
  }
  function reset(index){
   r=newRide((index+pistes.length)%pistes.length);sparks.length=0;record=false;
-  message='';until=0;prev=0;clearInput();refresh();
+  message='';until=0;prev=0;clearInput();refresh();schedule();
  }
  function begin(){
   startRide(r);prev=0;startAudio();refresh();
-  canvas.focus({preventScroll:true});
+  canvas.focus({preventScroll:true});schedule();
  }
  function clearInput(){down.clear();finger=null;control.aim=null;control.steer=0}
  function pause(){
@@ -89,6 +91,7 @@ export function downhill({world,outfit,sound,startAudio,mute,muted}){
   const notes={gate:[659,988,1319],heart:[784,1175],jump:[392],hit:[164,110],clear:[988,1319]};
   if(event==='end'){
    const won=r.phase==='finished';
+   if(won)label('earned',finish(r));
    record=won&&r.score>bests[r.level];
    if(record){
     bests[r.level]=r.score;
@@ -122,6 +125,7 @@ export function downhill({world,outfit,sound,startAudio,mute,muted}){
   label('courseInfo',r.course.length+' m  ·  '+['Easy','Brisk','Expert'][r.level]+(best?'  ·  Best '+best:''));
   if(!ready&&!moving){
    const medal=won&&r.stars>=r.course.goal;
+   el('earned').hidden=!won;
    label('resultCourse',r.course.name+'   ·   '+Math.floor(r.z)+' m');
    label('result',paused?'Paused':won?medal?'Gold run!':'Trail complete':'Snowed in!');
    label('stats',r.score.toLocaleString()+' pts   ·   ★ '+r.stars+'   ·   '+r.seconds.toFixed(1)+' s');
@@ -136,32 +140,35 @@ export function downhill({world,outfit,sound,startAudio,mute,muted}){
  function updateHud(){
   label('coins',r.stars);
   if(el('lives').dataset.n!==String(r.lives)){
-   el('lives').dataset.n=r.lives;el('lives').setAttribute('aria-label',r.lives+' lives');
+   el('lives').dataset.n=r.lives;el('lives').setAttribute('aria-label',r.lives+(r.lives===1?' life':' lives'));
    Array.from(el('lives').children).forEach((node,i)=>node.style.opacity=i>=r.lives?.2:1);
   }
   if(r.phase!=='running')return;
   label('points',r.score.toLocaleString()+' pts');
   label('distance',Math.floor(r.z)+' / '+r.course.length+' m');
-  el('progress').querySelector('i').style.transform='scaleX('+r.z/r.course.length+')';
+  meter.style.transform='scaleX('+r.z/r.course.length+')';
   const log=r.items.find(a=>!a.used&&a.kind==='log'&&a.z>r.z);
   const warn=log&&log.z-r.z<(r.course.speed+4)*.78&&!r.y;
   label('callout',warn?'Jump!':time<until?message:r.boost?'✦  Boost':r.z<24?'Follow the stars':r.z>r.course.length-22?'Finish!':'');
  }
  function schedule(){if(active&&!raf&&!document.hidden)raf=requestAnimationFrame(frame)}
+ new ResizeObserver(()=>{prev=0;schedule()}).observe(canvas);
+ dialog.addEventListener('close',()=>{prev=0;schedule()});
  function frame(ms){
-  raf=0;if(!active||document.hidden)return;
+  raf=0;if(!active||document.hidden||dialog.open)return;
   const dt=prev?(ms-prev)/1000:0;
   if(r.phase!=='running'&&prev&&dt<1/30){schedule();return}
   prev=ms;
-  if(r.phase==='running'||r.phase==='ready'&&!calm)time+=Math.min(.1,dt);
+  if(r.phase==='running'||!calm&&['ready','finished'].includes(r.phase))time+=Math.min(.1,dt);
   control.steer=Number(down.has('arrowright')||down.has('d'))-Number(down.has('arrowleft')||down.has('a'));
   advanceRide(r,control,dt,effect);
   while(sparks.length&&time-sparks[0].t>.5)sparks.shift();
   if(r.phase==='running')updateHud();
-  paint(r,time,outfit(),sparks,calm);schedule();
+  paint(r,time,outfit(),sparks,calm,trail());
+  if(r.phase==='running'||!calm&&['ready','finished'].includes(r.phase))schedule();
  }
  el('toTown').onclick=()=>toggle(false);
- el('runMusic').onclick=()=>{mute();updateMute()};
+ el('runMusic').onclick=()=>{mute();updateMute();if(r.phase==='running')canvas.focus({preventScroll:true})};
  el('runOutfit').onclick=()=>dialog.showModal();
  el('nextTrail').onclick=()=>reset(r.level+1);
  el('prevTrail').onclick=()=>reset(r.level-1);

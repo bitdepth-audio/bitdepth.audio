@@ -10,7 +10,7 @@ export function seeded(seed){
 export function newRide(level=0){
  const course=pistes[level],rng=seeded(course.seed),items=[];
  const add=(kind,z,x)=>items.push({kind,x,z,used:false});
- for(const z of [3,7,11,15,19])add('star',z,0);
+ for(const z of [6,10,14,18,22])add('star',z,0);
  let prev=0;
  for(let z=29,i=0;z<course.length-16;z+=course.span,i++){
   const lane=(Math.floor(rng()*3)-1)*2.45;
@@ -31,7 +31,7 @@ export function newRide(level=0){
   prev=safe;
  }
  return {level,course,items:items.sort((a,b)=>a.z-b.z),phase:'ready',z:0,x:0,vx:0,y:0,vy:0,
-  lives:3,stars:0,score:0,combo:0,peak:0,boost:0,hurt:0,grace:0,seconds:0,bypassed:0,leaps:0,buffer:0};
+  lives:3,hits:0,stars:0,score:0,combo:0,peak:0,boost:0,hurt:0,grace:0,seconds:0,bypassed:0,leaps:0,buffer:0};
 }
 export function startRide(r){
  if(r.phase==='ready'||r.phase==='paused')r.phase='running';
@@ -82,7 +82,7 @@ function advance(r,input,dt,emit){
    }else if(dx<(item.kind==='log'?3.05:1.12)){
     if(r.y>(item.kind==='log'?.44:.99)){r.score+=75;r.leaps++;emit('clear',75)}
     else if(!r.grace){
-     r.lives--;r.boost=0;r.combo=0;r.grace=1.4;r.hurt=.55;emit('hit');
+     r.lives--;r.hits++;r.boost=0;r.combo=0;r.grace=1.4;r.hurt=.55;emit('hit');
      if(!r.lives){r.phase='crashed';emit('end');return}
     }
    }

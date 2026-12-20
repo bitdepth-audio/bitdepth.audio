@@ -3,17 +3,17 @@ import {polygon,stroke,ellipse,rect,gradient,shine,flake,starShape,stamp,makeSce
 
 function skyDome(c,w,h,level){
  const rand=seeded(127+level),end=.43*h;
- const lights=['#40ffcc','#a98afa','#ff8198'][level];
+ const lights=['#00ffad','#9858ff','#ff659c'][level];
  rect(c,0,0,w,h,gradient(c,0,end,'#081534','#142e61','#246797','#ffcaab'));
  c.save();c.globalCompositeOperation='screen';
  for(let i=0;i<2;i++){
-  const low=x=>h*(.166+.057*i+.055*Math.sin(x*8+3*i)+.028*Math.sin(x*16+3));
-  for(let x=0;x<w;x+=2){
-   const a=x/w,top=low(a)-h*(.15+rand()*.04);
-   c.globalAlpha=(.14+rand()*.11)*(.64+.36*Math.sin(a*10+1));
-   const y=low(a),g=gradient(c,top,y+.045*h,lights+'00',lights+'1c',lights+'a7',lights,lights+'00');
-   const drift=h*.07;
-   polygon(c,g,[x+drift,top,x+drift+3,top,x+3,y+.045*h,x,y+.045*h]);
+  const low=x=>h*(.143+.042*i+.052*Math.sin(x*8+3*i)+.035*Math.sin(x*16+3));
+  for(let x=-h*.04;x<w;x+=2){
+   const a=x/w,top=low(a)-h*(.145+rand()*.014);
+   c.globalAlpha=(.067+rand()*.019)*(.59+.39*Math.sin(a*10+1));
+   const y=low(a),g=gradient(c,top,y+.019*h,lights+'00',lights+'19',lights+'68',lights+'d8',lights,lights+'00');
+   const drift=h*.044;
+   polygon(c,g,[x+drift,top,x+drift+14,top,x+14,y+.019*h,x,y+.019*h]);
   }
  }
  c.restore();
@@ -22,7 +22,7 @@ function skyDome(c,w,h,level){
   if(s>.95){shine(c,x,y,9,'#deeaff');flake(c,x,y,3+rand()*2,'white')}
   else ellipse(c,x,y,s+.3,s+.3,'#ebf8ffbc');
  }
- const mx=w*(w>h?.733:.82),my=h*(w>h?.157:.25),mr=Math.min(w*.057,h*.044);
+ const mx=w*(w>h?.733:.848),my=h*(w>h?.157:.229),mr=Math.min(w*.057,h*.044);
  shine(c,mx,my,mr*3.6,'#ffd99a');
  ellipse(c,mx,my,mr,mr,gradient(c,my-mr,my+mr,'#fffef0','#ffdf9c'));
  for(const [dx,dy,r] of [[.4,.3,.21],[-.5,.3,.13],[.2,-.53,.12],[.44,-.33,.09]])ellipse(c,mx+dx*mr,my+dy*mr,r*mr,r*mr,'#edb97748');
@@ -141,7 +141,7 @@ export function makeView(canvas){
   const sc=sky.getContext('2d');sc.scale(R,R);skyDome(sc,w,h,n);c.scale(R,R);
   return true;
  }
- return function paint(r,t,look,sparks,calm){
+ return function paint(r,t,look,sparks,calm,trail){
   if(!resize(r.level))return;
   const center=w/2,units=Math.min(h*.96,w*1.07),horizon=.395*h,base=h*.402;
   const follow=w<h?.79:.54,lean=r.vx*.09;
@@ -151,6 +151,13 @@ export function makeView(canvas){
   const Y=d=>horizon+base*7/(7+d);
   const px=X(0,r.x),py=Y(0),jumpHeight=r.y*Math.min(.089*h,units/7);
   c.drawImage(sky,0,0,w,h);
+  if(!calm&&t%8<1.3){
+   const k=t%8/1.3,a=w*(.65-.38*k),b=h*(.025+.156*k);
+   c.save();c.globalAlpha=Math.sin(k*Math.PI)*.85;
+   const g=c.createLinearGradient(a,b,a+w*.09,b-h*.037);
+   g.addColorStop(0,'#fffad0');g.addColorStop(1,'#fffdf000');
+   stroke(c,g,2,[a,b,a+w*.09,b-h*.037]);shine(c,a,b,14,'#ffe6a4');flake(c,a,b,5,'#fff6c7');c.restore();
+  }
   // Tessellate the road in depth, with runner grooves on either side.
   for(let d=112;d> -3;){
    const n=Math.max(-3,d-(d>30?3:d>9?1:.34));
@@ -169,14 +176,14 @@ export function makeView(canvas){
    if(d< -2.4||d>100)return;
    const a=X(d,x),s=size(d);
    if(a+s*ht<0||a-s*ht>w)return;
-   objects.push({d,x:a,y:Y(d),kind,s,ht,model});
+   objects.push({d,x:a,y:Y(d),kind,s,ht,model,side:Math.sign(x)});
   };
   const lo=Math.floor((r.z-4)/22);
   for(let j=lo;j<=lo+5;j++)for(const i of [-1,1]){
    const z=22*j-r.z,seed=Math.abs(13*j+i+3);
-   place(z+(i<0?7:11),i*8.7,'house',6.8+seed%2,seed%3);
+   place(z+(i<0?7:11),i*8.7,'house',6.8+seed%2,(seed+level)%3);
    for(const [k,a,b] of [[0,5.83,5.6],[4,6.8,4.7],[13,5.7,4.4],[17,7.3,6.6],[20,9.6,7.8]]){
-    place(z+k+(i>0&&k>0?-2:0),i*a,'tree',b,(k+seed)%3);
+    place(z+k+(i>0&&k>0?-2:0),i*a,'tree',b,k===0&&i<0?0:(k+seed)%3);
    }
    place(z+(i<0?1.5:3.6),i*4.67,'lamp',3.36);
   }
@@ -184,9 +191,8 @@ export function makeView(canvas){
   for(const item of r.items)if(!item.used)place(item.z-r.z,item.x,item.kind,3);
   place(r.course.length-r.z,0,'finish',5);
   objects.sort((a,b)=>b.d-a.d);
-  for(const {x,y,s,d,kind,ht,model} of objects){
+  for(const {x,y,s,d,kind,ht,model,side} of objects){
    if(d>43)c.globalAlpha=(108-d)/65;
-   const side=x>center?1:-1;
    if(kind==='fence'){
     const a=X(d+3,4.37*side),b=Y(d+3),u=size(d+3);
     for(const k of [.24,.52]){
@@ -199,7 +205,21 @@ export function makeView(canvas){
    }else if(kind==='tree'||kind==='house'||kind==='lamp'){
     ellipse(c,x,y,s*ht*.46,s*ht*.038,'#30509650');
     if(kind!=='tree')shine(c,x,y,s*1.94,'#ffd48d',.21);
+    if(kind==='house'&&d<22){
+     for(let j=0;j<5;j++){
+      const p=(j/5+t*.32)%1;
+      c.save();c.globalAlpha=.18*(1-p);
+      ellipse(c,x-s*ht*(.3*side+p*.15),y-s*ht*(.77+p*.27),s*ht*(.03+p*.045),s*ht*(.025+p*.04),'#ccedff');
+      c.restore();
+     }
+    }
     stamp(c,kind==='tree'?art.trees[model]:kind==='lamp'?art.lamp:art.houses[model],x,y,s*ht,side);
+    if(kind==='lamp'&&d<12){
+     c.save();c.globalCompositeOperation='screen';
+     shine(c,x,y-s*ht*.682,s*1.04,'#ff9924');
+     ellipse(c,x,y-s*ht*.682,s*.09,s*.15,'#fff6cf');
+     c.restore();
+    }
    }else if(kind==='gate'||kind==='finish')pennants(c,x,y,s,kind==='finish');
    else if(kind==='log')timber(c,x,y,s);
    else{
@@ -240,6 +260,19 @@ export function makeView(canvas){
   if(r.z>0&&!r.y&&!calm)for(let j=0;j<34;j++){
    const [a,b,u]=snow[j],v=(t*2+a)%1;
    ellipse(c,px+(j%2?-1:1)*scale*(45+b*65*v),py+(6-u*50)*v*scale,scale*5*(1-v),scale*4*(1-v),'#ffffffce');
+  }
+  if(trail&&r.z&&!r.y&&!calm){
+   for(let j=0;j<32;j++){
+    const [a,b,u]=snow[j],v=(a+t*1.48)%1;
+    const col=trail==='rainbow'?'hsl('+Math.round((a+t*.16)*360)+',92%,64%)':'rgb('+trail.map(n=>Math.round(255*n)).join(',')+')';
+    flake(c,px+scale*(j%2?1:-1)*(49+v*41*b)-lean*h*.16*v,py+v*.22*h,scale*(2+u*6),col);
+   }
+  }
+  if(r.phase==='finished'&&!calm){
+   for(const [a,b,v] of snow){
+    const x=((a+t*.01+.05*Math.sin(t*1.54+b*22))%1+1)%1*w,y=((b+t*.39*(v+.3))%1)*h;
+    flake(c,x,y,3+v*8,v<.35?'#58f5d6':v<.7?'#ffcf45':'#ff88a2');
+   }
   }
   if(!calm)for(const p of sparks){
    const a=(t-p.t)*2.1;
