@@ -4,26 +4,27 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101e27">
 <title>Frostlight Village | Bitdepth Holiday Game</title>
-<meta name="description" content="A free winter game. Cross the frozen lake, meet Santa and discover original music in a snowy village. Play instantly in your browser.">
+<meta name="description" content="Sled through three starry trails, skate the frozen lake and meet the elves in Frostlight Village. Play instantly in your browser.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://bitdepth.audio/holiday/">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bitdepth Audio">
 <meta property="og:title" content="Frostlight Village | Bitdepth Holiday Game">
-<meta property="og:description" content="A free winter game. Cross the frozen lake, meet Santa and discover original music in a snowy village. Play instantly in your browser.">
+<meta property="og:description" content="Sled through three starry trails, skate the frozen lake and meet the elves in Frostlight Village. Play instantly in your browser.">
 <meta property="og:url" content="https://bitdepth.audio/holiday/">
 <meta property="og:image" content="https://bitdepth.audio/holiday/social.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Illustrated snowy Frostlight Village beneath a teal aurora">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Frostlight Village | Bitdepth Holiday Game">
-<meta name="twitter:description" content="A free winter game. Cross the frozen lake, meet Santa and discover original music in a snowy village. Play instantly in your browser.">
+<meta name="twitter:description" content="Sled through three starry trails, skate the frozen lake and meet the elves in Frostlight Village. Play instantly in your browser.">
 <meta name="twitter:image" content="https://bitdepth.audio/holiday/social.png">
 <meta name="twitter:image:alt" content="Illustrated snowy Frostlight Village beneath a teal aurora">
 <meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="holiday.css">
-<link rel="stylesheet" href="village.css?v=4">
+<link rel="stylesheet" href="village.css?v=star1">
+<link rel="stylesheet" href="run.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Frostlight Village","url":"https://bitdepth.audio/holiday/","gamePlatform":"Web browser","isAccessibleForFree":true}</script>
 <script>if (new URLSearchParams(location.hash.slice(1)).get('pass')) location.replace('pass.html'+location.hash)</script>
 </head>
@@ -48,12 +49,25 @@
   <path fill="var(--hat)" d="M19 23h42v9H19zm6-9h30v9H25zm6-6h18v6H31zM12 72h10v9H12zm46 0h10v9H58z"/>
   <path fill="#fff3d4" d="M35 2h10v9H35zM38 63h4v4h-4zm0 10h4v4h-4z"/>
   <path fill="var(--scarf)" d="M20 49h40v9H20zm26 9h9v15h-9z"/>
+  <g id="extras">
+   <path class="crown" fill="#ffce5c" d="M20 18V3h6v7h10V1h8v9h10V3h6v15z"/>
+   <path class="fox" fill="#e77d45" d="M18 23V3h7v5h6v6h5v9zm44 0V3h-7v5h-6v6h-5v9z"/>
+   <path class="phones" fill="#162539" d="M12 40V13h6V7h44v6h6v27h-6V14H18v26z"/>
+   <path class="phones" fill="#6df4dc" d="M9 29h13v17H9zm49 0h13v17H58z"/>
+  </g>
  </svg>
  </div>
  <div id="palette"></div>
  </div>
  <p id="saveNote">Saved on this device. No account needed.</p>
  <button class="primary" id="wear">See my character on the map</button>
+ <details id="snowshop">
+  <summary>❄ &nbsp; Snowflake shop <strong id="balance"></strong></summary>
+  <p>Each village quest earns one snowflake once. Each accessory costs one snowflake. All trades stay on this device and use game points only.</p>
+  <div id="goods"></div>
+  <div id="receipt" role="status"></div>
+  <details id="history"><summary>Wallet history</summary><ol id="ledger"></ol></details>
+ </details>
  <details id="verification">
   <summary>Optional identity badge · 18+</summary>
   <p>Every outfit and place is free without a badge. A badge shows that Stripe checked an identity document for this character on this device.</p>
@@ -64,5 +78,5 @@
  </details>
 </dialog>
 </main>
-<script type="module" src="play.js?v=5"></script>
+<script type="module" src="play.js?v=star1"></script>
 </body></html>

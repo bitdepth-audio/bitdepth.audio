@@ -1,6 +1,12 @@
 # Frostlight Village
 
-A guest-first browser holiday world. Serve this directory over HTTPS (localhost also works) at /holiday/. Walk with WASD, arrows, touch controls or click the ground. GPS is opt-in and coordinates stay in memory. The scene uses a projected 3D scene graph and Canvas 2D.
+Serve this directory at `/holiday/` over HTTPS or localhost. Star Run opens immediately. Steer with the arrow keys or A and D, jump with Space and pause with Escape. On touch screens, drag to steer and tap to jump. Follow the stars to build a multiplier. Green gates temporarily boost speed and attract stars.
+
+Choose **Village** or open `/holiday/#village` to walk, skate, deliver gifts and find hidden stars. Walk with WASD or click the snow. The village menu opens the quests, character creator and snowflake shop. Runs award sparks toward village levels. Village quests award snowflakes for cosmetic trades. Scores, outfits, game progress and the snowflake ledger stay on the device. Playing needs no account, payments or identity verification.
+
+Run the game tests from this directory with `node --test *.test.mjs`.
+
+## Legacy holiday experience
 
 Bloom Mini is an independent, compact Rust synthesizer inspired by Bloom's transport and track model. Its AudioWorklet runs sample-clocked synthesis in WebAssembly. Rebuild the checked-in binary with:
 

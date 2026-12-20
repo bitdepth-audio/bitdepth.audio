@@ -14,6 +14,9 @@ const TITLES=['Snow Wanderer','Lantern Lighter','Gift Runner','Ice Glider','Bell
 const UNLOCKS={2:'Sparkle trail',3:'Swift boots (+10% speed)',4:'Rose trail',5:'Firework launcher',6:'Mint trail',7:'Racing skates (+20% speed)',8:'Aurora trail',10:'Golden trail',12:'Comet boots (+30% speed)',15:'Rainbow trail'};
 const TRAILS=[[2,'Sparkle',[1,.85,.5]],[4,'Rose',[1,.5,.65]],[6,'Mint',[.5,1,.85]],[8,'Aurora',[.55,.7,1]],[10,'Golden',[1,.75,.25]],[15,'Rainbow','rainbow']];
 const ACH=[
+ ['sled','Downhill debut','Finish a Star Run',p=>p.sleds>=1],
+ ['trails','Triple gold','Earn gold on all three sled trails',p=>p.goldRuns===7],
+ ['flawless','Fresh powder','Finish a Star Run without a hit',p=>p.flawless],
  ['first-star','First light','Find a star shard',p=>p.stars>=1],
  ['ten-stars','Stargazer','Find 10 star shards',p=>p.stars>=10],
  ['all-stars','Constellation','Find all 30 star shards',p=>p.stars>=30],
@@ -35,7 +38,7 @@ function level(xp){let l=1;for(let i=1;i<LEVELS.length;i++)if(xp>=LEVELS[i])l=i+
 
 export function startGame({world,ring,sky,play}){
  const $=id=>document.getElementById(id),worldEl=document.querySelector('.world');
- let p={xp:0,sparks:0,stars:0,gifts:0,streak:0,bestStreak:0,races:0,bestLap:0,dist:0,iceDist:0,ach:[],trail:null,tutorial:0};
+ let p={sleds:0,goldRuns:0,flawless:false,xp:0,sparks:0,stars:0,gifts:0,streak:0,bestStreak:0,races:0,bestLap:0,dist:0,iceDist:0,ach:[],trail:null,tutorial:0};
  try{Object.assign(p,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
  p.stars=world.stars.count;
  let saveT=0;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(p))}catch{}};
@@ -87,7 +90,7 @@ export function startGame({world,ring,sky,play}){
   let head=el('div','g-dhead');head.append(el('h2',null,TITLES[l-1]),el('button','g-close','×'));head.lastChild.onclick=()=>dlg.close();head.lastChild.setAttribute('aria-label','Close');
   dlg.append(head,el('p','g-sub','Level '+l+' · ✦ '+p.sparks+' sparks · '+p.ach.length+'/'+ACH.length+' achievements'));
   let stats=el('div','g-stats');
-  for(const [k,v] of [['Stars',p.stars+'/30'],['Gifts',p.gifts],['Best streak',p.bestStreak],['Best race',p.bestLap?p.bestLap.toFixed(2)+'s':'—'],['Skated',Math.round(p.iceDist)+' m'],['Travelled',Math.round(p.dist)+' m']]){let s=el('div');s.append(el('b',null,String(v)),el('span',null,k));stats.append(s)}
+  for(const [k,v] of [['Stars',p.stars+'/30'],['Gifts',p.gifts],['Star Runs',p.sleds],['Gold trails',[1,2,4].filter(i=>p.goldRuns&i).length+'/3'],['Best star streak',p.sledStreak||0],['Best streak',p.bestStreak],['Best race',p.bestLap?p.bestLap.toFixed(2)+'s':'—'],['Skated',Math.round(p.iceDist)+' m'],['Travelled',Math.round(p.dist)+' m']]){let s=el('div');s.append(el('b',null,String(v)),el('span',null,k));stats.append(s)}
   dlg.append(stats);
   // Trails.
   let tr=el('div','g-trails');tr.append(el('h3',null,'Trails'));
@@ -195,4 +198,16 @@ export function startGame({world,ring,sky,play}){
  // Title fades away once you start moving.
  setTimeout(()=>worldEl.classList.add('title-gone'),6000);
  window.addEventListener('pagehide',save);
+ return {
+  trail(){return TRAILS.find(t=>t[1]===p.trail&&t[0]<=level(p.xp))?.[2]},
+  finish(r){
+   const gold=r.stars>=r.course.goal,bonus=20+r.level*10+(gold?20:0);
+   p.sleds++;p.sledStreak=Math.max(p.sledStreak||0,r.peak);
+   if(gold)p.goldRuns|=1<<r.level;
+   if(!r.hits)p.flawless=true;
+   const before=level(p.xp);
+   earn(bonus,'Star Run');
+   return '+'+bonus+' sparks'+(before!==level(p.xp)?' · Level '+level(p.xp)+' · '+TITLES[level(p.xp)-1]:'');
+  }
+ };
 }

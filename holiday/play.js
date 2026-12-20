@@ -1,4 +1,7 @@
-import {createWorld} from './world.js?v=game2';
+import {startGame} from './game.js?v=star1';
+import {downhill} from './downhill.js';
+import {createWorld} from './world.js?v=star1';
+import {walletState,transact,rewards,styles} from './snowflakes.js';
 const $=id=>document.getElementById(id);
 const world=createWorld($('scene'),$('markers'),interact,true);window.frostlightWorld=world;
 const hud=document.querySelector('.hud-actions');
@@ -42,7 +45,7 @@ function play(){
 song.onplaying=()=>{music.textContent='Ⅱ  Light on the Lake';music.setAttribute('aria-label','Pause music')};
 song.onpause=()=>{music.textContent='♫  Music';music.setAttribute('aria-label','Play music')};
 function wake(e){
- if(!first||e.target.closest('button,dialog')||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(!first||document.querySelector('.riding')||e.target.closest('button,dialog')||e.metaKey||e.ctrlKey||e.altKey)return;
  if(e.type==='keydown'&&!/^(w|a|s|d|e|arrow(up|left|right|down))$/i.test(e.key))return;
  first=false;play();
 }
@@ -89,6 +92,60 @@ function interact(kind){
  }
 }
 
+const saveKey='frostlight-snowflakes-v1';
+let wallet=walletState(null),temporary=false;
+function readWallet(){
+ if(!temporary){
+  try{wallet=walletState(JSON.parse(localStorage.getItem(saveKey)||'null'))}
+  catch{temporary=true}
+ }
+}
+readWallet();
+function trade(op,id){
+ function run(){
+  readWallet();
+  const previous=wallet;
+  wallet=transact(previous,op,id);
+  if(!temporary){
+   try{localStorage.setItem(saveKey,JSON.stringify({ledger:wallet.ledger,wearing:wallet.wearing}))}
+   catch{temporary=true}
+  }
+  if(op==='reward'&&wallet.balance>previous.balance)world.say((wallet.earned.length===3?'All three quests complete ✦':rewards[id])+' · +1 ❄');
+  if(op==='trade'&&wallet.balance<previous.balance)$('receipt').textContent=styles[id]+' equipped · −1 ❄';
+  if(op==='wear')$('receipt').textContent=id?styles[id]+' equipped':'Accessory removed';
+  showWallet();dress();
+ }
+ if(navigator.locks?.request)navigator.locks.request(saveKey,run).catch(run);
+ else run();
+}
+function showWallet(){
+ $('balance').textContent=wallet.balance+' ❄';
+ $('wardrobe').textContent='Character'+(wallet.balance?' · '+wallet.balance+' ❄':'');
+ $('ledger').replaceChildren();
+ for(const id of wallet.ledger.slice().reverse()){
+  const item=document.createElement('li');
+  item.textContent=Object.hasOwn(rewards,id)?rewards[id]+'   +1 ❄':styles[id]+'   −1 ❄';
+  $('ledger').append(item);
+ }
+ if(!wallet.ledger.length)$('ledger').textContent='No trades or rewards yet.';
+ $('goods').replaceChildren();
+ for(const [key,name] of Object.entries(styles)){
+  const row=document.createElement('div'),b=document.createElement('button');
+  const owned=wallet.owned.includes(key),wearing=wallet.wearing===key;
+  row.textContent=name;
+  b.textContent=wearing?'Remove':owned?'Equip':'Trade 1 ❄';
+  b.disabled=!owned&&wallet.balance<1;
+  b.setAttribute('aria-label',b.textContent+' · '+name);
+  b.onclick=()=>trade(owned?'wear':'trade',wearing?'':key);
+  row.append(b);$('goods').append(row);
+ }
+ if(temporary)$('receipt').textContent='Wallet available for this session only.';
+}
+window.addEventListener('storage',e=>{
+ if(e.key===saveKey||!e.key){readWallet();showWallet();dress()}
+});
+window.addEventListener('frostlight-quest',e=>trade('reward',e.detail));
+showWallet();
 const wardrobe={
  coat:['Coat',['Spruce','#338c80'],['Cranberry','#c44654'],['Cobalt','#526dbd'],['Honey','#d28a30'],['Plum','#9c537e']],
  hat:['Hat',['Berry','#d24150'],['Snow','#e4eee6'],['Ocean','#35749c'],['Pine','#287663'],['Night','#383956']],
@@ -100,7 +157,8 @@ try{look=JSON.parse(localStorage.getItem('frostlight-look')||'{}')||{}}catch{}
 function dress(){
  for(const key of Object.keys(wardrobe))$('portrait').style.setProperty('--'+key,look[key]);
  for(const b of $('palette').querySelectorAll('button'))b.setAttribute('aria-pressed',String(look[b.dataset.part]===b.value));
- world.dress(look);
+ $('extras').setAttribute('data-style',wallet.wearing);
+ world.dress({...look,accessory:wallet.wearing});
  try{localStorage.setItem('frostlight-look',JSON.stringify(look))}catch{$('saveNote').textContent='Your outfit stays until you leave this page.'}
 }
 for(const [key,[label,...colors]] of Object.entries(wardrobe)){
@@ -117,7 +175,7 @@ for(const [key,[label,...colors]] of Object.entries(wardrobe)){
 dress();
 $('wardrobe').onclick=()=>$('closet').showModal();
 $('back').onclick=()=>$('closet').close();
-$('wear').onclick=()=>{$('closet').close();world.setOverview(true);world.say('Your character · Tap a patch of snow to walk there.')};
+$('wear').onclick=()=>{$('closet').close();if(document.querySelector('.riding'))return;world.setOverview(true);world.say('Your character · Tap a patch of snow to walk there.')};
 $('verification').ontoggle=()=>{
  if($('verification').open)import('./badge.js?v=1').then(m=>m.checkBadge()).catch(()=>{});
 };
@@ -170,4 +228,13 @@ window.addEventListener('frostlight-step',e=>{
 // Unlock the audio context on the first gesture so footsteps can play.
 window.addEventListener('pointerdown',()=>{if(!ctx&&window.AudioContext){try{ctx=new AudioContext()}catch{}}else ctx?.resume?.().catch(()=>{})},{once:false,passive:true});
 window.addEventListener('keydown',()=>{if(!ctx&&window.AudioContext){try{ctx=new AudioContext()}catch{}}},{passive:true});
-import('./game.js?v=2').then(m=>m.startGame({world,ring,sky,play})).catch(e=>console.error(e));
+
+const village=startGame({world,ring,sky,play});
+const openRun=downhill({
+ finish:village.finish,trail:village.trail,
+ world,outfit:()=>({...look,accessory:wallet.wearing}),sound:ring,
+ muted:()=>muted,
+ mute(){first=false;if(muted)play();else{muted=true;song.pause()}},
+ startAudio(){if(first){first=false;play()}}
+});
+document.querySelector('.world').append(action('toSlope','★  Star Run',openRun));
