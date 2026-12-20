@@ -4,7 +4,7 @@ import {makeWorldRules} from './world-rules.js';
 export function createWorld(canvas, markerRoot, interact, free = false) {
  const elves=free?elfTeam():[],tour=free&&canvas.hasAttribute('data-tour');
  const keys=new Set(), player={x:0,z:6}, faces=[];
- let seed=71,w=1,h=1,dpr=1,clock=0,last=0,gps=null,target=null,yaw=0,pitch=-.03,overview=false,firstPerson=false,heading=Math.PI,vel={x:0,z:0},camPos=null,celebrating=false,stepPhase=0,autoInteract=null,dragging=false,px=0,py=0,walk=0,visible=true,raf=0,updates=0;
+ let suspended=false,seed=71,w=1,h=1,dpr=1,clock=0,last=0,gps=null,target=null,yaw=0,pitch=-.03,overview=false,firstPerson=false,heading=Math.PI,vel={x:0,z:0},camPos=null,celebrating=false,stepPhase=0,autoInteract=null,dragging=false,px=0,py=0,walk=0,visible=true,raf=0,updates=0;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
  const add=(pts,color)=>faces.push({pts,color});
@@ -408,14 +408,14 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  new ResizeObserver(resize).observe(canvas);resize();
  new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)schedule()}).observe(canvas);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule()});
- function schedule(){if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(draw)}
+ function schedule(){if(!suspended&&!raf&&visible&&!document.hidden)raf=requestAnimationFrame(draw)}
 
  let markerHidden=points.map(()=>null),blockers=[],markW=[];
  const p0w=i=>{let el=marks[i],off=el.classList.contains('off');if(off)el.classList.remove('off');let v=el.offsetWidth;if(off)el.classList.add('off');return markW[i]=v||p0wGuess(i)};
  const p0wGuess=i=>points[i][3].length*8+26,p5=i=>points[i][5];
  function measureHud(){let b=canvas.getBoundingClientRect();blockers=[...canvas.parentElement.querySelectorAll('.quest-tracker,.game-controls,.hud-actions,.world-title h1,.world-bottom>*:not(.faded)')].map(e=>{let r=e.getBoundingClientRect();return [r.left-b.left-50,r.top-b.top-6,r.right-b.left+50,r.bottom-b.top+36]}).filter(r=>r[2]-r[0]>100)}
  function draw(t){
-  raf=0;if(!visible||document.hidden)return;
+  raf=0;if(suspended||!visible||document.hidden)return;
   let dt=last?Math.min(.05,(t-last)/1000):0.016;last=t;clock+=dt;easeWeather(dt);
   if(dt>.026){if(++slow>45&&dpr>1){dpr=Math.max(1,dpr-.25);slow=0;resize()}}else slow=Math.max(0,slow-1);
   let dx=(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0);
@@ -512,7 +512,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   const action=document.createElement('button');action.textContent='Character';action.id='wardrobe';
   controls.prepend(action);
  }
- const typing=e=>/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||document.querySelector('dialog[open]');
+ const typing=e=>suspended||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||document.querySelector('dialog[open]');
  const inView=()=>{let r=worldEl.getBoundingClientRect();return r.top<innerHeight*.5&&r.bottom>innerHeight*.5};
  function key(e,on){let k=e.key.toLowerCase();if(!['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k))return;if(!on){keys.delete(k);return}if(typing(e)||e.metaKey||e.ctrlKey||e.altKey||!inView())return;e.preventDefault();keys.add(k)}
  window.addEventListener('keydown',e=>{key(e,true);if(e.key.toLowerCase()==='e'&&!typing(e)&&!e.repeat&&!e.metaKey&&!e.ctrlKey&&!e.altKey)useNearby()});window.addEventListener('keyup',e=>key(e,false));window.addEventListener('blur',()=>keys.clear());
@@ -552,6 +552,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  window.addEventListener('blur',stop);
  schedule();
  return {position:player,say,setOverview,
+  suspend(on){suspended=on;keys.clear();last=0;if(!on)schedule()},
   stars:{total:STARS.length,get count(){return gotStars.size}},
   setStars(ids){gotStars=new Set((Array.isArray(ids)?ids:[]).filter(i=>i>=0&&i<STARS.length))},
   celebrate(on=true){celebrating=on},

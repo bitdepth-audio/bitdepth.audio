@@ -1,4 +1,5 @@
-import {createWorld} from './world.js?v=free4';
+import {downhill} from './downhill.js';
+import {createWorld} from './world.js?v=free5';
 import {walletState,transact,rewards,styles} from './snowflakes.js';
 const $=id=>document.getElementById(id);
 const world=createWorld($('scene'),$('markers'),interact,true);
@@ -43,7 +44,7 @@ function play(){
 song.onplaying=()=>{music.textContent='Ⅱ  Light on the Lake';music.setAttribute('aria-label','Pause music')};
 song.onpause=()=>{music.textContent='♫  Music';music.setAttribute('aria-label','Play music')};
 function wake(e){
- if(!first||e.target.closest('button,dialog')||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(!first||document.querySelector('.riding')||e.target.closest('button,dialog')||e.metaKey||e.ctrlKey||e.altKey)return;
  if(e.type==='keydown'&&!/^(w|a|s|d|e|arrow(up|left|right|down))$/i.test(e.key))return;
  first=false;play();
 }
@@ -173,7 +174,7 @@ for(const [key,[label,...colors]] of Object.entries(wardrobe)){
 dress();
 $('wardrobe').onclick=()=>$('closet').showModal();
 $('back').onclick=()=>$('closet').close();
-$('wear').onclick=()=>{$('closet').close();world.setOverview(true);world.say('Your character · Tap a patch of snow to walk there.')};
+$('wear').onclick=()=>{$('closet').close();if(document.querySelector('.riding'))return;world.setOverview(true);world.say('Your character · Tap a patch of snow to walk there.')};
 $('verification').ontoggle=()=>{
  if($('verification').open)import('./badge.js?v=1').then(m=>m.checkBadge()).catch(()=>{});
 };
@@ -226,3 +227,11 @@ window.addEventListener('frostlight-step',e=>{
 // Unlock the audio context on the first gesture so footsteps can play.
 window.addEventListener('pointerdown',()=>{if(!ctx&&window.AudioContext){try{ctx=new AudioContext()}catch{}}else ctx?.resume?.().catch(()=>{})},{once:false,passive:true});
 window.addEventListener('keydown',()=>{if(!ctx&&window.AudioContext){try{ctx=new AudioContext()}catch{}}},{passive:true});
+
+const openRun=downhill({
+ world,outfit:()=>({...look,accessory:wallet.wearing}),sound:ring,
+ muted:()=>muted,
+ mute(){first=false;if(muted)play();else{muted=true;song.pause()}},
+ startAudio(){if(first){first=false;play()}}
+});
+action('toSlope','★  Star Run',openRun);
