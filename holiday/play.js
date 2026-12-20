@@ -1,4 +1,5 @@
-import {createWorld} from './world.js?v=free3';
+import {createWorld} from './world.js?v=free4';
+import {walletState,transact,rewards,styles} from './snowflakes.js';
 const $=id=>document.getElementById(id);
 const world=createWorld($('scene'),$('markers'),interact,true);
 const hud=document.querySelector('.hud-actions');
@@ -89,6 +90,60 @@ function interact(kind){
  }
 }
 
+const saveKey='frostlight-snowflakes-v1';
+let wallet=walletState(null),temporary=false;
+function readWallet(){
+ if(!temporary){
+  try{wallet=walletState(JSON.parse(localStorage.getItem(saveKey)||'null'))}
+  catch{temporary=true}
+ }
+}
+readWallet();
+function trade(op,id){
+ function run(){
+  readWallet();
+  const previous=wallet;
+  wallet=transact(previous,op,id);
+  if(!temporary){
+   try{localStorage.setItem(saveKey,JSON.stringify({ledger:wallet.ledger,wearing:wallet.wearing}))}
+   catch{temporary=true}
+  }
+  if(op==='reward'&&wallet.balance>previous.balance)world.say((wallet.earned.length===3?'All three quests complete ✦':rewards[id])+' · +1 ❄');
+  if(op==='trade'&&wallet.balance<previous.balance)$('receipt').textContent=styles[id]+' equipped · −1 ❄';
+  if(op==='wear')$('receipt').textContent=id?styles[id]+' equipped':'Accessory removed';
+  showWallet();dress();
+ }
+ if(navigator.locks?.request)navigator.locks.request(saveKey,run).catch(run);
+ else run();
+}
+function showWallet(){
+ $('balance').textContent=wallet.balance+' ❄';
+ $('wardrobe').textContent='Character'+(wallet.balance?' · '+wallet.balance+' ❄':'');
+ $('ledger').replaceChildren();
+ for(const id of wallet.ledger.slice().reverse()){
+  const item=document.createElement('li');
+  item.textContent=Object.hasOwn(rewards,id)?rewards[id]+'   +1 ❄':styles[id]+'   −1 ❄';
+  $('ledger').append(item);
+ }
+ if(!wallet.ledger.length)$('ledger').textContent='No trades or rewards yet.';
+ $('goods').replaceChildren();
+ for(const [key,name] of Object.entries(styles)){
+  const row=document.createElement('div'),b=document.createElement('button');
+  const owned=wallet.owned.includes(key),wearing=wallet.wearing===key;
+  row.textContent=name;
+  b.textContent=wearing?'Remove':owned?'Equip':'Trade 1 ❄';
+  b.disabled=!owned&&wallet.balance<1;
+  b.setAttribute('aria-label',b.textContent+' · '+name);
+  b.onclick=()=>trade(owned?'wear':'trade',wearing?'':key);
+  row.append(b);$('goods').append(row);
+ }
+ if(temporary)$('receipt').textContent='Wallet available for this session only.';
+}
+window.addEventListener('storage',e=>{
+ if(e.key===saveKey||!e.key){readWallet();showWallet();dress()}
+});
+window.addEventListener('frostlight-quest',e=>trade('reward',e.detail));
+showWallet();
 const wardrobe={
  coat:['Coat',['Spruce','#338c80'],['Cranberry','#c44654'],['Cobalt','#526dbd'],['Honey','#d28a30'],['Plum','#9c537e']],
  hat:['Hat',['Berry','#d24150'],['Snow','#e4eee6'],['Ocean','#35749c'],['Pine','#287663'],['Night','#383956']],
@@ -100,7 +155,8 @@ try{look=JSON.parse(localStorage.getItem('frostlight-look')||'{}')||{}}catch{}
 function dress(){
  for(const key of Object.keys(wardrobe))$('portrait').style.setProperty('--'+key,look[key]);
  for(const b of $('palette').querySelectorAll('button'))b.setAttribute('aria-pressed',String(look[b.dataset.part]===b.value));
- world.dress(look);
+ $('extras').setAttribute('data-style',wallet.wearing);
+ world.dress({...look,accessory:wallet.wearing});
  try{localStorage.setItem('frostlight-look',JSON.stringify(look))}catch{$('saveNote').textContent='Your outfit stays until you leave this page.'}
 }
 for(const [key,[label,...colors]] of Object.entries(wardrobe)){
