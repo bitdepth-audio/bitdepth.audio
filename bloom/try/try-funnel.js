@@ -344,7 +344,7 @@ function buildModal({ apiBase, tryDestinationUrl, dismissible, onUnlocked, sourc
       <a class="bd-f-sso" href="${ssoBase}" data-f-sso>Sign in with Bitdepth SSO</a>
       <div class="bd-f-foot">
         <span>Free · No credit card</span>
-        <a href="https://shop.bitdepth.audio/cart/72079486320662:1?payment=shop_pay">Or get macOS/Win/Linux + 31 Plugins · $19 →</a>
+        <a href="/go/bloom/checkout/">Or get macOS/Win/Linux + 31 Plugins · $19 →</a>
       </div>
     </div>
   `;
@@ -458,7 +458,7 @@ function buildModal({ apiBase, tryDestinationUrl, dismissible, onUnlocked, sourc
   return wrap;
 }
 
-/** Gate /bloom/try/ directly until authenticated. */
+/** Gate /bloom/try/ directly until authenticated. Resolves once unlocked. */
 export async function initTryPageGate() {
   const apiBase = await resolveApiBase();
   await consumeVerifyHash(apiBase);
@@ -493,7 +493,7 @@ export async function initTryPageGate() {
   }
 
   document.querySelector(".daw")?.classList.add("is-locked");
-  buildModal({
+  await new Promise((resolve) => buildModal({
     apiBase,
     tryDestinationUrl: location.href.split("#")[0],
     dismissible: false,
@@ -501,8 +501,23 @@ export async function initTryPageGate() {
     onUnlocked: (u) => {
       attachUserChip(u);
       document.getElementById("bloom-canvas")?.focus();
+      resolve();
     },
-  });
+  }));
+}
+
+let demoStartCounted = false;
+
+/** demo-start: one page view of /bloom/try/started/ per page load, from a hidden frame that loads only the analytics beacon. */
+export function countDemoStart() {
+  if (demoStartCounted) return;
+  demoStartCounted = true;
+  const frame = document.createElement("iframe");
+  frame.src = new URL("started/", import.meta.url).href;
+  frame.hidden = true;
+  frame.tabIndex = -1;
+  frame.setAttribute("aria-hidden", "true");
+  document.body.appendChild(frame);
 }
 
 /** Attach quick-account modal to [data-try-funnel] links on marketing pages. */
