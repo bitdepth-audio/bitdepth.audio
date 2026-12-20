@@ -1,4 +1,4 @@
-import {createWorld} from './world.js?v=free3';
+import {createWorld} from './world.js?v=stars1';
 const $=id=>document.getElementById(id);
 const world=createWorld($('scene'),$('markers'),interact,true);
 const hud=document.querySelector('.hud-actions');
@@ -125,3 +125,48 @@ if(location.hash==='#badge'){
  history.replaceState(null,'',location.pathname+location.search);
  $('closet').showModal();$('verification').open=true;
 }
+
+// Star shards: collect all 30 for a finale. Progress stays on this device.
+const starBtn=action('stars','',()=>{
+ const n=world.nearestStar();
+ if(!n){world.say('✦ Every star found. The sky is yours.');return}
+ world.goTo(n.x,n.z);world.say('✦ Heading to the nearest star · '+Math.round(n.d)+' m');
+});
+const toast=document.createElement('div');toast.className='star-toast';toast.setAttribute('aria-live','polite');document.querySelector('.world').append(toast);
+let saved=[];try{saved=JSON.parse(localStorage.getItem('frostlight-stars')||'[]')}catch{}
+world.setStars(saved);
+function starLabel(n,t){starBtn.textContent=(n>=t?'★  ':'✦  ')+n+' / '+t+' stars';starBtn.classList.toggle('done',n>=t);starBtn.setAttribute('aria-label',n+' of '+t+' stars found. Walk to the nearest star.')}
+starLabel(world.stars.count,world.stars.total);
+if(world.stars.count>=world.stars.total)world.celebrate(true);
+const scale=[523,587,659,784,880,1047,1175,1319,1568,1760];
+window.addEventListener('frostlight-star',e=>{
+ const {count,total,ids}=e.detail;
+ try{localStorage.setItem('frostlight-stars',JSON.stringify(ids))}catch{}
+ starLabel(count,total);starBtn.classList.remove('pop');void starBtn.offsetWidth;starBtn.classList.add('pop');
+ const i=Math.min(scale.length-3,Math.floor(count/total*(scale.length-3)));
+ ring([scale[i],scale[i+1],scale[i+2]]);
+ toast.textContent=count>=total?'★ All '+total+' stars!':'✦ '+count+' / '+total;toast.classList.remove('show');void toast.offsetWidth;toast.classList.add('show');
+ if(count>=total){
+  world.celebrate(true);sky('aurora');
+  setTimeout(()=>ring([523,659,784,1047,1319,1568,2093]),500);
+  world.say('★ You found every star in Frostlight Village. Fireworks for you!',true);
+  if(song.paused&&!muted)play();
+ }else if(count===1)world.say('✦ A star shard! '+(total-1)+' more hidden around the village and the lake.');
+});
+// Footsteps: crunchy snow, swishing ice. Only after the player has unlocked audio.
+let noise;
+window.addEventListener('frostlight-step',e=>{
+ if(muted||!ctx||ctx.state!=='running')return;
+ try{
+  if(!noise){noise=ctx.createBuffer(1,ctx.sampleRate*.4,ctx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  const src=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain(),t=ctx.currentTime,ice=e.detail.ice;
+  src.buffer=noise;src.playbackRate.value=.8+Math.random()*.4;
+  f.type=ice?'highpass':'bandpass';f.frequency.value=ice?3800:900+Math.random()*500;f.Q.value=ice?.7:1.4;
+  const len=ice?.32:.09,vol=ice?.03:.05;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+(ice?.08:.008));g.gain.exponentialRampToValueAtTime(.0001,t+len);
+  src.connect(f).connect(g).connect(ctx.destination);src.start(t,Math.random()*.2);src.stop(t+len+.02);
+ }catch{}
+});
+// Unlock the audio context on the first gesture so footsteps can play.
+window.addEventListener('pointerdown',()=>{if(!ctx&&window.AudioContext){try{ctx=new AudioContext()}catch{}}else ctx?.resume?.().catch(()=>{})},{once:false,passive:true});
+window.addEventListener('keydown',()=>{if(!ctx&&window.AudioContext){try{ctx=new AudioContext()}catch{}}},{passive:true});
