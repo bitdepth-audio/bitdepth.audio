@@ -16,7 +16,7 @@ const TRAILS=[[2,'Sparkle',[1,.85,.5]],[4,'Rose',[1,.5,.65]],[6,'Mint',[.5,1,.85
 const ACH=[
  ['first-star','First light','Find a star shard',p=>p.stars>=1],
  ['ten-stars','Stargazer','Find 10 star shards',p=>p.stars>=10],
- ['all-stars','Constellation','Find all 30 star shards',p=>p.stars>=30],
+ ['all-stars','Constellation','Find every star shard',p=>p.stars>=(p.starTotal||32)],
  ['first-gift','Special delivery','Deliver your first gift',p=>p.gifts>=1],
  ['ten-gifts','Busy elf','Deliver 10 gifts',p=>p.gifts>=10],
  ['fifty-gifts','Santa’s right hand','Deliver 50 gifts',p=>p.gifts>=50],
@@ -34,6 +34,7 @@ const ACH=[
  ['daily','Daily devotee','Complete all three daily challenges',p=>p.dailyDays>=1],
  ['daily7','Week of wonder','Complete the daily challenges on 7 days',p=>p.dailyDays>=7],
  ['villager','Neighbourly','Deliver 10 gifts to villagers',p=>p.villagerGifts>=10],
+ ['sled','Downhill daredevil','Reach 10 m/s on a sled',p=>p.topSled>=10],
  ['level-5','Rising star','Reach level 5',p=>level(p.xp)>=5],
  ['level-10','Village hero','Reach level 10',p=>level(p.xp)>=10],
  ['level-20','Keeper of Frostlight','Reach level 20',p=>level(p.xp)>=20]];
@@ -44,9 +45,9 @@ function level(xp){let l=1;for(let i=1;i<LEVELS.length;i++)if(xp>=LEVELS[i])l=i+
 
 export function startGame({world,ring,sky,play}){
  const $=id=>document.getElementById(id),worldEl=document.querySelector('.world');
- let p={xp:0,sparks:0,stars:0,gifts:0,streak:0,bestStreak:0,races:0,bestLap:0,dist:0,iceDist:0,ach:[],trail:null,tutorial:0,frenzies:0,bestFrenzy:0,daily:null,dailyDays:0,villagerGifts:0};
+ let p={xp:0,sparks:0,stars:0,gifts:0,streak:0,bestStreak:0,races:0,bestLap:0,dist:0,iceDist:0,ach:[],trail:null,tutorial:0,frenzies:0,bestFrenzy:0,daily:null,dailyDays:0,villagerGifts:0,topSled:0};
  try{Object.assign(p,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
- p.stars=world.stars.count;
+ p.stars=world.stars.count;p.starTotal=world.stars.total;
  let saveT=0;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(p))}catch{}};
  const el=(t,c,txt)=>{let e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
 
@@ -103,7 +104,7 @@ export function startGame({world,ring,sky,play}){
   let head=el('div','g-dhead');head.append(el('h2',null,TITLES[l-1]),el('button','g-close','×'));head.lastChild.onclick=()=>dlg.close();head.lastChild.setAttribute('aria-label','Close');
   dlg.append(head,el('p','g-sub','Level '+l+' · ✦ '+p.sparks+' sparks · '+p.ach.length+'/'+ACH.length+' achievements'));
   let stats=el('div','g-stats');
-  for(const [k,v] of [['Stars',p.stars+'/30'],['Gifts',p.gifts],['Best streak',p.bestStreak],['Best race',p.bestLap?p.bestLap.toFixed(2)+'s':'—'],['Best frenzy',p.bestFrenzy||'—'],['Skated',Math.round(p.iceDist)+' m']]){let s=el('div');s.append(el('b',null,String(v)),el('span',null,k));stats.append(s)}
+  for(const [k,v] of [['Stars',p.stars+'/'+world.stars.total],['Gifts',p.gifts],['Best streak',p.bestStreak],['Best race',p.bestLap?p.bestLap.toFixed(2)+'s':'—'],['Best frenzy',p.bestFrenzy||'—'],['Skated',Math.round(p.iceDist)+' m']]){let s=el('div');s.append(el('b',null,String(v)),el('span',null,k));stats.append(s)}
   dlg.append(stats);
   {let d=daily(),box=el('div','g-daily');box.append(el('h3',null,'Today’s challenges'));
    for(const [id,name,goal] of dailyFor(d.date)){let row=el('div',d.done.includes(id)?'done':''),v=Math.min(goal,d.prog[id]||0),bar=el('span','g-bar'),fill=el('i');fill.style.width=(v/goal*100)+'%';bar.append(fill);row.append(el('b',null,(d.done.includes(id)?'✓ ':'')+name),el('small',null,Math.floor(v)+' / '+goal+' · +50 ✦'),bar);box.append(row)}
@@ -118,7 +119,7 @@ export function startGame({world,ring,sky,play}){
  }
  // Firework launcher (level 5).
  const fwBtn=el('button','g-fw','🎆');fwBtn.setAttribute('aria-label','Launch fireworks');fwBtn.hidden=true;worldEl.append(fwBtn);
- fwBtn.onclick=()=>{world.celebrate(true);ring([392,523,659,784]);clearTimeout(fwBtn.t);fwBtn.t=setTimeout(()=>{if(p.stars<30)world.celebrate(false)},12000)};
+ fwBtn.onclick=()=>{world.celebrate(true);ring([392,523,659,784]);clearTimeout(fwBtn.t);fwBtn.t=setTimeout(()=>{if(p.stars<world.stars.total)world.celebrate(false)},12000)};
 
  // Missions.
  let job=null,race=null,frenzy=null,tutorialHint=0;
@@ -178,8 +179,9 @@ const touch=matchMedia('(pointer: coarse)').matches;
  const throwBtn=el('button','g-throw','❄');throwBtn.setAttribute('aria-label','Throw a snowball');worldEl.append(throwBtn);
  throwBtn.onpointerdown=e=>{e.preventDefault();aimThrow()};
  window.addEventListener('keydown',e=>{if((e.code==='Space'||e.key==='f'||e.key==='F')&&!e.repeat&&!document.querySelector('dialog[open]')&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();aimThrow()}});
- let lastPos=null;
- world.onTick(({x,z,speed,ice,dt})=>{
+ let lastPos=null,sledPop=false;
+ world.onTick(({x,z,speed,ice,sled,dt})=>{
+  if(sled&&speed>(p.topSled||0)){p.topSled=speed;if(speed>8&&!sledPop){sledPop=true;popText('Wheee! '+speed.toFixed(1)+' m/s')}}if(!sled)sledPop=false;
   let jumped=false;if(lastPos){let d=Math.hypot(x-lastPos.x,z-lastPos.z);if(d<3){p.dist+=d;if(ice)p.iceDist+=d;if(d>0)bump('walk800',d);if(ice&&d>0)bump('skate300',d)}else jumped=true}lastPos={x,z};
   if(jumped&&race){race=null;popText('Race cancelled · no shortcuts!','miss');beacons()}
   if(rainbow&&speed>1.2){hue=(hue+dt*.6)%1;let c=[.5+.5*Math.cos(6.28*hue),.5+.5*Math.cos(6.28*(hue-.33)),.5+.5*Math.cos(6.28*(hue-.67))];world.setTrail(c)}
@@ -240,14 +242,14 @@ const touch=matchMedia('(pointer: coarse)').matches;
   }
   if(!job&&!race&&!frenzy&&Math.random()<dt*2){
    if(step()<3)tutorial();
-   else{let nd=nextDaily();setMission('<b>'+(nd?'🌟 Daily: '+nd:'✦ Free roam')+'</b><span>🎅 gifts · ⛸ lake race · ☃ snowball frenzy · ✦ '+(30-p.stars)+' stars left</span>')}
+   else{let nd=nextDaily();setMission('<b>'+(nd?'🌟 Daily: '+nd:'✦ Free roam')+'</b><span>🎅 gifts · ⛸ race · ☃ frenzy · 🛷 sled hill · ✦ '+(world.stars.total-p.stars)+' stars left</span>')}
   }
   if((saveT+=dt)>5){saveT=0;save();checkAch()}
  });
  window.addEventListener('frostlight-star',e=>{
   p.stars=e.detail.count;
   if(p.tutorial===0){p.tutorial=1;save()}
-  earn(e.detail.count>=30?100:8,e.detail.count>=30?'Every star found!':'Star shard '+e.detail.count+'/30');
+  earn(e.detail.count>=e.detail.total?100:8,e.detail.count>=e.detail.total?'Every star found!':'Star shard '+e.detail.count+'/'+e.detail.total);
  });
  drawBadge();applyUnlocks();beacons();tutorial();checkAch();
  // Title fades away once you start moving.

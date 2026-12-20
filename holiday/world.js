@@ -46,9 +46,18 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  for(let i=0;i<70;i++){
   let x=(rand()-.5)*90,z=(rand()-.68)*80;
   if(Math.abs(x)<10&&z>-23&&z<8)continue;
+  if(Math.hypot(x+15,z-13)<9.5)continue;
   if(Math.hypot(x-36,z+10)<11||Math.hypot(x-44,z+1)<4)continue;
   tree(x,z,.55+rand()*.85);
  }
+ // Sledding hill: a smooth snow dome in the south-west.
+ const HILL={x:-15,z:13,r:7.5,h:4.2};
+ function hgt(x,z){let d=Math.hypot(x-HILL.x,z-HILL.z),t=Math.max(0,1-d/HILL.r);return HILL.h*t*t*(3-2*t)}
+ {const N=24,RS=8;for(let i=0;i<RS;i++)for(let j=0;j<N;j++){let r0=HILL.r*i/RS,r1=HILL.r*(i+1)/RS,a0=j*2*Math.PI/N,a1=(j+1)*2*Math.PI/N;
+  const P=(r,a)=>{let x=HILL.x+Math.cos(a)*r,z=HILL.z+Math.sin(a)*r;return [x,hgt(x,z)+.01,z]};
+  let col=(i+j)%2?'#c9e2e4':'#bcd8db';if(i===0)add([P(r1,a0),P(r1,a1),P(0,0)],'#d6eaea');else add([P(r0,a0),P(r1,a0),P(r1,a1),P(r0,a1)],col)}
+  // Flags marking the top and a little sign.
+  box(HILL.x,hgt(HILL.x,HILL.z),HILL.z,.06,1.6,.06,'#694333');add([[HILL.x,hgt(HILL.x,HILL.z)+1.6,HILL.z],[HILL.x+.9,hgt(HILL.x,HILL.z)+1.35,HILL.z],[HILL.x,hgt(HILL.x,HILL.z)+1.1,HILL.z]],'#c44654');}
  // Santa's lodge with a steep snow roof and glowing windows.
  box(0,0,-15,4,3.1,2.8,'#9c5144');
  add([[-4.6,3,-18.2],[4.6,3,-18.2],[4.6,5.7,-15],[-4.6,5.7,-15]],'#d8e9e6');
@@ -133,10 +142,11 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  const santa=person(-6,-5,'santa'),snow=person(7,-8,'snow'),avatar=person(0,0,'player'),skaterA=person(0,0,'skater'),skaterB=person(0,0,'santa');
  gift(-3,-3,'#b7474a');gift(4,-4,'#38877e');gift(2,-9,'#9c537e');gift(-5,-10,'#c15848');
  let avatarDirty=false;
+ const sledMesh=(()=>{let a=faces.length;box(0,.05,0,.38,.12,.75,'#b83f42');box(-.3,0,0,.05,.08,.8,'#e6b86c');box(.3,0,0,.05,.08,.8,'#e6b86c');box(0,.17,.68,.38,.18,.07,'#b83f42');return faces.splice(a)})();
  // Collectible star shards: a spinning octahedron with a halo, bobbing above the snow.
  const starMesh=(()=>{let a=faces.length,t=[0,.42,0],b=[0,-.42,0],r=.3,ring=[[r,0,0],[0,0,r],[-r,0,0],[0,0,-r]];for(let i=0;i<4;i++){let p=ring[i],q=ring[(i+1)%4];add([t,p,q],i%2?'#ffd588':'#ffc778');add([b,q,p],i%2?'#ffc778':'#ffd588')}return faces.splice(a)})();
  const shadowMesh=(()=>{let a=faces.length,pts=[];for(let j=0;j<14;j++){let an=j*2*Math.PI/14;pts.push([Math.cos(an)*.62,.05,Math.sin(an)*.5])}add(pts,'#8fb1b6');return faces.splice(a)})();
- const STARS=[[0,2],[-4,4],[6,1],[-9,-2],[10,-4],[-13,-6],[12,-18],[-12,-19],[0,-21],[5,-26],[-6,-27],[-21,-3],[-22,-24],[21,-25],[20,-2],[14,8],[-14,9],[0,15],[-20,16],[19,17],[8,-11],[-3,-11],[30,-8],[36,-14],[42,-9],[34,-4],[39,-17],[44,-12],[46,4],[28,2]].map(([x,z],i)=>({x,z,i}));
+ const STARS=[[0,2],[-15,13],[-11,17],[-4,4],[6,1],[-9,-2],[10,-4],[-13,-6],[12,-18],[-12,-19],[0,-21],[5,-26],[-6,-27],[-21,-3],[-22,-24],[21,-25],[20,-2],[14,8],[-14,9],[0,15],[-20,16],[19,17],[8,-11],[-3,-11],[30,-8],[36,-14],[42,-9],[34,-4],[39,-17],[44,-12],[46,4],[28,2]].map(([x,z],i)=>({x,z,i}));
  solids.push({x:-6,z:-5,r:.6},{x:7,z:-8,r:.75},{x:44,z:-1,r:1.8},{x:-.95,z:-7.95,r:.28},{x:.95,z:-7.95,r:.28},{x:-.95,z:-6.05,r:.28},{x:.95,z:-6.05,r:.28},
   {box:[-4.1,4.1,-17.9,-12.1]},{box:[10.9,21.1,-16.1,-9.9]},{box:[-20.1,-13.9,-15.1,-8.9]},{box:[24.7,29.3,-18.9,-15.1]},{box:[-9.1,-6.9,-7.85,-6.15]});
  function collide(){const R=.35;for(const c of solids){if(c.box){let [x0,x1,z0,z1]=c.box;if(player.x>x0-R&&player.x<x1+R&&player.z>z0-R&&player.z<z1+R){let pen=[[player.x-(x0-R),-1,0],[(x1+R)-player.x,1,0],[player.z-(z0-R),0,-1],[(z1+R)-player.z,0,1]].sort((a,b)=>a[0]-b[0])[0];player.x+=pen[1]*pen[0];player.z+=pen[2]*pen[0];if(pen[1])vel.x*=-.2;else vel.z*=-.2}}
@@ -217,12 +227,12 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  let camK=1;
  function camera(){
   if(overview){C.cam=[player.x+16,21,player.z+29];C.forward=norm(sub([player.x,0,player.z-4],C.cam));C.scale=Math.min(w*1.02,h*1.7);C.cy=.57}
-  else if(firstPerson){C.cam=[player.x,1.65+Math.sin(walk)*.045,player.z];C.forward=[Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)];C.scale=Math.min(h*.86,w*1.1);C.cy=.52}
+  else if(firstPerson){C.cam=[player.x,1.65+hgt(player.x,player.z)+Math.sin(walk)*.045,player.z];C.forward=[Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)];C.scale=Math.min(h*.86,w*1.1);C.cy=.52}
   else{
    // Chase camera: orbit behind the avatar; drag changes yaw and height.
-   let el=Math.max(.08,Math.min(1.05,.32-pitch)),dist=w<h?7.6:6.4,look=[player.x,1.35,player.z];
+   let el=Math.max(.08,Math.min(1.05,.32-pitch)),dist=w<h?7.6:6.4,look=[player.x,1.35+hgt(player.x,player.z),player.z];
    let want=[look[0]-Math.sin(yaw)*Math.cos(el)*dist,look[1]+Math.sin(el)*dist,look[2]+Math.cos(yaw)*Math.cos(el)*dist];
-   if(want[1]<.6)want[1]=.6;
+   {let gy=hgt(want[0],want[2])+.6;if(want[1]<gy)want[1]=gy}
    camPos=camPos?camPos.map((v,i)=>v+(want[i]-v)*Math.min(1,camK)):want;
    C.cam=camPos;C.forward=norm(sub(look,camPos));C.scale=Math.min(h*.9,w*1.15);C.cy=.56;
   }
@@ -283,7 +293,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    fwBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,fwBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(fwd),gl.STATIC_DRAW);
    bufs={};
    const up=(name,data)=>{let b=bufs[name]||gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);bufs[name]=b;b.n=data.length/7};
-   up('static',mesh(statics));up('avatar',mesh(avatar));up('lake',mesh(lake));up('gate',mesh(gate));up('skaterA',mesh(skaterA));up('skaterB',mesh(skaterB));up('star',mesh(starMesh));up('carry',mesh(carryMesh));npcs.forEach((n,i)=>up('npc'+i,mesh(n.mesh)));up('shadow',mesh(shadowMesh));evolvedDirty=true;bufs.up=up;
+   up('static',mesh(statics));up('avatar',mesh(avatar));up('lake',mesh(lake));up('gate',mesh(gate));up('skaterA',mesh(skaterA));up('skaterB',mesh(skaterB));up('star',mesh(starMesh));up('carry',mesh(carryMesh));up('sled',mesh(sledMesh));npcs.forEach((n,i)=>up('npc'+i,mesh(n.mesh)));up('shadow',mesh(shadowMesh));evolvedDirty=true;bufs.up=up;
    bufs.quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bufs.quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
    let s=new Float32Array(snowCount*4),r=1;for(let i=0;i<s.length;i++){r=(r*16807)%2147483647;s[i]=(r/2147483647)*(i%4===3?1:i%4===1?14:30)}
    snowBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,snowBuf);gl.bufferData(gl.ARRAY_BUFFER,s,gl.STATIC_DRAW);
@@ -307,8 +317,8 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.useProgram(P.p);camU(P);gl.uniform3fv(P.u.fogc,wx.fog);gl.uniform3fv(P.u.tint,wx.tint);gl.uniform1f(P.u.t,clock);gl.uniform1f(P.u.fd,(overview?.0055:.0115)*wx.fd);
    for(const k of ['p','c','e'])gl.enableVertexAttribArray(P.a[k]);
    drawMesh(bufs.static,[0,0,0]);drawMesh(bufs.lake,[0,0,0]);if(!expanded)drawMesh(bufs.gate,[0,0,0]);if(bufs.evolved)drawMesh(bufs.evolved,[0,0,0]);for(let i=0;i<npcs.length;i++){let n=npcs[i];drawMesh(bufs.shadow,[n.x,0,n.z]);drawMesh(bufs['npc'+i],[n.x,Math.abs(Math.sin(n.walk))*.06+(n.wave>0?Math.abs(Math.sin(n.wave*10))*.25:0),n.z],n.h)}
-   if(!firstPerson||overview){let bob=Math.abs(Math.sin(walk))*.07;drawMesh(bufs.shadow,[player.x,0,player.z]);drawMesh(bufs.avatar,[player.x,bob,player.z],heading);if(carrying)drawMesh(bufs.carry,[player.x,2.55+bob+Math.sin(clock*4)*.06,player.z],heading+clock*.8)}
-   for(const st of STARS)if(!gotStars.has(st.i))drawMesh(bufs.star,[st.x,1.25+Math.sin(clock*2+st.i)*.18,st.z],clock*1.6+st.i);
+   if(!firstPerson||overview){let py=hgt(player.x,player.z),sl=py>.05&&Math.hypot(vel.x,vel.z)>2.2,bob=sl?0:Math.abs(Math.sin(walk))*.07;drawMesh(bufs.shadow,[player.x,py,player.z]);if(sl)drawMesh(bufs.sled,[player.x,py,player.z],heading);drawMesh(bufs.avatar,[player.x,bob+py+(sl?.2:0),player.z],heading);if(carrying)drawMesh(bufs.carry,[player.x,2.55+bob+py+Math.sin(clock*4)*.06,player.z],heading+clock*.8)}
+   for(const st of STARS)if(!gotStars.has(st.i))drawMesh(bufs.star,[st.x,1.25+hgt(st.x,st.z)+Math.sin(clock*2+st.i)*.18,st.z],clock*1.6+st.i);
    if(expanded){let a=clock*.45;drawMesh(bufs.skaterA,[36+Math.cos(a)*5.6,.06,-10+Math.sin(a)*3.4]);drawMesh(bufs.skaterB,[36+Math.cos(-a*.8+2)*3.2,.06,-10+Math.sin(-a*.8+2)*2.1])}
    for(const k of ['p','c','e'])gl.disableVertexAttribArray(P.a[k]);
    // Snow.
@@ -316,7 +326,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
    let nSnow=Math.round(snowCount*Math.min(1,wx.snow));
    if(nSnow){gl.bindBuffer(gl.ARRAY_BUFFER,snowBuf);gl.enableVertexAttribArray(snowP.a.p);gl.vertexAttribPointer(snowP.a.p,4,gl.FLOAT,false,0,0);gl.drawArrays(gl.POINTS,0,nSnow);gl.disableVertexAttribArray(snowP.a.p)}
-   {let g=[];for(const st of STARS)if(!gotStars.has(st.i)){let tw=.75+.25*Math.sin(clock*3+st.i*1.7);g.push(st.x,1.25+Math.sin(clock*2+st.i)*.18,st.z,1.6,1,.8,.42,.55*tw)}
+   {let g=[];for(const st of STARS)if(!gotStars.has(st.i)){let tw=.75+.25*Math.sin(clock*3+st.i*1.7);g.push(st.x,1.25+hgt(st.x,st.z)+Math.sin(clock*2+st.i)*.18,st.z,1.6,1,.8,.42,.55*tw)}
     for(const b of balls)g.push(b.x,b.y,b.z,.7,.95,.98,1,.95);
     for(const be of beacons){let pul=.7+.3*Math.sin(clock*4+(be.ph||0));g.push(be.x,be.y??1.2,be.z,be.s||2,be.r,be.g,be.b,(be.a??.7)*pul)}
     for(const b of bursts){let k=b.t/1.1;g.push(b.x,b.y,b.z,b.s*(1-k*.5),b.r,b.g,b.b,Math.max(0,1-k))}
@@ -372,17 +382,19 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   if(dx||dz){target=null;autoInteract=null}
   if(!overview){let a=dx,b=dz;dx=a*Math.cos(yaw)-b*Math.sin(yaw);dz=a*Math.sin(yaw)+b*Math.cos(yaw)}
   if(target&&!dx&&!dz){dx=target.x-player.x;dz=target.z-player.z;if(Math.hypot(dx,dz)<.2){target=null;dx=dz=0;if(autoInteract){let kind=autoInteract;autoInteract=null;mark(kind);interact(kind)}}}
-  let mag=Math.hypot(dx,dz),ice=((player.x-36)/9)**2+((player.z+10)/6.5)**2<1;
+  let mag=Math.hypot(dx,dz),ice=((player.x-36)/9)**2+((player.z+10)/6.5)**2<1,py0=hgt(player.x,player.z),sled=py0>.05;
   if(!gps){
    let ux=mag?dx/mag:0,uz=mag?dz/mag:0;
-   if(ice){vel.x+=ux*dt*10*speedMul;vel.z+=uz*dt*10*speedMul;let f=Math.exp(-dt*(mag?.5:.9));vel.x*=f;vel.z*=f;let sp=Math.hypot(vel.x,vel.z);let cap=8.5*speedMul;if(sp>cap){vel.x*=cap/sp;vel.z*=cap/sp}}
+   if(sled){let e=.05,gx=(hgt(player.x+e,player.z)-hgt(player.x-e,player.z))/(2*e),gz=(hgt(player.x,player.z+e)-hgt(player.x,player.z-e))/(2*e);
+    let up=mag&&(ux*gx+uz*gz)>0?.25:1;vel.x+=(-gx*11*up+ux*6*speedMul)*dt;vel.z+=(-gz*11*up+uz*6*speedMul)*dt;let f=Math.exp(-dt*(mag?.6:.45));vel.x*=f;vel.z*=f;let sp=Math.hypot(vel.x,vel.z);if(sp<5.5*speedMul&&mag){vel.x+=(ux*5.2*speedMul-vel.x)*Math.min(1,dt*3);vel.z+=(uz*5.2*speedMul-vel.z)*Math.min(1,dt*3)}if(sp>13){vel.x*=13/sp;vel.z*=13/sp}}
+   else if(ice){vel.x+=ux*dt*10*speedMul;vel.z+=uz*dt*10*speedMul;let f=Math.exp(-dt*(mag?.5:.9));vel.x*=f;vel.z*=f;let sp=Math.hypot(vel.x,vel.z);let cap=8.5*speedMul;if(sp>cap){vel.x*=cap/sp;vel.z*=cap/sp}}
    else{let k=1-Math.exp(-dt*14);vel.x+=(ux*5.2*speedMul-vel.x)*k;vel.z+=(uz*5.2*speedMul-vel.z)*k}
    let nx=Math.max(-24,Math.min(maxX(),player.x+vel.x*dt)),nz=Math.max(-30,Math.min(20,player.z+vel.z*dt));
    if(nx!==player.x+vel.x*dt)vel.x*=-.3;if(nz!==player.z+vel.z*dt)vel.z*=-.3;
    player.x=nx;player.z=nz;collide();
    let sp=Math.hypot(vel.x,vel.z);
    if(sp>.25){let want=Math.atan2(vel.x,vel.z),d=((want-heading+Math.PI*3)%(Math.PI*2))-Math.PI;heading+=d*Math.min(1,dt*10)}
-   if(sp>.4&&(!ice||mag)){walk+=dt*(ice?5:9)*Math.min(1.4,sp/5);let ph=Math.floor(walk/Math.PI);if(ph!==stepPhase){stepPhase=ph;window.dispatchEvent(new CustomEvent('frostlight-step',{detail:{ice,speed:sp}}))}}
+   if(sp>.4&&(!ice||mag)&&!(sled&&sp>2.2)){walk+=dt*(ice?5:9)*Math.min(1.4,sp/5);let ph=Math.floor(walk/Math.PI);if(ph!==stepPhase){stepPhase=ph;window.dispatchEvent(new CustomEvent('frostlight-step',{detail:{ice,speed:sp}}))}}
    if(target&&ice&&Math.hypot(target.x-player.x,target.z-player.z)<.8){target=null;vel.x*=.4;vel.z*=.4}
   }
   // Star shards.
@@ -402,11 +414,11 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    let sp=1.4;n.x+=dx/d*sp*dt;n.z+=dz/d*sp*dt;n.walk+=dt*6;let want=Math.atan2(dx,dz),dh=((want-n.h+Math.PI*3)%(Math.PI*2))-Math.PI;n.h+=dh*Math.min(1,dt*6);
   }
   for(const b of balls){b.t+=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=b.vz*dt;b.vy-=9.5*dt;
-   if(b.y<.1||b.t>3||solids.some(c=>c.box?(b.x>c.box[0]&&b.x<c.box[1]&&b.z>c.box[2]&&b.z<c.box[3]&&b.y<4):(Math.hypot(b.x-c.x,b.z-c.z)<c.r&&b.y<2.2))){b.dead=true;for(let k=0;k<10;k++)bursts.push({x:b.x,y:Math.max(.2,b.y),z:b.z,vx:(Math.random()-.5)*3,vy:Math.random()*3,vz:(Math.random()-.5)*3,t:.4,s:.25,r:.95,g:.98,b:1})}}
+   if(b.y<.1+hgt(b.x,b.z)||b.t>3||solids.some(c=>c.box?(b.x>c.box[0]&&b.x<c.box[1]&&b.z>c.box[2]&&b.z<c.box[3]&&b.y<4):(Math.hypot(b.x-c.x,b.z-c.z)<c.r&&b.y<2.2))){b.dead=true;for(let k=0;k<10;k++)bursts.push({x:b.x,y:Math.max(.2,b.y),z:b.z,vx:(Math.random()-.5)*3,vy:Math.random()*3,vz:(Math.random()-.5)*3,t:.4,s:.25,r:.95,g:.98,b:1})}}
   if(balls.length)balls=balls.filter(b=>!b.dead);
   {let sp=Math.hypot(vel.x,vel.z);
    if(trail&&sp>1.2&&!reduced){trailT+=dt;while(trailT>.035){trailT-=.035;bursts.push({x:player.x-vel.x*.05+(Math.random()-.5)*.3,y:.35+Math.random()*.5,z:player.z-vel.z*.05+(Math.random()-.5)*.3,vx:(Math.random()-.5)*.6,vy:.8+Math.random(),vz:(Math.random()-.5)*.6,t:.35,s:.28,r:trail[0],g:trail[1],b:trail[2]})}}
-   if(tick)try{tick({x:player.x,z:player.z,speed:sp,ice,dt})}catch(e){console.error(e)}}
+   if(tick)try{tick({x:player.x,z:player.z,speed:sp,ice,sled:hgt(player.x,player.z)>.05,dt})}catch(e){console.error(e)}}
   camK=dt*6;
   if(updates++%30===0)window.dispatchEvent(new CustomEvent('holiday-position',{detail:{x:player.x,z:player.z}}));
   if(w&&h){
@@ -522,7 +534,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   get facing(){let f=firstPerson||overview?[Math.sin(yaw),-Math.cos(yaw)]:[C.forward[0],C.forward[2]],m=Math.hypot(...f)||1;return [f[0]/m,f[1]/m]},
   get balls(){return balls},
   get npcs(){return npcs},wave(n){n.wave=1.2},
-  throwBall(dx,dz,speed=15,lift=3.2){if(balls.length>12)return;let m=Math.hypot(dx,dz)||1;heading=Math.atan2(dx,dz);balls.push({x:player.x+dx/m*.5,y:1.9,z:player.z+dz/m*.5,vx:dx/m*speed,vy:lift,vz:dz/m*speed,t:0})},
+  throwBall(dx,dz,speed=15,lift=3.2){if(balls.length>12)return;let m=Math.hypot(dx,dz)||1;heading=Math.atan2(dx,dz);balls.push({x:player.x+dx/m*.5,y:1.9+hgt(player.x,player.z),z:player.z+dz/m*.5,vx:dx/m*speed,vy:lift,vz:dz/m*speed,t:0})},
   popBall(b){b.dead=true;for(let k=0;k<14;k++)bursts.push({x:b.x,y:b.y,z:b.z,vx:(Math.random()-.5)*4,vy:Math.random()*4,vz:(Math.random()-.5)*4,t:.3,s:.3,r:1,g:1,b:1})},
   goTo(x,z){target={x:Math.max(-24,Math.min(maxX(),x)),z:Math.max(-30,Math.min(20,z))};autoInteract=null;setOverview(false)},
   nearestStar(){let best=null;for(const st of STARS)if(!gotStars.has(st.i)){let d=Math.hypot(st.x-player.x,st.z-player.z);if(!best||d<best.d)best={...st,d}}return best},

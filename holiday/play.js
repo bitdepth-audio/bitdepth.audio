@@ -1,4 +1,4 @@
-import {createWorld} from './world.js?v=game4';
+import {createWorld} from './world.js?v=game5';
 const $=id=>document.getElementById(id);
 const world=createWorld($('scene'),$('markers'),interact,true);window.frostlightWorld=world;
 const hud=document.querySelector('.hud-actions');
@@ -170,4 +170,19 @@ window.addEventListener('frostlight-step',e=>{
 // Unlock the audio context on the first gesture so footsteps can play.
 window.addEventListener('pointerdown',()=>{if(!ctx&&window.AudioContext){try{ctx=new AudioContext()}catch{}}else ctx?.resume?.().catch(()=>{})},{once:false,passive:true});
 window.addEventListener('keydown',()=>{if(!ctx&&window.AudioContext){try{ctx=new AudioContext()}catch{}}},{passive:true});
-import('./game.js?v=4').then(m=>m.startGame({world,ring,sky,play})).catch(e=>console.error(e));
+import('./game.js?v=5').then(m=>m.startGame({world,ring,sky,play})).catch(e=>console.error(e));
+// Ambient wind: a soft, slowly breathing bed of filtered noise once audio is unlocked.
+let windOn=false;
+function startWind(){
+ if(windOn||!ctx||muted)return;windOn=true;
+ try{
+  const len=ctx.sampleRate*4,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);let last=0;
+  for(let i=0;i<len;i++){last=(last+(Math.random()*2-1)*.02)/1.02;d[i]=last*3.5}
+  const src=ctx.createBufferSource(),lp=ctx.createBiquadFilter(),g=ctx.createGain(),lfo=ctx.createOscillator(),lg=ctx.createGain();
+  src.buffer=buf;src.loop=true;lp.type='lowpass';lp.frequency.value=650;g.gain.value=.05;
+  lfo.frequency.value=.07;lg.gain.value=.03;lfo.connect(lg).connect(g.gain);
+  src.connect(lp).connect(g).connect(ctx.destination);src.start();lfo.start();
+ }catch{}
+}
+window.addEventListener('pointerdown',()=>setTimeout(startWind,300),{passive:true});
+window.addEventListener('keydown',()=>setTimeout(startWind,300),{passive:true});
