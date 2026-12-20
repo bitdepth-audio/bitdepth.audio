@@ -105,8 +105,8 @@ html, body { height: 100%; margin: 0; background: var(--ground); color: var(--fg
     <nav class="cta" aria-label="Purchase options">
       <a class="ghost" href="../">Bloom Overview</a>
       <a class="ghost" href="../../plugins/">31 Plugins</a>
-      <a class="ghost" href="https://shop.bitdepth.audio/products/complete-studio">Complete Studio · $39</a>
-      <a class="btn" href="https://shop.bitdepth.audio/cart/72079486320662:1?payment=shop_pay">Unlock Desktop + 31 Plugins · $19</a>
+      <a class="ghost" href="/go/complete-studio/">Complete Studio · $39</a>
+      <a class="btn" href="/go/bloom/checkout/">Unlock Desktop + 31 Plugins · $19</a>
     </nav>
   </header>
 
@@ -120,8 +120,8 @@ html, body { height: 100%; margin: 0; background: var(--ground); color: var(--fg
 </div>
 
 <script type="module">
-import { initTryPageGate } from "./try-funnel.js?v=1";
-initTryPageGate();
+import { initTryPageGate, countDemoStart } from "./try-funnel.js?v=2";
+const unlocked = initTryPageGate();
 (async function () {
   const boot = document.getElementById("bloom-boot");
   try {
@@ -162,6 +162,8 @@ initTryPageGate();
       if (e.code === "Space") e.preventDefault();
     });
     await start_bloom("bloom-canvas", sessionJson);
+    // The session is loaded; it has started once the gate is passed too.
+    unlocked.then(countDemoStart);
     requestAnimationFrame(() => requestAnimationFrame(() => {
       canvas.classList.add("ready");
       boot.classList.add("gone");
@@ -172,5 +174,6 @@ initTryPageGate();
   }
 })();
 </script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "984f8078410a4974a9859e4779ce409d"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
