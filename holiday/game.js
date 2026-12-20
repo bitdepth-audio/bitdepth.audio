@@ -28,6 +28,9 @@ const ACH=[
  ['gold','Golden glide','Win a gold medal',p=>p.bestLap&&p.bestLap<17],
  ['skate-1k','Kilometre on ice','Skate 1,000 m',p=>p.iceDist>=1000],
  ['walk-5k','Long winter walk','Travel 5,000 m',p=>p.dist>=5000],
+ ['frenzy','Snow day','Play a snowball frenzy',p=>p.frenzies>=1],
+ ['sniper','Snow sniper','Hit 15 wisps in one frenzy',p=>p.bestFrenzy>=15],
+ ['ace','Frenzy ace','Hit 30 wisps in one frenzy',p=>p.bestFrenzy>=30],
  ['level-5','Rising star','Reach level 5',p=>level(p.xp)>=5],
  ['level-10','Village hero','Reach level 10',p=>level(p.xp)>=10],
  ['level-20','Keeper of Frostlight','Reach level 20',p=>level(p.xp)>=20]];
@@ -35,7 +38,7 @@ function level(xp){let l=1;for(let i=1;i<LEVELS.length;i++)if(xp>=LEVELS[i])l=i+
 
 export function startGame({world,ring,sky,play}){
  const $=id=>document.getElementById(id),worldEl=document.querySelector('.world');
- let p={xp:0,sparks:0,stars:0,gifts:0,streak:0,bestStreak:0,races:0,bestLap:0,dist:0,iceDist:0,ach:[],trail:null,tutorial:0};
+ let p={xp:0,sparks:0,stars:0,gifts:0,streak:0,bestStreak:0,races:0,bestLap:0,dist:0,iceDist:0,ach:[],trail:null,tutorial:0,frenzies:0,bestFrenzy:0};
  try{Object.assign(p,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
  p.stars=world.stars.count;
  let saveT=0;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(p))}catch{}};
@@ -87,7 +90,7 @@ export function startGame({world,ring,sky,play}){
   let head=el('div','g-dhead');head.append(el('h2',null,TITLES[l-1]),el('button','g-close','×'));head.lastChild.onclick=()=>dlg.close();head.lastChild.setAttribute('aria-label','Close');
   dlg.append(head,el('p','g-sub','Level '+l+' · ✦ '+p.sparks+' sparks · '+p.ach.length+'/'+ACH.length+' achievements'));
   let stats=el('div','g-stats');
-  for(const [k,v] of [['Stars',p.stars+'/30'],['Gifts',p.gifts],['Best streak',p.bestStreak],['Best race',p.bestLap?p.bestLap.toFixed(2)+'s':'—'],['Skated',Math.round(p.iceDist)+' m'],['Travelled',Math.round(p.dist)+' m']]){let s=el('div');s.append(el('b',null,String(v)),el('span',null,k));stats.append(s)}
+  for(const [k,v] of [['Stars',p.stars+'/30'],['Gifts',p.gifts],['Best streak',p.bestStreak],['Best race',p.bestLap?p.bestLap.toFixed(2)+'s':'—'],['Best frenzy',p.bestFrenzy||'—'],['Skated',Math.round(p.iceDist)+' m']]){let s=el('div');s.append(el('b',null,String(v)),el('span',null,k));stats.append(s)}
   dlg.append(stats);
   // Trails.
   let tr=el('div','g-trails');tr.append(el('h3',null,'Trails'));
@@ -102,7 +105,8 @@ export function startGame({world,ring,sky,play}){
  fwBtn.onclick=()=>{world.celebrate(true);ring([392,523,659,784]);clearTimeout(fwBtn.t);fwBtn.t=setTimeout(()=>{if(p.stars<30)world.celebrate(false)},12000)};
 
  // Missions.
- let job=null,race=null,tutorialHint=0;
+ let job=null,race=null,frenzy=null,tutorialHint=0;
+ const SNOWMAN={x:7,z:-6.4};
  function setMission(html,timer){mission.innerHTML=html;mission.classList.toggle('timed',!!timer);mission.hidden=!html}
  const step=()=>p.stars<1?0:p.gifts<1?1:p.races<1?2:3;
  function tutorial(){p.tutorial=step();
@@ -115,6 +119,8 @@ export function startGame({world,ring,sky,play}){
   let b=[];
   if(job){let d=DEST[job.dest];for(let y=0;y<6;y++)b.push({x:d.x,y:.6+y*1.1,z:d.z,s:2.4-y*.25,r:1,g:.78,b:.35,a:.75,ph:y})}
   else b.push({x:SANTA.x,y:3.2,z:SANTA.z,s:1.6,r:1,g:.45,b:.45,a:.6});
+  if(frenzy)for(const w of frenzy.wisps)b.push({x:w.x,y:w.y,z:w.z,s:2.6,r:w.c[0],g:w.c[1],b:w.c[2],a:.95,ph:w.ph});
+  else if(!job&&!race)b.push({x:SNOWMAN.x,y:2.8,z:SNOWMAN.z-1.6,s:1.5,r:.55,g:.9,b:1,a:.6});
   if(race){let r=RING[race.next%RING.length];b.push({x:r.x,y:1,z:r.z,s:3.4,r:.5,g:1,b:.85,a:.9});let n=RING[(race.next+1)%RING.length];b.push({x:n.x,y:1,z:n.z,s:2,r:.5,g:1,b:.85,a:.35})}
   else if(!race)b.push({x:RING[0].x,y:1,z:RING[0].z,s:3,r:1,g:.82,b:.4,a:.7});
   world.setBeacons(b);
@@ -139,6 +145,22 @@ export function startGame({world,ring,sky,play}){
   race=null;if(p.tutorial===2){p.tutorial=3;save()}
  }
 
+const touch=matchMedia('(pointer: coarse)').matches;
+ const COLS=[[.55,1,.95],[1,.55,.75],[.7,.65,1],[1,.85,.45]];
+ function spawnWisp(){let a=Math.random()*Math.PI*2,r=7+Math.random()*9,x=world.position.x,z=world.position.z;
+  let bx=Math.max(-22,Math.min(22,x+Math.cos(a)*r)),bz=Math.max(-28,Math.min(18,z+Math.sin(a)*r));
+  frenzy.wisps.push({bx,bz,x:bx,z:bz,y:2,h:Math.random()*1.4,ph:Math.random()*6,sp:.6+Math.random()*.9,amp:1+Math.random()*2,c:COLS[Math.floor(Math.random()*COLS.length)]})}
+ function startFrenzy(){frenzy={left:45,wisps:[],hits:0,score:0,combo:0,last:0};for(let i=0;i<4;i++)spawnWisp();ring([523,659,784]);popText('☃ Snowball frenzy!','big');throwBtn.classList.add('hot');beacons()}
+ function aimThrow(){
+  let [fx,fz]=world.facing,px=world.position.x,pz=world.position.z,best=null;
+  for(const w of frenzy?frenzy.wisps:[]){let dx=w.x-px,dz=w.z-pz,d=Math.hypot(dx,dz);if(d>26||d<.5)continue;let c=(dx*fx+dz*fz)/d;if(c<.55)continue;let sc=d*(1.6-c);if(!best||sc<best.sc)best={w,dx,dz,d,sc}}
+  if(best){let sp=17,t=best.d/sp,w=best.w;let tx=w.x+(Math.cos((w.ph+t)*w.sp*.8)*0),dy=w.y-1.9;let vy=(dy+.5*9.5*t*t)/t;world.throwBall(best.dx,best.dz,sp,vy)}
+  else world.throwBall(fx,fz,15,3.4);
+  ring([1500]);
+ }
+ const throwBtn=el('button','g-throw','❄');throwBtn.setAttribute('aria-label','Throw a snowball');worldEl.append(throwBtn);
+ throwBtn.onpointerdown=e=>{e.preventDefault();aimThrow()};
+ window.addEventListener('keydown',e=>{if((e.code==='Space'||e.key==='f'||e.key==='F')&&!e.repeat&&!document.querySelector('dialog[open]')&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();aimThrow()}});
  let lastPos=null;
  world.onTick(({x,z,speed,ice,dt})=>{
   let jumped=false;if(lastPos){let d=Math.hypot(x-lastPos.x,z-lastPos.z);if(d<3){p.dist+=d;if(ice)p.iceDist+=d}else jumped=true}lastPos={x,z};
@@ -180,9 +202,27 @@ export function startGame({world,ring,sky,play}){
     else if(Math.random()<dt*6)setMission('<b>⛸ Lap '+race.lap+'/'+LAPS+' · ring '+((race.next-1)%RING.length+1)+'/'+RING.length+'</b><span>Skate through the bright rings · best '+(p.bestLap?p.bestLap.toFixed(2)+'s':'—')+'</span><em>'+race.t.toFixed(1)+'s</em>',true);
    }
   }
-  if(!job&&!race&&Math.random()<dt*2){
+  // Snowball frenzy.
+  if(!frenzy&&!job&&!race&&Math.hypot(x-SNOWMAN.x,z-SNOWMAN.z)<2.2&&!startFrenzy.cool){startFrenzy();startFrenzy.cool=true}
+  if(Math.hypot(x-SNOWMAN.x,z-SNOWMAN.z)>4)startFrenzy.cool=false;
+  if(frenzy){
+   frenzy.left-=dt;
+   for(const w of frenzy.wisps){w.ph+=dt;w.x=w.bx+Math.sin(w.ph*w.sp)*w.amp;w.z=w.bz+Math.cos(w.ph*w.sp*.8)*w.amp;w.y=1.6+Math.sin(w.ph*1.7)*.6+w.h}
+   for(const b of world.balls)for(const w of frenzy.wisps)if(!b.dead&&!w.dead&&Math.hypot(b.x-w.x,b.y-w.y,b.z-w.z)<1.15){
+    w.dead=true;world.popBall(b);frenzy.combo=(performance.now()-frenzy.last<2500)?frenzy.combo+1:1;frenzy.last=performance.now();frenzy.hits++;
+    world.burst(w.x,w.z,w.c,26);ring([700+Math.min(12,frenzy.combo)*60]);popText((frenzy.combo>2?'×'+frenzy.combo+' ':'')+'Pop!'+(frenzy.combo>2?' combo':''));
+    frenzy.score+=1+Math.min(4,Math.floor(frenzy.combo/3));
+   }
+   if(frenzy.wisps.some(w=>w.dead)){frenzy.wisps=frenzy.wisps.filter(w=>!w.dead);}
+   while(frenzy.wisps.length<4+Math.min(3,Math.floor(frenzy.hits/8)))spawnWisp();
+   if(Math.random()<dt*6)setMission('<b>☃ Snowball frenzy · '+frenzy.hits+' hits</b><span>'+(touch?'Tap ❄':'Press Space')+' to throw · it aims for you · best '+(p.bestFrenzy||0)+'</span><i style="width:'+Math.max(0,frenzy.left/45*100)+'%"></i><em>'+Math.ceil(frenzy.left)+'s</em>',true);
+   beacons();
+   if(frenzy.left<=0){let f=frenzy;frenzy=null;p.frenzies++;let best=f.hits>(p.bestFrenzy||0);if(best)p.bestFrenzy=f.hits;save();throwBtn.classList.remove('hot');
+    earn(10+f.score*3,'Frenzy over · '+f.hits+' hits');if(best&&f.hits>0)setTimeout(()=>popText('New frenzy best: '+f.hits,'big'),2600);beacons()}
+  }
+  if(!job&&!race&&!frenzy&&Math.random()<dt*2){
    if(step()<3)tutorial();
-   else setMission('<b>✦ Free roam</b><span>🎅 Santa has gifts · ⛸ race on the lake · ✦ '+(30-p.stars)+' stars left</span>');
+   else setMission('<b>✦ Free roam</b><span>🎅 gifts · ⛸ lake race · ☃ snowball frenzy · ✦ '+(30-p.stars)+' stars left</span>');
   }
   if((saveT+=dt)>5){saveT=0;save();checkAch()}
  });

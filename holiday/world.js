@@ -24,11 +24,12 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    add([lerp(A,ta),lerp(B,tb),top],j%2?'#c9e0e3':'#dcecee');
   }
  }
- function tree(x,z,s){
+ const solids=[];
+ function tree(x,z,s){solids.push({x,z,r:.4+.28*s});
   box(x,0,z,.19*s,.85*s,.19*s,'#785740');
   for(let j=0;j<3;j++){let y=(.6+j*1.05)*s,r=(1.5-j*.28)*s;cone(x,y,z,r,2*s,'#32796a');cone(x,y+.42*s,z,r*.81,1.58*s,'#c4e5df')}
  }
- function gift(x,z,col){
+ function gift(x,z,col,solid=true){if(solid)solids.push({x,z,r:.62});
   box(x,.02,z,.48,.76,.48,col);box(x,.73,z,.52,.15,.52,col);
   box(x,.03,z,.09,.87,.53,'#f5c675');box(x,.03,z,.53,.87,.09,'#f5c675');
   ball(x-.16,.98,z,.15,'#f5c675');ball(x+.16,.98,z,.15,'#f5c675');
@@ -70,7 +71,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  for(let x of [-2.7,2.7]){box(x,.94,-11.78,.77,.14,.25,'#d8e9e5');box(x,2.35,-11.78,.75,.13,.20,wood);box(x,1.63,-11.75,.67,.07,.15,wood)}
  ring(0,2.48,-11.73,.32,.13,'#32796a');box(0,2.10,-11.71,.13,.13,.04,red);
  for(let x=-4.3;x<4.4;x+=.38)box(x,2.98,-11.72,.13,.13,.18,'#dcebe6');
- function lantern(x,z){
+ function lantern(x,z){solids.push({x,z,r:.3});
   box(x,0,z,.27,.22,.27,'#6d6552');box(x,.2,z,.075,2.1,.075,wood);
   box(x,2.2,z,.28,.12,.28,gold);box(x,2.32,z,.20,.45,.20,'#ffd588');
   cone(x,2.78,z,.38,.32,wood);ball(x,3.08,z,.09,gold);
@@ -136,8 +137,13 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  const starMesh=(()=>{let a=faces.length,t=[0,.42,0],b=[0,-.42,0],r=.3,ring=[[r,0,0],[0,0,r],[-r,0,0],[0,0,-r]];for(let i=0;i<4;i++){let p=ring[i],q=ring[(i+1)%4];add([t,p,q],i%2?'#ffd588':'#ffc778');add([b,q,p],i%2?'#ffc778':'#ffd588')}return faces.splice(a)})();
  const shadowMesh=(()=>{let a=faces.length,pts=[];for(let j=0;j<14;j++){let an=j*2*Math.PI/14;pts.push([Math.cos(an)*.62,.05,Math.sin(an)*.5])}add(pts,'#8fb1b6');return faces.splice(a)})();
  const STARS=[[0,2],[-4,4],[6,1],[-9,-2],[10,-4],[-13,-6],[12,-18],[-12,-19],[0,-21],[5,-26],[-6,-27],[-21,-3],[-22,-24],[21,-25],[20,-2],[14,8],[-14,9],[0,15],[-20,16],[19,17],[8,-11],[-3,-11],[30,-8],[36,-14],[42,-9],[34,-4],[39,-17],[44,-12],[46,4],[28,2]].map(([x,z],i)=>({x,z,i}));
+ solids.push({x:-6,z:-5,r:.6},{x:7,z:-8,r:.75},{x:44,z:-1,r:1.8},{x:-.95,z:-7.95,r:.28},{x:.95,z:-7.95,r:.28},{x:-.95,z:-6.05,r:.28},{x:.95,z:-6.05,r:.28},
+  {box:[-4.1,4.1,-17.9,-12.1]},{box:[10.9,21.1,-16.1,-9.9]},{box:[-20.1,-13.9,-15.1,-8.9]},{box:[24.7,29.3,-18.9,-15.1]},{box:[-9.1,-6.9,-7.85,-6.15]});
+ function collide(){const R=.35;for(const c of solids){if(c.box){let [x0,x1,z0,z1]=c.box;if(player.x>x0-R&&player.x<x1+R&&player.z>z0-R&&player.z<z1+R){let pen=[[player.x-(x0-R),-1,0],[(x1+R)-player.x,1,0],[player.z-(z0-R),0,-1],[(z1+R)-player.z,0,1]].sort((a,b)=>a[0]-b[0])[0];player.x+=pen[1]*pen[0];player.z+=pen[2]*pen[0];if(pen[1])vel.x*=-.2;else vel.z*=-.2}}
+   else{let dx=player.x-c.x,dz=player.z-c.z,d=Math.hypot(dx,dz),m=c.r+R;if(d<m&&d>1e-4){player.x=c.x+dx/d*m;player.z=c.z+dz/d*m;let n=[dx/d,dz/d],vn=vel.x*n[0]+vel.z*n[1];if(vn<0){vel.x-=vn*n[0]*1.2;vel.z-=vn*n[1]*1.2}}}}}
+ let balls=[];
  let gotStars=new Set(),bursts=[],beacons=[],carrying=false,speedMul=1,trail=null,tick=null,trailT=0;
- const carryMesh=(()=>{let a=faces.length;gift(0,0,'#c44654');return faces.splice(a).map(f=>({...f,pts:f.pts.map(p=>[p[0]*.5,p[1]*.5,p[2]*.5])}))})();
+ const carryMesh=(()=>{let a=faces.length;gift(0,0,'#c44654',false);return faces.splice(a).map(f=>({...f,pts:f.pts.map(p=>[p[0]*.5,p[1]*.5,p[2]*.5])}))})();
  const statics=[...faces,...santa,...snow];
  // Frozen Lake district (expansion): always visible from the village; walkable once unlocked.
  faces.length=0;
@@ -306,6 +312,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    let nSnow=Math.round(snowCount*Math.min(1,wx.snow));
    if(nSnow){gl.bindBuffer(gl.ARRAY_BUFFER,snowBuf);gl.enableVertexAttribArray(snowP.a.p);gl.vertexAttribPointer(snowP.a.p,4,gl.FLOAT,false,0,0);gl.drawArrays(gl.POINTS,0,nSnow);gl.disableVertexAttribArray(snowP.a.p)}
    {let g=[];for(const st of STARS)if(!gotStars.has(st.i)){let tw=.75+.25*Math.sin(clock*3+st.i*1.7);g.push(st.x,1.25+Math.sin(clock*2+st.i)*.18,st.z,1.6,1,.8,.42,.55*tw)}
+    for(const b of balls)g.push(b.x,b.y,b.z,.7,.95,.98,1,.95);
     for(const be of beacons){let pul=.7+.3*Math.sin(clock*4+(be.ph||0));g.push(be.x,be.y??1.2,be.z,be.s||2,be.r,be.g,be.b,(be.a??.7)*pul)}
     for(const b of bursts){let k=b.t/1.1;g.push(b.x,b.y,b.z,b.s*(1-k*.5),b.r,b.g,b.b,Math.max(0,1-k))}
     if(g.length){gl.useProgram(glowP.p);camU(glowP);gl.uniform1f(glowP.u.D,dpr);gl.blendFunc(gl.ONE,gl.ONE);gl.bindBuffer(gl.ARRAY_BUFFER,glowBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g),gl.DYNAMIC_DRAW);
@@ -367,7 +374,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    else{let k=1-Math.exp(-dt*14);vel.x+=(ux*5.2*speedMul-vel.x)*k;vel.z+=(uz*5.2*speedMul-vel.z)*k}
    let nx=Math.max(-24,Math.min(maxX(),player.x+vel.x*dt)),nz=Math.max(-30,Math.min(20,player.z+vel.z*dt));
    if(nx!==player.x+vel.x*dt)vel.x*=-.3;if(nz!==player.z+vel.z*dt)vel.z*=-.3;
-   player.x=nx;player.z=nz;
+   player.x=nx;player.z=nz;collide();
    let sp=Math.hypot(vel.x,vel.z);
    if(sp>.25){let want=Math.atan2(vel.x,vel.z),d=((want-heading+Math.PI*3)%(Math.PI*2))-Math.PI;heading+=d*Math.min(1,dt*10)}
    if(sp>.4&&(!ice||mag)){walk+=dt*(ice?5:9)*Math.min(1.4,sp/5);let ph=Math.floor(walk/Math.PI);if(ph!==stepPhase){stepPhase=ph;window.dispatchEvent(new CustomEvent('frostlight-step',{detail:{ice,speed:sp}}))}}
@@ -381,6 +388,9 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   }
   for(const b of bursts){b.t+=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=b.vz*dt;b.vy-=6*dt;b.vx*=.97;b.vz*=.97}
   if(bursts.length)bursts=bursts.filter(b=>b.t<1.1);
+  for(const b of balls){b.t+=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=b.vz*dt;b.vy-=9.5*dt;
+   if(b.y<.1||b.t>3||solids.some(c=>c.box?(b.x>c.box[0]&&b.x<c.box[1]&&b.z>c.box[2]&&b.z<c.box[3]&&b.y<4):(Math.hypot(b.x-c.x,b.z-c.z)<c.r&&b.y<2.2))){b.dead=true;for(let k=0;k<10;k++)bursts.push({x:b.x,y:Math.max(.2,b.y),z:b.z,vx:(Math.random()-.5)*3,vy:Math.random()*3,vz:(Math.random()-.5)*3,t:.4,s:.25,r:.95,g:.98,b:1})}}
+  if(balls.length)balls=balls.filter(b=>!b.dead);
   {let sp=Math.hypot(vel.x,vel.z);
    if(trail&&sp>1.2&&!reduced){trailT+=dt;while(trailT>.035){trailT-=.035;bursts.push({x:player.x-vel.x*.05+(Math.random()-.5)*.3,y:.35+Math.random()*.5,z:player.z-vel.z*.05+(Math.random()-.5)*.3,vx:(Math.random()-.5)*.6,vy:.8+Math.random(),vz:(Math.random()-.5)*.6,t:.35,s:.28,r:trail[0],g:trail[1],b:trail[2]})}}
    if(tick)try{tick({x:player.x,z:player.z,speed:sp,ice,dt})}catch(e){console.error(e)}}
@@ -496,6 +506,10 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   setBeacons(list){beacons=list||[]},setCarry(on){carrying=!!on},setSpeed(m){speedMul=m||1},setTrail(rgb){trail=rgb||null},onTick(cb){tick=cb},
   burst(x,z,rgb=[1,.8,.4],n=30){for(let k=0;k<n;k++){let a=Math.random()*Math.PI*2,u=Math.random()*2-1,r=Math.sqrt(1-u*u),s=2+Math.random()*3;bursts.push({x,y:1.4,z,vx:r*Math.cos(a)*s,vy:u*s+2,vz:r*Math.sin(a)*s,t:0,s:.35+Math.random()*.3,r:rgb[0],g:rgb[1],b:rgb[2]})}},
   get velocity(){return Math.hypot(vel.x,vel.z)},
+  get facing(){let f=firstPerson||overview?[Math.sin(yaw),-Math.cos(yaw)]:[C.forward[0],C.forward[2]],m=Math.hypot(...f)||1;return [f[0]/m,f[1]/m]},
+  get balls(){return balls},
+  throwBall(dx,dz,speed=15,lift=3.2){if(balls.length>12)return;let m=Math.hypot(dx,dz)||1;heading=Math.atan2(dx,dz);balls.push({x:player.x+dx/m*.5,y:1.9,z:player.z+dz/m*.5,vx:dx/m*speed,vy:lift,vz:dz/m*speed,t:0})},
+  popBall(b){b.dead=true;for(let k=0;k<14;k++)bursts.push({x:b.x,y:b.y,z:b.z,vx:(Math.random()-.5)*4,vy:Math.random()*4,vz:(Math.random()-.5)*4,t:.3,s:.3,r:1,g:1,b:1})},
   goTo(x,z){target={x:Math.max(-24,Math.min(maxX(),x)),z:Math.max(-30,Math.min(20,z))};autoInteract=null;setOverview(false)},
   nearestStar(){let best=null;for(const st of STARS)if(!gotStars.has(st.i)){let d=Math.hypot(st.x-player.x,st.z-player.z);if(!best||d<best.d)best={...st,d}}return best},
   dress(look){avatar.splice(0,avatar.length,...person(0,0,'player',look));avatarDirty=true},

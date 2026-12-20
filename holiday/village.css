@@ -96,3 +96,8 @@ main.world{height:100vh;height:100dvh;width:100%;border:0}
  .world.game-mode.menu-open .game-controls{top:60px;right:10px;display:grid}
  .g-fw{bottom:12px;right:12px}
 }
+.g-throw{position:absolute;z-index:4;right:16px;bottom:78px;width:58px;height:58px;border-radius:50%;font-size:26px;background:rgba(12,26,33,.76);border:1px solid rgba(160,230,255,.5);color:#e8fbff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(5,14,20,.4);touch-action:none;cursor:pointer}
+.g-throw.hot{background:rgba(40,90,110,.85);box-shadow:0 0 0 3px #8fe7cf66,0 0 26px #8fe7cf88;animation:pulse 1.6s infinite}
+.g-throw:active{transform:scale(.92)}
+@media(pointer:fine){.g-throw:not(.hot){display:none}}
+.menu-open .g-throw{display:none}
