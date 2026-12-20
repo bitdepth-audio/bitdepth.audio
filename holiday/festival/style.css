@@ -43,3 +43,4 @@
 #fCode{max-height:140px;overflow:auto;background:#08111d;color:#98f6d3;padding:10px;border-radius:10px;font-size:12px}
 #fest button:disabled{opacity:.55}#fest .f-links{justify-content:flex-start;gap:14px}
 #fFlock{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.8}#fest[data-mode=pray] #fFlock{display:none}
+#worldClock{display:block;font-size:10px;font-variant-numeric:tabular-nums;opacity:.85;margin-top:2px}#fest small{font-variant-numeric:tabular-nums}

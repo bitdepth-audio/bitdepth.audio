@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="village.css?v=6">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Frostlight Village","url":"https://bitdepth.audio/holiday/","gamePlatform":"Web browser","isAccessibleForFree":true}</script>
 <script>if (new URLSearchParams(location.hash.slice(1)).get('pass')) location.replace('pass.html'+location.hash)</script>
-<link rel="stylesheet" href="festival/style.css?v=2">
+<link rel="stylesheet" href="festival/style.css?v=3">
 </head>
 <body>
 <main class="world" aria-label="Frostlight Village">
@@ -64,7 +64,7 @@
   <button id="verify" class="primary" hidden>Continue to Stripe</button>
  </details>
 </dialog>
-<button id="festOpen" type="button">✦ Winter festival</button>
+<button id="festOpen" type="button">✦ Winter festival <small id="worldClock"></small></button>
 <dialog id="fest" aria-labelledby="festTitle">
  <div class="f-top"><div><b>FROSTLIGHT  /  WINTER FESTIVAL</b>
  <h2 id="festTitle">A place by the fire</h2></div><button id="fLeave" aria-label="Return to the village">×</button></div>
@@ -81,13 +81,13 @@
    <div class="f-space"><strong>Broadcast replay</strong><small id="fTime">Loading…</small></div>
    <input type="range" min="0" max="30" step="1" value="0" aria-label="Seek in the broadcast" id="fSeek" disabled>
    <div class="f-line"><button id="fBack" disabled>↶ 30 s</button><button id="fRewindPlay" disabled>▶ Replay</button><button id="fEdge" disabled>Back to live</button></div>
-   <p>Up to three hours of music and Ryan’s AI host. Free to rewind.</p>
+   <p>Up to three hours of festival music and lessons. Free to rewind.</p>
   </div>
   <div class="f-space"><strong>Pick the next sound</strong><small id="fClock">Connecting…</small></div>
   <div id="fVotes"><button data-genre="riddim">Riddim <i>0</i></button><button data-genre="breaks">Breaks <i>0</i></button><button data-genre="house">House <i>0</i></button><button data-genre="ambient">Ambient <i>0</i></button></div>
   <p id="fBallot" role="status">The crowd chooses the next 30 seconds. Change your vote anytime.</p>
  </div>
- <div id="fRest" hidden><p id="fQuiet"></p></div>
+ <div id="fRest" hidden><small id="fBreathe"></small><p id="fQuiet"></p></div>
  <div class="f-tools">
  <details><summary>Remix New Life · $0.99 USD</summary>
   <p>Four 30-second stereo WAV stems at 144 BPM, a reference mix and a guide. Pay once and download from your order page for personal, noncommercial remixing. The festival and audience votes stay free.</p>
@@ -95,7 +95,7 @@
  </details>
  <details><summary>Watch the village build itself</summary>
   <p>Every 30 seconds a villager writes and runs a tiny building program in your game. Five plots grow along the north path.</p>
-  <p id="fBuild"></p><pre id="fCode"></pre>
+  <small id="fNextBuild"></small><p id="fBuild"></p><pre id="fCode"></pre>
   <div class="f-line"><button id="fBuildVisit">Visit the latest build</button><button id="fSuggest">Change the next design</button></div><p id="fWish"></p>
  </details>
  <details><summary>Ask a teacher</summary>
@@ -103,7 +103,7 @@
   <div class="f-line"><select id="fTutor" aria-label="Teacher"><option>Auto</option><option>Music</option><option>Computing</option><option>Village</option><option>Reflection</option></select><input maxlength="280" placeholder="How does a voice become bass?" id="fAsk" aria-label="Question"><button id="fAnswer">Ask</button></div>
   <p id="fReply" aria-live="polite"></p>
   <div class="f-line"><button id="fLocal" hidden>Use on-device AI</button><button id="fLesson">▶ Sample lesson</button><button id="fNext">Next lesson</button><button id="fPrev">Previous</button></div>
-  <p>Ryan’s AI voice · <span id="fSubject">1 / 10 · Sound into numbers</span></p>
+  <p>Ryan’s AI voice · <span id="fSubject">1 / 10 · Sound into numbers</span> <small id="fCountdown"></small></p>
   <div id="fSteps" class="f-line"></div>
  </details>
  <details><summary>Lights around the world</summary>
@@ -117,5 +117,5 @@
  <p id="fNote" role="status"></p>
 </dialog>
 </main>
-<script type="module" src="play.js?v=festival2"></script>
+<script type="module" src="play.js?v=festival3"></script>
 </body></html>

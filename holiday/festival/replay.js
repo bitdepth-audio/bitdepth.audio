@@ -6,7 +6,7 @@ export function setupReplay(stopMusic,stopLesson){
  function update(){
   const pos=index<0?0:index*30+audio.currentTime;
   if(document.activeElement!==range)range.value=pos;
-  status((live?'Live mix · ':'Replay · ')+clock(pos)+' / '+clock(files.length*30))
+  status((live?'Live mix · ':'Replay · ')+clock(pos)+' / '+clock(files.length*30)+(active?' · Next in '+Math.max(0,Math.ceil(30-audio.currentTime))+'s':''))
  }
  const off=()=>{active=false;audio.pause();live=false;$('fRewindPlay').textContent='▶ Replay'};
  function load(pos,edge=false){

@@ -502,7 +502,7 @@ section.watch .more { margin-top: 16px; }
   </header>
 
   <main class="main" id="main-content" tabindex="-1">
-<a class="holiday-bar" href="/holiday/#festival" aria-label="Frostlight Winter Festival. Listen and vote free" style="position:fixed;left:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:linear-gradient(90deg,#123540,#1c4a43 55%,#4a3520);color:#fff1cc;font:600 14px/1.2 Inter,system-ui,-apple-system,sans-serif;text-decoration:none;border:1px solid #f4c68088;box-shadow:0 10px 30px rgba(0,0,0,.45)"><span aria-hidden="true">❄</span><span>Winter Festival</span><span style="color:#8fe7cf;white-space:nowrap">Join free →</span></a>
+<a class="holiday-bar" href="/holiday/#festival" aria-label="Frostlight Winter Festival. Listen and vote free" style="position:fixed;left:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:linear-gradient(90deg,#123540,#1c4a43 55%,#4a3520);color:#fff1cc;font:600 14px/1.2 Inter,system-ui,-apple-system,sans-serif;text-decoration:none;border:1px solid #f4c68088;box-shadow:0 10px 30px rgba(0,0,0,.45)"><span aria-hidden="true">❄</span><span>Winter Festival</span><span style="color:#8fe7cf;white-space:nowrap">Join free →</span><span id="nextFrostBuild" style="font-variant-numeric:tabular-nums;font-size:11px"></span></a><script>(()=>{const el=document.getElementById("nextFrostBuild");function update(){el.textContent="Build in "+Math.ceil((30000-Date.now()%30000)/1000)+"s"}update();setInterval(update,1000)})()</script>
     <section class="pitch">
       <h1>Bloom <em>DAW + 31 plugins.</em></h1>
       <p class="lede">Mac, Windows &amp; Linux. VST3, CLAP &amp; NAM. No DRM.</p>

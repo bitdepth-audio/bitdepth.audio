@@ -1,6 +1,6 @@
 import {starlings} from './flock.js';
 import {startBuilders} from './builders.js';
-import {setupReplay} from './replay.js';
+import {setupReplay} from './replay.js?v=3';
 const $=id=>document.getElementById(id);
 const endpoint='https://frostlight-world.fly.dev/festival';
 const invite='https://bitdepth.audio/holiday/#festival';
@@ -15,7 +15,7 @@ export function mountFestival(world,quiet){
  const box=$('fest'),film=$('fFilm'),song=new Audio(),lesson=new Audio();
  const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');
  const votes=[...box.querySelectorAll('[data-genre]')],tabs=[...box.querySelectorAll('[data-stage]')];
- let mode,genre,playing=false,room=null,localEnd=0,choice='',region='',timer,refresh,lessonNo=0,busy=false,generation=0;
+ let began=0;let mode,genre,playing=false,room=null,localEnd=0,choice='',region='',timer,refresh,lessonNo=0,busy=false,generation=0;
  const replay=setupReplay(pause,()=>lesson.pause());
  startBuilders(world);starlings($('fFlock'));
  $('fFull').hidden=!document.fullscreenEnabled;
@@ -39,7 +39,7 @@ export function mountFestival(world,quiet){
  function stage(name){
   if(mode===name&&box.open)return;
   const [x,head,title,desc,action]=modes[name];
-  replay.off();mode=box.dataset.mode=name;
+  began=Date.now();replay.off();mode=box.dataset.mode=name;
   lesson.pause();if(mode==='pray')pause();
   world.setPosition(x,15.5);world.setOverview(true);
   for(const t of tabs)t.setAttribute('aria-pressed',String(t.dataset.stage===mode));
@@ -79,9 +79,17 @@ export function mountFestival(world,quiet){
   tick();
  }
  function tick(){
-  if(!room)return;
-  text('fClock',Math.max(0,Math.ceil((localEnd-Date.now())/1000))+' s');
+  const sec=Math.ceil((30000-Date.now()%30000)/1000);
+  text('worldClock','Build in '+sec+'s');
+  if(!box.open)return;
+  text('fNextBuild','Next village build in '+sec+'s');
+  const elapsed=Math.floor((Date.now()-began)/1000);
+  if(mode==='meditate')text('fBreathe','Light cycle · '+(10-elapsed%10)+'s');
+  if(mode==='pray')text('fBreathe','Quiet minute · '+(60-elapsed%60)+'s');
+  text('fCountdown',!lesson.paused&&Number.isFinite(lesson.duration)?' · '+Math.ceil(lesson.duration-lesson.currentTime)+'s left':'');
+  if(room)text('fClock','Next pick · '+Math.max(0,Math.ceil((localEnd-Date.now())/1000))+'s');
  }
+ setInterval(tick,1000);tick();
  async function sync(){
   if(busy||!box.open)return;busy=true;
   const g=generation;
@@ -120,7 +128,7 @@ export function mountFestival(world,quiet){
   quiet();box.showModal();replay.open();stage(name);box.scrollTop=0;
   if(location.hash!=='#festival')history.replaceState(null,'','#festival');
   sync();let check=0;
-  timer=setInterval(()=>{if(++check%5===0||(room&&Date.now()>=localEnd))sync();tick()},1000);
+  timer=setInterval(()=>{if(++check%5===0||(room&&Date.now()>=localEnd))sync()},1000);
   refresh=setInterval(()=>{if(region)shareRegion(region)},40000);
  }
  tabs.forEach(el=>el.onclick=()=>stage(el.dataset.stage));
