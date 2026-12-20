@@ -5,17 +5,17 @@ const $=id=>document.getElementById(id);
 const endpoint='https://frostlight-world.fly.dev/festival';
 const invite='https://bitdepth.audio/holiday/#festival';
 const modes={
- party:[6,'01   /   PARTY','New Life','A whole set built from a voice.','Dance'],
+ party:[6,'01   /   PARTY','New Life','Christmas house with sleigh bells and a choir built from one voice.','Dance'],
  meditate:[13,'02   /   MEDITATE','Snowlight','Follow the light at your own pace.','Send a star'],
  pray:[20,'03   /   PRAY','The hearth','A place for any faith or none.','Light a candle']
 };
-const titles={riddim:'Riddim',ambient:'Ambient',breaks:'Breaks',house:'House'};
-const set=['riddim','riddim','ambient','breaks','riddim','riddim','house','ambient','riddim','breaks','riddim','ambient'];
+const titles={riddim:'Riddim',ambient:'Ambient',breaks:'Breaks',house:'Christmas house'};
+const set=Array(12).fill('house');
 export function mountFestival(world,quiet){
  const box=$('fest'),film=$('fFilm'),song=new Audio(),lesson=new Audio();
  const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');
  const votes=[...box.querySelectorAll('[data-genre]')],tabs=[...box.querySelectorAll('[data-stage]')];
- let began=0;let mode,genre,playing=false,room=null,localEnd=0,choice='',region='',timer,refresh,lessonNo=0,busy=false,generation=0;
+ let began=0;let mode,genre,playing=false,room=null,localEnd=0,choice='',region='',timer,refresh,lessonNo=10,busy=false,generation=0;
  const replay=setupReplay(pause,()=>lesson.pause());
  startBuilders(world);starlings($('fFlock'));
  $('fFull').hidden=!document.fullscreenEnabled;
@@ -32,7 +32,7 @@ export function mountFestival(world,quiet){
   try{await song.play();text('fPlay','Ⅱ Pause')}catch(err){if(err.name!=='AbortError'){pause();text('fNote','Playback paused. Tap Listen to try again.')}}
  }
  function tune(k){
-  if(genre!==k){genre=k;song.src='festival/'+k+'.mp3';if(playing)play()}
+  if(genre!==k){genre=k;song.src='festival/'+(k==='house'?'christmas-house':k)+'.mp3';if(playing)play()}
   if(mode==='party')text('fStage','01   /   PARTY   ·   '+titles[k].toUpperCase());
  }
  $('fPlay').onclick=()=>playing?pause():play();
@@ -140,7 +140,7 @@ export function mountFestival(world,quiet){
   try{if(navigator.share)await navigator.share({title:'Frostlight Winter Festival',url:invite});else{await navigator.clipboard.writeText(invite);text('fNote','Festival link copied.')}}
   catch(e){if(e.name!=='AbortError')text('fNote',invite)}
  };
- const lessons=['Sound into numbers','Make a drum machine','Rotate a pattern','Assemble a computation','A spark becomes a pattern','Mutate a beat','A conversation in melody','Three rules for a flock','Four against three','Let the crowd play'];
+ const lessons=['Sound into numbers','Make a drum machine','Rotate a pattern','Assemble a computation','A spark becomes a pattern','Mutate a beat','A conversation in melody','Three rules for a flock','Four against three','Let the crowd play','Find the offbeat','Count around a circle','Make an echo','Grow a snowflake','Follow a melody','Count the lights','Make space for the kick','Connect the stars'];
  function selectLesson(step){
   const resume=!lesson.paused;lesson.pause();lessonNo=(lessonNo+lessons.length+step)%lessons.length;
   lesson.removeAttribute('src');lesson.load();text('fSubject',(lessonNo+1)+' / '+lessons.length+' · '+lessons[lessonNo]);
