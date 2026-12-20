@@ -1,4 +1,4 @@
-import {createWorld} from './world.js?v=game3';
+import {createWorld} from './world.js?v=game4';
 const $=id=>document.getElementById(id);
 const world=createWorld($('scene'),$('markers'),interact,true);window.frostlightWorld=world;
 const hud=document.querySelector('.hud-actions');
@@ -170,4 +170,4 @@ window.addEventListener('frostlight-step',e=>{
 // Unlock the audio context on the first gesture so footsteps can play.
 window.addEventListener('pointerdown',()=>{if(!ctx&&window.AudioContext){try{ctx=new AudioContext()}catch{}}else ctx?.resume?.().catch(()=>{})},{once:false,passive:true});
 window.addEventListener('keydown',()=>{if(!ctx&&window.AudioContext){try{ctx=new AudioContext()}catch{}}},{passive:true});
-import('./game.js?v=3').then(m=>m.startGame({world,ring,sky,play})).catch(e=>console.error(e));
+import('./game.js?v=4').then(m=>m.startGame({world,ring,sky,play})).catch(e=>console.error(e));

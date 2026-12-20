@@ -31,14 +31,20 @@ const ACH=[
  ['frenzy','Snow day','Play a snowball frenzy',p=>p.frenzies>=1],
  ['sniper','Snow sniper','Hit 15 wisps in one frenzy',p=>p.bestFrenzy>=15],
  ['ace','Frenzy ace','Hit 30 wisps in one frenzy',p=>p.bestFrenzy>=30],
+ ['daily','Daily devotee','Complete all three daily challenges',p=>p.dailyDays>=1],
+ ['daily7','Week of wonder','Complete the daily challenges on 7 days',p=>p.dailyDays>=7],
+ ['villager','Neighbourly','Deliver 10 gifts to villagers',p=>p.villagerGifts>=10],
  ['level-5','Rising star','Reach level 5',p=>level(p.xp)>=5],
  ['level-10','Village hero','Reach level 10',p=>level(p.xp)>=10],
  ['level-20','Keeper of Frostlight','Reach level 20',p=>level(p.xp)>=20]];
+const DAILY=[['gifts5','Deliver 5 gifts',5],['villager2','Deliver 2 gifts to villagers',2],['streak4','Reach a 4-gift streak',4],['wisps20','Pop 20 frost wisps',20],['race1','Finish an ice race',1],['skate300','Skate 300 m',300],['walk800','Travel 800 m',800],['medal','Win a silver or gold medal',1]];
+function today(){let d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function dailyFor(date){let h=0;for(const c of date)h=(h*31+c.charCodeAt(0))>>>0;let pool=DAILY.slice(),out=[];while(out.length<3){h=(h*1664525+1013904223)>>>0;out.push(pool.splice(h%pool.length,1)[0])}return out}
 function level(xp){let l=1;for(let i=1;i<LEVELS.length;i++)if(xp>=LEVELS[i])l=i+1;return l}
 
 export function startGame({world,ring,sky,play}){
  const $=id=>document.getElementById(id),worldEl=document.querySelector('.world');
- let p={xp:0,sparks:0,stars:0,gifts:0,streak:0,bestStreak:0,races:0,bestLap:0,dist:0,iceDist:0,ach:[],trail:null,tutorial:0,frenzies:0,bestFrenzy:0};
+ let p={xp:0,sparks:0,stars:0,gifts:0,streak:0,bestStreak:0,races:0,bestLap:0,dist:0,iceDist:0,ach:[],trail:null,tutorial:0,frenzies:0,bestFrenzy:0,daily:null,dailyDays:0,villagerGifts:0};
  try{Object.assign(p,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
  p.stars=world.stars.count;
  let saveT=0;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(p))}catch{}};
@@ -85,6 +91,13 @@ export function startGame({world,ring,sky,play}){
  function checkAch(){
   for(const [id,name,desc,test] of ACH)if(!p.ach.includes(id)&&test(p)){p.ach.push(id);save();setTimeout(()=>{popText('🏆 '+name+' · '+desc,'ach');ring([784,988,1175,1568])},1600)}
  }
+ function daily(){if(!p.daily||p.daily.date!==today())p.daily={date:today(),prog:{},done:[]};return p.daily}
+ function bump(id,n=1,max=false){let d=daily(),set=dailyFor(d.date).find(c=>c[0]===id);if(!set||d.done.includes(id))return;
+  d.prog[id]=max?Math.max(d.prog[id]||0,n):(d.prog[id]||0)+n;
+  if(d.prog[id]>=set[2]){d.done.push(id);setTimeout(()=>{earn(50,'Daily: '+set[1]);ring([659,784,988,1319])},1200);
+   if(d.done.length===3){p.dailyDays++;setTimeout(()=>{earn(100,'All daily challenges done!');popText('🌟 Daily challenges complete · come back tomorrow','big')},3600)}}
+  save()}
+ function nextDaily(){let d=daily();let c=dailyFor(d.date).find(c=>!d.done.includes(c[0]));return c?c[1]+' ('+Math.floor(Math.min(c[2],d.prog[c[0]]||0))+'/'+c[2]+')':null}
  function renderProgress(){
   let l=level(p.xp);dlg.innerHTML='';
   let head=el('div','g-dhead');head.append(el('h2',null,TITLES[l-1]),el('button','g-close','×'));head.lastChild.onclick=()=>dlg.close();head.lastChild.setAttribute('aria-label','Close');
@@ -92,6 +105,9 @@ export function startGame({world,ring,sky,play}){
   let stats=el('div','g-stats');
   for(const [k,v] of [['Stars',p.stars+'/30'],['Gifts',p.gifts],['Best streak',p.bestStreak],['Best race',p.bestLap?p.bestLap.toFixed(2)+'s':'—'],['Best frenzy',p.bestFrenzy||'—'],['Skated',Math.round(p.iceDist)+' m']]){let s=el('div');s.append(el('b',null,String(v)),el('span',null,k));stats.append(s)}
   dlg.append(stats);
+  {let d=daily(),box=el('div','g-daily');box.append(el('h3',null,'Today’s challenges'));
+   for(const [id,name,goal] of dailyFor(d.date)){let row=el('div',d.done.includes(id)?'done':''),v=Math.min(goal,d.prog[id]||0),bar=el('span','g-bar'),fill=el('i');fill.style.width=(v/goal*100)+'%';bar.append(fill);row.append(el('b',null,(d.done.includes(id)?'✓ ':'')+name),el('small',null,Math.floor(v)+' / '+goal+' · +50 ✦'),bar);box.append(row)}
+   dlg.append(box)}
   // Trails.
   let tr=el('div','g-trails');tr.append(el('h3',null,'Trails'));
   for(const [lv,name,c] of TRAILS){let b=el('button',p.trail===name?'on':'',(l>=lv?'':'🔒 ')+name+(l>=lv?'':' · Lv '+lv));b.disabled=l<lv;b.onclick=()=>{p.trail=p.trail===name?'none':name;save();applyUnlocks();renderProgress()};tr.append(b)}
@@ -117,7 +133,7 @@ export function startGame({world,ring,sky,play}){
  }
  function beacons(){
   let b=[];
-  if(job){let d=DEST[job.dest];for(let y=0;y<6;y++)b.push({x:d.x,y:.6+y*1.1,z:d.z,s:2.4-y*.25,r:1,g:.78,b:.35,a:.75,ph:y})}
+  if(job){let d=job.t;for(let y=0;y<6;y++)b.push({x:d.x,y:.6+y*1.1,z:d.z,s:2.4-y*.25,r:1,g:.78,b:.35,a:.75,ph:y})}
   else b.push({x:SANTA.x,y:3.2,z:SANTA.z,s:1.6,r:1,g:.45,b:.45,a:.6});
   if(frenzy)for(const w of frenzy.wisps)b.push({x:w.x,y:w.y,z:w.z,s:2.6,r:w.c[0],g:w.c[1],b:w.c[2],a:.95,ph:w.ph});
   else if(!job&&!race)b.push({x:SNOWMAN.x,y:2.8,z:SNOWMAN.z-1.6,s:1.5,r:.55,g:.9,b:1,a:.6});
@@ -127,18 +143,19 @@ export function startGame({world,ring,sky,play}){
  }
  function startJob(){
   let from=world.position,i;do{i=Math.floor(Math.random()*DEST.length)}while(job&&i===job.dest);
-  let d=DEST[i],dist=Math.hypot(d.x-from.x,d.z-from.z);
-  job={dest:i,left:Math.round(10+dist/3.2),total:0};job.total=job.left;
+  let t;if(Math.random()<.4){let n=world.npcs[Math.floor(Math.random()*world.npcs.length)];t={name:n.name,npc:n,get x(){return n.x},get z(){return n.z}}}else{let d=DEST[i];t={name:d.name,x:d.x,z:d.z}}
+  let dist=Math.hypot(t.x-from.x,t.z-from.z);
+  job={dest:i,t,left:Math.round(11+dist/3)+(t.npc?4:0),total:0};job.total=job.left;
   world.setCarry(true);ring([659,880]);
   if(p.tutorial===1){p.tutorial=2;save()}
   beacons();
  }
  function drawJob(){
-  let d=DEST[job.dest],dist=Math.round(Math.hypot(d.x-world.position.x,d.z-world.position.z));
-  setMission('<b>🎁 Deliver to '+d.name+'</b><span>'+dist+' m · follow the golden light'+(p.streak?' · streak ×'+p.streak:'')+'</span><i style="width:'+Math.max(0,job.left/job.total*100)+'%"></i><em>'+Math.ceil(job.left)+'s</em>',true);
+  let d=job.t,dist=Math.round(Math.hypot(d.x-world.position.x,d.z-world.position.z));
+  setMission('<b>🎁 Deliver to '+d.name+(d.npc?' (walking around!)':'')+'</b><span>'+dist+' m · follow the golden light'+(p.streak?' · streak ×'+p.streak:'')+'</span><i style="width:'+Math.max(0,job.left/job.total*100)+'%"></i><em>'+Math.ceil(job.left)+'s</em>',true);
  }
  function finishRace(time){
-  let medal=MEDALS.find(m=>time<m[1]);p.races++;let best=!p.bestLap||time<p.bestLap;if(best)p.bestLap=time;save();
+  let medal=MEDALS.find(m=>time<m[1]);p.races++;bump('race1');if(medal&&medal[0]!=='Bronze')bump('medal');let best=!p.bestLap||time<p.bestLap;if(best)p.bestLap=time;save();
   earn(medal?(medal[0]==='Gold'?60:medal[0]==='Silver'?40:25):10,medal?medal[0]+' medal · '+time.toFixed(2)+'s':'Race finished · '+time.toFixed(2)+'s');
   if(best)setTimeout(()=>popText('New best lap '+time.toFixed(2)+'s','big'),2600);
   world.burst(RING[0].x,RING[0].z,medal?[1,.85,.4]:[.6,1,.85],70);
@@ -163,17 +180,18 @@ const touch=matchMedia('(pointer: coarse)').matches;
  window.addEventListener('keydown',e=>{if((e.code==='Space'||e.key==='f'||e.key==='F')&&!e.repeat&&!document.querySelector('dialog[open]')&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();aimThrow()}});
  let lastPos=null;
  world.onTick(({x,z,speed,ice,dt})=>{
-  let jumped=false;if(lastPos){let d=Math.hypot(x-lastPos.x,z-lastPos.z);if(d<3){p.dist+=d;if(ice)p.iceDist+=d}else jumped=true}lastPos={x,z};
+  let jumped=false;if(lastPos){let d=Math.hypot(x-lastPos.x,z-lastPos.z);if(d<3){p.dist+=d;if(ice)p.iceDist+=d;if(d>0)bump('walk800',d);if(ice&&d>0)bump('skate300',d)}else jumped=true}lastPos={x,z};
   if(jumped&&race){race=null;popText('Race cancelled · no shortcuts!','miss');beacons()}
   if(rainbow&&speed>1.2){hue=(hue+dt*.6)%1;let c=[.5+.5*Math.cos(6.28*hue),.5+.5*Math.cos(6.28*(hue-.33)),.5+.5*Math.cos(6.28*(hue-.67))];world.setTrail(c)}
   // Deliveries.
   if(!job&&!race&&Math.hypot(x-SANTA.x,z-SANTA.z)<2.4&&!startJob.cool){startJob();startJob.cool=true}
   if(Math.hypot(x-SANTA.x,z-SANTA.z)>4)startJob.cool=false;
   if(job){
-   job.left-=dt;let d=DEST[job.dest];
-   if(Math.hypot(x-d.x,z-d.z)<2.2){
+   job.left-=dt;let d=job.t;
+   if(Math.hypot(x-d.x,z-d.z)<(d.npc?1.8:2.2)){
     p.gifts++;p.streak++;p.bestStreak=Math.max(p.bestStreak,p.streak);
-    let reward=Math.round(10+job.left*1.5)*Math.min(5,1+Math.floor(p.streak/3));
+    let reward=Math.round((10+job.left*1.5)*(d.npc?1.5:1))*Math.min(5,1+Math.floor(p.streak/3));
+    bump('gifts5');bump('streak4',p.streak,true);if(d.npc){p.villagerGifts++;bump('villager2');world.wave(d.npc);setTimeout(()=>popText(d.name+': “Thank you!” 💛'),900)}
     world.burst(d.x,d.z,[1,.8,.45],50);ring([784,988,1175]);
     job=null;world.setCarry(false);earn(reward,'Gift delivered'+(p.streak>2?' · ×'+Math.min(5,1+Math.floor(p.streak/3))+' streak':''),d.x,d.z);
     // Chain: Santa hands you the next one straight away after a streak starts.
@@ -181,7 +199,7 @@ const touch=matchMedia('(pointer: coarse)').matches;
     beacons();
    }else if(job.left<=0){
     job=null;world.setCarry(false);popText(p.streak>2?'Too slow · streak of '+p.streak+' ended':'Too slow · the gift melted into snow','miss');p.streak=0;save();ring([330,262]);beacons();
-   }else if(Math.random()<dt*4)drawJob();
+   }else{if(d.npc)beacons();if(Math.random()<dt*4)drawJob()}
   }
   // Race.
   let r0=RING[0];
@@ -211,7 +229,7 @@ const touch=matchMedia('(pointer: coarse)').matches;
    for(const b of world.balls)for(const w of frenzy.wisps)if(!b.dead&&!w.dead&&Math.hypot(b.x-w.x,b.y-w.y,b.z-w.z)<1.15){
     w.dead=true;world.popBall(b);frenzy.combo=(performance.now()-frenzy.last<2500)?frenzy.combo+1:1;frenzy.last=performance.now();frenzy.hits++;
     world.burst(w.x,w.z,w.c,26);ring([700+Math.min(12,frenzy.combo)*60]);popText((frenzy.combo>2?'×'+frenzy.combo+' ':'')+'Pop!'+(frenzy.combo>2?' combo':''));
-    frenzy.score+=1+Math.min(4,Math.floor(frenzy.combo/3));
+    frenzy.score+=1+Math.min(4,Math.floor(frenzy.combo/3));bump('wisps20');
    }
    if(frenzy.wisps.some(w=>w.dead)){frenzy.wisps=frenzy.wisps.filter(w=>!w.dead);}
    while(frenzy.wisps.length<4+Math.min(3,Math.floor(frenzy.hits/8)))spawnWisp();
@@ -222,7 +240,7 @@ const touch=matchMedia('(pointer: coarse)').matches;
   }
   if(!job&&!race&&!frenzy&&Math.random()<dt*2){
    if(step()<3)tutorial();
-   else setMission('<b>✦ Free roam</b><span>🎅 gifts · ⛸ lake race · ☃ snowball frenzy · ✦ '+(30-p.stars)+' stars left</span>');
+   else{let nd=nextDaily();setMission('<b>'+(nd?'🌟 Daily: '+nd:'✦ Free roam')+'</b><span>🎅 gifts · ⛸ lake race · ☃ snowball frenzy · ✦ '+(30-p.stars)+' stars left</span>')}
   }
   if((saveT+=dt)>5){saveT=0;save();checkAch()}
  });
