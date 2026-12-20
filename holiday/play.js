@@ -1,8 +1,9 @@
+import {startGame} from './game.js?v=star1';
 import {downhill} from './downhill.js';
-import {createWorld} from './world.js?v=free5';
+import {createWorld} from './world.js?v=star1';
 import {walletState,transact,rewards,styles} from './snowflakes.js';
 const $=id=>document.getElementById(id);
-const world=createWorld($('scene'),$('markers'),interact,true);
+const world=createWorld($('scene'),$('markers'),interact,true);window.frostlightWorld=world;
 const hud=document.querySelector('.hud-actions');
 function action(id,label,run){
  const b=document.createElement('button');
@@ -228,10 +229,12 @@ window.addEventListener('frostlight-step',e=>{
 window.addEventListener('pointerdown',()=>{if(!ctx&&window.AudioContext){try{ctx=new AudioContext()}catch{}}else ctx?.resume?.().catch(()=>{})},{once:false,passive:true});
 window.addEventListener('keydown',()=>{if(!ctx&&window.AudioContext){try{ctx=new AudioContext()}catch{}}},{passive:true});
 
+const village=startGame({world,ring,sky,play});
 const openRun=downhill({
+ finish:village.finish,trail:village.trail,
  world,outfit:()=>({...look,accessory:wallet.wearing}),sound:ring,
  muted:()=>muted,
  mute(){first=false;if(muted)play();else{muted=true;song.pause()}},
  startAudio(){if(first){first=false;play()}}
 });
-action('toSlope','★  Star Run',openRun);
+document.querySelector('.world').append(action('toSlope','★  Star Run',openRun));

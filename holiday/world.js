@@ -153,8 +153,9 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  // Collectible star shards: a spinning octahedron with a halo, bobbing above the snow.
  const starMesh=(()=>{let a=faces.length,t=[0,.42,0],b=[0,-.42,0],r=.3,ring=[[r,0,0],[0,0,r],[-r,0,0],[0,0,-r]];for(let i=0;i<4;i++){let p=ring[i],q=ring[(i+1)%4];add([t,p,q],i%2?'#ffd588':'#ffc778');add([b,q,p],i%2?'#ffc778':'#ffd588')}return faces.splice(a)})();
  const shadowMesh=(()=>{let a=faces.length,pts=[];for(let j=0;j<14;j++){let an=j*2*Math.PI/14;pts.push([Math.cos(an)*.62,.05,Math.sin(an)*.5])}add(pts,'#8fb1b6');return faces.splice(a)})();
- const STARS=[[2,2],[-4,4],[6,1],[-9,-2],[10,-4],[-13,-6],[12,-18],[-12,-19],[0,-21],[5,-26],[-6,-27],[-21,-3],[-22,-24],[21,-25],[20,-2],[14,8],[-14,9],[0,15],[-20,16],[19,17],[8,-11],[-3,-11],[30,-8],[36,-14],[42,-9],[34,-4],[39,-17],[44,-12],[46,4],[28,2]].map(([x,z],i)=>({x,z,i}));
- let gotStars=new Set(),bursts=[];
+ const STARS=[[0,2],[-4,4],[6,1],[-9,-2],[10,-4],[-13,-6],[12,-18],[-12,-19],[0,-21],[5,-26],[-6,-27],[-21,-3],[-22,-24],[21,-25],[20,-2],[14,8],[-14,9],[0,15],[-20,16],[19,17],[8,-11],[-3,-11],[30,-8],[36,-14],[42,-9],[34,-4],[39,-17],[44,-12],[46,4],[28,2]].map(([x,z],i)=>({x,z,i}));
+ let gotStars=new Set(),bursts=[],beacons=[],carrying=false,speedMul=1,trail=null,tick=null,trailT=0;
+ const carryMesh=(()=>{let a=faces.length;gift(0,0,'#c44654');return faces.splice(a).map(f=>({...f,pts:f.pts.map(p=>[p[0]*.5,p[1]*.5,p[2]*.5])}))})();
  const statics=[...faces,...santa,...snow];
  // Frozen Lake district (expansion): always visible from the village; walkable once unlocked.
  faces.length=0;
@@ -322,7 +323,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    bufs={};
    const up=(name,data)=>{let b=bufs[name]||gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);bufs[name]=b;b.n=data.length/7};
    models.forEach((m,i)=>up('elf'+i,mesh(m)));
-   up('static',mesh(statics));up('avatar',mesh(avatar));up('lake',mesh(lake));up('gate',mesh(gate));up('skaterA',mesh(skaterA));up('skaterB',mesh(skaterB));up('star',mesh(starMesh));up('shadow',mesh(shadowMesh));evolvedDirty=true;bufs.up=up;
+   up('static',mesh(statics));up('avatar',mesh(avatar));up('lake',mesh(lake));up('gate',mesh(gate));up('skaterA',mesh(skaterA));up('skaterB',mesh(skaterB));up('star',mesh(starMesh));up('carry',mesh(carryMesh));up('shadow',mesh(shadowMesh));evolvedDirty=true;bufs.up=up;
    bufs.quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bufs.quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
    let s=new Float32Array(snowCount*4),r=1;for(let i=0;i<s.length;i++){r=(r*16807)%2147483647;s[i]=(r/2147483647)*(i%4===3?1:i%4===1?14:30)}
    snowBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,snowBuf);gl.bufferData(gl.ARRAY_BUFFER,s,gl.STATIC_DRAW);
@@ -345,7 +346,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    // Scene.
    gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.useProgram(P.p);camU(P);gl.uniform3fv(P.u.fogc,wx.fog);gl.uniform3fv(P.u.tint,wx.tint);gl.uniform1f(P.u.t,clock);gl.uniform1f(P.u.fd,(overview?.0055:.0115)*wx.fd);
    for(const k of ['p','c','e'])gl.enableVertexAttribArray(P.a[k]);
-   drawMesh(bufs.static,[0,0,0]);drawMesh(bufs.lake,[0,0,0]);if(!expanded)drawMesh(bufs.gate,[0,0,0]);if(bufs.evolved)drawMesh(bufs.evolved,[0,0,0]);if(!tour&&(!firstPerson||overview)){let bob=Math.abs(Math.sin(walk))*.07;drawMesh(bufs.shadow,[player.x,0,player.z]);drawMesh(bufs.avatar,[player.x,bob,player.z],heading)}
+   drawMesh(bufs.static,[0,0,0]);drawMesh(bufs.lake,[0,0,0]);if(!expanded)drawMesh(bufs.gate,[0,0,0]);if(bufs.evolved)drawMesh(bufs.evolved,[0,0,0]);if(!tour&&(!firstPerson||overview)){let bob=Math.abs(Math.sin(walk))*.07;drawMesh(bufs.shadow,[player.x,0,player.z]);drawMesh(bufs.avatar,[player.x,bob,player.z],heading);if(carrying)drawMesh(bufs.carry,[player.x,2.55+bob+Math.sin(clock*4)*.06,player.z],heading+clock*.8)}
    for(const st of STARS)if(!gotStars.has(st.i))drawMesh(bufs.star,[st.x,1.25+Math.sin(clock*2+st.i)*.18,st.z],clock*1.6+st.i);
    if(expanded){let a=clock*.45;drawMesh(bufs.skaterA,[36+Math.cos(a)*5.6,.06,-10+Math.sin(a)*3.4]);drawMesh(bufs.skaterB,[36+Math.cos(-a*.8+2)*3.2,.06,-10+Math.sin(-a*.8+2)*2.1])}
    for(const a of elves){
@@ -360,6 +361,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    let nSnow=Math.round(snowCount*Math.min(1,wx.snow));
    if(nSnow){gl.bindBuffer(gl.ARRAY_BUFFER,snowBuf);gl.enableVertexAttribArray(snowP.a.p);gl.vertexAttribPointer(snowP.a.p,4,gl.FLOAT,false,0,0);gl.drawArrays(gl.POINTS,0,nSnow);gl.disableVertexAttribArray(snowP.a.p)}
    {let g=[];for(const st of STARS)if(!gotStars.has(st.i)){let tw=.75+.25*Math.sin(clock*3+st.i*1.7);g.push(st.x,1.25+Math.sin(clock*2+st.i)*.18,st.z,1.6,1,.8,.42,.55*tw)}
+    for(const be of beacons){let pul=.7+.3*Math.sin(clock*4+(be.ph||0));g.push(be.x,be.y??1.2,be.z,be.s||2,be.r,be.g,be.b,(be.a??.7)*pul)}
     for(const b of bursts){let k=b.t/1.1;g.push(b.x,b.y,b.z,b.s*(1-k*.5),b.r,b.g,b.b,Math.max(0,1-k))}
     if(g.length){gl.useProgram(glowP.p);camU(glowP);gl.uniform1f(glowP.u.D,dpr);gl.blendFunc(gl.ONE,gl.ONE);gl.bindBuffer(gl.ARRAY_BUFFER,glowBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g),gl.DYNAMIC_DRAW);
      gl.enableVertexAttribArray(glowP.a.a);gl.enableVertexAttribArray(glowP.a.c);gl.vertexAttribPointer(glowP.a.a,4,gl.FLOAT,false,32,0);gl.vertexAttribPointer(glowP.a.c,4,gl.FLOAT,false,32,16);gl.drawArrays(gl.POINTS,0,g.length/8);gl.disableVertexAttribArray(glowP.a.a);gl.disableVertexAttribArray(glowP.a.c)}}
@@ -413,7 +415,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  let markerHidden=points.map(()=>null),blockers=[],markW=[];
  const p0w=i=>{let el=marks[i],off=el.classList.contains('off');if(off)el.classList.remove('off');let v=el.offsetWidth;if(off)el.classList.add('off');return markW[i]=v||p0wGuess(i)};
  const p0wGuess=i=>points[i][3].length*8+26,p5=i=>points[i][5];
- function measureHud(){let b=canvas.getBoundingClientRect();blockers=[...canvas.parentElement.querySelectorAll('.quest-tracker,.game-controls,.hud-actions,.world-title h1,.world-bottom>*:not(.faded)')].map(e=>{let r=e.getBoundingClientRect();return [r.left-b.left-50,r.top-b.top-6,r.right-b.left+50,r.bottom-b.top+36]}).filter(r=>r[2]-r[0]>100)}
+ function measureHud(){let b=canvas.getBoundingClientRect();blockers=[...canvas.parentElement.querySelectorAll('.g-badge,.g-mission:not([hidden]),.g-menu,.quest-tracker,.game-controls,.hud-actions,.world-title h1,.world-bottom>*:not(.faded)')].map(e=>{let r=e.getBoundingClientRect();return [r.left-b.left-50,r.top-b.top-6,r.right-b.left+50,r.bottom-b.top+36]}).filter(r=>r[2]-r[0]>100)}
  function draw(t){
   raf=0;if(suspended||!visible||document.hidden)return;
   let dt=last?Math.min(.05,(t-last)/1000):0.016;last=t;clock+=dt;easeWeather(dt);
@@ -426,8 +428,8 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   let mag=Math.hypot(dx,dz),ice=((player.x-36)/9)**2+((player.z+10)/6.5)**2<1;
   if(!gps){
    let ux=mag?dx/mag:0,uz=mag?dz/mag:0;
-   if(ice){vel.x+=ux*dt*10;vel.z+=uz*dt*10;let f=Math.exp(-dt*(mag?.5:.9));vel.x*=f;vel.z*=f;let sp=Math.hypot(vel.x,vel.z);if(sp>8.5){vel.x*=8.5/sp;vel.z*=8.5/sp}}
-   else{let k=1-Math.exp(-dt*14);vel.x+=(ux*5.2-vel.x)*k;vel.z+=(uz*5.2-vel.z)*k}
+   if(ice){vel.x+=ux*dt*10*speedMul;vel.z+=uz*dt*10*speedMul;let f=Math.exp(-dt*(mag?.5:.9));vel.x*=f;vel.z*=f;let sp=Math.hypot(vel.x,vel.z);let cap=8.5*speedMul;if(sp>cap){vel.x*=cap/sp;vel.z*=cap/sp}}
+   else{let k=1-Math.exp(-dt*14);vel.x+=(ux*5.2*speedMul-vel.x)*k;vel.z+=(uz*5.2*speedMul-vel.z)*k}
    let nx=Math.max(-24,Math.min(maxX(),player.x+vel.x*dt)),nz=Math.max(-30,Math.min(20,player.z+vel.z*dt));
    if(nx!==player.x+vel.x*dt)vel.x*=-.3;if(nz!==player.z+vel.z*dt)vel.z*=-.3;
    player.x=nx;player.z=nz;
@@ -444,6 +446,9 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   }
   for(const b of bursts){b.t+=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=b.vz*dt;b.vy-=6*dt;b.vx*=.97;b.vz*=.97}
   if(bursts.length)bursts=bursts.filter(b=>b.t<1.1);
+  {let sp=Math.hypot(vel.x,vel.z);
+   if(trail&&sp>1.2&&!reduced){trailT+=dt;while(trailT>.035){trailT-=.035;bursts.push({x:player.x-vel.x*.05+(Math.random()-.5)*.3,y:.35+Math.random()*.5,z:player.z-vel.z*.05+(Math.random()-.5)*.3,vx:(Math.random()-.5)*.6,vy:.8+Math.random(),vz:(Math.random()-.5)*.6,t:.35,s:.28,r:trail[0],g:trail[1],b:trail[2]})}}
+   if(tick)try{tick({x:player.x,z:player.z,speed:sp,ice,dt})}catch(e){console.error(e)}}
   camK=dt*6;
   if(updates++%30===0)window.dispatchEvent(new CustomEvent('holiday-position',{detail:{x:player.x,z:player.z}}));
   if(w&&h){
@@ -556,6 +561,9 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   stars:{total:STARS.length,get count(){return gotStars.size}},
   setStars(ids){gotStars=new Set((Array.isArray(ids)?ids:[]).filter(i=>i>=0&&i<STARS.length))},
   celebrate(on=true){celebrating=on},
+  setBeacons(list){beacons=list||[]},setCarry(on){carrying=!!on},setSpeed(m){speedMul=m||1},setTrail(rgb){trail=rgb||null},onTick(cb){tick=cb},
+  burst(x,z,rgb=[1,.8,.4],n=30){for(let k=0;k<n;k++){let a=Math.random()*Math.PI*2,u=Math.random()*2-1,r=Math.sqrt(1-u*u),s=2+Math.random()*3;bursts.push({x,y:1.4,z,vx:r*Math.cos(a)*s,vy:u*s+2,vz:r*Math.sin(a)*s,t:0,s:.35+Math.random()*.3,r:rgb[0],g:rgb[1],b:rgb[2]})}},
+  get velocity(){return Math.hypot(vel.x,vel.z)},
   goTo(x,z){target={x:Math.max(-24,Math.min(maxX(),x)),z:Math.max(-30,Math.min(20,z))};autoInteract=null;setOverview(false)},
   nearestStar(){let best=null;for(const st of STARS)if(!gotStars.has(st.i)){let d=Math.hypot(st.x-player.x,st.z-player.z);if(!best||d<best.d)best={...st,d}}return best},
   dress(look){avatar.splice(0,avatar.length,...person(0,0,'player',look));avatarDirty=true},
