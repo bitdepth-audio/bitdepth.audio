@@ -1,3 +1,4 @@
+import {starlings} from './flock.js';
 import {startBuilders} from './builders.js';
 import {setupReplay} from './replay.js';
 const $=id=>document.getElementById(id);
@@ -16,7 +17,7 @@ export function mountFestival(world,quiet){
  const votes=[...box.querySelectorAll('[data-genre]')],tabs=[...box.querySelectorAll('[data-stage]')];
  let mode,genre,playing=false,room=null,localEnd=0,choice='',region='',timer,refresh,lessonNo=0,busy=false,generation=0;
  const replay=setupReplay(pause,()=>lesson.pause());
- startBuilders(world);
+ startBuilders(world);starlings($('fFlock'));
  $('fFull').hidden=!document.fullscreenEnabled;
  $('fFull').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.querySelector('.world').requestFullscreen()}catch{text('fNote','Full screen is unavailable in this browser.')}};
  document.addEventListener('fullscreenchange',()=>text('fFull',document.fullscreenElement?'Exit full screen':'Full screen'));
@@ -119,7 +120,7 @@ export function mountFestival(world,quiet){
   quiet();box.showModal();replay.open();stage(name);box.scrollTop=0;
   if(location.hash!=='#festival')history.replaceState(null,'','#festival');
   sync();let check=0;
-  timer=setInterval(()=>{if(++check%5===0||Date.now()>=localEnd)sync();tick()},1000);
+  timer=setInterval(()=>{if(++check%5===0||(room&&Date.now()>=localEnd))sync();tick()},1000);
   refresh=setInterval(()=>{if(region)shareRegion(region)},40000);
  }
  tabs.forEach(el=>el.onclick=()=>stage(el.dataset.stage));
@@ -131,8 +132,13 @@ export function mountFestival(world,quiet){
   try{if(navigator.share)await navigator.share({title:'Frostlight Winter Festival',url:invite});else{await navigator.clipboard.writeText(invite);text('fNote','Festival link copied.')}}
   catch(e){if(e.name!=='AbortError')text('fNote',invite)}
  };
- const lessons=['Sound into numbers','Make a drum machine','Rotate a pattern','Assemble a computation'];
- $('fNext').onclick=()=>{lesson.pause();lessonNo=(lessonNo+1)%4;lesson.removeAttribute('src');text('fSubject',lessons[lessonNo])};
+ const lessons=['Sound into numbers','Make a drum machine','Rotate a pattern','Assemble a computation','A spark becomes a pattern','Mutate a beat','A conversation in melody','Three rules for a flock','Four against three','Let the crowd play'];
+ function selectLesson(step){
+  const resume=!lesson.paused;lesson.pause();lessonNo=(lessonNo+lessons.length+step)%lessons.length;
+  lesson.removeAttribute('src');lesson.load();text('fSubject',(lessonNo+1)+' / '+lessons.length+' · '+lessons[lessonNo]);
+  if(resume)$('fLesson').click();
+ }
+ $('fNext').onclick=()=>selectLesson(1);$('fPrev').onclick=()=>selectLesson(-1);
  $('fLesson').onclick=()=>{replay.off();if(!lesson.paused)return lesson.pause();if(!lesson.getAttribute('src'))lesson.src='festival/lesson-'+lessonNo+'.mp3';vol();lesson.play().catch(()=>text('fReply','Tap the lesson to retry.'))};
  let bits=[1,0,1,1];
  function draw(){
@@ -142,6 +148,8 @@ export function mountFestival(world,quiet){
  }
  draw();
  const guides=[
+ ['Computing',/flock|bird|boid|life|emerge/i,'Each bird keeps some distance from its neighbors, matches their direction and turns toward their center. Try tapping the stage to scatter them. Lesson 8 explains the three rules.'],
+ ['Music',/polyrhythm|four against three/i,'Count 12 equal ticks. Tap on ticks 1, 4, 7 and 10 with one hand. Tap on 1, 5 and 9 with the other. Both hands meet at the next 1.'],
  ['Music',/bass|synth|oscillat|voice|vocal/i,'Loop one cycle of a vowel. Repeat it 44 times a second for a low note. Double the speed and hear it climb an octave. The sub and the brighter talking bass here start with the same idea.'],
  ['Music',/beat|rhythm|music|drum|bpm|tempo|genre|remix/i,'This set runs at 144 beats a minute. Four beats last about 1.67 seconds. Try tapping the lit steps below and resting on the dark ones. Rotate the pattern and try it again.'],
  ['Computing',/comput|discrete|sample|number|code|bit|universe|program|pattern|rotate/i,'Pick a signal, such as loudness. Measure it at regular intervals. Write 1 above a threshold and 0 below it. Each 1 can light a window or trigger a kick. Try flipping the four bits below.'],

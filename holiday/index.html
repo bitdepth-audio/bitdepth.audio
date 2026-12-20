@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="village.css?v=6">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Frostlight Village","url":"https://bitdepth.audio/holiday/","gamePlatform":"Web browser","isAccessibleForFree":true}</script>
 <script>if (new URLSearchParams(location.hash.slice(1)).get('pass')) location.replace('pass.html'+location.hash)</script>
-<link rel="stylesheet" href="festival/style.css?v=1">
+<link rel="stylesheet" href="festival/style.css?v=2">
 </head>
 <body>
 <main class="world" aria-label="Frostlight Village">
@@ -72,7 +72,7 @@
  <nav aria-label="Festival stages"><button data-stage="party">♫ Party</button><button data-stage="meditate">◯ Meditate</button><button data-stage="pray">✧ Pray</button></nav>
  <section id="fScene">
   <video id="fFilm" playsinline muted loop preload="none" poster="festival/cells.jpg" aria-hidden="true"></video>
-  <div class="orb" aria-hidden="true"></div><div class="f-flames" aria-hidden="true"></div>
+  <canvas id="fFlock" aria-hidden="true"></canvas><div class="orb" aria-hidden="true"></div><div class="f-flames" aria-hidden="true"></div>
   <div class="f-label"><small id="fStage"></small><h3 id="fName"></h3><span id="fDesc"></span></div>
  </section>
  <div class="f-mix"><button id="fPlay" class="primary">▶ Listen</button><label>Volume <input aria-label="Festival volume" type="range" min="0" max="90" value="42" id="fVol"></label><button id="fAct">Dance</button></div>
@@ -102,8 +102,8 @@
   <p>Choose a guide or ask in your own words. Questions stay on this device.</p>
   <div class="f-line"><select id="fTutor" aria-label="Teacher"><option>Auto</option><option>Music</option><option>Computing</option><option>Village</option><option>Reflection</option></select><input maxlength="280" placeholder="How does a voice become bass?" id="fAsk" aria-label="Question"><button id="fAnswer">Ask</button></div>
   <p id="fReply" aria-live="polite"></p>
-  <div class="f-line"><button id="fLocal" hidden>Use on-device AI</button><button id="fLesson">▶ Sample lesson</button><button id="fNext">Next lesson</button></div>
-  <p>Ryan’s AI voice · <span id="fSubject">Sound into numbers</span></p>
+  <div class="f-line"><button id="fLocal" hidden>Use on-device AI</button><button id="fLesson">▶ Sample lesson</button><button id="fNext">Next lesson</button><button id="fPrev">Previous</button></div>
+  <p>Ryan’s AI voice · <span id="fSubject">1 / 10 · Sound into numbers</span></p>
   <div id="fSteps" class="f-line"></div>
  </details>
  <details><summary>Lights around the world</summary>
@@ -117,5 +117,5 @@
  <p id="fNote" role="status"></p>
 </dialog>
 </main>
-<script type="module" src="play.js?v=festival1"></script>
+<script type="module" src="play.js?v=festival2"></script>
 </body></html>
