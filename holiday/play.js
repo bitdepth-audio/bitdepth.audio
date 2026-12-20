@@ -1,5 +1,5 @@
-import {createWorld} from './world.js?v=festival1';
-import {mountFestival} from './festival/stages.js?v=4';
+import {createWorld} from './world.js?v=festival5';
+import {mountFestival} from './festival/stages.js?v=5';
 const $=id=>document.getElementById(id);
 const world=createWorld($('scene'),$('markers'),interact,true);window.frostlightWorld=world;
 const hud=document.querySelector('.hud-actions');

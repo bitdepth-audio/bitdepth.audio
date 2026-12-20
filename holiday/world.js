@@ -458,6 +458,9 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   camK=dt*6;
   if(updates++%30===0)window.dispatchEvent(new CustomEvent('holiday-position',{detail:{x:player.x,z:player.z}}));
   if(w&&h){
+   // Keep the simulation moving behind the arcade without repainting the obscured village.
+   const arcade=document.getElementById('peaGame');
+   if(arcade&&!arcade.hidden&&arcade.closest('dialog')?.open&&updates%45!==1){schedule();return}
    camera();renderer.draw();
    if(updates%30===1)measureHud();
    // Labels: nearest first; skip any that would overlap the HUD or a nearer label.

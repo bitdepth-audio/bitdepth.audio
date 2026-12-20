@@ -44,3 +44,24 @@
 #fest button:disabled{opacity:.55}#fest .f-links{justify-content:flex-start;gap:14px}
 #fFlock{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.8}#fest[data-mode=pray] #fFlock{display:none}
 #worldClock{display:block;font-size:10px;font-variant-numeric:tabular-nums;opacity:.85;margin-top:2px}#fest small{font-variant-numeric:tabular-nums}
+
+#fest:not([data-mode=party]) :is(#peaLaunch,#peaGame){display:none}
+#peaLaunch,#peaGame{background:linear-gradient(112deg,#143558,#123049 70%,#215561);border:1px solid #85ffe342;border-radius:20px;margin:12px 0;overflow:hidden}
+#peaLaunch{display:flex;align-items:center;gap:11px;padding:6px 13px 6px 7px;background:radial-gradient(circle at 10% 28%,#307194,#143052 35%,#193946)}
+#peaLaunch svg{flex:0 0 auto;width:min(84px,14vw)}
+#peaLaunch strong,#peaTitle{display:block;font-size:19px;letter-spacing:-.6px;color:#fff0c7}
+#peaMedal{display:block;font-size:13px;color:#cde9f4}#peaPlay{margin-left:auto}
+#peaGame{position:relative;outline:none;scroll-margin:10px}
+#fest #peaGame:focus-visible{outline:2px solid #95ffda}
+.peaHead{padding:8px 14px;display:flex;align-items:center;gap:10px}
+#peaCount{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums;color:#ffdd83}
+#fest #peaBack{background:#0c213e;padding:6px 13px;min-height:34px}
+#peaScreen{width:100%;height:auto;display:block;touch-action:manipulation;cursor:pointer}
+#peaKeys{padding:10px 11px 0;display:flex;gap:7px}
+#fest #peaKeys button{touch-action:manipulation;flex:1;border-radius:12px;padding:7px 5px;min-height:46px;background:#274965;font-size:14px}
+#fest #peaGame[data-game=echo] #peaKeys button:nth-child(1){color:#ffafbf}
+#fest #peaGame[data-game=echo] #peaKeys button:nth-child(2){color:#ffdd83}
+#fest #peaGame[data-game=echo] #peaKeys button:nth-child(3){color:#95ffda}
+#fest #peaKeys button.lit,#fest #peaGame[data-game=beat] #peaKeys button,#fest #peaGame[data-game=won] #peaKeys button:first-child{background:#95ffda;color:#092333;opacity:1}
+#peaHint{color:#e7f6ff;min-height:46px;text-align:center;font-size:14px;padding:10px 12px 13px}
+@media(max-width:450px){#peaLaunch{gap:7px;padding:7px}#peaLaunch strong,#peaTitle{font-size:16px}#peaMedal{font-size:11px}#fest #peaPlay{padding:8px 10px}#fest #peaKeys button{font-size:12px}.peaHead{padding:7px 9px;gap:6px}#peaCount{font-size:13px}#peaHint{font-size:13px;min-height:58px}#fest .f-label span{font-size:12px}}

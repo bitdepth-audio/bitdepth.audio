@@ -1,3 +1,4 @@
+import {arcade} from './arcade.js?v=1';
 import {starlings} from './flock.js';
 import {startBuilders} from './builders.js';
 import {setupReplay} from './replay.js?v=3';
@@ -5,12 +6,13 @@ const $=id=>document.getElementById(id);
 const endpoint='https://frostlight-world.fly.dev/festival';
 const invite='https://bitdepth.audio/holiday/#festival';
 const modes={
- party:[6,'01   /   PARTY','New Life','Christmas house with sleigh bells and a choir built from one voice.','Dance'],
+ party:[6,'01   /   PARTY','New Life','Six holiday sounds. A new stop every 30 seconds.','Dance'],
  meditate:[13,'02   /   MEDITATE','Snowlight','Follow the light at your own pace.','Send a star'],
  pray:[20,'03   /   PRAY','The hearth','A place for any faith or none.','Light a candle']
 };
-const titles={riddim:'Riddim',ambient:'Ambient',breaks:'Breaks',house:'Christmas house'};
+const titles={riddim:'Riddim',ambient:'Ambient',breaks:'Breaks',house:'Holiday house'};
 const set=Array(12).fill('house');
+const tour=['Christmas house','Parang lights','Festival of lights','New Year bells','Posada dance','Hogmanay reel'];
 export function mountFestival(world,quiet){
  const box=$('fest'),film=$('fFilm'),song=new Audio(),lesson=new Audio();
  const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');
@@ -32,12 +34,14 @@ export function mountFestival(world,quiet){
   try{await song.play();text('fPlay','Ⅱ Pause')}catch(err){if(err.name!=='AbortError'){pause();text('fNote','Playback paused. Tap Listen to try again.')}}
  }
  function tune(k){
-  if(genre!==k){genre=k;song.src='festival/'+(k==='house'?'christmas-house':k)+'.mp3';if(playing)play()}
+  if(genre!==k){if(mode==='party'){text('fName',modes.party[2]);text('fDesc',k==='house'?modes.party[3]:'Selected by the crowd.')}genre=k;song.src='festival/'+(k==='house'?'holiday-world':k)+'.mp3';if(playing)play()}
   if(mode==='party')text('fStage','01   /   PARTY   ·   '+titles[k].toUpperCase());
  }
  $('fPlay').onclick=()=>playing?pause():play();
+ const games=arcade({world,music:song,startSong:play});
  function stage(name){
   if(mode===name&&box.open)return;
+  games.close();
   const [x,head,title,desc,action]=modes[name];
   began=Date.now();replay.off();mode=box.dataset.mode=name;
   lesson.pause();if(mode==='pray')pause();
@@ -83,6 +87,10 @@ export function mountFestival(world,quiet){
   text('worldClock','Build in '+sec+'s');
   if(!box.open)return;
   text('fNextBuild','Next village build in '+sec+'s');
+  if(mode==='party'&&genre==='house'&&!song.paused){
+   const i=Math.floor(song.currentTime/30)%6;
+   text('fName',tour[i]);text('fDesc','Next · '+tour[(i+1)%6]+' in '+Math.ceil(30-song.currentTime%30)+'s');
+  }
   const elapsed=Math.floor((Date.now()-began)/1000);
   if(mode==='meditate')text('fBreathe','Light cycle · '+(10-elapsed%10)+'s');
   if(mode==='pray')text('fBreathe','Quiet minute · '+(60-elapsed%60)+'s');
@@ -118,7 +126,7 @@ export function mountFestival(world,quiet){
  $('fShareRegion').onclick=()=>{const next=$('fRegion').value;if(next)shareRegion(next);else text('fPrivate','Choose a region first.')};
  $('fRemove').onclick=()=>{region='';$('fRegion').value='';shareRegion('')};
  function disconnect(){
-  replay.close();generation++;clearInterval(timer);clearInterval(refresh);
+  games.close();replay.close();generation++;clearInterval(timer);clearInterval(refresh);
   if(region)send({id,region:''},true).catch(()=>{});
   region='';$('fRegion').value='';$('fRemove').hidden=true;text('fPrivate','Your region is private.');
   pause();film.pause();lesson.pause();mode=null;
@@ -126,7 +134,7 @@ export function mountFestival(world,quiet){
  function open(name='party'){
   if(box.open)return stage(name);
   quiet();box.showModal();replay.open();stage(name);box.scrollTop=0;
-  if(location.hash!=='#festival')history.replaceState(null,'','#festival');
+  if(!['#festival','#arcade'].includes(location.hash))history.replaceState(null,'','#festival');
   sync();let check=0;
   timer=setInterval(()=>{if(++check%5===0||(room&&Date.now()>=localEnd))sync()},1000);
   refresh=setInterval(()=>{if(region)shareRegion(region)},40000);
@@ -135,7 +143,11 @@ export function mountFestival(world,quiet){
  $('festOpen').onclick=()=>open();$('fLeave').onclick=()=>box.close();
  box.onclose=()=>{disconnect();if(location.hash==='#festival')history.replaceState(null,'',location.pathname+location.search)};
  window.addEventListener('pagehide',()=>{if(box.open)box.close();disconnect()});
- window.addEventListener('hashchange',()=>{if(location.hash==='#festival')open()});
+ function route(){
+  if(!['#festival','#arcade'].includes(location.hash))return;
+  open();if(location.hash==='#arcade')games.open();else games.close();
+ }
+ window.addEventListener('hashchange',route);
  $('fInvite').onclick=async()=>{
   try{if(navigator.share)await navigator.share({title:'Frostlight Winter Festival',url:invite});else{await navigator.clipboard.writeText(invite);text('fNote','Festival link copied.')}}
   catch(e){if(e.name!=='AbortError')text('fNote',invite)}
@@ -178,6 +190,6 @@ export function mountFestival(world,quiet){
   text('fReply',row?row[0]+' guide · '+row[2]:'My offline lessons cover sound, computing, the village and reflection. Try asking about rhythm, bits, stars or a quiet place.');
  };
  $('fAsk').onkeydown=e=>{if(e.key==='Enter')$('fAnswer').click()};
- if(location.hash==='#festival')open();
+ route();
  return {open};
 }

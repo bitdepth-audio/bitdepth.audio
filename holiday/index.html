@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="village.css?v=6">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Frostlight Village","url":"https://bitdepth.audio/holiday/","gamePlatform":"Web browser","isAccessibleForFree":true}</script>
 <script>if (new URLSearchParams(location.hash.slice(1)).get('pass')) location.replace('pass.html'+location.hash)</script>
-<link rel="stylesheet" href="festival/style.css?v=3">
+<link rel="stylesheet" href="festival/style.css?v=5">
 </head>
 <body>
 <main class="world" aria-label="Frostlight Village">
@@ -70,6 +70,22 @@
  <h2 id="festTitle">A place by the fire</h2></div><button id="fLeave" aria-label="Return to the village">×</button></div>
  <p class="welcome">Feeling lost or left out? There’s a spot for you here. Come alone or bring a friend. No ticket or account needed.</p>
  <nav aria-label="Festival stages"><button data-stage="party">♫ Party</button><button data-stage="meditate">◯ Meditate</button><button data-stage="pray">✧ Pray</button></nav>
+ <div id="peaLaunch">
+  <svg viewBox="0 0 126 100" width="94" aria-hidden="true">
+   <ellipse cx="63" cy="77" rx="53" ry="16" fill="#41b8b5"/><ellipse cx="63" cy="51" rx="34" ry="30" fill="#95ffda"/>
+   <path fill="#ff586b" d="M32 36L72 5l33 16-20-2 6 15z"/><g fill="#fff7eb"><ellipse cx="61" cy="30" rx="31" ry="6"/><circle cx="105" cy="20" r="6"/></g>
+   <g fill="#112443"><ellipse cx="48" cy="48" rx="4" ry="6"/><ellipse cx="78" cy="48" rx="4" ry="6"/></g><path d="M57 54q6 9 12 0" fill="none" stroke="#112443" stroke-width="3"/>
+   <g fill="#ff536d"><ellipse cx="28" cy="51" rx="7" ry="12"/><ellipse cx="98" cy="51" rx="7" ry="12"/></g>
+   <ellipse cx="63" cy="74" rx="60" ry="9" fill="#ffdd83"/><path d="M23 74h80" stroke="#ff6579" stroke-width="6" stroke-linecap="round" stroke-dasharray=".1 19.9"/>
+  </svg>
+  <div><strong>Snow Pea Arcade</strong><span id="peaMedal">Three games inside one ship</span></div>
+  <button id="peaPlay" class="primary">Play ↗</button>
+ </div>
+ <section id="peaGame" aria-label="Snow Pea Arcade" tabindex="0" hidden>
+  <div class="peaHead"><strong id="peaTitle"></strong><span id="peaCount"></span><button id="peaBack">Exit</button></div>
+  <canvas width="600" height="250" id="peaScreen" aria-label="Snow Pea Arcade. Use the buttons below or the 1, 2 and 3 keys."></canvas>
+  <div id="peaKeys"></div><div id="peaHint" role="status"></div>
+ </section>
  <section id="fScene">
   <video id="fFilm" playsinline muted loop preload="none" poster="festival/cells.jpg" aria-hidden="true"></video>
   <canvas id="fFlock" aria-hidden="true"></canvas><div class="orb" aria-hidden="true"></div><div class="f-flames" aria-hidden="true"></div>
@@ -117,5 +133,5 @@
  <p id="fNote" role="status"></p>
 </dialog>
 </main>
-<script type="module" src="play.js?v=festival4"></script>
+<script type="module" src="play.js?v=festival5"></script>
 </body></html>
