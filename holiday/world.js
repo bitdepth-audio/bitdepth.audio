@@ -48,7 +48,9 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   if(Math.abs(x)<10&&z>-23&&z<8)continue;
   if(Math.hypot(x+15,z-13)<9.5)continue;
   if(Math.hypot(x-36,z+10)<11||Math.hypot(x-44,z+1)<4)continue;
-  tree(x,z,.55+rand()*.85);
+  const treeSize=.55+rand()*.85;
+  if(x>2&&x<24&&z>6&&z<18)continue;
+  tree(x,z,treeSize);
  }
  // Sledding hill: a smooth snow dome in the south-west.
  const HILL={x:-15,z:13,r:7.5,h:4.2};
@@ -158,6 +160,31 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  const npcs=NPC_LOOKS.map(([name,look],i)=>{let w=WAY[(i*4)%WAY.length];return {name,look,mesh:person(0,0,'player',look),x:w[0],z:w[1],to:(i*4+1)%WAY.length,h:0,walk:Math.random()*6,pause:0,wave:0}});
  let gotStars=new Set(),bursts=[],beacons=[],carrying=false,speedMul=1,trail=null,tick=null,trailT=0;
  const carryMesh=(()=>{let a=faces.length;gift(0,0,'#c44654',false);return faces.splice(a).map(f=>({...f,pts:f.pts.map(p=>[p[0]*.5,p[1]*.5,p[2]*.5])}))})();
+ // Three open pavilions on the south path.
+ if(free)for(const [x,light,k] of [[6,'#72fbd4',0],[13,'#acd9ff',1],[20,'#ffd58b',2]]){
+  box(x,.01,10,2.85,.16,1.82,'#553939');
+  box(x,.17,10,2.86,.07,1.83,'#d9f3ff');
+  box(x,.24,10,2.5,.03,1.52,'#203949');
+  box(x,.08,11.95,1.85,.072,.26,light);
+  box(x,.26,8.68,2.43,2.85,.14,'#142943');
+  solids.push({box:[x-2.45,x+2.45,8.51,8.84]});
+  for(const s of [-1,1]){
+   box(x+s*2.56,.2,9.2,.16,3.28,.18,'#96584a');
+   box(x+s*2.56,.36,9.41,.055,2.68,.035,light);
+   box(x+s*2.54,.23,11,.19,1.06,.19,'#684636');
+   ball(x+s*2.54,1.45,11,.19,light);
+  }
+  box(x,3.23,9.25,2.98,.2,1.05,'#644445');
+  box(x,3.43,9.25,3,.18,1.08,'#f2fcff');
+  for(let l=-6;l<=6;l++)ball(x+l*.43,3.12-.36*Math.cos(l*.26),10.26,.067,l%2?light:'#ffe4a3');
+  if(!k)for(let i=-8;i<=8;i++)box(x+.25*i,.46,8.9,.08,.4+Math.abs(Math.cos(i*.6))*1.36,.036,i%3?light:'#de9cff');
+  if(k===1)for(let i=1;i<=3;i++)ring(x,1.65,8.9,i*.39,.065,light);
+  if(k===2)for(let i=-2;i<=2;i++){
+   let h=1.55-.4*Math.abs(i);
+   box(x+i*.66,.27,9.35,.16,h,.15,'#fff1cf');
+   cone(x+i*.66,h+.32,9.35,.14,.45,light);
+  }
+ }
  const statics=[...faces,...santa,...snow];
  // Frozen Lake district (expansion): always visible from the village; walkable once unlocked.
  faces.length=0;
@@ -196,6 +223,14 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  }
  const gate=faces.splice(0);
  let evolved=[],evolutionEpoch=-1,evolvedDirty=true;
+ const plots=new Map();
+ function buildPlot(author,plan){
+  if(!Number.isInteger(author)||author<0||author>4||plan.length>18)return;
+  const cols=['#376477','#ffd78a','#90fcd9','#d4e9ff','#eba8ff'];
+  const start=faces.length;
+  for(const [dx,y,h,c] of plan)box(-6+6*author+dx*.5,y*.42,-23,.235,h*.42,.23,cols[c]);
+  plots.set(author,faces.splice(start));evolvedDirty=true;
+ }
  function updateVillage(){
   try{
    let v=makeWorldRules(Math.floor(Date.now()/90000));if(v.epoch===evolutionEpoch)return;
@@ -209,6 +244,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  // Interactive points: [x,z,label height,label,kind].
  const points=[[0,-7,4.8,'♫ Town bells','bells'],[-8,-7,2.6,'🎧 Listening computer','computer'],[-6,-5,2.8,'🎅 Santa','santa'],[7,-8,2.3,'☃ Snow friend','snow'],[-3,-3,1.5,'🎁 Gift','gift'],[4,-4,1.5,'🎁 Gift','gift'],[0,-15,6.2,'Lodge','lodge'],[16,-13,6.8,'♫ Music hall','hall'],[-17,-12,6.8,'♫ Studio','studio'],[24,-6,2.7,'🔒 Frozen Lake','lake-locked','locked'],[36,-10,2.2,'⛸ Frozen Lake','lake','open'],[44,-1,10.3,'🗼 Lighthouse','lighthouse','open']];
  if(free)points.splice(points.findIndex(p=>p[5]==='locked'),1);
+ if(free)points.push([6,10,4.2,'♫ Party','party'],[13,10,4.2,'◯ Meditate','meditate'],[20,10,4.2,'✧ Pray','pray']);
  const marks=points.map(p=>{let el=document.createElement('button');el.className='marker';el.textContent=p[3];el.onclick=()=>{mark(p[4]);interact(p[4])};markerRoot.append(el);return el});
 
  // Weather presets, eased toward the active target every frame.
@@ -307,7 +343,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   return {gl:true,draw(){
    if(gl.isContextLost())return;
    if(avatarDirty){bufs.up('avatar',mesh(avatar));avatarDirty=false}
-   if(evolvedDirty){bufs.up('evolved',mesh(evolved));evolvedDirty=false}
+   if(evolvedDirty){bufs.up('evolved',mesh(evolved.concat(...plots.values())));evolvedDirty=false}
    gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.DEPTH_BUFFER_BIT);
    // Sky.
    gl.useProgram(sky.p);gl.depthMask(false);gl.disable(gl.DEPTH_TEST);
@@ -346,7 +382,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    ctx.setTransform(dpr,0,0,dpr,0,0);
    let sk=ctx.createLinearGradient(0,0,0,h);sk.addColorStop(0,'#102b3b');sk.addColorStop(.42,'#39777e');sk.addColorStop(.7,'#91b8bc');sk.addColorStop(1,'#bddbda');ctx.fillStyle=sk;ctx.fillRect(0,0,w,h);
    ctx.fillStyle='#ddf6e9';for(let s of stars){ctx.globalAlpha=.35+s[2]*.3;ctx.fillRect(s[0]*w,s[1]*h,s[2],s[2])}ctx.globalAlpha=1;
-   let list=[...statics,...lake,...(expanded?[]:gate),...evolved,...((overview||!firstPerson)?avatar.map(f=>({...f,pts:f.pts.map(p=>[p[0]+player.x,p[1],p[2]+player.z])})):[])],out=[];
+   let list=[...statics,...lake,...(expanded?[]:gate),...evolved,...Array.from(plots.values()).flat(),...((overview||!firstPerson)?avatar.map(f=>({...f,pts:f.pts.map(p=>[p[0]+player.x,p[1],p[2]+player.z])})):[])],out=[];
    for(let f of list){
     let cl=[],near=.15;
     for(let j=0;j<f.pts.length;j++){let a=f.pts[j],b=f.pts[(j+1)%f.pts.length],da=dot(sub(a,C.cam),C.forward),db=dot(sub(b,C.cam),C.forward);if(da>=near)cl.push(a);if((da>=near)!==(db>=near)){let t=(near-da)/(db-da);cl.push(a.map((v,k)=>v+(b[k]-v)*t))}}
@@ -524,7 +560,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  for(const type of ['pointercancel','lostpointercapture'])canvas.addEventListener(type,stop);
  window.addEventListener('blur',stop);
  schedule();
- return {position:player,say,setOverview,
+ return {position:player,say,setOverview,buildPlot,
   stars:{total:STARS.length,get count(){return gotStars.size}},
   setStars(ids){gotStars=new Set((ids||[]).filter(i=>i>=0&&i<STARS.length))},
   celebrate(on=true){celebrating=on},

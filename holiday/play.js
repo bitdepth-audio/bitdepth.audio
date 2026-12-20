@@ -1,4 +1,5 @@
-import {createWorld} from './world.js?v=game5';
+import {createWorld} from './world.js?v=festival1';
+import {mountFestival} from './festival/stages.js?v=1';
 const $=id=>document.getElementById(id);
 const world=createWorld($('scene'),$('markers'),interact,true);window.frostlightWorld=world;
 const hud=document.querySelector('.hud-actions');
@@ -36,6 +37,7 @@ const music=action('tune','♫  Music',()=>{
 });
 music.title='Light on the Lake · New Life with AI vocals using Ryan Bahan’s voice';
 function play(){
+ if($('fest').open)return;
  muted=false;
  song.play().catch(()=>{if(song.paused)music.textContent='♫  Play music'});
 }
@@ -63,6 +65,7 @@ function ring(notes){
 let celebrate=false;
 window.addEventListener('frostlight-quest',()=>{if(document.querySelectorAll('[data-quest].done').length===3)celebrate=true});
 function interact(kind){
+ if(['party','meditate','pray'].includes(kind)){festival.open(kind);return}
  const scenes={
   gift:['A handful of starlight spills over the rooftops.','starry'],
   snow:['The snowman shakes up a blizzard.','blizzard'],
@@ -168,10 +171,14 @@ window.addEventListener('frostlight-step',e=>{
  }catch{}
 });
 // Unlock the audio context on the first gesture so footsteps can play.
-window.addEventListener('pointerdown',()=>{if(!ctx&&window.AudioContext){try{ctx=new AudioContext()}catch{}}else ctx?.resume?.().catch(()=>{})},{once:false,passive:true});
+window.addEventListener('pointerdown',()=>{if(!ctx&&window.AudioContext){try{ctx=new AudioContext()}catch{}}else if(!$('fest').open)ctx?.resume?.().catch(()=>{})},{once:false,passive:true});
 window.addEventListener('keydown',()=>{if(!ctx&&window.AudioContext){try{ctx=new AudioContext()}catch{}}},{passive:true});
 import('./game.js?v=5').then(m=>m.startGame({world,ring,sky,play})).catch(e=>console.error(e));
 // Ambient wind: a soft, slowly breathing bed of filtered noise once audio is unlocked.
+const festival=mountFestival(world,()=>{
+ first=false;song.pause();muted=true;
+ if(ctx?.state==='running')ctx.suspend().catch(()=>{});
+});
 let windOn=false;
 function startWind(){
  if(windOn||!ctx||muted)return;windOn=true;

@@ -1,0 +1,44 @@
+#festOpen{position:absolute;z-index:6;top:20px;right:77px;border-radius:30px;padding:10px 14px;border:1px solid #a1f9e5;background:#082834f5;color:#cffdef;font-weight:700;cursor:pointer}
+#fest{--a:#93fadd;box-sizing:border-box;background:linear-gradient(145deg,#13313d,#081320 70%);border:1px solid #a5d8d285;border-radius:26px;color:#edf9fb;padding:23px;width:min(690px,96vw);max-height:94dvh;overflow:auto;line-height:1.45;font:15px/1.45 system-ui,sans-serif;scrollbar-width:thin;box-shadow:0 18px 95px #0009}
+#fest::backdrop{background:#071525ad;backdrop-filter:blur(6px)}
+#fest *{box-sizing:border-box}#fest [hidden]{display:none!important}
+#fest button,#fest select,#fest input:not([type=range]){border:1px solid #c1e8f134;padding:10px 14px;border-radius:14px;color:#eef8ff;background:#1d3547;font:600 14px system-ui;cursor:pointer;min-height:40px;line-height:1.15}
+#fest button:hover,#fest button:focus-visible,#fest a:focus-visible{border-color:var(--a);outline:1px solid var(--a)}
+#fest button.primary,#fest button[aria-pressed=true]{background:var(--a);color:#092333}
+#fest h2,#fest h3{font:normal clamp(27px,5vw,39px)/1.1 Georgia,serif;letter-spacing:-1px;margin:4px 0;color:#ffefd2}
+#fest b,#fest small{font:bold 11px/1.4 system-ui;letter-spacing:1.6px;color:var(--a)}
+#fest p{margin:8px 0 13px;color:#c3d7e1;font-size:14px}#fest p:empty{display:none}
+#fest .f-top,#fest .f-mix,#fest .f-space,#fest .f-line,#fest .f-links,#fest nav,#fVotes{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#fest .f-top{flex-wrap:nowrap}#fest .f-line{justify-content:flex-start}
+#fest .f-top button{border-radius:50%;font-size:23px;padding:6px;width:40px;flex-shrink:0}
+#fest nav button,#fVotes button{flex:1;white-space:nowrap}
+#fScene{position:relative;isolation:isolate;background:radial-gradient(ellipse at 70% 50%,#175177,#030b18 80%);height:clamp(155px,23vh,240px);overflow:hidden;border-radius:17px;margin:13px 0}
+#fFilm{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:.97}
+#fScene:after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#06152507,#02101a3a 32%,#030b17ec 78%),linear-gradient(0deg,#030b1787,transparent)}
+.f-label{position:absolute;z-index:2;left:48%;right:10px;bottom:18%;line-height:1.35}
+#fest .f-label h3{font-size:clamp(26px,5vw,39px);margin:4px 0 7px}.f-label span{font-size:14px;color:#e3edef}
+#fest .f-mix{margin:10px 0 17px}#fest .f-mix label{display:flex;align-items:center;gap:8px;font-size:13px}#fest input[type=range]{accent-color:var(--a);max-width:24vw}
+#fVotes{margin:9px 0}#fVotes i{font-style:normal;font-weight:400;margin-left:3px}
+#fest details{border-top:1px solid #b0dbdf36;padding:11px 0}#fest summary{cursor:pointer;font-weight:600;color:#ebf5f6}
+#fest .f-links{border-top:1px solid #b0dbdf36;padding-top:12px}#fest .f-links a{font-size:14px;color:var(--a)}
+#fest #fAsk{min-width:120px;flex:1;cursor:text;font-weight:400;background:#061728}#fAsk::placeholder{color:#9fb9bf}#fest #fReply{color:#ffebc6;white-space:pre-wrap}
+#fest[data-mode=meditate]{--a:#b0d5ff}#fest[data-mode=pray]{--a:#ffda97}
+#fest:not([data-mode=party]) #fFilm,#fest[data-mode=party] .orb{display:none}
+.orb{position:absolute;top:50%;left:25%;width:105px;aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid var(--a);border-radius:50%;box-shadow:0 0 60px var(--a),inset 0 0 28px var(--a);animation:fBreath 10s ease-in-out infinite}
+#fest[data-mode=pray] #fScene{background:radial-gradient(ellipse at 25% 65%,#713e27,#100f23 64%)}
+#fest[data-mode=pray] .orb{width:36px;height:65px;border-radius:82% 20% 60% 50%;background:#fff6bc;transform:translate(-50%,-50%) rotate(18deg);animation:none}
+#fest .f-flames{position:absolute;inset:0;z-index:4;pointer-events:none}
+.f-flames i{display:block;position:absolute;bottom:0;color:var(--a);animation:fSpark 3.5s ease-out both}
+@keyframes fSpark{to{transform:translateY(-175px) rotate(120deg);opacity:0}}
+@keyframes fBreath{0%,100%{transform:translate(-50%,-50%) scale(.58)}40%{transform:translate(-50%,-50%) scale(1.1)}}
+@media(max-width:760px){#festOpen{top:11px;right:60px;padding:10px 9px;font-size:12px}#fest{padding:15px}#fest nav button,#fVotes button{padding-inline:6px;font-size:13px}#fVotes button{flex-basis:40%}#fest .f-label{left:42%;bottom:12%}#fest .f-mix label{font-size:0;gap:0}#fest .f-links a{font-size:12px}#fest .f-links button{padding-inline:8px}#fest small{letter-spacing:.6px}.orb{left:21%;width:76px}.f-label span{font-size:12px}}
+@media(max-width:400px){#festOpen{top:112px;right:12px}#fest .f-top b{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#fest .orb,#fest .f-flames i{animation:none}}
+
+#fest a.kit{color:var(--a);display:inline-block;padding:8px 0;font-weight:700}#fest{overscroll-behavior:contain;user-select:text;touch-action:auto}#fest button{touch-action:manipulation}.world>#festOpen{z-index:7}
+#fest #fSeek{display:block;width:100%;max-width:none;margin:12px 0}
+#fArchive{padding:14px 16px 4px;background:#071927c9;border:1px solid #9ebbc533;border-radius:15px;margin-bottom:15px}
+#fest #fArchive button{flex:1;padding:7px 9px;font-size:13px;white-space:nowrap}
+#fest #fArchive p{font-size:12px}
+#fCode{max-height:140px;overflow:auto;background:#08111d;color:#98f6d3;padding:10px;border-radius:10px;font-size:12px}
+#fest button:disabled{opacity:.55}#fest .f-links{justify-content:flex-start;gap:14px}

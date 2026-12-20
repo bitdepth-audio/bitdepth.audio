@@ -1,6 +1,8 @@
 // Frostlight world service: voice signaling, village stats, paid weather, the Frozen Lake
 // community meter and 1:1 Voice Pass calls. Audio travels peer to peer over WebRTC and is never recorded.
 import http from 'node:http';
+import {createRoom} from './festival-room.mjs';
+const festival=createRoom();
 import {handleBox} from './box-submissions.mjs';
 import {randomBytes} from 'node:crypto';
 import {verifyPass, signPass, PRODUCTS} from './passes.mjs';
@@ -15,7 +17,7 @@ const WEATHERS=new Set(['blizzard','starry','aurora','golden']);
 
 const visitors=new Map(), totals={gifts:0,shares:0};
 const clients=new Map(), attempts=new Map(), pairs=new Set();
-const store=createStore({bucket:process.env.STATE_BUCKET,file:process.env.STATE_FILE,initial:{expansion:{},weatherUsed:{},revoked:{},sack:[]}});
+const store=createStore({bucket:process.env.STATE_BUCKET,file:process.env.STATE_FILE,initial:{expansion:{},weatherUsed:{},revoked:{},sack:[],scores:{}}});
 let weather=null; const weatherQueue=[];
 
 const token=()=>randomBytes(24).toString('hex');
@@ -42,7 +44,10 @@ function passStatus(p){
  return {product:p.p,unlocked:true};
 }
 
+import {radio} from './radio.mjs';
+const replay=radio(process.env.STATE_FILE?'/data/festival-radio':'/tmp/frostlight-dev-radio',process.env.FESTIVAL_PUBLISH);
 export const server=http.createServer(async(req,res)=>{
+ if(req.url.startsWith('/replay/'))return replay(req,res);
  if(req.method==='GET'&&req.url==='/healthz'){res.writeHead(200,{'Content-Type':'application/json'}).end('{"ok":true}');return}
  const origin=req.headers.origin;
  if(!allowed.has(origin)){res.writeHead(403).end();return}
@@ -61,6 +66,28 @@ export const server=http.createServer(async(req,res)=>{
  let ip=(process.env.FLY_APP_NAME&&String(req.headers['fly-client-ip']||''))||(process.env.K_SERVICE&&String(req.headers['x-forwarded-for']||'').split(',').map(s=>s.trim()).filter(Boolean).pop())||req.socket.remoteAddress||'unknown',now=Date.now();
  const limited=(n)=>{let a=attempts.get(ip)||{start:now,count:0};if(now-a.start>60000)a={start:now,count:0};a.count++;attempts.set(ip,a);if(attempts.size>2000)for(let [k,v] of attempts)if(now-v.start>60000)attempts.delete(k);return a.count>n};
 
+ // Leaderboards: all-time and today, top 20 each. Values are sanity-bounded; lower is better for race.
+ if(path==='/scores'){
+  const BOARDS={race:{min:8,max:300,low:true},frenzy:{min:1,max:120},streak:{min:1,max:500},level:{min:1,max:20}};
+  const day=new Date().toISOString().slice(0,10),sc=store.data.scores||(store.data.scores={});
+  const top=(b,k)=>(sc[b+':'+k]||[]).slice(0,20);
+  if(data.board&&BOARDS[data.board]&&data.value!=null){
+   if(limited(30)){reply(429,{error:'Please wait a moment'});return}
+   const B=BOARDS[data.board],v=Number(data.value),name=cleanName(data.name)||'Wanderer',id=String(data.id||'').replace(/[^a-z0-9]/gi,'').slice(0,24);
+   if(!Number.isFinite(v)||v<B.min||v>B.max||!id){reply(400,{error:'Invalid score'});return}
+   for(const k of ['all',day]){let key=data.board+':'+k,list=(sc[key]||[]).filter(e=>e.id!==id),mine=(sc[key]||[]).find(e=>e.id===id);
+    let best=mine&&(B.low?mine.v<=v:mine.v>=v)?mine.v:v;list.push({id,name,v:Math.round(best*100)/100});list.sort((a,b)=>B.low?a.v-b.v:b.v-a.v);sc[key]=list.slice(0,50)}
+   for(const k of Object.keys(sc)){let d=k.split(':')[1];if(d!=='all'&&d<new Date(Date.now()-3*864e5).toISOString().slice(0,10))delete sc[k]}
+   store.save();
+  }
+  const out={};for(const b of Object.keys(BOARDS))out[b]={all:top(b,'all'),today:top(b,day)};
+  reply(200,{boards:out,day});return;
+ }
+ if(path==='/festival'){
+  if(limited(90))return reply(429,{error:'Slow down'});
+  const result=festival(data,now);
+  return result?reply(200,result):reply(400,{error:'Refresh this round'});
+ }
  if(path==='/world-stats'){
   for(let [k,v] of visitors)if(now-v.seen>45000)visitors.delete(k);
   let key=(req.headers.authorization||'').replace(/^Bearer /,''),visitor=visitors.get(key);
