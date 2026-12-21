@@ -102,3 +102,7 @@ main.world{height:100vh;height:100dvh;width:100%;border:0}
 @media(pointer:fine){.g-throw:not(.hot){display:none}}
 .menu-open .g-throw{display:none}
 .g-daily{display:grid;gap:8px}.g-daily div{background:#0c1d25;border:1px solid #2c4a4e;border-radius:12px;padding:9px 11px;display:grid;gap:3px}.g-daily div.done{border-color:#5fbf9f;background:#11302a}.g-daily b{font-size:13.5px;color:#fff1cc}.g-daily small{font-size:11px;color:#9fb9b6}
+.g-namelab{display:flex;align-items:center;gap:8px;font-size:13px;color:#bcd3cf;margin-bottom:8px}.g-nameinput{flex:1;padding:8px 10px;border-radius:10px;border:1px solid #3f5f5c;background:#0b1a22;color:#fff1cc}
+.g-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.g-tabs button{padding:6px 11px;border-radius:99px;border:1px solid #4e6c66;background:#16302f;color:#dff3ea;font-size:13px}.g-tabs.small button{font-size:11.5px;padding:4px 10px}.g-tabs button.on{background:#f4c680;color:#2a1a08;border-color:#ffe2a8}
+.g-lb{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}.g-lb li{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;background:#0c1d25;font-size:13.5px}.g-lb li.me{border:1px solid #f4c680;background:#2a2615}
+.g-rank{width:22px;text-align:center;font-weight:800;color:#ffd38a}.g-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.g-lb b{font-variant-numeric:tabular-nums;color:#c8fff0}

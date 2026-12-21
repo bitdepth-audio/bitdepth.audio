@@ -45,8 +45,9 @@ function level(xp){let l=1;for(let i=1;i<LEVELS.length;i++)if(xp>=LEVELS[i])l=i+
 
 export function startGame({world,ring,sky,play}){
  const $=id=>document.getElementById(id),worldEl=document.querySelector('.world');
- let p={xp:0,sparks:0,stars:0,gifts:0,streak:0,bestStreak:0,races:0,bestLap:0,dist:0,iceDist:0,ach:[],trail:null,tutorial:0,frenzies:0,bestFrenzy:0,daily:null,dailyDays:0,villagerGifts:0,topSled:0};
+ let p={xp:0,sparks:0,stars:0,gifts:0,streak:0,bestStreak:0,races:0,bestLap:0,dist:0,iceDist:0,ach:[],trail:null,tutorial:0,frenzies:0,bestFrenzy:0,daily:null,dailyDays:0,villagerGifts:0,topSled:0,id:'',name:''};
  try{Object.assign(p,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
+ if(!p.id)p.id=Math.random().toString(36).slice(2,12)+Date.now().toString(36);if(!p.name)p.name='Wanderer '+p.id.slice(0,4).toUpperCase();
  p.stars=world.stars.count;p.starTotal=world.stars.total;
  let saveT=0;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(p))}catch{}};
  const el=(t,c,txt)=>{let e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
@@ -76,7 +77,7 @@ export function startGame({world,ring,sky,play}){
   let after=level(p.xp);
   if(after>before){
    setTimeout(()=>{popText('Level '+after+' · '+TITLES[after-1]+(UNLOCKS[after]?' · Unlocked: '+UNLOCKS[after]:''),'big');ring([523,659,784,1047,1319]);world.burst(x??world.position.x,z??world.position.z,[.6,1,.85],60)},900);
-   applyUnlocks();
+   applyUnlocks();scores('level',after);
   }
   checkAch();
  }
@@ -99,6 +100,15 @@ export function startGame({world,ring,sky,play}){
    if(d.done.length===3){p.dailyDays++;setTimeout(()=>{earn(100,'All daily challenges done!');popText('🌟 Daily challenges complete · come back tomorrow','big')},3600)}}
   save()}
  function nextDaily(){let d=daily();let c=dailyFor(d.date).find(c=>!d.done.includes(c[0]));return c?c[1]+' ('+Math.floor(Math.min(c[2],d.prog[c[0]]||0))+'/'+c[2]+')':null}
+ const API='https://frostlight-world.fly.dev';let boards=null,boardTab='race',boardRange='today';
+ async function scores(board,value){try{let r=await fetch(API+'/scores',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(board?{board,value,name:p.name,id:p.id}:{}),signal:AbortSignal.timeout(6000)});if(r.ok){boards=(await r.json()).boards;if(dlg.open)renderBoard()}}catch{}}
+ function renderBoard(){let box=dlg.querySelector('.g-board');if(!box)return;box.innerHTML='';
+  let tabs=el('div','g-tabs');for(const [k,l] of [['race','⛸ Race'],['frenzy','☃ Frenzy'],['streak','🎁 Streak'],['level','✦ Level']]){let b=el('button',boardTab===k?'on':'',l);b.onclick=()=>{boardTab=k;renderBoard()};tabs.append(b)}
+  let rng=el('div','g-tabs small');for(const [k,l] of [['today','Today'],['all','All time']]){let b=el('button',boardRange===k?'on':'',l);b.onclick=()=>{boardRange=k;renderBoard()};rng.append(b)}
+  box.append(tabs,rng);let list=boards?.[boardTab]?.[boardRange]||[];
+  if(!boards)box.append(el('p','g-sub','Loading the village leaderboard…'));else if(!list.length)box.append(el('p','g-sub','No scores yet. Be the first!'));
+  let ol=el('ol','g-lb');list.forEach((e,i)=>{let li=el('li',e.id===p.id?'me':'');li.append(el('span','g-rank',String(i+1)),el('span','g-name',e.name),el('b',null,boardTab==='race'?e.v.toFixed(2)+'s':String(e.v)));ol.append(li)});box.append(ol);
+ }
  function renderProgress(){
   let l=level(p.xp);dlg.innerHTML='';
   let head=el('div','g-dhead');head.append(el('h2',null,TITLES[l-1]),el('button','g-close','×'));head.lastChild.onclick=()=>dlg.close();head.lastChild.setAttribute('aria-label','Close');
@@ -109,6 +119,8 @@ export function startGame({world,ring,sky,play}){
   {let d=daily(),box=el('div','g-daily');box.append(el('h3',null,'Today’s challenges'));
    for(const [id,name,goal] of dailyFor(d.date)){let row=el('div',d.done.includes(id)?'done':''),v=Math.min(goal,d.prog[id]||0),bar=el('span','g-bar'),fill=el('i');fill.style.width=(v/goal*100)+'%';bar.append(fill);row.append(el('b',null,(d.done.includes(id)?'✓ ':'')+name),el('small',null,Math.floor(v)+' / '+goal+' · +50 ✦'),bar);box.append(row)}
    dlg.append(box)}
+  {let h=el('h3',null,'Village leaderboard'),nm=el('input','g-nameinput');nm.value=p.name;nm.maxLength=24;nm.setAttribute('aria-label','Your leaderboard name');nm.onchange=()=>{p.name=nm.value.trim().slice(0,24)||p.name;save();if(p.bestLap)scores('race',p.bestLap);if(p.bestFrenzy)scores('frenzy',p.bestFrenzy);if(p.bestStreak)scores('streak',p.bestStreak);scores('level',level(p.xp))};
+   let lab=el('label','g-namelab','Your name ');lab.append(nm);dlg.append(h,lab,el('div','g-board'));renderBoard();scores()}
   // Trails.
   let tr=el('div','g-trails');tr.append(el('h3',null,'Trails'));
   for(const [lv,name,c] of TRAILS){let b=el('button',p.trail===name?'on':'',(l>=lv?'':'🔒 ')+name+(l>=lv?'':' · Lv '+lv));b.disabled=l<lv;b.onclick=()=>{p.trail=p.trail===name?'none':name;save();applyUnlocks();renderProgress()};tr.append(b)}
@@ -158,7 +170,7 @@ export function startGame({world,ring,sky,play}){
  function finishRace(time){
   let medal=MEDALS.find(m=>time<m[1]);p.races++;bump('race1');if(medal&&medal[0]!=='Bronze')bump('medal');let best=!p.bestLap||time<p.bestLap;if(best)p.bestLap=time;save();
   earn(medal?(medal[0]==='Gold'?60:medal[0]==='Silver'?40:25):10,medal?medal[0]+' medal · '+time.toFixed(2)+'s':'Race finished · '+time.toFixed(2)+'s');
-  if(best)setTimeout(()=>popText('New best lap '+time.toFixed(2)+'s','big'),2600);
+  if(best){setTimeout(()=>popText('New best lap '+time.toFixed(2)+'s','big'),2600);scores('race',time)}
   world.burst(RING[0].x,RING[0].z,medal?[1,.85,.4]:[.6,1,.85],70);
   race=null;if(p.tutorial===2){p.tutorial=3;save()}
  }
@@ -191,7 +203,7 @@ const touch=matchMedia('(pointer: coarse)').matches;
   if(job){
    job.left-=dt;let d=job.t;
    if(Math.hypot(x-d.x,z-d.z)<(d.npc?1.8:2.2)){
-    p.gifts++;p.streak++;p.bestStreak=Math.max(p.bestStreak,p.streak);
+    p.gifts++;p.streak++;if(p.streak>p.bestStreak){p.bestStreak=p.streak;clearTimeout(scores.st);scores.st=setTimeout(()=>scores('streak',p.bestStreak),4000)}
     let reward=Math.round((10+job.left*1.5)*(d.npc?1.5:1))*Math.min(5,1+Math.floor(p.streak/3));
     bump('gifts5');bump('streak4',p.streak,true);if(d.npc){p.villagerGifts++;bump('villager2');world.wave(d.npc);setTimeout(()=>popText(d.name+': “Thank you!” 💛'),900)}
     world.burst(d.x,d.z,[1,.8,.45],50);ring([784,988,1175]);
@@ -238,7 +250,7 @@ const touch=matchMedia('(pointer: coarse)').matches;
    if(Math.random()<dt*6)setMission('<b>☃ Snowball frenzy · '+frenzy.hits+' hits</b><span>'+(touch?'Tap ❄':'Press Space')+' to throw · it aims for you · best '+(p.bestFrenzy||0)+'</span><i style="width:'+Math.max(0,frenzy.left/45*100)+'%"></i><em>'+Math.ceil(frenzy.left)+'s</em>',true);
    beacons();
    if(frenzy.left<=0){let f=frenzy;frenzy=null;p.frenzies++;let best=f.hits>(p.bestFrenzy||0);if(best)p.bestFrenzy=f.hits;save();throwBtn.classList.remove('hot');
-    earn(10+f.score*3,'Frenzy over · '+f.hits+' hits');if(best&&f.hits>0)setTimeout(()=>popText('New frenzy best: '+f.hits,'big'),2600);beacons()}
+    earn(10+f.score*3,'Frenzy over · '+f.hits+' hits');if(best&&f.hits>0){setTimeout(()=>popText('New frenzy best: '+f.hits,'big'),2600);scores('frenzy',f.hits)}beacons()}
   }
   if(!job&&!race&&!frenzy&&Math.random()<dt*2){
    if(step()<3)tutorial();
