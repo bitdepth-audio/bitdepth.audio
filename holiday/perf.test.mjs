@@ -21,6 +21,8 @@ test('a result within its limits passes and one past any limit fails', () => {
  assert.match(checkBudget({...ok, errors: ['TypeError']}, budget)[0], /page errors/);
  assert.match(checkBudget({...ok, frameMs: {lake: {cpu: 99999}}}, budget)[0], /lake browser cpu 99999/);
  assert.deepEqual(checkBudget({...ok, frameMs: {lake: {cpu: null}}}, budget), []);
+ assert.match(checkBudget({...ok, frameMs: {lake: {glCalls: 99999, draws: 1}}}, budget)[0], /lake glCalls 99999 per frame/);
+ assert.match(checkBudget({...ok, frameMs: {festival: {glCalls: 1, draws: 99999}}}, budget)[0], /festival draws 99999 per frame/);
  assert.match(checkBudget({...ok, blocking: ['#closet']}, budget)[0], /blocking at start: #closet/);
  assert.match(checkBudget({...ok, blocking: ['alert: hi']}, budget)[0], /alert: hi/);
 });

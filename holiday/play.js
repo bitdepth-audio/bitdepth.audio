@@ -1,4 +1,4 @@
-import {createWorld} from './world.js?v=perf4';
+import {createWorld} from './world.js?v=perf5';
 import {mountFestival} from './festival/stages.js?v=8';
 import {watchSeason,fireworkGain} from './season.js?v=1';
 const $=id=>document.getElementById(id);

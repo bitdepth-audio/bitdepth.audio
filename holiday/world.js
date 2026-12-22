@@ -336,17 +336,33 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  const renderer=makeGL()||make2D();
 
  function makeGL(){
-  let gl;try{gl=canvas.getContext('webgl',{antialias:!(coarse&&(devicePixelRatio||1)>=2),alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:false})}catch{}
+  // WebGL2 where there is one (native VAOs and instancing), WebGL1 with their extensions, then without them.
+  const opts={antialias:!(coarse&&(devicePixelRatio||1)>=2),alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:false};
+  let gl,gl2=false;for(const k of ['webgl2','webgl']){try{gl=canvas.getContext(k,opts)}catch{}if(gl){gl2=k==='webgl2';break}}
   if(!gl)return null;
   const sh=(type,src)=>{let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s};
   const prog=(vs,fs)=>{let p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.bindAttribLocation(p,0,'p');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
    let u={},a={};for(let i=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i--;){let n=gl.getActiveUniform(p,i).name;u[n]=gl.getUniformLocation(p,n)}
    for(let i=gl.getProgramParameter(p,gl.ACTIVE_ATTRIBUTES);i--;){let n=gl.getActiveAttrib(p,i).name;a[n]=gl.getAttribLocation(p,n)}return {p,u,a}};
   const CAM='uniform vec3 cam,R,U,F;uniform float S,W,H,CY;\nvec4 proj(vec3 q){vec3 v=q-cam;float d=dot(v,F);return vec4(2.*S/W*dot(v,R),2.*S/H*dot(v,U)+(1.-2.*CY)*d,1.0012*d-.3,d);}\n';
-  let P,sky,snowP,fw,fwBuf,glowP,glowBuf,glowCap=0,bufs={},snowBuf,snowCount=reduced?300:1000,inst,instBuf,chunks=[],npcBufs=[];
+  const NPCS=Math.max(1,npcs.length);
+  let P,sky,snowP,fw,fwBuf,glowP,glowBuf,glowCap=0,bufs={},snowBuf,snowCount=reduced?300:1000,inst,vx,instBuf,starBuf,starSet=null,starSize=-1,nStars=0,chunks=[],lay={};
+  const npcO=new Float32Array(NPCS*4),starData=new Float32Array(STARS.length*8);
+  // GL2 natively, else the WebGL1 extensions; without them each draw binds its attributes as before.
+  const vao=()=>gl2?gl.createVertexArray():vx?vx.createVertexArrayOES():null;
+  const bindVao=v=>gl2?gl.bindVertexArray(v):vx&&vx.bindVertexArrayOES(v);
+  const divisor=(i,d)=>gl2?gl.vertexAttribDivisor(i,d):inst.vertexAttribDivisorANGLE(i,d);
+  const drawInst=(n,count)=>gl2?gl.drawArraysInstanced(gl.TRIANGLES,0,n,count):inst.drawArraysInstancedANGLE(gl.TRIANGLES,0,n,count);
+  // A vertex layout is recorded once into a VAO; with no VAO it is replayed for each draw and undone after.
+  function layout(attach){let l={attach,on:[],vao:vao()};if(l.vao){bindVao(l.vao);attach(l);bindVao(null)}return l}
+  function attr(l,loc,buf,size,stride,off,div){if(loc===undefined||loc<0)return;gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,size,gl.FLOAT,false,stride,off);if(div)divisor(loc,1);l.on.push(loc,div?1:0)}
+  function use(l){if(l.vao)bindVao(l.vao);else{l.on.length=0;l.attach(l)}}
+  function done(l){if(l.vao)return;for(let i=0;i<l.on.length;i+=2){gl.disableVertexAttribArray(l.on[i]);if(l.on[i+1])divisor(l.on[i],0)}}
+  const meshAttrs=(l,b)=>{attr(l,P.a.p,b,3,28,0);attr(l,P.a.c,b,3,28,12);attr(l,P.a.e,b,1,28,24)};
+  const meshL=b=>lay[b.name]||(lay[b.name]=layout(l=>meshAttrs(l,b)));
   const fwShows=[[0,0,0,0],[1.4,40,0,-8]],fwCyc=[];
   function init(){
-   P=prog(CAM+'attribute vec3 p;attribute vec3 c;attribute float e;attribute vec4 o;uniform float fd;varying vec3 vc;varying float ve,vf,vh;void main(){float cr=cos(o.w),sr=sin(o.w);vec3 q=vec3(p.x*cr+p.z*sr,p.y,-p.x*sr+p.z*cr)+o.xyz;gl_Position=proj(q);vc=c;ve=e;float d=length(q-cam);vf=1.-exp(-pow(d*fd,1.55));vh=q.x*1.7+q.z*2.3+q.y*3.1;}',
+   P=prog(CAM+'attribute vec3 p;attribute vec3 c;attribute float e;attribute vec4 o;attribute float k;uniform vec4 npc['+NPCS+'];uniform float fd,ia,ta;varying vec3 vc;varying float ve,vf,vh;void main(){vec4 m=k<-.5?o:npc[int(k+.5)];if(ia>.5){m.y+=sin(ta*2.+m.w)*.18;m.w=ta*1.6+m.w;}float cr=cos(m.w),sr=sin(m.w);vec3 q=vec3(p.x*cr+p.z*sr,p.y,-p.x*sr+p.z*cr)+m.xyz;gl_Position=proj(q);vc=c;ve=e;float d=length(q-cam);vf=1.-exp(-pow(d*fd,1.55));vh=q.x*1.7+q.z*2.3+q.y*3.1;}',
     'precision mediump float;uniform vec3 fogc,tint;uniform float t;varying vec3 vc;varying float ve,vf,vh;void main(){vec3 c=vc;float f=vf;if(ve>1.5){c*=.8+.5*(.5+.5*sin(t*2.4+vh));f*=.45;}else if(ve>.5){c*=1.12;f*=.55;}else c*=tint;gl_FragColor=vec4(mix(c,fogc,f),1.);}');
    sky=prog('attribute vec2 p;void main(){gl_Position=vec4(p,.9999,1.);}',
     'precision highp float;uniform vec3 R,U,F,fogc;uniform float S,W,H,CY,D,t,aur,star,warm;\n'+
@@ -356,7 +372,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
     'if(el<0.)col=mix(fogc,vec3(.62,.78,.8),smoothstep(0.,-.4,el));\n'+
     'vec3 gold=mix(fogc,vec3(.98,.62,.46),smoothstep(0.,.1,el));gold=mix(gold,vec3(.52,.36,.5),smoothstep(.08,.32,el));gold=mix(gold,vec3(.14,.13,.27),smoothstep(.3,.85,el));col=mix(col,el<0.?col:gold,warm);\n'+
     'col=mix(col,col*vec3(.55,.62,.8),clamp(star-1.,0.,1.)*smoothstep(-.05,.2,el));\n'+
-    'if(el>-.02&&aur>0.)for(int k=0;k<2;k++){float fk=float(k);float c=.3+fk*.09+.05*sin(az*2.3+t*.05+fk*2.)+.025*sin(az*6.1-t*.09);float b=exp(-pow((el-c)/(.045+fk*.02),2.));float st=.55+.45*sin(az*48.+sin(az*4.+t*.17)*5.+fk);\n'+
+    'if(el>-.02&&el<.75&&aur>0.)for(int k=0;k<2;k++){float fk=float(k);float c=.3+fk*.09+.05*sin(az*2.3+t*.05+fk*2.)+.025*sin(az*6.1-t*.09);float b=exp(-pow((el-c)/(.045+fk*.02),2.));float st=.55+.45*sin(az*48.+sin(az*4.+t*.17)*5.+fk);\n'+
     'vec3 ac=mix(vec3(.42,.95,.74),vec3(.62,.6,.98),smoothstep(-.03,.07,el-c)+fk*.4);col+=ac*b*st*(.42-fk*.17)*aur*smoothstep(-.02,.1,el);}\n'+
     'if(el>.04){vec2 g=vec2(az*52.,el*104.);vec2 cl=floor(g);float hs=hash(cl);if(hs>1.-.028*max(star,.3)){vec2 o=fract(g)-.5-(vec2(hash(cl+3.),hash(cl+7.))-.5)*.6;float s=smoothstep(.16,0.,length(o))*(.55+.45*sin(t*(1.5+hs*3.)+hs*90.))*min(star,1.6);col+=vec3(.9,.97,1.)*s*smoothstep(.04,.25,el);}}\n'+
     'vec3 md=normalize(vec3(.62,.3,-.72));float m=dot(dir,md);col+=vec3(1.,.95,.82)*(smoothstep(.9997,.99982,m)*.9+pow(max(m,0.),500.)*.25+pow(max(m,0.),30.)*.06)*clamp(star*1.5,0.,1.);\n'+
@@ -365,19 +381,30 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
     'precision mediump float;varying float va;void main(){vec2 c=gl_PointCoord-.5;float a=smoothstep(.5,.15,length(c))*va;gl_FragColor=vec4(1.,1.,1.,a);}');
    fw=prog(CAM+'attribute vec4 a;uniform float t,D;varying vec3 vcol;varying float va;uniform vec3 fc;float h(float n){return fract(sin(n)*43758.5453);}void main(){float b=a.w,per=2.8,ph=t/per+b*.37,cyc=floor(ph),f=fract(ph),sd=cyc*7.13+b*3.1;vec3 c=vec3(fc.x+(h(sd)-.5)*12.,13.+h(sd+1.)*6.,fc.z+(h(sd+2.)-.5)*8.);float e=1.-pow(1.-min(f*1.6,1.),3.);vec3 q=c+a.xyz*e*(4.5+h(sd+3.)*2.5)-vec3(0.,f*f*3.5,0.);vec4 cp=proj(q);gl_Position=cp;gl_PointSize=clamp(.16*S/max(cp.w,1.)*D,1.,10.*D);float k=h(sd+4.);vcol=k<.25?vec3(1.,.78,.42):k<.5?vec3(.5,1.,.84):k<.75?vec3(1.,.45,.5):vec3(.75,.68,1.);va=pow(1.-f,1.4)*step(.04,f);}',
     'precision mediump float;varying vec3 vcol;varying float va;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(vcol*va*smoothstep(.5,0.,d)*1.6,1.);}');
-   glowP=prog(CAM+'attribute vec4 a;attribute vec4 c;uniform float D;varying vec4 vc;void main(){vec4 cp=proj(a.xyz);gl_Position=cp;gl_PointSize=clamp(a.w*S/max(cp.w,.5)*D,1.,90.*D);vc=c;}',
+   glowP=prog(CAM+'attribute vec4 a;attribute vec4 c;uniform float D,sb,ta;varying vec4 vc;void main(){vec3 q=a.xyz;float s=a.w;vc=c;if(sb>.5){q.y+=sin(ta*2.+a.w)*.18;s=1.6;vc.a*=.75+.25*sin(ta*3.+a.w*1.7);}vec4 cp=proj(q);gl_Position=cp;gl_PointSize=clamp(s*S/max(cp.w,.5)*D,1.,90.*D);}',
     'precision mediump float;varying vec4 vc;void main(){float d=length(gl_PointCoord-.5)*2.;float g=pow(max(0.,1.-d),2.2);gl_FragColor=vec4(vc.rgb*vc.a*g,1.);}');
    glowBuf=gl.createBuffer();glowCap=0;
    // Stars and shadows draw as instances: one call each, an offset and turn per copy.
-   inst=gl.getExtension('ANGLE_instanced_arrays');instBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,instBuf);gl.bufferData(gl.ARRAY_BUFFER,instData.byteLength,gl.DYNAMIC_DRAW);
+   inst=gl2||gl.getExtension('ANGLE_instanced_arrays');vx=gl2?null:gl.getExtension('OES_vertex_array_object');lay={};starSet=null;
+   instBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,instBuf);gl.bufferData(gl.ARRAY_BUFFER,instData.byteLength,gl.DYNAMIC_DRAW);
+   starBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,starBuf);gl.bufferData(gl.ARRAY_BUFFER,starData.byteLength,gl.DYNAMIC_DRAW);
    let fwd=[];for(let b=0;b<6;b++)for(let i=0;i<70;i++){let u=Math.random()*2-1,th=Math.random()*Math.PI*2,r=Math.sqrt(1-u*u);fwd.push(r*Math.cos(th),u,r*Math.sin(th),b)}
    fwBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,fwBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(fwd),gl.STATIC_DRAW);
    bufs={};
-   const up=(name,data)=>{let b=bufs[name]||gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);bufs[name]=b;b.n=data.length/7};
-   up('static',staticChunks.data);chunks=staticChunks.chunks;up('avatar',mesh(avatar));up('lake',mesh(lake));up('gate',mesh(gate));up('skaterA',mesh(skaterA));up('skaterB',mesh(skaterB));up('star',mesh(starMesh));up('carry',mesh(carryMesh));up('sled',mesh(sledMesh));up('sleigh',mesh(sleighMesh));npcBufs=npcs.map((n,i)=>(up('npc'+i,mesh(n.mesh)),bufs['npc'+i]));up('shadow',mesh(shadowMesh));evolvedDirty=true;bufs.up=up;
+   const up=(name,data)=>{let b=bufs[name]||gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);bufs[name]=b;b.name=name;b.n=data.length/7};
+   up('static',staticChunks.data);chunks=staticChunks.chunks;up('avatar',mesh(avatar));up('lake',mesh(lake));up('gate',mesh(gate));up('skaterA',mesh(skaterA));up('skaterB',mesh(skaterB));up('star',mesh(starMesh));up('carry',mesh(carryMesh));up('sled',mesh(sledMesh));up('sleigh',mesh(sleighMesh));up('shadow',mesh(shadowMesh));
+   // The villagers share one buffer; k picks each vertex's offset and turn from the npc uniforms, so they draw in one call.
+   {let parts=npcs.map(n=>mesh(n.mesh)),all=new Float32Array(parts.reduce((a,m)=>a+m.length,0)),ks=new Float32Array(all.length/7),o=0;
+    parts.forEach((m,i)=>{all.set(m,o);ks.fill(i,o/7,(o+m.length)/7);o+=m.length});up('npcs',all);let kb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,kb);gl.bufferData(gl.ARRAY_BUFFER,ks,gl.STATIC_DRAW);
+    lay.npcs=layout(l=>{meshAttrs(l,bufs.npcs);attr(l,P.a.k,kb,1,0,0)})}
+   // Shadows copy offsets from instBuf; stars from starBuf, which holds each star's rest position and index and changes only when one is picked up.
+   if(inst){lay.shadow=layout(l=>{meshAttrs(l,bufs.shadow);attr(l,P.a.o,instBuf,4,0,0,true)});lay.star=layout(l=>{meshAttrs(l,bufs.star);attr(l,P.a.o,starBuf,4,32,0,true)})}
+   lay.starGlow=layout(l=>{attr(l,glowP.a.a,starBuf,4,32,0);attr(l,glowP.a.c,starBuf,4,32,16)});evolvedDirty=true;bufs.up=up;
    bufs.quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bufs.quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
    let s=new Float32Array(snowCount*8),r=1;for(let i=0;i<s.length;i++){r=(r*16807)%2147483647;s[i]=(r/2147483647)*(i%4===3?1:i%4===1?14:30)}
    snowBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,snowBuf);gl.bufferData(gl.ARRAY_BUFFER,s,gl.STATIC_DRAW);
+   lay.sky=layout(l=>attr(l,sky.a.p,bufs.quad,2,0,0));lay.snow=layout(l=>attr(l,snowP.a.p,snowBuf,4,0,0));lay.fw=layout(l=>attr(l,fw.a.a,fwBuf,4,0,0));
+   lay.glow=layout(l=>{attr(l,glowP.a.a,glowBuf,4,32,0);attr(l,glowP.a.c,glowBuf,4,32,16)});
    gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
   }
   init();
@@ -387,25 +414,28 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   // Glow points (stars, balls, beacons, bursts) go into one reused array: no per-frame allocation.
   let glowData=new Float32Array(1024),gn=0;
   function glow(x,y,z,size,r,g,b,a){if(gn+8>glowData.length){let d=new Float32Array(glowData.length*2);d.set(glowData);glowData=d}let o=gn;glowData[o]=x;glowData[o+1]=y;glowData[o+2]=z;glowData[o+3]=size;glowData[o+4]=r;glowData[o+5]=g;glowData[o+6]=b;glowData[o+7]=a;gn+=8}
-  function bindMesh(b){gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.vertexAttribPointer(P.a.p,3,gl.FLOAT,false,28,0);gl.vertexAttribPointer(P.a.c,3,gl.FLOAT,false,28,12);gl.vertexAttribPointer(P.a.e,1,gl.FLOAT,false,28,24)}
-  function drawMesh(b,x=0,y=0,z=0,rot=0){bindMesh(b);gl.vertexAttrib4f(P.a.o,x,y,z,rot);gl.drawArrays(gl.TRIANGLES,0,b.n)}
-  // n copies of b at the offsets in instData.
-  function drawCopies(b,n){
+  function drawMesh(b,x=0,y=0,z=0,rot=0){let l=meshL(b);use(l);gl.vertexAttrib4f(P.a.o,x,y,z,rot);gl.drawArrays(gl.TRIANGLES,0,b.n);done(l)}
+  // n copies of b at the offsets in data (4 floats each, every `step`); one instanced call where the GPU can.
+  function drawCopies(name,n,data,step=4){
    if(!n)return;
-   if(!inst){for(let i=0;i<n*4;i+=4)drawMesh(b,instData[i],instData[i+1],instData[i+2],instData[i+3]);return}
-   gl.bindBuffer(gl.ARRAY_BUFFER,instBuf);gl.bufferSubData(gl.ARRAY_BUFFER,0,instData);
-   gl.enableVertexAttribArray(P.a.o);gl.vertexAttribPointer(P.a.o,4,gl.FLOAT,false,0,0);inst.vertexAttribDivisorANGLE(P.a.o,1);
-   bindMesh(b);inst.drawArraysInstancedANGLE(gl.TRIANGLES,0,b.n,n);
-   inst.vertexAttribDivisorANGLE(P.a.o,0);gl.disableVertexAttribArray(P.a.o);
+   if(!inst){for(let i=0;i<n*step;i+=step)drawMesh(bufs[name],data[i],data[i+1],data[i+2],data[i+3]);return}
+   let l=lay[name];use(l);drawInst(bufs[name].n,n);done(l);
   }
   // The static chunks on screen, merged into runs of neighbouring ranges.
   function drawStatic(){
-   bindMesh(bufs.static);gl.vertexAttrib4f(P.a.o,0,0,0,0);
+   let l=meshL(bufs.static);use(l);gl.vertexAttrib4f(P.a.o,0,0,0,0);
    let from=-1,to=0;
    for(let i=0;i<chunks.length;i++){const c=chunks[i];
     if(onScreen(c.x,c.y,c.z,c.r)){if(from<0)from=c.first;else if(c.first!==to){gl.drawArrays(gl.TRIANGLES,from,to-from);from=c.first}to=c.first+c.n}
    }
    if(from>=0)gl.drawArrays(gl.TRIANGLES,from,to-from);
+   done(l);
+  }
+  // The uncollected stars: rest position and index, then the glow colour. Rebuilt only when the set changes.
+  function syncStars(){
+   if(starSet===gotStars&&starSize===gotStars.size)return;starSet=gotStars;starSize=gotStars.size;nStars=0;
+   for(const st of STARS)if(!gotStars.has(st.i)){let o=nStars++*8;starData[o]=st.x;starData[o+1]=1.25+hgt(st.x,st.z);starData[o+2]=st.z;starData[o+3]=st.i;starData[o+4]=1;starData[o+5]=.8;starData[o+6]=.42;starData[o+7]=.55}
+   gl.bindBuffer(gl.ARRAY_BUFFER,starBuf);gl.bufferSubData(gl.ARRAY_BUFFER,0,starData);
   }
   return {gl:true,draw(){
    if(gl.isContextLost())return;
@@ -413,43 +443,46 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    if(evolvedDirty){bufs.up('evolved',mesh(evolved.concat(...plots.values())));evolvedDirty=false}
    gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.DEPTH_BUFFER_BIT);
    // Scene.
-   gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.useProgram(P.p);camU(P);gl.uniform3fv(P.u.fogc,wx.fog);gl.uniform3fv(P.u.tint,wx.tint);gl.uniform1f(P.u.t,clock);gl.uniform1f(P.u.fd,(overview?.0055:.0115)*wx.fd);
-   gl.enableVertexAttribArray(P.a.p);gl.enableVertexAttribArray(P.a.c);gl.enableVertexAttribArray(P.a.e);
+   syncStars();
+   gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.useProgram(P.p);camU(P);gl.uniform3fv(P.u.fogc,wx.fog);gl.uniform3fv(P.u.tint,wx.tint);gl.uniform1f(P.u.t,clock);gl.uniform1f(P.u.ta,clock);gl.uniform1f(P.u.ia,0);gl.uniform1f(P.u.fd,(overview?.0055:.0115)*wx.fd);gl.vertexAttrib1f(P.a.k,-1);
    drawStatic();if(onScreen(35,4,-9,16))drawMesh(bufs.lake);if(!expanded)drawMesh(bufs.gate);if(bufs.evolved)drawMesh(bufs.evolved);
-   let ns=0;for(let i=0;i<npcs.length;i++){let n=npcs[i];if(!onScreen(n.x,1.2,n.z,1.6))continue;copy(ns++,n.x,0,n.z,0);drawMesh(npcBufs[i],n.x,Math.abs(Math.sin(n.walk))*.06+(n.wave>0?Math.abs(Math.sin(n.wave*10))*.25:0),n.z,n.h)}
+   let ns=0;for(let i=0;i<npcs.length;i++){let n=npcs[i],o=i*4;npcO[o]=n.x;npcO[o+1]=Math.abs(Math.sin(n.walk))*.06+(n.wave>0?Math.abs(Math.sin(n.wave*10))*.25:0);npcO[o+2]=n.z;npcO[o+3]=n.h;if(onScreen(n.x,1.2,n.z,1.6))copy(ns++,n.x,0,n.z,0)}
+   if(ns){gl.uniform4fv(P.u['npc[0]'],npcO);use(lay.npcs);gl.drawArrays(gl.TRIANGLES,0,bufs.npcs.n);done(lay.npcs)}
    if(!firstPerson||overview){let py=hgt(player.x,player.z),sl=py>.05&&Math.hypot(vel.x,vel.z)>2.2,bob=sl?0:Math.abs(Math.sin(walk))*.07;copy(ns++,player.x,py,player.z,0);if(sl)drawMesh(bufs.sled,player.x,py,player.z,heading);drawMesh(bufs.avatar,player.x,bob+py+(sl?.2:0),player.z,heading);if(carrying)drawMesh(bufs.carry,player.x,2.55+bob+py+Math.sin(clock*4)*.06,player.z,heading+clock*.8)}
-   drawCopies(bufs.shadow,ns);
-   ns=0;for(const st of STARS)if(!gotStars.has(st.i))copy(ns++,st.x,1.25+hgt(st.x,st.z)+Math.sin(clock*2+st.i)*.18,st.z,clock*1.6+st.i);
-   drawCopies(bufs.star,ns);
+   if(ns){gl.bindBuffer(gl.ARRAY_BUFFER,instBuf);gl.bufferSubData(gl.ARRAY_BUFFER,0,instData,0,ns*4)}drawCopies('shadow',ns,instData);
+   // Stars bob and spin in the vertex shader (ia), from their rest positions.
+   gl.uniform1f(P.u.ia,1);drawCopies('star',nStars,starData,8);gl.uniform1f(P.u.ia,0);
    if(expanded){let a=clock*.45;drawMesh(bufs.skaterA,36+Math.cos(a)*5.6,.06,-10+Math.sin(a)*3.4);drawMesh(bufs.skaterB,36+Math.cos(-a*.8+2)*3.2,.06,-10+Math.sin(-a*.8+2)*2.1)}
    {let sl=sleighAt();if(sl)drawMesh(bufs.sleigh,sl.x,sl.y,sl.z,Math.atan2(80,6))}
    if(present)drawMesh(bufs.carry,present.x,.15+Math.abs(Math.sin(clock*2))*.15,present.z,clock*.8);
-   gl.disableVertexAttribArray(P.a.p);gl.disableVertexAttribArray(P.a.c);gl.disableVertexAttribArray(P.a.e);
    // Sky, after the scene: with the depth test a GPU skips every pixel the scene covers.
    gl.useProgram(sky.p);gl.depthMask(false);
    let u=sky.u;gl.uniform3fv(u.R,C.right);gl.uniform3fv(u.U,C.up);gl.uniform3fv(u.F,C.forward);gl.uniform3fv(u.fogc,wx.fog);gl.uniform1f(u.aur,wx.aur);gl.uniform1f(u.star,wx.star);gl.uniform1f(u.warm,wx.warm);gl.uniform1f(u.S,C.scale);gl.uniform1f(u.W,w);gl.uniform1f(u.H,h);gl.uniform1f(u.CY,C.cy);gl.uniform1f(u.D,dpr);gl.uniform1f(u.t,clock);
-   gl.bindBuffer(gl.ARRAY_BUFFER,bufs.quad);gl.enableVertexAttribArray(sky.a.p);gl.vertexAttribPointer(sky.a.p,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,3);gl.disableVertexAttribArray(sky.a.p);
+   use(lay.sky);gl.drawArrays(gl.TRIANGLES,0,3);done(lay.sky);
    // Snow.
    gl.useProgram(snowP.p);camU(snowP);gl.uniform1f(snowP.u.t,clock);gl.uniform1f(snowP.u.D,dpr);gl.uniform1f(snowP.u.sp,(reduced?.35:1)*wx.sp);gl.uniform1f(snowP.u.wind,reduced?wx.wind*.3:wx.wind);gl.uniform1f(snowP.u.am,Math.min(1,wx.snow*1.4));
    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
    let nSnow=Math.round(snowCount*Math.min(1,wx.snow+heavy*.5)*(1+heavy)*(lite?.5:1));
-   if(nSnow){gl.bindBuffer(gl.ARRAY_BUFFER,snowBuf);gl.enableVertexAttribArray(snowP.a.p);gl.vertexAttribPointer(snowP.a.p,4,gl.FLOAT,false,0,0);gl.drawArrays(gl.POINTS,0,nSnow);gl.disableVertexAttribArray(snowP.a.p)}
-   {gn=0;for(const st of STARS)if(!gotStars.has(st.i)){let tw=.75+.25*Math.sin(clock*3+st.i*1.7);glow(st.x,1.25+hgt(st.x,st.z)+Math.sin(clock*2+st.i)*.18,st.z,1.6,1,.8,.42,.55*tw)}
+   if(nSnow){use(lay.snow);gl.drawArrays(gl.POINTS,0,nSnow);done(lay.snow)}
+   // Star glows bob and twinkle in the vertex shader (sb) from the same buffer as the stars.
+   gl.useProgram(glowP.p);camU(glowP);gl.uniform1f(glowP.u.D,dpr);gl.uniform1f(glowP.u.ta,clock);gl.blendFunc(gl.ONE,gl.ONE);
+   if(nStars){gl.uniform1f(glowP.u.sb,1);use(lay.starGlow);gl.drawArrays(gl.POINTS,0,nStars);done(lay.starGlow)}
+   {gn=0;
     for(const b of balls)glow(b.x,b.y,b.z,.7,.95,.98,1,.95);
     for(const be of beacons){let pul=.7+.3*Math.sin(clock*4+(be.ph||0));glow(be.x,be.y??1.2,be.z,be.s||2,be.r,be.g,be.b,(be.a??.7)*pul)}
     {let sl=sleighAt();if(sl){let dx=80/Math.hypot(80,6),dz=6/Math.hypot(80,6),f=5.5*1.6;glow(sl.x+dx*f,sl.y+1.2,sl.z+dz*f,1.1,1,.25,.2,.95);for(let i=1;i<9;i++)glow(sl.x-dx*i*1.4,sl.y+.3+Math.sin(clock*3+i)*.3,sl.z-dz*i*1.4,1.2-i*.1,1,.85,.5,.6-i*.06)}}
     if(present)glow(present.x,1,present.z,2.2,1,.82,.4,.6*(.7+.3*Math.sin(clock*4)));
     for(const b of bursts){let k=b.t/1.1;glow(b.x,b.y,b.z,b.s*(1-k*.5),b.r,b.g,b.b,Math.max(0,1-k))}
-    if(gn){gl.useProgram(glowP.p);camU(glowP);gl.uniform1f(glowP.u.D,dpr);gl.blendFunc(gl.ONE,gl.ONE);gl.bindBuffer(gl.ARRAY_BUFFER,glowBuf);if(glowCap!==glowData.length){gl.bufferData(gl.ARRAY_BUFFER,glowData.byteLength,gl.DYNAMIC_DRAW);glowCap=glowData.length}gl.bufferSubData(gl.ARRAY_BUFFER,0,glowData);
-     gl.enableVertexAttribArray(glowP.a.a);gl.enableVertexAttribArray(glowP.a.c);gl.vertexAttribPointer(glowP.a.a,4,gl.FLOAT,false,32,0);gl.vertexAttribPointer(glowP.a.c,4,gl.FLOAT,false,32,16);gl.drawArrays(gl.POINTS,0,gn/8);gl.disableVertexAttribArray(glowP.a.a);gl.disableVertexAttribArray(glowP.a.c)}}
+    if(gn){gl.uniform1f(glowP.u.sb,0);gl.bindBuffer(gl.ARRAY_BUFFER,glowBuf);if(glowCap!==glowData.length){gl.bufferData(gl.ARRAY_BUFFER,glowData.byteLength,gl.DYNAMIC_DRAW);glowCap=glowData.length}gl.bufferSubData(gl.ARRAY_BUFFER,0,glowData,0,gn);
+     use(lay.glow);gl.drawArrays(gl.POINTS,0,gn/8);done(lay.glow)}}
    // The Christmas finale adds a second show over the lake; each new burst reports its distance for a soft boom.
    if(expanded&&!reduced){let bound=false;
     for(let i=0;i<(festive?2:1);i++){let sh=fwShows[i],off=sh[0],fx=i?sh[1]:celebrating?player.x:36,fz=i?sh[3]:celebrating?player.z-10:-12;
-     if(onScreen(fx,15,fz,15)){if(!bound){bound=true;gl.useProgram(fw.p);camU(fw);gl.uniform1f(fw.u.D,dpr);gl.blendFunc(gl.ONE,gl.ONE);gl.bindBuffer(gl.ARRAY_BUFFER,fwBuf);gl.enableVertexAttribArray(fw.a.a);gl.vertexAttribPointer(fw.a.a,4,gl.FLOAT,false,0,0)}
+     if(onScreen(fx,15,fz,15)){if(!bound){bound=true;gl.useProgram(fw.p);camU(fw);gl.uniform1f(fw.u.D,dpr);gl.blendFunc(gl.ONE,gl.ONE);use(lay.fw)}
       gl.uniform3f(fw.u.fc,fx,0,fz);gl.uniform1f(fw.u.t,clock+off);gl.drawArrays(gl.POINTS,0,420)}
      for(let b=0;b<6;b++){let cyc=Math.floor((clock+off)/2.8+b*.37),j=i*6+b;if(festive&&fwCyc[j]!==undefined&&cyc!==fwCyc[j])booms.push(Math.hypot(fx-player.x,fz-player.z));fwCyc[j]=cyc}}
-    if(bound)gl.disableVertexAttribArray(fw.a.a)}
-   gl.disable(gl.BLEND);gl.depthMask(true);
+    if(bound)done(lay.fw)}
+   gl.disable(gl.BLEND);gl.depthMask(true);bindVao(null);
   }};
  }
 

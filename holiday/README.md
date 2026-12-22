@@ -110,7 +110,17 @@ resolves from the working directory: `npm i --no-save playwright && npx
 playwright install chromium`. Without a GPU, WebGL goes through SwiftShader, so
 fps numbers measure the machine more than the game, and the fps limits only
 catch a stall. Frame times also swing with the machine's load; browser CPU per
-frame doesn't, so compare changes with it.
+frame swings much less, so compare changes with it. It also prints the WebGL
+context (webgl2, or webgl where there's none) and the WebGL calls and draw calls
+per frame in each area. Those counts are the same on any machine, so the budget
+limits them exactly (`glCalls`, `draws`).
+
+The renderer asks for WebGL2 first. There it uses vertex array objects and
+native instancing. On WebGL1 it uses the OES_vertex_array_object and
+ANGLE_instanced_arrays extensions, and without them it binds each draw's
+attributes as before. Star shards bob, spin and twinkle in the vertex shader
+from a buffer that changes only when one is picked up, and the villagers share
+one buffer and draw in one call.
 
 A guest lands straight in the world: the script also fails when a modal dialog
 or an alert is open from navigation until the page settles (`blocking` in the
