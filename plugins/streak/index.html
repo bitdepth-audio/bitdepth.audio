@@ -164,6 +164,26 @@
 <a class="holiday-bar" href="/holiday/" aria-label="Frostlight Village, a free holiday music world. Play free" style="position:fixed;left:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:linear-gradient(90deg,#123540,#1c4a43 55%,#4a3520);color:#fff1cc;font:600 14px/1.2 Inter,system-ui,-apple-system,sans-serif;text-decoration:none;border:1px solid #f4c68088;box-shadow:0 10px 30px rgba(0,0,0,.45)"><span aria-hidden="true">❄</span><span>Frostlight Village</span><span style="color:#8fe7cf;white-space:nowrap">Play free →</span></a>
   <p class="crumbs"><a href="../../">Bloom</a> / <a href="../../plugins/">Plugins</a> / Streak</p>
   <h1>Streak <em>Pixel sorting for sound: grains masked by feature and re-laid into sorted streaks</em></h1>
+<!-- verify:start -->
+<section class="verify-lead" aria-label="How Streak is verified">
+<style>
+.trust-why { margin: 2.2rem 0; }
+.trust-why .tw-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.trust-why .tw-grid > li { margin: 0; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; font-size: 14.5px; line-height: 1.5; }
+.trust-why h3 { margin: 0 0 8px; font-size: 16px; }
+.trust-why ul.tw-claims { margin: 0; padding-left: 18px; }
+.tw-src { font: 500 11px/1.4 var(--mono); color: var(--dim); }
+.tw-tag { font: 600 10.5px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; border: 1px solid var(--line); color: var(--dim); white-space: nowrap; }
+.tw-tag.coming { color: #ffb547; border-color: #ffb54766; }
+.tw-tag.gap { color: #ff8a7a; border-color: #ff8a7a66; }
+.verify-lead { margin: 1rem 0 1.4rem; padding: 14px 16px; border: 1px solid var(--line); border-left: 3px solid var(--teal); border-radius: 8px; background: var(--panel); font-size: 14.5px; line-height: 1.5; }
+.verify-lead h2 { margin: 0 0 6px; font-size: 16px; }
+.verify-lead ul { margin: 0; padding-left: 18px; }
+</style>
+  <h2>How Streak is verified</h2>
+  <ul><li>Before every change lands, it passes stave's plugin suite: host validation through its VST3 entry points, no allocation while every parameter moves, and the host-behaviour checks (<a href="https://github.com/bitdepth-audio/stave-plugins/blob/31e18a2455fda88ac07565faa20324562e174d6e/plugins/streak/tests/checks.rs">tests/checks.rs</a>, run by <a href="https://github.com/bitdepth-audio/stave/blob/1f65e0aed260b183dc3bb8073707e292f16f8b6a/ci/stave-plugins/land.yaml#L97">the landing gate</a>).</li><li>17 tests of its own (<a href="https://github.com/bitdepth-audio/stave-plugins/tree/803f6e541e30e7c020d261e34a0f4abfaf48e64a/plugins/streak/tests">editor.rs, golden.rs, properties.rs</a>).</li><li>The dry and wet demos below are loudness-matched: dry -14.0 LUFS, wet -14.4 to -14.2 LUFS, true peak at most -1.2 dBTP.</li></ul>
+</section>
+<!-- verify:end -->
   <div class="live-plug" id="live-plug" data-slug="streak" data-clip="2" data-synth="0" data-name="Streak" data-price="14.99" data-handle="streak" data-variant="72092618620950"><div class="live-bar"><button type="button" data-play>▶ Play clip</button><div class="clips"><button type="button" class="clipbtn">Guitar DI</button><button type="button" class="clipbtn">Bass DI</button><button type="button" class="clipbtn on">Drums</button><button type="button" class="clipbtn">Opal + Chime</button><button type="button" class="clipbtn">Lead DI</button></div><span class="grow"></span><select data-preset aria-label="Preset" style="visibility:hidden"></select><button type="button" class="byp" data-bypass>Wet</button></div><div class="live-stage"><div class="live-frame" style="aspect-ratio: 912 / 889"><canvas></canvas><div class="live-boot" data-boot><span class="spin" aria-hidden="true"></span><span>Loading Streak…</span></div><img data-fallback hidden src="../../img/plugins/streak.webp" width="912" height="889" alt="The Streak plugin interface"></div></div></div>
 <style>
 .live-plug { margin: 1.2rem 0 1.6rem; border: 1px solid #222b3e; border-radius: 10px; overflow: hidden; background: #0e1320; box-shadow: 0 24px 60px rgba(0,0,0,.5); }

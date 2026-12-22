@@ -136,9 +136,24 @@ def main():
     for p in public + sorted((REPO / "_build").glob("*.py")):
         if p.name == "verify_site.py":
             continue
-        m = unsupported.search(p.read_text(errors="ignore"))
+        # trust_pages.py's regions say "coming" for what isn't done; it checks those itself.
+        text = re.sub(r"<!-- (trust|verify):(?:start|page) -->.*?<!-- \1:(?:end|page-end) -->", "",
+                      p.read_text(errors="ignore"), flags=re.S)
+        m = unsupported.search(text)
         if m:
             err(f"{p.relative_to(REPO)}: unsupported claim {m.group(0)!r}")
+
+    # The trust pages, blocks and plugin verification leads are what the facts say (trust_pages.py).
+    sys.path.insert(0, str(REPO / "_build"))
+    import trust_pages
+    try:
+        for rel in trust_pages.stale():
+            err(f"{rel}: trust content differs from _build/site_facts.json (run _build/trust_pages.py)")
+    except SystemExit as refused:
+        err(f"trust_pages.py: {refused}")
+    for rel in ["trust/index.html", "changelog/index.html", "roadmap/index.html"]:
+        if not (REPO / rel).exists():
+            err(f"missing {rel} (run _build/trust_pages.py)")
 
     if ERRORS:
         print(f"\nVerification FAILED with {len(ERRORS)} error(s).")

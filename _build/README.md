@@ -19,5 +19,8 @@ All scripts, manifests, and temporary work files live under `_build/` (ignored b
 - `update_pdps.py`: Syncs `_build/plugin_media.json` and updates all 31 `/plugins/<slug>/index.html` pages with vetted demos, interactive Dry/Wet waveform bars, SEO metadata, and multi-offer buy cards (preserving `live-plug` WASM and `pdp-buy` blocks).
 - `samples_page.py`: Rebuilds `/samples/index.html` from `_build/demo_manifest.json`.
 - `update_home.py`: Updates `index.html`, `nam/`, `how-it-works/`, and `_build/` templates.
+- `trust_pages.py`: Writes `/trust/`, `/changelog/`, `/roadmap/`, the "Why it's safe to buy" block (home, `/bloom/`, `/plugins/`), every plugin page's "How it's verified" lead and the trust section of `llms.txt`/`llms-full.txt`, between `<!-- trust:… -->`/`<!-- verify:… -->` markers, from `site_facts.json` and the owner-approved wording in `approved/`. Never edit those parts by hand: `verify_site.py` fails when they differ from the data.
+  - `site_facts.json` comes from stave: `python3 scripts/site-facts.py --plugins ../stave-plugins --board board.json -o ../bitdepth.audio/_build/site_facts.json`, with `board.json` from `ctrl board bitdepth-audio.work --all` (the roadmap snapshot). It refuses a claim its source no longer supports.
+  - `approved/*.json`: wording the owner approved (licence and refund, quoted from the live store policies). An item with no approved file is not shown.
 - `verify_site.py`: Verifies all 31 PDPs, audio LUFS/TP bounds, internal links, sitemap completeness, meta description lengths, and absence of stale URLs or hardcoded external scratch paths.
 - `build_pages.py` / `pages_content.py` / `learn_pages.py` / `how_it_works.py`: Core reading-page templates and generators.

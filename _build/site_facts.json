@@ -1,0 +1,1166 @@
+{
+ "generated": {
+  "stave": "0fdfa51f1021084b267a4f469c40f2102983f3b5",
+  "stave_plugins": "f5e81fcefd733fe871c953762dfa2ee5cd2eec3b"
+ },
+ "claims": [
+  {
+   "id": "recovery",
+   "group": "work",
+   "status": "shipped",
+   "text": "Crash recovery journals unsaved work continuously; after a crash, Bloom offers it back.",
+   "evidence": [
+    {
+     "label": "Quick start: crash recovery",
+     "url": "https://github.com/bitdepth-audio/stave/blob/110d0d89719d65804800c78593b4d386430e5ba1/docs/quick-start.md#L65"
+    },
+    {
+     "label": "The journal (source)",
+     "url": "https://github.com/bitdepth-audio/stave/blob/92106b6b56357904551e4db921591654ddf7fea5/tools/bitdepth-daw/src/projects/recovery.rs#L2"
+    }
+   ]
+  },
+  {
+   "id": "safe-mode",
+   "group": "work",
+   "status": "shipped",
+   "text": "Plugin safe mode: a plugin that crashes Bloom while loading is turned off at the next launch; click it in the mixer to try it again.",
+   "evidence": [
+    {
+     "label": "Quick start: plugin safe mode",
+     "url": "https://github.com/bitdepth-audio/stave/blob/110d0d89719d65804800c78593b4d386430e5ba1/docs/quick-start.md#L67"
+    },
+    {
+     "label": "Safe mode (source)",
+     "url": "https://github.com/bitdepth-audio/stave/blob/110d0d89719d65804800c78593b4d386430e5ba1/tools/bitdepth-daw/src/safe_mode.rs#L1"
+    }
+   ]
+  },
+  {
+   "id": "crash-reports",
+   "group": "work",
+   "status": "shipped",
+   "text": "Crash reports are opt-in: Bloom asks first, and nothing is sent without your yes.",
+   "evidence": [
+    {
+     "label": "Quick start: feedback",
+     "url": "https://github.com/bitdepth-audio/stave/blob/110d0d89719d65804800c78593b4d386430e5ba1/docs/quick-start.md#L71"
+    },
+    {
+     "label": "Crash reports (source)",
+     "url": "https://github.com/bitdepth-audio/stave/blob/92106b6b56357904551e4db921591654ddf7fea5/tools/bitdepth-daw/src/crash.rs#L12"
+    }
+   ]
+  },
+  {
+   "id": "no-drm",
+   "group": "own",
+   "status": "shipped",
+   "text": "No iLok, no activation and no account check: Bloom and the plugins run offline, and their source shows it.",
+   "evidence": [
+    {
+     "label": "Bloom's source (GPLv3)",
+     "url": "https://github.com/bitdepth-audio/stave/blob/8049428e1b80feb63e7ca2ce7f6f5d63dc8fecbf/tools/bitdepth-daw/Cargo.toml#L5"
+    },
+    {
+     "label": "The plugins' source (MIT)",
+     "url": "https://github.com/bitdepth-audio/stave-plugins/blob/7bceff4210fe4b04396dbc27957cb80ff997a478/LICENSE#L1"
+    }
+   ]
+  },
+  {
+   "id": "bloom-gpl",
+   "group": "vanish",
+   "status": "shipped",
+   "text": "Bloom is open source under GPLv3, on GitHub.",
+   "evidence": [
+    {
+     "label": "tools/bitdepth-daw/LICENSE",
+     "url": "https://github.com/bitdepth-audio/stave/blob/110d0d89719d65804800c78593b4d386430e5ba1/tools/bitdepth-daw/LICENSE#L1"
+    }
+   ]
+  },
+  {
+   "id": "stave-mit",
+   "group": "vanish",
+   "status": "shipped",
+   "text": "The stave plugin framework is MIT-licensed, on GitHub.",
+   "evidence": [
+    {
+     "label": "stave LICENSE",
+     "url": "https://github.com/bitdepth-audio/stave/blob/babd3ff55e0fb24c8e37608b3395261b63d3dfbf/LICENSE#L1"
+    }
+   ]
+  },
+  {
+   "id": "plugins-mit",
+   "group": "vanish",
+   "status": "shipped",
+   "text": "Every Bitdepth plugin is MIT-licensed, on GitHub.",
+   "evidence": [
+    {
+     "label": "stave-plugins LICENSE",
+     "url": "https://github.com/bitdepth-audio/stave-plugins/blob/7bceff4210fe4b04396dbc27957cb80ff997a478/LICENSE#L1"
+    }
+   ]
+  },
+  {
+   "id": "hosting",
+   "group": "setup",
+   "status": "shipped",
+   "text": "Bloom hosts VST3 and CLAP plugins, and Audio Units on macOS.",
+   "evidence": [
+    {
+     "label": "Bloom README",
+     "url": "https://github.com/bitdepth-audio/stave/blob/e996910f4e98d1c4446078f05fc273b754e76348/tools/bitdepth-daw/README.md#L11"
+    }
+   ]
+  },
+  {
+   "id": "compatibility",
+   "group": "setup",
+   "status": "coming",
+   "series": 1,
+   "text": "A compatibility table from recorded passes in real DAWs (REAPER and Bloom first).",
+   "evidence": []
+  },
+  {
+   "id": "macos-signed",
+   "group": "signed",
+   "status": "coming",
+   "series": 2,
+   "text": "Developer ID signing, notarization and stapling for every macOS download, checked by an audit on each release.",
+   "evidence": []
+  },
+  {
+   "id": "windows-unsigned",
+   "group": "signed",
+   "status": "caveat",
+   "text": "The Windows build isn't code-signed yet, so Windows SmartScreen warns the first time you run it.",
+   "evidence": [
+    {
+     "label": "The Windows build (no signing certificate)",
+     "url": "https://github.com/bitdepth-audio/stave/blob/ed86059a3b967c0c4acd2ed0b7f67296f91bcce5/.github/workflows/bloom-dist.yml#L90"
+    }
+   ]
+  }
+ ],
+ "formats": [
+  {
+   "id": "audio-import",
+   "name": "Audio import: WAV, AIFF, FLAC, MP3, M4A",
+   "status": "shipped",
+   "evidence": [
+    {
+     "label": "Quick start",
+     "url": "https://github.com/bitdepth-audio/stave/blob/110d0d89719d65804800c78593b4d386430e5ba1/docs/quick-start.md#L44"
+    }
+   ]
+  },
+  {
+   "id": "stems",
+   "name": "Export the mix and stems as 24-bit or 32-bit float WAV",
+   "status": "shipped",
+   "evidence": [
+    {
+     "label": "Quick start",
+     "url": "https://github.com/bitdepth-audio/stave/blob/110d0d89719d65804800c78593b4d386430e5ba1/docs/quick-start.md#L57"
+    }
+   ]
+  },
+  {
+   "id": "dawproject",
+   "name": "DAWproject (.dawproject) open and save",
+   "status": "coming",
+   "series": 3,
+   "evidence": []
+  },
+  {
+   "id": "ableton",
+   "name": "Ableton Live set (.als) import",
+   "status": "coming",
+   "series": 4,
+   "evidence": []
+  },
+  {
+   "id": "midi-export",
+   "name": "MIDI file export and a portable project folder",
+   "status": "coming",
+   "series": 5,
+   "evidence": []
+  },
+  {
+   "id": "presets",
+   "name": "Preset and library import from other plugins",
+   "status": "coming",
+   "series": 6,
+   "evidence": []
+  }
+ ],
+ "verification": {
+  "aeolian": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/3654e6d8736b0dd9b79a3b14abaf80011b0ac93a/plugins/aeolian/tests/checks.rs",
+   "tests": 10,
+   "test_files": [
+    "editor.rs",
+    "listen.rs",
+    "properties.rs"
+   ],
+   "models": [],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/3654e6d8736b0dd9b79a3b14abaf80011b0ac93a/plugins/aeolian/tests"
+  },
+  "alnico": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/d04fea6783f16db730006cd38e0ef949cf78d918/plugins/alnico/tests/checks.rs",
+   "tests": 17,
+   "test_files": [
+    "editor.rs",
+    "listen.rs",
+    "properties.rs"
+   ],
+   "models": [],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/d04fea6783f16db730006cd38e0ef949cf78d918/plugins/alnico/tests"
+  },
+  "anvil": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/54ed5c1ceb1332a52d5273c05ddb57ef2971bee6/plugins/anvil/tests/checks.rs",
+   "tests": 27,
+   "test_files": [
+    "cab.rs",
+    "collapse.rs",
+    "drop.rs",
+    "editor.rs",
+    "properties.rs",
+    "rig_properties.rs",
+    "sample_rates.rs"
+   ],
+   "models": [
+    {
+     "name": "Triode and push-pull tube stages",
+     "ledger": "R15",
+     "quote": "static transfers 1.6e-8 / 4.4e-8 / 1.7e-8 (EL34) normalised RMS",
+     "url": "https://github.com/bitdepth-audio/stave/blob/0e966178dcf6ffdf5da4e9467b4f729c40a4c3f3/DSP.md#L805"
+    }
+   ],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/29f67fcd6741a8e24838f9c7eadada80d499ac59/plugins/anvil/tests"
+  },
+  "ballast": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/d04fea6783f16db730006cd38e0ef949cf78d918/plugins/ballast/tests/checks.rs",
+   "tests": 19,
+   "test_files": [
+    "editor.rs",
+    "generator_choice.rs",
+    "listen.rs",
+    "properties.rs",
+    "sample_rates.rs"
+   ],
+   "models": [],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/d04fea6783f16db730006cd38e0ef949cf78d918/plugins/ballast/tests"
+  },
+  "chime": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/92a650a0257b3e3ecba92f8155d15fe92bd9d220/plugins/chime/tests/checks.rs",
+   "tests": 24,
+   "test_files": [
+    "editor.rs",
+    "expression.rs",
+    "properties.rs"
+   ],
+   "models": [],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/1be4d5dd7d7397773274226297882c964d43a5a7/plugins/chime/tests"
+  },
+  "contour": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/d04fea6783f16db730006cd38e0ef949cf78d918/plugins/contour/tests/checks.rs",
+   "tests": 15,
+   "test_files": [
+    "editor.rs",
+    "properties.rs"
+   ],
+   "models": [],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/d04fea6783f16db730006cd38e0ef949cf78d918/plugins/contour/tests"
+  },
+  "dynamo": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/ca7255ecd3548d3573e65b6c592eb020e7e44c00/plugins/dynamo/tests/checks.rs",
+   "tests": 46,
+   "test_files": [
+    "editor.rs",
+    "properties.rs"
+   ],
+   "models": [],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/b5e5be0064103bc2cc0098a153c8cb90fc94d328/plugins/dynamo/tests"
+  },
+  "eddy": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/8f384b5bb8db6519f083e794c47158edc58b2e10/plugins/eddy/tests/checks.rs",
+   "tests": 47,
+   "test_files": [
+    "algorithms.rs",
+    "delay.rs",
+    "diffusion.rs",
+    "editor.rs",
+    "tail.rs"
+   ],
+   "models": [],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/8f384b5bb8db6519f083e794c47158edc58b2e10/plugins/eddy/tests"
+  },
+  "engram": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/d3477d6b843e49c6a0757f93f76825fe16891b0e/plugins/engram/tests/checks.rs",
+   "tests": 32,
+   "test_files": [
+    "corpus_renders.rs",
+    "editor.rs",
+    "listen.rs",
+    "neuron_drag.rs",
+    "properties.rs",
+    "space_renders.rs"
+   ],
+   "models": [],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/da7921a05a7e40ce76da362f36bd88ce983d7ab0/plugins/engram/tests"
+  },
+  "forge": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/ca330535431e0bea9b3d7b134e4399916380eae8/plugins/forge/tests/checks.rs",
+   "tests": 12,
+   "test_files": [
+    "editor.rs",
+    "taps.rs",
+    "variety.rs"
+   ],
+   "models": [],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/e280d0b8c50a55a8e72079a11ff836d64d2988c9/plugins/forge/tests"
+  },
+  "fracture": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/2ee12fa6dc632bdf692137d3a7b4ac2a6d287bd5/plugins/fracture/tests/checks.rs",
+   "tests": 14,
+   "test_files": [
+    "editor.rs",
+    "properties.rs"
+   ],
+   "models": [],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/2ee12fa6dc632bdf692137d3a7b4ac2a6d287bd5/plugins/fracture/tests"
+  },
+  "halo": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/71c63c4cd153fb42aadb3c4e879fecab7c994273/plugins/halo/tests/checks.rs",
+   "tests": 17,
+   "test_files": [
+    "editor.rs",
+    "properties.rs",
+    "rig.rs",
+    "sample_rates.rs"
+   ],
+   "models": [
+    {
+     "name": "Triode and push-pull tube stages",
+     "ledger": "R15",
+     "quote": "static transfers 1.6e-8 / 4.4e-8 / 1.7e-8 (EL34) normalised RMS",
+     "url": "https://github.com/bitdepth-audio/stave/blob/0e966178dcf6ffdf5da4e9467b4f729c40a4c3f3/DSP.md#L805"
+    },
+    {
+     "name": "Bucket-brigade delay (MN3007 family)",
+     "ledger": "H1",
+     "quote": "its 4th-order Sallen–Key filters against ngspice `.ac` at 1.7e-11 dB",
+     "url": "https://github.com/bitdepth-audio/stave/blob/0e966178dcf6ffdf5da4e9467b4f729c40a4c3f3/DSP.md#L670"
+    },
+    {
+     "name": "Vactrol opto cell (VTL5C3)",
+     "ledger": "E7",
+     "quote": "VTL5C3 transfer curves 4.6% dark / 5.0% light adapted (budget 15.5%)",
+     "url": "https://github.com/bitdepth-audio/stave/blob/0e966178dcf6ffdf5da4e9467b4f729c40a4c3f3/DSP.md#L545"
+    }
+   ],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/08478dbfbffaf99b27f5fe584bb86802b7b037d5/plugins/halo/tests"
+  },
+  "heirloom": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/e6348a7b87d23513de08bf70326b08c9a2eb8916/plugins/heirloom/tests/checks.rs",
+   "tests": 13,
+   "test_files": [
+    "editor.rs",
+    "listen.rs",
+    "properties.rs"
+   ],
+   "models": [],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/e6348a7b87d23513de08bf70326b08c9a2eb8916/plugins/heirloom/tests"
+  },
+  "lodestone": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/d04fea6783f16db730006cd38e0ef949cf78d918/plugins/lodestone/tests/checks.rs",
+   "tests": 12,
+   "test_files": [
+    "editor.rs",
+    "listen.rs",
+    "properties.rs"
+   ],
+   "models": [],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/d04fea6783f16db730006cd38e0ef949cf78d918/plugins/lodestone/tests"
+  },
+  "lucid": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/d04fea6783f16db730006cd38e0ef949cf78d918/plugins/lucid/tests/checks.rs",
+   "tests": 20,
+   "test_files": [
+    "editor.rs",
+    "listen.rs",
+    "properties.rs"
+   ],
+   "models": [],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/d04fea6783f16db730006cd38e0ef949cf78d918/plugins/lucid/tests"
+  },
+  "meridian": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/d04fea6783f16db730006cd38e0ef949cf78d918/plugins/meridian/tests/checks.rs",
+   "tests": 24,
+   "test_files": [
+    "editor.rs",
+    "properties.rs"
+   ],
+   "models": [],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/d04fea6783f16db730006cd38e0ef949cf78d918/plugins/meridian/tests"
+  },
+  "multiband-comp": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/09cbf00a9a0d9013c2f7ef9374ef963c70257d0c/plugins/multiband-comp/tests/checks.rs",
+   "tests": 5,
+   "test_files": [
+    "editor.rs",
+    "sidechain.rs"
+   ],
+   "models": [
+    {
+     "name": "Triode and push-pull tube stages",
+     "ledger": "R15",
+     "quote": "static transfers 1.6e-8 / 4.4e-8 / 1.7e-8 (EL34) normalised RMS",
+     "url": "https://github.com/bitdepth-audio/stave/blob/0e966178dcf6ffdf5da4e9467b4f729c40a4c3f3/DSP.md#L805"
+    }
+   ],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/09cbf00a9a0d9013c2f7ef9374ef963c70257d0c/plugins/multiband-comp/tests"
+  },
+  "opal": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/c14af6323f3261095b2801e97f1423eee7d96fb1/plugins/opal/tests/checks.rs",
+   "tests": 14,
+   "test_files": [
+    "editor.rs",
+    "properties.rs"
+   ],
+   "models": [],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/b5e5be0064103bc2cc0098a153c8cb90fc94d328/plugins/opal/tests"
+  },
+  "replica": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/d04fea6783f16db730006cd38e0ef949cf78d918/plugins/replica/tests/checks.rs",
+   "tests": 28,
+   "test_files": [
+    "convolution.rs",
+    "editor.rs",
+    "golden.rs",
+    "listen.rs",
+    "properties.rs",
+    "sample_rates.rs",
+    "swap.rs"
+   ],
+   "models": [
+    {
+     "name": "Neural Amp Modeler playback",
+     "ledger": "M2",
+     "quote": "against NAM 0.13's own export and forward pass",
+     "url": "https://github.com/bitdepth-audio/stave/blob/0e966178dcf6ffdf5da4e9467b4f729c40a4c3f3/DSP.md#L613"
+    }
+   ],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/e3ff2ddcdbe38773c3feba53db2192433ff64461/plugins/replica/tests"
+  },
+  "revenant": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/33e8a733aaa8af188f9f4363c767cc58cc736e93/plugins/revenant/tests/checks.rs",
+   "tests": 15,
+   "test_files": [
+    "editor.rs",
+    "listen.rs",
+    "properties.rs"
+   ],
+   "models": [],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/33e8a733aaa8af188f9f4363c767cc58cc736e93/plugins/revenant/tests"
+  },
+  "ribbon": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/adb3eaccbdaccc54dfba3fa4d4ae21879cb9f3be/plugins/ribbon/tests/checks.rs",
+   "tests": 12,
+   "test_files": [
+    "editor.rs",
+    "listen.rs",
+    "properties.rs"
+   ],
+   "models": [
+    {
+     "name": "Triode and push-pull tube stages",
+     "ledger": "R15",
+     "quote": "static transfers 1.6e-8 / 4.4e-8 / 1.7e-8 (EL34) normalised RMS",
+     "url": "https://github.com/bitdepth-audio/stave/blob/0e966178dcf6ffdf5da4e9467b4f729c40a4c3f3/DSP.md#L805"
+    }
+   ],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/adb3eaccbdaccc54dfba3fa4d4ae21879cb9f3be/plugins/ribbon/tests"
+  },
+  "saga": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/d09a32bdf7a8a0b9bc489bd71831b2b067156bf8/plugins/saga/tests/checks.rs",
+   "tests": 10,
+   "test_files": [
+    "editor.rs",
+    "listen.rs",
+    "properties.rs"
+   ],
+   "models": [],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/d09a32bdf7a8a0b9bc489bd71831b2b067156bf8/plugins/saga/tests"
+  },
+  "shiver": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/d04fea6783f16db730006cd38e0ef949cf78d918/plugins/shiver/tests/checks.rs",
+   "tests": 27,
+   "test_files": [
+    "editor.rs",
+    "properties.rs"
+   ],
+   "models": [
+    {
+     "name": "Pentode push-pull power stage",
+     "ledger": "E3",
+     "quote": "Plate curves and an EL34 pair against ngspice at 2.2e-7 and 8.6e-9",
+     "url": "https://github.com/bitdepth-audio/stave/blob/0e966178dcf6ffdf5da4e9467b4f729c40a4c3f3/DSP.md#L536"
+    },
+    {
+     "name": "Triode and push-pull tube stages",
+     "ledger": "R15",
+     "quote": "static transfers 1.6e-8 / 4.4e-8 / 1.7e-8 (EL34) normalised RMS",
+     "url": "https://github.com/bitdepth-audio/stave/blob/0e966178dcf6ffdf5da4e9467b4f729c40a4c3f3/DSP.md#L805"
+    }
+   ],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/d04fea6783f16db730006cd38e0ef949cf78d918/plugins/shiver/tests"
+  },
+  "smear": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/2576ce8c095736b44019bd801df310a6e61d96c8/plugins/smear/tests/checks.rs",
+   "tests": 10,
+   "test_files": [
+    "editor.rs",
+    "garden.rs",
+    "surround.rs"
+   ],
+   "models": [],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/a9ba654602f657779e6daf2ed995cc486bb8f629/plugins/smear/tests"
+  },
+  "splinter": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/c0d2e7ee29277d175be0d0d33adb4eb948486243/plugins/splinter/tests/checks.rs",
+   "tests": 29,
+   "test_files": [
+    "editor.rs",
+    "fingerprint.rs",
+    "golden.rs",
+    "manifest.rs",
+    "properties.rs"
+   ],
+   "models": [],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/83fffc4ecc9781c4b733818e9f5aaf953f859868/plugins/splinter/tests"
+  },
+  "strata": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/d04fea6783f16db730006cd38e0ef949cf78d918/plugins/strata/tests/checks.rs",
+   "tests": 11,
+   "test_files": [
+    "editor.rs",
+    "listen.rs",
+    "properties.rs"
+   ],
+   "models": [],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/4b0ea902a7c0635a519d0d235d4ec5508061c094/plugins/strata/tests"
+  },
+  "streak": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/31e18a2455fda88ac07565faa20324562e174d6e/plugins/streak/tests/checks.rs",
+   "tests": 17,
+   "test_files": [
+    "editor.rs",
+    "golden.rs",
+    "properties.rs"
+   ],
+   "models": [],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/803f6e541e30e7c020d261e34a0f4abfaf48e64a/plugins/streak/tests"
+  },
+  "timber": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/3e6f938133b1517ac6013e8e95d41d1e3ef28596/plugins/timber/tests/checks.rs",
+   "tests": 10,
+   "test_files": [
+    "editor.rs",
+    "properties.rs"
+   ],
+   "models": [],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/400c215b24c8482ecdb6e84c5f820ceef052fad9/plugins/timber/tests"
+  },
+  "tolex": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/4e395c6280a2e6d38bfe8d44a16829e6f65c7f43/plugins/tolex/tests/checks.rs",
+   "tests": 30,
+   "test_files": [
+    "anchor_fit.rs",
+    "box_properties.rs",
+    "chorus_properties.rs",
+    "config_properties.rs",
+    "curve_properties.rs",
+    "editor.rs",
+    "fidelity.rs",
+    "mic_properties.rs",
+    "nonlinear_report.rs",
+    "preset_properties.rs",
+    "properties.rs",
+    "rate_properties.rs",
+    "voice_properties.rs"
+   ],
+   "models": [],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/d04fea6783f16db730006cd38e0ef949cf78d918/plugins/tolex/tests"
+  },
+  "undertow": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/d04fea6783f16db730006cd38e0ef949cf78d918/plugins/undertow/tests/checks.rs",
+   "tests": 16,
+   "test_files": [
+    "editor.rs",
+    "listen.rs",
+    "properties.rs"
+   ],
+   "models": [
+    {
+     "name": "Triode and push-pull tube stages",
+     "ledger": "R15",
+     "quote": "static transfers 1.6e-8 / 4.4e-8 / 1.7e-8 (EL34) normalised RMS",
+     "url": "https://github.com/bitdepth-audio/stave/blob/0e966178dcf6ffdf5da4e9467b4f729c40a4c3f3/DSP.md#L805"
+    }
+   ],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/d04fea6783f16db730006cd38e0ef949cf78d918/plugins/undertow/tests"
+  },
+  "vault": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/fe0da91494d5a18142bc73a8bc670c8993c39ae9/plugins/vault/tests/checks.rs",
+   "tests": 101,
+   "test_files": [
+    "acoustics.rs",
+    "budget.rs",
+    "character.rs",
+    "depth.rs",
+    "detonation.rs",
+    "editor.rs",
+    "memory.rs",
+    "plate.rs",
+    "properties.rs",
+    "robustness.rs",
+    "superstim.rs",
+    "timbre.rs",
+    "void.rs"
+   ],
+   "models": [],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/f3aa0a69c5905cf09a2c741b32426e717238263f/plugins/vault/tests"
+  },
+  "worldline": {
+   "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/d04fea6783f16db730006cd38e0ef949cf78d918/plugins/worldline/tests/checks.rs",
+   "tests": 19,
+   "test_files": [
+    "editor.rs",
+    "listen.rs",
+    "properties.rs"
+   ],
+   "models": [],
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/d04fea6783f16db730006cd38e0ef949cf78d918/plugins/worldline/tests"
+  }
+ },
+ "plugin_gate": {
+  "label": "The stave-plugins landing gate",
+  "url": "https://github.com/bitdepth-audio/stave/blob/1f65e0aed260b183dc3bb8073707e292f16f8b6a/ci/stave-plugins/land.yaml#L97"
+ },
+ "changelog": [
+  {
+   "product": "Bloom",
+   "file": "bloom-0.0.1.md",
+   "title": "Bloom 0.0.1 (early access)",
+   "date": null,
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Bloom is in early access: builds come from main and update inside the app. This file is what changed for people using it, newest first; each line names the commit that made it. The site's changelog (bitdepth.audio/changelog/) is generated from this file and the stave release notes beside it."
+    },
+    {
+     "type": "date",
+     "text": "2026-12-20"
+    },
+    {
+     "type": "item",
+     "text": "The audio device opening on its own thread shows as \"opening\", not as an error, and a device that fails or disappears says which (47cc8edb)."
+    },
+    {
+     "type": "date",
+     "text": "2026-12-18"
+    },
+    {
+     "type": "item",
+     "text": "Group tracks: Track › Group Tracks (⌘G) and Ungroup Tracks (⌘⇧G), multi-select with ⇧-click and ⌘-click, groups that fold away in the arrangement and the mixer (cea3c523), with solo, mute, delay compensation and exports through the group (7f6d2eea), and the same over the HTTP API, bloom-mcp and the Scripts API (437a3c98)."
+    },
+    {
+     "type": "item",
+     "text": "A sandboxed JavaScript Scripts API and a localhost HTTP API gateway (20991281)."
+    },
+    {
+     "type": "item",
+     "text": "Plugin editors no longer starve Bloom's own window of redraws (ae44d941)."
+    },
+    {
+     "type": "item",
+     "text": "Sideways scrolling and clipped panels fixed in Devices, Effects and the Mixer (8049428e)."
+    },
+    {
+     "type": "date",
+     "text": "2026-12-16"
+    },
+    {
+     "type": "item",
+     "text": "Per-note expression: Bloom plays and records MPE and MIDI 2.0 controllers per note (b5657b9c), the piano roll draws and edits each note's pitch, timbre and pressure (e5cff291), and the API and bloom-mcp read and write it (9f35d44f)."
+    },
+    {
+     "type": "item",
+     "text": "ARA 2 for Melodyne, plugin editors that resize, and layouts that don't collide (c1692c54)."
+    },
+    {
+     "type": "item",
+     "text": "Ask the chat by voice (e61740c5)."
+    },
+    {
+     "type": "item",
+     "text": "A take that can't be written (a full disk) stops at once and keeps what it recorded, instead of showing \"recording\" until Stop (85b78038)."
+    },
+    {
+     "type": "item",
+     "text": "Loading an amp model into a Replica keeps its knobs (0b76b3ab)."
+    },
+    {
+     "type": "item",
+     "text": "Windows and Linux downloads: the Bitdepth plugins bundled, a Linux tarball and a self-contained Windows zip (ed86059a)."
+    },
+    {
+     "type": "item",
+     "text": "The engine and the DSP core are faster on every platform, with gates on dropouts and headroom (e7b1fb68)."
+    },
+    {
+     "type": "date",
+     "text": "2026-12-09"
+    },
+    {
+     "type": "item",
+     "text": "Bloom on Windows and Linux: audio devices, MIDI input and plugin editors (15f6f9d2)."
+    },
+    {
+     "type": "date",
+     "text": "2026-12-03"
+    },
+    {
+     "type": "item",
+     "text": "Bloom and its engine crates are on main, public under GPLv3: real-time hosting of VST3, CLAP and Audio Units, crash recovery, plugin safe mode and opt-in crash reports (110d0d89)."
+    }
+   ],
+   "url": "https://github.com/bitdepth-audio/stave/blob/0fdfa51f1021084b267a4f469c40f2102983f3b5/releases/bloom-0.0.1.md"
+  },
+  {
+   "product": "stave",
+   "file": "v0.6.0.md",
+   "title": "stave 0.6.0 (unreleased)",
+   "date": null,
+   "blocks": [
+    {
+     "type": "para",
+     "text": "New: Audio Units (FRAMEWORK.md F-AU). `stave::export!` also makes the crate an Audio Unit v2 on macOS (`scripts/bundle-au.sh`, `install.sh` and `validate-formats.sh au`; auval in CI; `plugin_checks!` runs the validation suite through each plugin's Audio Unit). `Info` gains `au: Option<AuCodes>`, the Audio Unit's manufacturer and subtype codes (`None` derives them from `vendor` and `id`); `stave::identity` reports them as `au`. `examples/pluck` is the example instrument."
+    },
+    {
+     "type": "para",
+     "text": "New: per-note expression (MPE, MIDI 2.0, CLAP and VST3 note expressions). `EventKind::NoteExpression(NoteExpressionEvent { note: NoteRef, kind, value })` carries one note's `Pitch` (semitones), `Timbre`, `Pressure`, `Volume`, `Pan`, `Vibrato` or `Expression`, naming its note CLAP's way (`NoteRef { note_id, channel, key }`, −1 a wildcard). A plugin declares what it plays in `Plugin::NOTE_EXPRESSIONS` (empty by default; stave-test fails a plugin sent a kind it does not declare). `stave::play` routes it to the matching voices, released ones included; a voice opts in with `Voice::EXPRESSIVE` and reads it smoothed in `Voice::tick_expressive` (a rack that does not is unchanged, bit for bit). `stave::mpe` decodes MIDI 1.0 (MPE zones included) and MIDI 2.0 into events with note ids and encodes events back into MPE; `stave::ump` parses and writes Universal MIDI Packets. The channel `Expression` honours RPN 0 (bend range)."
+    },
+    {
+     "type": "item",
+     "text": "Every format carries it: CLAP note expressions and MIDI 1.0/2.0 events (the note port adds MIDI_MPE and MIDI2 for a plugin that declares note expressions); VST3 note expression values, poly pressure and a note on's tuning, with `INoteExpressionController` and `INoteExpressionPhysicalUIMapping`; Audio Units through `MusicDeviceMIDIEvent` (MPE) and, for a plugin that declares note expressions, MIDI 2.0 (`AudioUnitMIDIProtocol`, `MusicDeviceMIDIEventList`) and `SupportsMPE`; the standalone hears MIDI controllers and MPE. What a plugin does not declare, or MIDI with no place in the model, is counted (`ProcessFault::UndeclaredExpression`, `UnplayableMidi`)."
+    },
+    {
+     "type": "item",
+     "text": "stave-host sends each plugin its own dialect: CLAP note expressions, VST3 note expression values for the types its controller declares, MIDI 2.0 to an Audio Unit that asks for it, and MPE through the encoder once `Processor::set_mpe` asks; what cannot be carried is counted (`uncarried_note_expression`). `stave bench --voices N [--expression]` measures per-voice cost."
+    },
+    {
+     "type": "para",
+     "text": "Migrating a plugin"
+    },
+    {
+     "type": "item",
+     "text": "An `Info` written without `..Info::EFFECT` (or `..Info::INSTRUMENT`) → add `au: None,` (or pin the codes: `au: Some(AuCodes::new(*b\"Exmp\", *b\"tilt\"))`)"
+    },
+    {
+     "type": "item",
+     "text": "`EventKind` is `#[non_exhaustive]`: `let EventKind::Note(n) = e.kind;` → `let EventKind::Note(n) = e.kind else { continue };` (and a `_` arm in a `match`)"
+    },
+    {
+     "type": "item",
+     "text": "A `NoteEvent { .. }` written field by field → add `tuning: 0.0,` (or build it with `NoteEvent::on(key, velocity)` and `.with_id`, `.with_channel`, `.with_tuning`)"
+    },
+    {
+     "type": "item",
+     "text": "`VoiceEvent::On`, `Off` and `Choke` gain `channel`: a pattern naming every field → add `..`"
+    }
+   ],
+   "url": "https://github.com/bitdepth-audio/stave/blob/e87952cc152d7c871d40378ebbd3a5fda0866be4/releases/v0.6.0.md"
+  },
+  {
+   "product": "stave",
+   "file": "v0.5.0.md",
+   "title": "stave 0.5.0",
+   "date": "2026-11-14",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Breaking: units are types in stave-dsp (DSP.md U4/U5). Every setter and constructor that took a frequency, level or time as a bare `f32` takes `Hz`, `Db` or `Seconds`; `FilterSpec` holds them. The newtypes are `#[repr(transparent)]`, so the typed code compiles to the same instructions. The prelude now carries the units (`Hz`, `Db`, `Gain`, `Seconds`, `Ratio`, `hz`, `khz`, `db`, `ms`, `seconds`)."
+    },
+    {
+     "type": "para",
+     "text": "Migrating a plugin (one line per pattern, before → after)"
+    },
+    {
+     "type": "item",
+     "text": "`FilterSpec::Peak { hz: 1_000.0, db: 6.0, q }` → `FilterSpec::Peak { frequency: hz(1_000.0), gain: db(6.0), q }` (every variant: `hz` is `frequency: Hz`, `db` is `gain: Db`)"
+    },
+    {
+     "type": "item",
+     "text": "`x.set_hz(f)` → `x.set_frequency(hz(f))` (`Lfo`, `Osc`, `Wavetable`, `OnePole`, `DcBlocker`, `Allpass1`, `LinkwitzRiley4`, `Coupler`); `Crossover3::set_hz(lo, hi)` → `set_corners(hz(lo), hz(hi))`"
+    },
+    {
+     "type": "item",
+     "text": "`OnePole::lowpass(800.0)`, `Svf::new(1_000.0, q)`, `Lfo::new(0.5)` → `OnePole::lowpass(hz(800.0))`, `Svf::new(hz(1_000.0), q)`, `Lfo::new(hz(0.5))`; `svf.set(f, q)` → `svf.set(hz(f), q)`; `one_pole.hz()` → `one_pole.frequency()` (a `Hz`)"
+    },
+    {
+     "type": "item",
+     "text": "`c.set_attack_ms(10.0)` / `set_release_ms` / `set_lookahead_ms` / `set_time_ms` → `c.set_attack(ms(10.0))` / `set_release` / `set_lookahead` / `set_time`"
+    },
+    {
+     "type": "item",
+     "text": "`Peak::new(1.0, 50.0)`, `Rms::new(10.0)`, `Lag::new(5.0, 50.0)`, `RandomWalk::new(140.0, 30.0, seed)` → the same with `ms(..)` per time"
+    },
+    {
+     "type": "item",
+     "text": "`c.set_makeup_db(3.0)`, `l.set_ceiling_db(-1.0)`, `Limiter::new(peaks, -1.0)` → `c.set_makeup(db(3.0))`, `l.set_ceiling(db(-1.0))`, `Limiter::new(peaks, db(-1.0))`; `c.reduction_db()` → `c.reduction().get()`"
+    },
+    {
+     "type": "item",
+     "text": "`GainComputer::gain_db(l)` / `output_db(l)` / `feedback_gain_db(o)` → `gain(db(l))` / `output(db(l))` / `feedback_gain(db(o))` (each a `Db`)"
+    },
+    {
+     "type": "item",
+     "text": "`Sidechain::new(Some(80.0), None)` → `Sidechain::new(Some(hz(80.0)), None)`"
+    },
+    {
+     "type": "item",
+     "text": "`Dattorro::new(100.0)`, `set_t60_s(2.0)`, `set_predelay_ms(20.0)`, `set_damping_hz(8_000.0)`, `set_bandwidth_hz(16_000.0)` → `Dattorro::new(ms(100.0))`, `set_t60(seconds(2.0))`, `set_predelay(ms(20.0))`, `set_damping(hz(8_000.0))`, `set_bandwidth(hz(16_000.0))`"
+    },
+    {
+     "type": "item",
+     "text": "`Schroeder::set_t60_s(t)` → `set_t60(seconds(t))`; `Fdn::set_t60_s(t)` and `VelvetNoise::set_t60_s(t)` → `set_decay(seconds(t))` (their `set_t60(T60)` profile setters are unchanged); `Fdn::set_modulation_ms(d)` → `set_modulation(ms(d))`"
+    },
+    {
+     "type": "item",
+     "text": "`DelayLine`-backed stages: `Delay::new(20.0, 10.0)` / `set_ms(ms)` → `Delay::new(ms(20.0), ms(10.0))` / `set_delay(ms(ms))`; `Comb::new(max, delay, fb)` / `DelayAllpass::new` / `set_delay_ms` → `ms(..)` for both times / `set_delay`"
+    },
+    {
+     "type": "item",
+     "text": "`EnvelopeFollower::set_attack_ms` / `set_release_ms` / `set_slow_release_ms(Some(t))` → `set_attack(ms(..))` / `set_release(ms(..))` / `set_slow_release(Some(ms(t)))` (`EnvelopeTimes` keeps its `*_ms` fields)"
+    },
+    {
+     "type": "item",
+     "text": "`PushPull::set_drive_db(d)` / `set_feedback_db(d)` → `set_drive(db(d))` / `set_feedback(db(d))`; `small_signal_gain_db()` / `ceiling_db()` / `gain_reduction_db()` → `small_signal_gain()` / `ceiling()` / `gain_reduction()` (each a `Db`)"
+    },
+    {
+     "type": "item",
+     "text": "`SmoothSat::set_hf_smoothing(6.0)` → `set_hf_smoothing(db(6.0))`; `mod_lfo_hz(f, sync, bpm)` → `mod_lfo_rate(hz(f), sync, bpm)` (a `Hz`); `rise(age, 10.0, sr)` → `rise(age, ms(10.0), sr)`; `note_on(f, v)` / `key_position(f)` → `hz(f)`"
+    },
+    {
+     "type": "item",
+     "text": "`tau_coeff(0.010, sr)` → `tau_coeff(ms(10.0), sr)`; `Tail::from_time_constant(t, sr)` → `Tail::from_time_constant(seconds(t), sr)`"
+    },
+    {
+     "type": "item",
+     "text": "Converters and circuits: `Machine::with_rate(32_000.0)` → `with_rate(SampleRate::new(32_000.0))`; `Chip::delay_s(clock)` → `delay(clock)` (a `Seconds`); `clock_for(t)` → `clock_for(seconds(t))`; `Variable::with_ramp(0.01)` → `with_ramp(ms(10.0))`; `Tracking::draw(1.0, 40.0, seed)` → `Tracking::draw(db(1.0), db(40.0), seed)`"
+    },
+    {
+     "type": "item",
+     "text": "A param into a setter: `filter.set_frequency(hz(p.cutoff.value()))` → `filter.set_frequency(p.cutoff.value_as())`, and per frame `ramp.next()` → `ramp.next_as::<Hz>()` (`Unit::Hz` yields `Hz`, `Unit::Db` yields `Db` or `Gain`, `Unit::Ms` yields `Seconds`, `Unit::Ratio` yields `Ratio`; debug builds check the unit)"
+    },
+    {
+     "type": "item",
+     "text": "A name ending `_hz`, `_db`, `_ms` or `_s` in stave-dsp's public API now fails `scripts/check-vocabulary.sh` (the justified exceptions, f64 analysis queries among them, are listed in it with their reasons)."
+    },
+    {
+     "type": "para",
+     "text": "New since 0.4 (DSP.md ledger, 85 of 107 items; each cites its PR):"
+    },
+    {
+     "type": "item",
+     "text": "Circuits: nonlinear junction charge in DK (R11); device presets refitted to their datasheets, Reefman pentode law, asymmetric op-amp slew (E11); LM741/NJM2904 macromodels; classic decks — CE-2 filters, Phase 90 (incl. swept LFO), DS-1, Klon, MXR Distortion+, Moog 904-A; cathode-bias and grid-blocking tube stages; KiCad netlist import (G1)."
+    },
+    {
+     "type": "item",
+     "text": "Accuracy at the plugin's rate: per-circuit shipping oversampling defaults chosen by audibility (R12); the reference script's `.options` and junction gmin fixed, so operating points match ngspice to µV."
+    },
+    {
+     "type": "item",
+     "text": "Speed: sparse, block-split DK Newton solve and a faster tape solver (P7) — every shipping default is real-time at 48 kHz; portable SIMD lanes for the oversampler, FFT, convolution, FIR and WaveNet (P4); per-stage cost taps (P5)."
+    },
+    {
+     "type": "item",
+     "text": "Effects and primitives: linear-phase and dynamic EQ (S5); phase vocoder, PSOLA, granulator (S6); per-band reverb T60, Kronecker FDN, velvet noise, threaded convolution with click-free IR swaps (S3b/F3b); N-band crossover and multiband frame (D4); formant filters and resonators (S7)."
+    },
+    {
+     "type": "item",
+     "text": "Physical and hardware: vactrol + opto compressor (E7); Chowdhury tape with transport drift, splices and dropouts (E8/H5); loudspeaker driver from Thiele–Small with large-signal curves, captured-IR cabinet with mic placement, close mic, room (E9/H7); EMT 140 plate and Leslie 122H (H3/H4); pot tapers, switches, vintage converters and fixed-point delay, circuit noise and drift (H6/H8/H9); waveguide strings and tubes, membranes and bars (H10)."
+    },
+    {
+     "type": "item",
+     "text": "Learned: NAM slimmable containers, recurrent models at any rate (M7); Wiener–Hammerstein block models and the `stave-fit` capture workflow (M3/M4); Volterra/ESS kernel analysis (M6)."
+    },
+    {
+     "type": "item",
+     "text": "Measurement: the characterisation matrix (R17), fingerprints (R18), perceptual metrics NMR/ANMR/ERB/Rnonlin (R19), audibility budgets by null NMR (R16), a library-wide sample-rate sweep and solver fuzzing (R6/R7), program-material corpus roles (R22), Audio Unit hosting and black-box characterisation of any plugin (R26), design sweeps, Monte Carlo tolerances, component fitting and null tests (G2–G5)."
+    },
+    {
+     "type": "item",
+     "text": "Plugins: `Plugin::CPU_BUDGET` and a release perf check that fails over budget at the worst knob settings (P6); `plugin_checks!` now compiles under `--release`."
+    },
+    {
+     "type": "item",
+     "text": "Fixes: VST3/CLAP drop (not fail) a block that races a state save; ModLfo's walk interval; interpolated GRU/LSTM state bounds; rate-independent plate/membrane/bar gain and comb damping; subnormal outputs flushed."
+    }
+   ],
+   "url": "https://github.com/bitdepth-audio/stave/blob/930b211600f4be220dfcc52db1124fe94914b568/releases/v0.5.0.md"
+  },
+  {
+   "product": "stave",
+   "file": "v0.4.0.md",
+   "title": "stave 0.4.0",
+   "date": "2026-11-12",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Breaking: `NoParams` is now `Copy` and a public struct gained a field."
+    },
+    {
+     "type": "item",
+     "text": "Docs: a documentation site built from the code at bitdepth-audio.github.io/stave, replacing docs/. Its articles are doctests and its reference pages are generated."
+    },
+    {
+     "type": "item",
+     "text": "Fix: CLAP honours a breakpoint's pause like VST3 (one shared mute)."
+    },
+    {
+     "type": "item",
+     "text": "Fix: `NoParams` has `Default`, so a plugin with no params compiles."
+    },
+    {
+     "type": "item",
+     "text": "Fix: `PluginHarness::prepare` resets as the wrappers do."
+    },
+    {
+     "type": "item",
+     "text": "Faster checks: validation mounts as one test per check, and the per-parameter checks run in four parts."
+    },
+    {
+     "type": "item",
+     "text": "CI: every framework change also builds and lints the plugins; a CLAP event fuzz target."
+    }
+   ],
+   "url": "https://github.com/bitdepth-audio/stave/blob/c1ebee6498ff93325de6509d0f79d4ad942a525f/releases/v0.4.0.md"
+  },
+  {
+   "product": "stave",
+   "file": "v0.3.0.md",
+   "title": "stave 0.3.0",
+   "date": "2026-11-12",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "The overhaul: one author API, verified wrappers, Linux and Windows, and a five-minute CI. Breaking: plugins written against 0.2 need migrating (see the getting-started guide)."
+    },
+    {
+     "type": "para",
+     "text": "Author API"
+    },
+    {
+     "type": "item",
+     "text": "The umbrella `stave` crate: one `Plugin` trait, `stave::export!` for VST3 and CLAP with stable class IDs, and a prelude that is all most plugins import."
+    },
+    {
+     "type": "item",
+     "text": "Params by `ParamId` with natural-typed `value()`, `Smoother` and `Steps`, `Normalized` at the controller boundary, and a lifecycle state in which only a prepared plugin is processed."
+    },
+    {
+     "type": "item",
+     "text": "Telemetry through `Plugin::new`, typed taps via `#[derive(Taps)]`."
+    },
+    {
+     "type": "item",
+     "text": "Faces: named parts, grouped themes, text measured during layout, clipping and radial gradients, and new parts (clipped display, gain-reduction meter, route row, bipolar trace and lamp)."
+    },
+    {
+     "type": "para",
+     "text": "Platforms"
+    },
+    {
+     "type": "item",
+     "text": "Linux and Windows: build, test, validators, and native faces (Win32 and X11) in CLAP and VST3, with portable text from embedded IBM Plex."
+    },
+    {
+     "type": "item",
+     "text": "The CLAP GUI extension and a note port for instruments."
+    },
+    {
+     "type": "para",
+     "text": "Safety and verification"
+    },
+    {
+     "type": "item",
+     "text": "Every unsafe block states its invariant; a typed Objective-C core; panics never cross into the host."
+    },
+    {
+     "type": "item",
+     "text": "Kani proofs, a seeded simulated host, protocol models checked against real traces, loom on the shipping types, fuzzing and sanitizers. They found and fixed real bugs (a dropped gesture end, NaN normalization, null output channels and more)."
+    },
+    {
+     "type": "para",
+     "text": "Testing"
+    },
+    {
+     "type": "item",
+     "text": "`PluginHarness`, `plugin_checks!` (validation, no allocation, sample rates 8 kHz to 768 kHz, reset, automation, state, determinism) and `FaceDriver` for clicks, drags and overlays at named parts or exact coordinates, plus golden images."
+    },
+    {
+     "type": "para",
+     "text": "Fixes"
+    },
+    {
+     "type": "item",
+     "text": "f64 biquads at 768 kHz; value text round-trips; CLAP state rescan."
+    }
+   ],
+   "url": "https://github.com/bitdepth-audio/stave/blob/4b8dfc800fbcb77da06031712bc493a8440eb476/releases/v0.3.0.md"
+  },
+  {
+   "product": "stave",
+   "file": "v0.2.2.md",
+   "title": "stave 0.2.2",
+   "date": "2026-11-11",
+   "blocks": [
+    {
+     "type": "item",
+     "text": "Fix: biquad coefficients and state are f64, so low corners stay stable up to 768 kHz. At very high rates the f32 pole landed on the unit circle and DC blockers produced NaN."
+    },
+    {
+     "type": "item",
+     "text": "Fix: parameter value text round-trips across unit switches (ms/s, Hz/kHz) and at the dB floor."
+    }
+   ],
+   "url": "https://github.com/bitdepth-audio/stave/blob/4b8dfc800fbcb77da06031712bc493a8440eb476/releases/v0.2.2.md"
+  },
+  {
+   "product": "stave",
+   "file": "v0.2.1.md",
+   "title": "stave 0.2.1",
+   "date": "2026-11-11",
+   "blocks": [
+    {
+     "type": "item",
+     "text": "Fix: after a CLAP state load the plugin asks the host to rescan parameter values, so hosts show restored values."
+    }
+   ],
+   "url": "https://github.com/bitdepth-audio/stave/blob/4b8dfc800fbcb77da06031712bc493a8440eb476/releases/v0.2.1.md"
+  },
+  {
+   "product": "stave",
+   "file": "v0.2.0.md",
+   "title": "stave 0.2.0",
+   "date": "2026-11-11",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "stave-face: a design system for lit, composable instrument faces, replacing the old UI layer."
+    },
+    {
+     "type": "item",
+     "text": "A face is a theme plus a tree of parts: knobs, toggles, footswitches, lamps, selectors, steppers, presets, pages, meters, traces, pads and screens."
+    },
+    {
+     "type": "item",
+     "text": "Hardware forms: pedals, rack units, amp heads and speaker cabinets."
+    },
+    {
+     "type": "item",
+     "text": "Live grab targets, pages, display binds, momentary switches and lamp colours."
+    },
+    {
+     "type": "item",
+     "text": "A live storybook that any tool can drive."
+    },
+    {
+     "type": "item",
+     "text": "scripts/release.sh versions, gates, commits, tags and pushes a release."
+    }
+   ],
+   "url": "https://github.com/bitdepth-audio/stave/blob/4b8dfc800fbcb77da06031712bc493a8440eb476/releases/v0.2.0.md"
+  },
+  {
+   "product": "stave",
+   "file": "v0.1.0.md",
+   "title": "stave 0.1.0",
+   "date": "2026-11-11",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "The first public release: a from-scratch Rust audio plugin framework, MIT-licensed, at github.com/bitdepth-audio/stave."
+    },
+    {
+     "type": "item",
+     "text": "VST3 and CLAP from hand-written ABIs, with no C or C++ SDK."
+    },
+    {
+     "type": "item",
+     "text": "The DSP library, the parameter model, telemetry, the host and measurement tools, and a native macOS editor."
+    },
+    {
+     "type": "item",
+     "text": "The plugins and the website moved to their own repositories (stave-plugins, bitdepth-audio.github.io)."
+    }
+   ],
+   "url": "https://github.com/bitdepth-audio/stave/blob/c1ebee6498ff93325de6509d0f79d4ad942a525f/releases/v0.1.0.md"
+  }
+ ],
+ "roadmap": {
+  "series": "Buyer trust",
+  "snapshot": "2026-12-22",
+  "items": [
+   {
+    "n": 1,
+    "of": 7,
+    "outcome": "every Bitdepth plugin has a recorded pass in the real DAWs buyers use, and bitdepth.audio publishes the compatibility table.",
+    "state": "in progress"
+   },
+   {
+    "n": 2,
+    "of": 7,
+    "outcome": "every download is signed and notarized, and every public page says only what is true about signing.",
+    "state": "in progress"
+   },
+   {
+    "n": 3,
+    "of": 7,
+    "outcome": "Bloom opens and saves DAWproject (.dawproject), the open project-interchange format from Bitwig and PreSonus.",
+    "state": "in progress"
+   },
+   {
+    "n": 4,
+    "of": 7,
+    "outcome": "Bloom imports Ableton Live sets (.als).",
+    "state": "in progress"
+   },
+   {
+    "n": 5,
+    "of": 7,
+    "outcome": "leaving Bloom is one click. Stems, MIDI and a portable project folder.",
+    "state": "in progress"
+   },
+   {
+    "n": 6,
+    "of": 7,
+    "outcome": "people's existing sounds come with them. Preset and library interchange for Bloom and the Bitdepth plugins.",
+    "state": "in progress"
+   },
+   {
+    "n": 7,
+    "of": 7,
+    "outcome": "bitdepth.audio answers every buying worry on the page, with proof.",
+    "state": "in progress"
+   }
+  ]
+ }
+}

@@ -21,6 +21,9 @@ python3 "$ROOT/_build/update_home.py"
 echo "==> Syncing catalog, pricing, bundles & AI facts across reading pages..."
 python3 "$ROOT/_build/sync_site_catalog.py"
 
+echo "==> Writing /trust/, /changelog/, /roadmap/ and the trust blocks from site_facts.json..."
+python3 "$ROOT/_build/trust_pages.py"
+
 echo "==> Building /blog/ articles, RSS feed & sitemap.xml..."
 python3 "$ROOT/_build/blog_pages.py"
 
