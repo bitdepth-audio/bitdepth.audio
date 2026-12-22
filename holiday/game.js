@@ -174,6 +174,14 @@ export function startGame({world,ring,sky,play,season=()=>null}){
   if(race){let r=RING[race.next%RING.length];beacon(r.x,1,r.z,3.4,.5,1,.85,.9);let n=RING[(race.next+1)%RING.length];beacon(n.x,1,n.z,2,.5,1,.85,.35)}
   else if(!race)beacon(RING[0].x,1,RING[0].z,3,1,.82,.4,.7);
   world.setBeacons(b);
+  // The same goals, named for the village map.
+  let g=[];
+  if(job){let d=job.t;g.push({kind:'gift',label:'Deliver to '+d.name,get x(){return d.x},get z(){return d.z}})}
+  else if(!race)g.push({kind:'santa',label:'Santa · pick up a gift',x:SANTA.x,z:SANTA.z});
+  if(race){let r=RING[race.next%RING.length];g.push({kind:'race',label:'Next race ring',x:r.x,z:r.z})}
+  else if(!job)g.push({kind:'race',label:'Ice race start',x:RING[0].x,z:RING[0].z});
+  if(!frenzy&&!job&&!race)g.push({kind:'frenzy',label:'Snowball frenzy',x:SNOWMAN.x,z:SNOWMAN.z});
+  world.setGoals(g);
  }
  function startJob(){
   let from=world.position,i;do{i=Math.floor(Math.random()*DEST.length)}while(job&&i===job.dest);

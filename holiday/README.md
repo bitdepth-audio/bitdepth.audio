@@ -14,6 +14,28 @@ Wish lists are stored locally; share links contain the display name and selected
 
 Run `node voice-server.mjs` for the local preview. The browser connects to port 8767 when the page is served from localhost. For a public deployment, run the service behind HTTPS and set `window.BITDEPTH_VOICE_URL` before loading voice.js. Configure `VOICE_ORIGINS` with the exact allowed site origins and set `HOST` and `PORT` for the host. The service holds signaling state in memory and supports up to 24 choir participants. Production hosting needs a single signaling instance or shared state. WebRTC audio travels between peers, with a Google STUN server for discovery. A TURN service is needed for networks that block direct connections. The current preview uses STUN and has no TURN relay. Private rooms use an unguessable shared code. Microphones start muted. The service does not record audio.
 
+## Frostlight Market
+
+`shop.js` is the one shop module, and every Frostlight purchase goes through it: the Market stall on the west
+side of the square, the 🛍 Market menu entry, the festival's remix kit, and the pass page's shop and wish list.
+It reads the public products feed (`shop.bitdepth.audio/products.json`, CORS `*`) once per page and shows
+only what the feed lists as available, at the feed's price. When the feed fails, the prices come from
+`catalog.json`, the snapshot that `python3 _build/frostlight_catalog.py` writes from
+`_build/shopify_catalog.json`. Items marked `live` (the Frostlight passes) never show from the snapshot.
+Rerun the script when the catalog changes; `shop.test.mjs` fails if the two disagree.
+
+Each stall shows the price in US dollars, what you get, for how long, and who sees it. Until
+2027-01-02T06:59Z, the software (Bloom, Complete Studio, Halflife, racks and plugins) also shows the
+HOLIDAY25 price, and its link goes through `/discount/HOLIDAY25`. Gift cards, the remix kit and support
+always show their full price. Buy links are cart permalinks for one unit with
+`utm_source=frostlight&utm_medium=game&utm_campaign=holiday25`. A gift adds the name and note to the
+order note. Nothing opens until "I am a grown-up and I want to buy this" is ticked, and checkout opens in a
+new tab. Adults-only items never show on the stalls.
+
+Weather Change and Frozen Lake stay off the stalls (`market: false`) even once they are in Shopify. In the
+festival game the lake is already open to everyone, and shared weather only shows on pass.html, so the
+copy would promise more than the purchase gives.
+
 ## Commerce
 
 Art, music, artwork downloads and gift links are free. Optional $0.99 contributions support Bitdepth Audio and do not purchase a commission or qualify as charitable donations. The old commission product is archived as a draft to preserve existing orders. Shopify gift cards remain optional at USD 10, 25 and 50.
@@ -59,6 +81,16 @@ destination. The token stays on the server. Files are limited to 25 MB.
 Before opening uploads to the public, add authenticated access, rate limits,
 content scanning and a retention policy. The included endpoint is disabled by
 default. A Box token and folder have not been configured.
+
+## Village map
+
+`map.js` adds a minimap in the top right corner and a full map that opens with M or a tap on the minimap.
+It shows landmarks, the player, villagers, the star shards still to find, mission goals (`world.setGoals`
+from game.js) and open village quests. A tap on the map or a place in the list sets a waypoint: a mint
+column of light in the world plus an arrow chip that points from the camera's view. Reaching it clears it.
+Esc, M or a tap outside closes the map. The canvas has a spoken description and every place is also a
+button. The minimap repaints four times a second from a cached base layer; `node --test` covers the
+coordinate, direction and description helpers.
 
 ## Rendering
 
@@ -159,3 +191,13 @@ wrapped gift) costs about 2.2 KB more on first load: 71.2 KB all and 53.2 KB
 script, against 67.4 KB and 49.0 KB on 5a8a070. The first-load limits went
 from 69000/51000 to 72000/54000 B with it. Merged with the frame work (frostlight-perf-4) it measures 68.8 KB
 all and 50.7 KB script, and the limits are 70500/52500 B.
+
+The Frostlight Market (the stall, its marker and the world's map hooks) adds
+about 1.2 KB on top of that: 70.0 KB all and 51.8 KB script, inside the same
+limits. The map (map.js, map.css) loads on the guest's first key or tap and
+shop.js on the first Market visit, so neither counts.
+
+WebGL2 with VAOs and the stars and villagers in shaders (frostlight-perf-gpu)
+adds about 1.4 KB of world.js. On top of the Market and the map it measures
+71.3 KB all and 53.2 KB script, so the limits are now 71800/53600 B. That is
+still under the 83 KB target.
