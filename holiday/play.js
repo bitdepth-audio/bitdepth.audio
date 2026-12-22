@@ -1,6 +1,6 @@
-import {createWorld} from './world.js?v=map2';
+import {createWorld} from './world.js?v=map3';
 import {mountMap} from './map.js?v=1';
-import {mountFestival} from './festival/stages.js?v=6';
+import {mountFestival} from './festival/stages.js?v=8';
 import {watchSeason,fireworkGain} from './season.js?v=1';
 const $=id=>document.getElementById(id);
 const world=createWorld($('scene'),$('markers'),interact,true);window.frostlightWorld=world;
@@ -200,7 +200,7 @@ world.onBoom(distance=>{
   src.connect(lp).connect(g).connect(ctx.destination);src.start(t);src.stop(t+1);
  }catch{}
 });
-import('./game.js?v=map2').then(m=>m.startGame({world,ring,sky,play,season:()=>current})).catch(e=>console.error(e));
+import('./game.js?v=map3').then(m=>m.startGame({world,ring,sky,play,season:()=>current})).catch(e=>console.error(e));
 mountMap(world,document.querySelector('.world'));
 // Ambient wind: a soft, slowly breathing bed of filtered noise once audio is unlocked.
 const festival=mountFestival(world,()=>{
