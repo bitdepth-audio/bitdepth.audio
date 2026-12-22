@@ -57,7 +57,6 @@ def page(*, slug, title, desc, h1, h1em, crumb, body, ld=(), root="../", og_titl
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="{root}site.css?v=5">
-<script>/* Visit counter: page views only, no cookies or personal data; counts total, per page and the referring site's category. */(function(){{try{{var b="https://abacus.jasoncameron.dev/hit/bitdepth-audio-site/",p=(location.pathname.replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"home").toLowerCase().slice(0,60),h="";try{{h=document.referrer?new URL(document.referrer).hostname:""}}catch(e){{}}var r="";if(h&&h!==location.hostname){{var m=[["reddit","reddit"],["youtube","youtube"],["youtu.be","youtube"],["indiehackers","indiehackers"],["dev.to","devto"],["google","google"],["bing","bing"],["duckduckgo","duckduckgo"],["discord","discord"],["github","github"],["t.co","x"],["x.com","x"],["twitter","x"],["bsky","bluesky"],["news.ycombinator","hackernews"],["chatgpt","chatgpt"],["perplexity","perplexity"],["claude.ai","claude"]];r="other";for(var i=0;i<m.length;i++){{if(h.indexOf(m[i][0])>=0){{r=m[i][1];break}}}}}}var k=["total","page-"+p];if(r)k.push("ref-"+r);k.forEach(function(x){{fetch(b+x,{{mode:"no-cors",keepalive:true}}).catch(function(){{}})}})}}catch(e){{}}}})();</script>
 {ldblock}</head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -161,7 +160,8 @@ def qa_html(qas):
 if WHICH == "404":
     body = """  <p class="answer">There is no page at this address. It may have moved, or the link may be mistyped.</p>
   <h2>Where to go next</h2>
-  <p><a href="/">Go to the Bloom home page</a> to hear the demo session, or <a href="/llms.txt">read the product facts</a>.</p>"""
+  <p><a href="/">Go to the Bloom home page</a> to hear the demo session, or <a href="/llms.txt">read the product facts</a>.</p>
+  <script>/* A /go/ link to a product newer than _build/shopify_catalog.json (go_pages.py): open it at Shopify. */(function(){var m=location.pathname.match(/^\\/go\\/([a-z0-9-]+)\\/(?:checkout\\/)?$/);if(m&&m[1]!=="shop"&&m[1]!=="collections")location.replace("https://shop.bitdepth.audio/products/"+m[1]+"?utm_source=bitdepth.audio&utm_content=go-missing")})();</script>"""
     out = page(slug=None, title="Page not found | Bloom by Bitdepth Audio", desc="This page does not exist on bitdepth.audio.",
                h1="Not found", h1em="404", crumb="404", body=body, root="/")
     # 404 is served at any depth: absolute asset paths, and no page links block (they'd be relative).

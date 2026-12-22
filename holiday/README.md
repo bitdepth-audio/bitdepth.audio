@@ -14,6 +14,28 @@ Wish lists are stored locally; share links contain the display name and selected
 
 Run `node voice-server.mjs` for the local preview. The browser connects to port 8767 when the page is served from localhost. For a public deployment, run the service behind HTTPS and set `window.BITDEPTH_VOICE_URL` before loading voice.js. Configure `VOICE_ORIGINS` with the exact allowed site origins and set `HOST` and `PORT` for the host. The service holds signaling state in memory and supports up to 24 choir participants. Production hosting needs a single signaling instance or shared state. WebRTC audio travels between peers, with a Google STUN server for discovery. A TURN service is needed for networks that block direct connections. The current preview uses STUN and has no TURN relay. Private rooms use an unguessable shared code. Microphones start muted. The service does not record audio.
 
+## Frostlight Market
+
+`shop.js` is the one shop module, and every Frostlight purchase goes through it: the Market stall on the west
+side of the square, the 🛍 Market menu entry, the festival's remix kit, and the pass page's shop and wish list.
+It reads the public products feed (`shop.bitdepth.audio/products.json`, CORS `*`) once per page and shows
+only what the feed lists as available, at the feed's price. When the feed fails, the prices come from
+`catalog.json`, the snapshot that `python3 _build/frostlight_catalog.py` writes from
+`_build/shopify_catalog.json`. Items marked `live` (the Frostlight passes) never show from the snapshot.
+Rerun the script when the catalog changes; `shop.test.mjs` fails if the two disagree.
+
+Each stall shows the price in US dollars, what you get, for how long, and who sees it. Until
+2027-01-02T06:59Z, the software (Bloom, Complete Studio, Halflife, racks and plugins) also shows the
+HOLIDAY25 price, and its link goes through `/discount/HOLIDAY25`. Gift cards, the remix kit and support
+always show their full price. Buy links are cart permalinks for one unit with
+`utm_source=frostlight&utm_medium=game&utm_campaign=holiday25`. A gift adds the name and note to the
+order note. Nothing opens until "I am a grown-up and I want to buy this" is ticked, and checkout opens in a
+new tab. Adults-only items never show on the stalls.
+
+Weather Change and Frozen Lake stay off the stalls (`market: false`) even once they are in Shopify. In the
+festival game the lake is already open to everyone, and shared weather only shows on pass.html, so the
+copy would promise more than the purchase gives.
+
 ## Commerce
 
 Art, music, artwork downloads and gift links are free. Optional $0.99 contributions support Bitdepth Audio and do not purchase a commission or qualify as charitable donations. The old commission product is archived as a draft to preserve existing orders. Shopify gift cards remain optional at USD 10, 25 and 50.
@@ -60,6 +82,16 @@ Before opening uploads to the public, add authenticated access, rate limits,
 content scanning and a retention policy. The included endpoint is disabled by
 default. A Box token and folder have not been configured.
 
+## Village map
+
+`map.js` adds a minimap in the top right corner and a full map that opens with M or a tap on the minimap.
+It shows landmarks, the player, villagers, the star shards still to find, mission goals (`world.setGoals`
+from game.js) and open village quests. A tap on the map or a place in the list sets a waypoint: a mint
+column of light in the world plus an arrow chip that points from the camera's view. Reaching it clears it.
+Esc, M or a tap outside closes the map. The canvas has a spoken description and every place is also a
+button. The minimap repaints four times a second from a cached base layer; `node --test` covers the
+coordinate, direction and description helpers.
+
 ## Rendering
 
 `world.js` renders the village with WebGL: one static vertex buffer with baked per-face lighting, a depth
@@ -84,3 +116,73 @@ the shared `FROSTLIGHT_PASS_SECRET` (a Fly secret on both apps).
 Wish lists can include passes, and shared wish lists let friends buy them as gifts. Unused passes can be given
 away with a link, or put in Santa's sack. Dropping a pass in the sack revokes the giver's link and mints a fresh one
 for a stranger to claim, limited to one claim per visitor every 12 hours.
+
+## Holiday calendar
+
+`season.js` reads the player's local clock once a second, so each window starts live without a reload.
+Through December there is a countdown to Christmas on the festival button and in the festival panel. From 5 pm on
+Christmas Eve to the end of Christmas Day: Santa's sleigh flies over at the top of every hour, a second fireworks
+show lights the lake, snow falls heavier, and every player finds one wrapped gift in the square (a Candy cane trail, kept on
+this device). Finale fireworks make a soft low boom only when music is on, scaled by its volume and distance from the lake.
+From Dec 26 the copy is "Winter Festival" with a countdown to New Year. `node --test` fakes Date for each window.
+
+## Performance budget
+
+`node holiday/perf.mjs` serves the site locally (gzip as GitHub Pages serves it)
+and loads /holiday/ in headless Chromium, on a mid phone (4x CPU slowdown,
+DevTools 3G network) and on desktop. It prints the first interactive frame, the
+steady fps in the village, on the lake and at the festival, and the first-load
+bytes, and exits 1 when one is past its limit in `perf-budget.json`. The
+budget's targets are printed beside the limits. For each area it also prints
+the render scale the game settled at, frame time p50/p95, the main thread's
+script and style+layout ms per frame, and (on Linux) the browser's CPU ms per
+frame, split out for the GPU process. `--hot` adds the top functions from a CPU
+profile; `--quality low` starts the game on Low. Install Playwright anywhere it
+resolves from the working directory: `npm i --no-save playwright && npx
+playwright install chromium`. Without a GPU, WebGL goes through SwiftShader, so
+fps numbers measure the machine more than the game, and the fps limits only
+catch a stall. Frame times also swing with the machine's load; browser CPU per
+frame doesn't, so compare changes with it.
+
+A guest lands straight in the world: the script also fails when a modal dialog
+or an alert is open from navigation until the page settles (`blocking` in the
+budget). The first thing to do is shown, not asked: a big arrow over the nearest
+star shard, then over Santa, walks the player there when tapped (`pointAt` in
+game.js, tested in `game.test.mjs`).
+
+What keeps the first load small and fast: the festival video's poster
+(`cells.jpg`) loads when the party stage opens, not with the village, and so do
+the arcade and the starlings (`perf.test.mjs` checks they stay out of the
+startup graph). `index.html` modulepreloads every module that play.js needs
+before the first frame, so the module graph arrives in one round trip instead
+of four. If you add or rename an import, or change its `?v=`, update the list
+too: `perf.test.mjs` fails when the two differ.
+
+What keeps frames cheap (world.js): profiles show the main thread is a few ms
+a frame and the rest is pixels, so the work goes there. The menu has a High/Low
+graphics toggle (saved on the device). High draws at up to 2x (1.5x on touch
+screens), Low at up to 1x with half the snow. In both, the render scale steps
+down by 15% while frames run over budget (30 fps on touch, 60 on desktop), to
+0.75x on High and 0.5x on Low, then the snow halves; it steps back up once
+frames fit. Dense touch screens (2x and up) skip MSAA. Static scenery is cut
+into 16 m chunks and only the chunks on screen are drawn; the lake, villagers
+and lake fireworks are skipped off screen; stars and shadows are one instanced
+call each. Behind a modal dialog (festival, closet, progress) the village keeps
+moving but repaints every third frame. The frame loop allocates nothing
+(camera, particles, beacons, the tick report and the GL uploads all reuse
+storage). Labels follow the camera each frame but write a transform only when
+they move, and which labels show is decided at most 10 times a second; the
+mission card changes the DOM at most 5 times a second and only when its text
+changes. Everything stops while the tab is hidden or the game is scrolled out
+of view.
+
+The Christmas finale (season.js, the sleigh, the second fireworks show and the
+wrapped gift) costs about 2.2 KB more on first load: 71.2 KB all and 53.2 KB
+script, against 67.4 KB and 49.0 KB on 5a8a070. The first-load limits went
+from 69000/51000 to 72000/54000 B with it. Merged with the frame work (frostlight-perf-4) it measures 68.8 KB
+all and 50.7 KB script, and the limits are 70500/52500 B.
+
+The Frostlight Market (the stall, its marker and the world's map hooks) adds
+about 1.2 KB on top of that: 70.0 KB all and 51.8 KB script, inside the same
+limits. The map (map.js, map.css) loads on the guest's first key or tap and
+shop.js on the first Market visit, so neither counts.

@@ -276,7 +276,7 @@ function renderSignIn() {
         ` : ''}
 
         <p class="muted" style="margin:6px 0 0;font-size:13px">
-          Need a license? <a href="https://shop.bitdepth.audio/">Visit the Bitdepth Shop →</a>
+          Need a license? <a href="/go/shop/">Visit the Bitdepth Shop →</a>
         </p>
 
         <details style="margin-top:6px">
@@ -376,10 +376,10 @@ function renderDownloadsTab() {
         <h3>No entitled downloads yet</h3>
         <p class="muted">Purchases made with <strong>${esc(state.me.user.email)}</strong> sync automatically when Shopify is connected, or an org admin can grant access.</p>
         <div class="row-actions" style="margin-top:12px">
-          <a class="btn sm" href="https://shop.bitdepth.audio/products/complete-studio">Complete Studio · $39</a>
-          <a class="ghost sm" href="https://shop.bitdepth.audio/products/bloom">Bloom + 31 Plugins · $19</a>
-          <a class="ghost sm" href="https://shop.bitdepth.audio/collections/bundles">Studio Bundles · $29</a>
-          <a class="ghost sm" href="https://shop.bitdepth.audio/products/halflife">Halflife · $9.99</a>
+          <a class="btn sm" href="/go/complete-studio/">Complete Studio · $39</a>
+          <a class="ghost sm" href="/go/bloom/">Bloom + 31 Plugins · $19</a>
+          <a class="ghost sm" href="/go/collections/bundles/">Studio Bundles · $29</a>
+          <a class="ghost sm" href="/go/halflife/">Halflife · $9.99</a>
         </div>
       </div>`;
 
@@ -389,7 +389,7 @@ function renderDownloadsTab() {
         <h2 style="margin:0">My Downloads &amp; Licenses</h2>
       </div>
       <div class="row-actions">
-        <a class="ghost sm" href="https://shop.bitdepth.audio/">Bitdepth Shop →</a>
+        <a class="ghost sm" href="/go/shop/">Bitdepth Shop →</a>
         ${shopifyNote}
       </div>
     </div>

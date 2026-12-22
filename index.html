@@ -374,7 +374,6 @@ section.watch .more { margin-top: 16px; }
 @media (max-width: 820px) { .foot-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); } .foot-brand { grid-column: 1 / -1; } }
 </style>
 <style>html,body{margin:0}img{max-width:100%}</style>
-<script>/* Visit counter: page views only, no cookies or personal data; counts total, per page and the referring site's category. */(function(){try{var b="https://abacus.jasoncameron.dev/hit/bitdepth-audio-site/",p=(location.pathname.replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"home").toLowerCase().slice(0,60),h="";try{h=document.referrer?new URL(document.referrer).hostname:""}catch(e){}var r="";if(h&&h!==location.hostname){var m=[["reddit","reddit"],["youtube","youtube"],["youtu.be","youtube"],["indiehackers","indiehackers"],["dev.to","devto"],["google","google"],["bing","bing"],["duckduckgo","duckduckgo"],["discord","discord"],["github","github"],["t.co","x"],["x.com","x"],["twitter","x"],["bsky","bluesky"],["news.ycombinator","hackernews"],["chatgpt","chatgpt"],["perplexity","perplexity"],["claude.ai","claude"]];r="other";for(var i=0;i<m.length;i++){if(h.indexOf(m[i][0])>=0){r=m[i][1];break}}}var k=["total","page-"+p];if(r)k.push("ref-"+r);k.forEach(function(x){fetch(b+x,{mode:"no-cors",keepalive:true}).catch(function(){})})}catch(e){}})();</script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -470,15 +469,15 @@ section.watch .more { margin-top: 16px; }
       <a href="learn/">Learn</a>
       <a href="blog/">Blog</a>
       <div class="navdrop">
-        <a class="navlink" href="https://shop.bitdepth.audio/">Shop</a>
+        <a class="navlink" href="/go/shop/">Shop</a>
         <button type="button" class="navtog" aria-expanded="false" aria-haspopup="true" aria-label="Shop submenu"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
         <div class="navmenu">
-          <a href="https://shop.bitdepth.audio/products/complete-studio">Complete Studio · $39</a>
-          <a href="https://shop.bitdepth.audio/products/bloom">Bloom + 31 Plugins · $19</a>
-          <a href="https://shop.bitdepth.audio/collections/bundles">Studio Bundles · $29</a>
-          <a href="https://shop.bitdepth.audio/collections/plugins">Standalone Plugins · $14.99+</a>
-          <a href="https://shop.bitdepth.audio/products/halflife">Halflife (Mac) · $9.99</a>
-          <a href="https://shop.bitdepth.audio/">Storefront Home</a>
+          <a href="/go/complete-studio/">Complete Studio · $39</a>
+          <a href="/go/bloom/">Bloom + 31 Plugins · $19</a>
+          <a href="/go/collections/bundles/">Studio Bundles · $29</a>
+          <a href="/go/collections/plugins/">Standalone Plugins · $14.99+</a>
+          <a href="/go/halflife/">Halflife (Mac) · $9.99</a>
+          <a href="/go/shop/">Storefront Home</a>
           <a href="dashboard/">My Downloads &amp; Account</a>
         </div>
       </div>
@@ -497,7 +496,7 @@ section.watch .more { margin-top: 16px; }
     </nav>
     <nav class="cta" aria-label="Account and purchase">
       <a class="ghost" href="dashboard/">Downloads</a>
-      <a class="btn" id="buy" href="https://shop.bitdepth.audio/cart/72079486320662:1?payment=shop_pay">Get Bloom <span>· $19</span></a>
+      <a class="btn" id="buy" href="/go/bloom/checkout/">Get Bloom <span>· $19</span></a>
     </nav>
   </header>
 
@@ -507,7 +506,7 @@ section.watch .more { margin-top: 16px; }
       <h1>Bloom <em>DAW + 31 plugins.</em></h1>
       <p class="lede">Mac, Windows &amp; Linux. VST3, CLAP &amp; NAM. No DRM.</p>
       <div class="hero-actions" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
-        <a class="btn" href="https://shop.bitdepth.audio/cart/72079486320662:1?payment=shop_pay">Get Bloom + 31 Plugins · $19</a>
+        <a class="btn" href="/go/bloom/checkout/">Get Bloom + 31 Plugins · $19</a>
         <a class="ghost" href="bloom/try/" data-try-funnel>Try Live Free →</a>
       </div>
     </section>
@@ -657,7 +656,7 @@ section.watch .more { margin-top: 16px; }
       </article>
       </div>
       <div class="buyrow">
-        <a class="btn" href="https://shop.bitdepth.audio/cart/72079522496534:1?payment=shop_pay">Buy Halflife · $9.99</a>
+        <a class="btn" href="/go/halflife/checkout/">Buy Halflife · $9.99</a>
         <a class="ghost" href="halflife/">All 17 renders + free WAVs</a>
       </div>
     </div>
@@ -688,7 +687,7 @@ section.watch .more { margin-top: 16px; }
 <section class="why" id="why" aria-labelledby="why-h">
   <div class="products-h" style="margin-bottom:0">
     <h2 id="why-h" style="max-width:none;font-size:clamp(26px,3.6vw,40px)">One-time licenses. <em>No subscriptions. No iLok.</em></h2>
-    <a href="https://shop.bitdepth.audio/collections/plugins">Browse 31 standalone plugins ($14.99–$19.99) →</a>
+    <a href="/go/collections/plugins/">Browse 31 standalone plugins ($14.99–$19.99) →</a>
   </div>
   <div class="offers-grid">
     <article class="offer-card primary">
@@ -696,21 +695,21 @@ section.watch .more { margin-top: 16px; }
       <h3>Bloom DAW + All 31 Plugins</h3>
       <div class="offer-price">$19 <s>$79</s></div>
       <p>Full DAW + all 31 VST3/CLAP plugins (macOS, Windows &amp; Linux), NAM &amp; hardware capture, 44-tool MCP, and all v1 updates.</p>
-      <div class="offer-cta"><a class="btn" href="https://shop.bitdepth.audio/cart/72079486320662:1?payment=shop_pay">1-Click Shop Pay · $19</a><a class="ghost" href="https://shop.bitdepth.audio/products/bloom">Details</a></div>
+      <div class="offer-cta"><a class="btn" href="/go/bloom/checkout/">1-Click Shop Pay · $19</a><a class="ghost" href="/go/bloom/">Details</a></div>
     </article>
     <article class="offer-card studio">
       <span class="offer-tag">All-Access v1 Suite</span>
       <h3>Bitdepth Complete Studio</h3>
       <div class="offer-price">$39 <s>$149</s></div>
       <p>Everything we make: Bloom DAW + Halflife (Mac) + all 31 VST3/CLAP plugins + 4 upcoming v1 plugins (Howl, Tails, Delta, Pull).</p>
-      <div class="offer-cta"><a class="btn" href="https://shop.bitdepth.audio/cart/72091844411414:1?payment=shop_pay">Complete Studio · $39</a><a class="ghost" href="https://shop.bitdepth.audio/products/complete-studio">Details</a></div>
+      <div class="offer-cta"><a class="btn" href="/go/complete-studio/checkout/">Complete Studio · $39</a><a class="ghost" href="/go/complete-studio/">Details</a></div>
     </article>
     <article class="offer-card">
       <span class="offer-tag">Standalone Mac App</span>
       <h3>Halflife</h3>
       <div class="offer-price">$9.99 <s>$19.99</s></div>
       <p>Extreme 1×–100× paulstretch + seven switchable tape decay circuits for ambient beds, pads, and sound design.</p>
-      <div class="offer-cta"><a class="ghost" href="https://shop.bitdepth.audio/cart/72079522496534:1?payment=shop_pay">Buy Halflife · $9.99</a><a class="ghost" href="halflife/">Hear Demos</a></div>
+      <div class="offer-cta"><a class="ghost" href="/go/halflife/checkout/">Buy Halflife · $9.99</a><a class="ghost" href="halflife/">Hear Demos</a></div>
     </article>
     <article class="offer-card">
       <span class="offer-tag">Free Account · Instant Access</span>
@@ -724,7 +723,7 @@ section.watch .more { margin-top: 16px; }
   <div>
     <div class="products-h" style="margin-bottom:14px">
       <h3 style="margin:0;font:700 22px/1.2 var(--display)">Curated Studio Racks · <span style="color:var(--amber)">$29 each</span></h3>
-      <a href="https://shop.bitdepth.audio/collections/bundles">View all bundles on shop.bitdepth.audio →</a>
+      <a href="/go/collections/bundles/">View all bundles on shop.bitdepth.audio →</a>
     </div>
     <div class="bundle-grid">
     <article class="bundle-card">
@@ -732,8 +731,8 @@ section.watch .more { margin-top: 16px; }
       <p>Modern high-gain &amp; blooming clean amps, physical speaker cabinet modeling, 5-state ADAA fuzz, zero-sample waveguide guitar/bass DI, and NAM/capture playback.</p>
       <div class="bundle-pills"><a href="plugins/anvil/">Anvil</a><a href="plugins/halo/">Halo</a><a href="plugins/tolex/">Tolex</a><a href="plugins/strata/">Strata</a><a href="plugins/replica/">Replica</a><a href="plugins/alnico/">Alnico</a></div>
       <div class="offer-cta">
-        <a class="btn" href="https://shop.bitdepth.audio/cart/72092615082006:1?payment=shop_pay">1-Click Shop Pay · $29</a>
-        <a class="ghost" href="https://shop.bitdepth.audio/products/heavy-physical-rig">Details</a>
+        <a class="btn" href="/go/heavy-physical-rig/checkout/">1-Click Shop Pay · $29</a>
+        <a class="ghost" href="/go/heavy-physical-rig/">Details</a>
       </div>
     </article>
     <article class="bundle-card">
@@ -741,8 +740,8 @@ section.watch .more { margin-top: 16px; }
       <p>Halflife (100× paulstretch &amp; 7-circuit tape decay Mac app) plus 6 physical tape-loop, warped vinyl, clock-dive reverse, drawable time-warp, and audio pixel-sorting plugins.</p>
       <div class="bundle-pills"><a href="halflife/">Halflife App</a><a href="plugins/ribbon/">Ribbon</a><a href="plugins/saga/">Saga</a><a href="plugins/heirloom/">Heirloom</a><a href="plugins/worldline/">Worldline</a><a href="plugins/eddy/">Eddy</a><a href="plugins/streak/">Streak</a></div>
       <div class="offer-cta">
-        <a class="btn" href="https://shop.bitdepth.audio/cart/72092615376918:1?payment=shop_pay">1-Click Shop Pay · $29</a>
-        <a class="ghost" href="https://shop.bitdepth.audio/products/time-tape-decay-suite">Details</a>
+        <a class="btn" href="/go/time-tape-decay-suite/checkout/">1-Click Shop Pay · $29</a>
+        <a class="ghost" href="/go/time-tape-decay-suite/">Details</a>
       </div>
     </article>
     <article class="bundle-card">
@@ -750,8 +749,8 @@ section.watch .more { margin-top: 16px; }
       <p>Softmax-attention memory reverb, 96-neuron online reservoir dreaming, 12-string sympathetic waveguide harp, coupled resonator gardens, and calibrated 8-line FDN space.</p>
       <div class="bundle-pills"><a href="plugins/engram/">Engram</a><a href="plugins/revenant/">Revenant</a><a href="plugins/aeolian/">Aeolian</a><a href="plugins/smear/">Smear</a><a href="plugins/vault/">Vault</a></div>
       <div class="offer-cta">
-        <a class="btn" href="https://shop.bitdepth.audio/cart/72092615507990:1?payment=shop_pay">1-Click Shop Pay · $29</a>
-        <a class="ghost" href="https://shop.bitdepth.audio/products/living-space-neural-fx">Details</a>
+        <a class="btn" href="/go/living-space-neural-fx/checkout/">1-Click Shop Pay · $29</a>
+        <a class="ghost" href="/go/living-space-neural-fx/">Details</a>
       </div>
     </article>
     <article class="bundle-card">
@@ -759,8 +758,8 @@ section.watch .more { margin-top: 16px; }
       <p>40-band zero-latency auditory-masking auto-EQ, 8-band M/S dynamic resonance suppression, 4-topology multiband compression, psychoacoustic sub harmonics, and bit-exact spatial imaging.</p>
       <div class="bundle-pills"><a href="plugins/lucid/">Lucid</a><a href="plugins/contour/">Contour</a><a href="plugins/multiband-comp/">Multiband</a><a href="plugins/ballast/">Ballast</a><a href="plugins/undertow/">Undertow</a><a href="plugins/meridian/">Meridian</a></div>
       <div class="offer-cta">
-        <a class="btn" href="https://shop.bitdepth.audio/cart/72092615573526:1?payment=shop_pay">1-Click Shop Pay · $29</a>
-        <a class="ghost" href="https://shop.bitdepth.audio/products/zero-latency-mastering-chain">Details</a>
+        <a class="btn" href="/go/zero-latency-mastering-chain/checkout/">1-Click Shop Pay · $29</a>
+        <a class="ghost" href="/go/zero-latency-mastering-chain/">Details</a>
       </div>
     </article>
     <article class="bundle-card">
@@ -768,8 +767,8 @@ section.watch .more { margin-top: 16px; }
       <p>8-voice vowel formant &amp; stutter choir, 23 off-head acoustic drum-stick articulations, impossible steam/rotor physical modeling, 4-op FM, zero-sample guitar/bass DI, and 7-mode spiral tremolo.</p>
       <div class="bundle-pills"><a href="plugins/fracture/">Fracture</a><a href="plugins/splinter/">Splinter</a><a href="plugins/dynamo/">Dynamo</a><a href="plugins/opal/">Opal</a><a href="plugins/chime/">Chime</a><a href="plugins/alnico/">Alnico</a><a href="plugins/shiver/">Shiver</a></div>
       <div class="offer-cta">
-        <a class="btn" href="https://shop.bitdepth.audio/cart/72092615639062:1?payment=shop_pay">1-Click Shop Pay · $29</a>
-        <a class="ghost" href="https://shop.bitdepth.audio/products/surreal-instrument-collection">Details</a>
+        <a class="btn" href="/go/surreal-instrument-collection/checkout/">1-Click Shop Pay · $29</a>
+        <a class="ghost" href="/go/surreal-instrument-collection/">Details</a>
       </div>
     </article>
     </div>
@@ -859,10 +858,10 @@ section.watch .more { margin-top: 16px; }
     <div class="foot-col">
       <h3>Products &amp; Pricing</h3>
       <ul>
-        <li><a href="https://shop.bitdepth.audio/products/complete-studio">Complete Studio ($39)</a></li>
-        <li><a href="https://shop.bitdepth.audio/products/bloom">Bloom + 31 Plugins ($19)</a></li>
-        <li><a href="https://shop.bitdepth.audio/collections/bundles">Studio Bundles ($29)</a></li>
-        <li><a href="https://shop.bitdepth.audio/collections/plugins">Standalone Plugins ($14.99+)</a></li>
+        <li><a href="/go/complete-studio/">Complete Studio ($39)</a></li>
+        <li><a href="/go/bloom/">Bloom + 31 Plugins ($19)</a></li>
+        <li><a href="/go/collections/bundles/">Studio Bundles ($29)</a></li>
+        <li><a href="/go/collections/plugins/">Standalone Plugins ($14.99+)</a></li>
         <li><a href="halflife/">Halflife ($9.99)</a></li>
         <li><a href="bloom/">Bloom DAW</a></li>
         <li><a href="bloom/try/">Try Bloom Live ($0)</a></li>
@@ -886,7 +885,7 @@ section.watch .more { margin-top: 16px; }
     <div class="foot-col">
       <h3>Company</h3>
       <ul>
-        <li><a href="https://shop.bitdepth.audio/">Bitdepth Storefront</a></li>
+        <li><a href="/go/shop/">Bitdepth Storefront</a></li>
         <li><a href="dashboard/">Downloads &amp; Account</a></li>
         <li><a href="support/">Support &amp; Specs</a></li>
         <li><a href="privacy/">Privacy Policy</a></li>
