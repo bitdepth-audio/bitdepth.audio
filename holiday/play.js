@@ -1,7 +1,8 @@
-import {createWorld} from './world.js?v=market1';
+import {createWorld} from './world.js?v=items1';
 import {mountMap} from './map.js?v=2';
-import {mountFestival} from './festival/stages.js?v=5';
+import {mountFestival} from './festival/stages.js?v=6';
 import {openMarket} from './shop.js?v=1';
+import {mountItems,resolveLook} from './items.js?v=1';
 const $=id=>document.getElementById(id);
 const world=createWorld($('scene'),$('markers'),interact,true);window.frostlightWorld=world;
 const hud=document.querySelector('.hud-actions');
@@ -102,12 +103,13 @@ const wardrobe={
  scarf:['Scarf',['Amber','#ffc25e'],['Mint','#89e4cf'],['Sky','#83bfea'],['Rose','#ff889a'],['Cream','#f7efd9']],
  skin:['Skin',['Sand','#f0bc91'],['Umber','#673f31'],['Bronze','#9d6043'],['Caramel','#cd8f60'],['Peach','#ffe0bf']]
 };
-let look={};
+let look={},items=null;
 try{look=JSON.parse(localStorage.getItem('frostlight-look')||'{}')||{}}catch{}
 function dress(){
  for(const key of Object.keys(wardrobe))$('portrait').style.setProperty('--'+key,look[key]);
- for(const b of $('palette').querySelectorAll('button'))b.setAttribute('aria-pressed',String(look[b.dataset.part]===b.value));
- world.dress(look);
+ for(const b of $('palette').querySelectorAll('button'))b.setAttribute('aria-pressed',String((look[b.dataset.part]||'')===b.value));
+ // Patterns and sleds (village items) only once items.js says they may be worn.
+ world.dress(items?items.look(look):resolveLook(look,{patterns:[],sleds:[]}));
  try{localStorage.setItem('frostlight-look',JSON.stringify(look))}catch{$('saveNote').textContent='Your outfit stays until you leave this page.'}
 }
 for(const [key,[label,...colors]] of Object.entries(wardrobe)){
@@ -179,6 +181,7 @@ window.addEventListener('pointerdown',()=>{if(!ctx&&window.AudioContext){try{ctx
 window.addEventListener('keydown',()=>{if(!ctx&&window.AudioContext){try{ctx=new AudioContext()}catch{}}},{passive:true});
 import('./game.js?v=7').then(m=>m.startGame({world,ring,sky,play})).catch(e=>console.error(e));
 mountMap(world,document.querySelector('.world'));
+mountItems({world,look:()=>look,setLook:patch=>{Object.assign(look,patch);dress()},openCloset:()=>$('closet').showModal()}).then(m=>{items=m;if(m)dress()}).catch(e=>console.error(e));
 for(const a of document.querySelectorAll('#fest a.kit'))a.onclick=e=>{e.preventDefault();$('fest').close();openMarket('new-life-frostlight-remix-kit')};
 // Ambient wind: a soft, slowly breathing bed of filtered noise once audio is unlocked.
 const festival=mountFestival(world,()=>{

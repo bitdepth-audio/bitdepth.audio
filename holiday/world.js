@@ -106,13 +106,25 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   for(let j=0;j<7;j++){let a=j*2*Math.PI/7;pts.push([x+Math.cos(a)*r,.04,z+Math.sin(a)*r*.42])}
   add(pts,rand()>.5?'#c8e0dc':'#a5c7cc');
  }
+ // Sweater patterns (village items, items.js) drawn over the coat's four tiers. Cosmetic only.
+ function sweater(x,z,pat,coat){
+  for(let i=0;i<4;i++){
+   let a=.54*(1-i*.21)+.012,y=.55+i*.2125,hh=.2125;
+   if(pat.style==='stripes')box(x,y+.07,z,a,.07,a,pat.a);
+   else if(pat.style==='ribbon'){box(x,y,z,.07,hh,a+.004,pat.a);box(x,y,z,a+.004,hh,.07,pat.a)}
+   else if(pat.style==='band'&&i===1){box(x,y,z,a,hh,a,pat.a);for(let d=-1;d<=1;d++)box(x+d*.2,y+.07,z+a,.04,.07,.012,pat.b)}
+   else if(pat.style==='dots'&&i<3)for(let d=-1;d<=1;d+=2-(i%2)){box(x+d*a*.55,y+.08,z+a,.035,.05,.012,pat.a);box(x+d*a*.55,y+.08,z-a,.035,.05,.012,pat.a)}
+  }
+  if(pat.style==='ribbon')ball(x,1.05,z+.42,.08,pat.a);
+ }
  function person(x,z,kind,look={}){
-  let start=faces.length,coat=kind==='santa'?'#b63837':kind==='snow'?'#e3ede5':kind==='skater'?'#9c537e':look.coat||'#427d76';
+  let start=faces.length,coat=kind==='santa'?'#b63837':kind==='snow'?'#e3ede5':kind==='skater'?'#9c537e':look.pattern?.coat||look.coat||'#427d76';
   if(kind==='snow'){ball(x,.62,z,.63,'#dfede6');ball(x,1.42,z,.43,'#edf3eb');cone(x,1.77,z,.38,.3,'#284352');box(x,1.42,z+.42,.06,.06,.12,'#e8894a')}
   else{
    box(x-.22,0,z,.17,.65,.22,'#30404a');box(x+.22,0,z,.17,.65,.22,'#30404a');
    cone(x,.55,z,.54,.85,coat);ball(x,1.55,z,.35,look.skin||'#f1bb91');
    cone(x,1.78,z,.42,.53,look.hat||coat);ball(x,2.28,z,.12,'#f0ebd9');
+   if(kind==='player'&&look.pattern)sweater(x,z,look.pattern,coat);
    if(kind==='player'){
     box(x,1.17,z,.42,.15,.4,look.scarf||gold);
     box(x+.24, .84,z+.42,.085,.44,.05,look.scarf||gold);
@@ -150,8 +162,11 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  box(-8,1.84,-6.8,1.12,.12,.13,'#e4ae5e');
  const santa=person(-6,-5,'santa'),snow=person(7,-8,'snow'),avatar=person(0,0,'player'),skaterA=person(0,0,'skater'),skaterB=person(0,0,'santa');
  gift(-3,-3,'#b7474a');gift(4,-4,'#38877e');gift(2,-9,'#9c537e');gift(-5,-10,'#c15848');
- let avatarDirty=false;
- const sledMesh=(()=>{let a=faces.length;box(0,.05,0,.38,.12,.75,'#b83f42');box(-.3,0,0,.05,.08,.8,'#e6b86c');box(.3,0,0,.05,.08,.8,'#e6b86c');box(0,.17,.68,.38,.18,.07,'#b83f42');return faces.splice(a)})();
+ let avatarDirty=false,sledDirty=false;
+ const sledFaces=(body='#b83f42',runner='#e6b86c')=>{let a=faces.length;box(0,.05,0,.38,.12,.75,body);box(-.3,0,0,.05,.08,.8,runner);box(.3,0,0,.05,.08,.8,runner);box(0,.17,.68,.38,.18,.07,body);return faces.splice(a)};
+ const sledMesh=sledFaces();
+ // A paper lantern for the Frozen Lake (village items): wooden base and cap around a warm glow.
+ const lanternMesh=(()=>{let a=faces.length;box(0,0,0,.3,.1,.3,'#6b4a35');box(0,.1,0,.25,.44,.25,'#ffd27a');box(0,.54,0,.3,.08,.3,'#6b4a35');ball(0,.7,0,.06,'#ffe9b0');return faces.splice(a)})();
  // Collectible star shards: a spinning octahedron with a halo, bobbing above the snow.
  const starMesh=(()=>{let a=faces.length,t=[0,.42,0],b=[0,-.42,0],r=.3,ring=[[r,0,0],[0,0,r],[-r,0,0],[0,0,-r]];for(let i=0;i<4;i++){let p=ring[i],q=ring[(i+1)%4];add([t,p,q],i%2?'#ffd588':'#ffc778');add([b,q,p],i%2?'#ffc778':'#ffd588')}return faces.splice(a)})();
  const shadowMesh=(()=>{let a=faces.length,pts=[];for(let j=0;j<14;j++){let an=j*2*Math.PI/14;pts.push([Math.cos(an)*.62,.05,Math.sin(an)*.5])}add(pts,'#8fb1b6');return faces.splice(a)})();
@@ -165,6 +180,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  const NPC_LOOKS=[['Mira',{coat:'#526dbd',hat:'#e4eee6',scarf:'#ff889a',skin:'#9d6043'}],['Otto',{coat:'#d28a30',hat:'#287663',scarf:'#f7efd9',skin:'#f0bc91'}],['Juno',{coat:'#9c537e',hat:'#ffc25e',scarf:'#89e4cf',skin:'#673f31'}],['Pip',{coat:'#c44654',hat:'#383956',scarf:'#83bfea',skin:'#cd8f60'}],['Sven',{coat:'#338c80',hat:'#d24150',scarf:'#ffc25e',skin:'#ffe0bf'}]];
  const WAY=[[-3,0],[5,-2],[9,-4],[3,-10.5],[-6,-9.5],[-11,-4],[-14,3],[-4,9],[6,8],[13,2],[19,-6],[26,-6],[30,-12],[33,-2],[40,-3],[22,6],[12,-20],[-10,-20],[0,-24]];
  const npcs=NPC_LOOKS.map(([name,look],i)=>{let w=WAY[(i*4)%WAY.length];return {name,look,mesh:person(0,0,'player',look),x:w[0],z:w[1],to:(i*4+1)%WAY.length,h:0,walk:Math.random()*6,pause:0,wave:0}});
+ let signs=[];
  let gotStars=new Set(),bursts=[],beacons=[],waypoint=null,goals=[],carrying=false,speedMul=1,trail=null,tick=null,trailT=0;
  const carryMesh=(()=>{let a=faces.length;gift(0,0,'#c44654',false);return faces.splice(a).map(f=>({...f,pts:f.pts.map(p=>[p[0]*.5,p[1]*.5,p[2]*.5])}))})();
  // Three open pavilions on the south path.
@@ -336,7 +352,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    fwBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,fwBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(fwd),gl.STATIC_DRAW);
    bufs={};
    const up=(name,data)=>{let b=bufs[name]||gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);bufs[name]=b;b.n=data.length/7};
-   up('static',mesh(statics));up('avatar',mesh(avatar));up('lake',mesh(lake));up('gate',mesh(gate));up('skaterA',mesh(skaterA));up('skaterB',mesh(skaterB));up('star',mesh(starMesh));up('carry',mesh(carryMesh));up('sled',mesh(sledMesh));npcs.forEach((n,i)=>up('npc'+i,mesh(n.mesh)));up('shadow',mesh(shadowMesh));evolvedDirty=true;bufs.up=up;
+   up('static',mesh(statics));up('avatar',mesh(avatar));up('lake',mesh(lake));up('gate',mesh(gate));up('skaterA',mesh(skaterA));up('skaterB',mesh(skaterB));up('star',mesh(starMesh));up('carry',mesh(carryMesh));up('sled',mesh(sledMesh));up('lantern',mesh(lanternMesh));npcs.forEach((n,i)=>up('npc'+i,mesh(n.mesh)));up('shadow',mesh(shadowMesh));evolvedDirty=true;bufs.up=up;
    bufs.quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bufs.quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
    let s=new Float32Array(snowCount*4),r=1;for(let i=0;i<s.length;i++){r=(r*16807)%2147483647;s[i]=(r/2147483647)*(i%4===3?1:i%4===1?14:30)}
    snowBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,snowBuf);gl.bufferData(gl.ARRAY_BUFFER,s,gl.STATIC_DRAW);
@@ -350,6 +366,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   return {gl:true,draw(){
    if(gl.isContextLost())return;
    if(avatarDirty){bufs.up('avatar',mesh(avatar));avatarDirty=false}
+   if(sledDirty){bufs.up('sled',mesh(sledMesh));sledDirty=false}
    if(evolvedDirty){bufs.up('evolved',mesh(evolved.concat(...plots.values())));evolvedDirty=false}
    gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.DEPTH_BUFFER_BIT);
    // Sky.
@@ -362,6 +379,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    drawMesh(bufs.static,[0,0,0]);drawMesh(bufs.lake,[0,0,0]);if(!expanded)drawMesh(bufs.gate,[0,0,0]);if(bufs.evolved)drawMesh(bufs.evolved,[0,0,0]);for(let i=0;i<npcs.length;i++){let n=npcs[i];drawMesh(bufs.shadow,[n.x,0,n.z]);drawMesh(bufs['npc'+i],[n.x,Math.abs(Math.sin(n.walk))*.06+(n.wave>0?Math.abs(Math.sin(n.wave*10))*.25:0),n.z],n.h)}
    if(!firstPerson||overview){let py=hgt(player.x,player.z),sl=py>.05&&Math.hypot(vel.x,vel.z)>2.2,bob=sl?0:Math.abs(Math.sin(walk))*.07;drawMesh(bufs.shadow,[player.x,py,player.z]);if(sl)drawMesh(bufs.sled,[player.x,py,player.z],heading);drawMesh(bufs.avatar,[player.x,bob+py+(sl?.2:0),player.z],heading);if(carrying)drawMesh(bufs.carry,[player.x,2.55+bob+py+Math.sin(clock*4)*.06,player.z],heading+clock*.8)}
    for(const st of STARS)if(!gotStars.has(st.i))drawMesh(bufs.star,[st.x,1.25+hgt(st.x,st.z)+Math.sin(clock*2+st.i)*.18,st.z],clock*1.6+st.i);
+   if(expanded)for(const sg of signs)if(sg.mesh==='lantern')drawMesh(bufs.lantern,[sg.x,.02+Math.sin(clock*1.3+sg.n)*.04,sg.z],sg.n*.7);
    if(expanded){let a=clock*.45;drawMesh(bufs.skaterA,[36+Math.cos(a)*5.6,.06,-10+Math.sin(a)*3.4]);drawMesh(bufs.skaterB,[36+Math.cos(-a*.8+2)*3.2,.06,-10+Math.sin(-a*.8+2)*2.1])}
    for(const k of ['p','c','e'])gl.disableVertexAttribArray(P.a[k]);
    // Snow.
@@ -479,6 +497,12 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
     if(hide!==markerHidden[i]){el.classList.toggle('off',hide);markerHidden[i]=hide}
     if(!hide){placed.push([v[0]-bw,v[1]-bh,v[0]+bw,v[1]]);el.style.transform='translate3d('+v[0].toFixed(1)+'px,'+v[1].toFixed(1)+'px,0) translate(-50%,-100%) scale('+s.toFixed(3)+')'}
    }
+   // Signs (named stars, lantern names) after the landmarks, so they never cover one.
+   for(const sg of signs){let v=project([sg.x,sg.y,sg.z]),s=sg.mesh?Math.max(.7,Math.min(1,10/v[2])):.86,bw=(sg.w||=sg.el.offsetWidth||sg.text.length*7+16)*s/2+4,bh=28*s;
+    let hide=(sg.mesh==='lantern'&&!expanded)||!(v[2]>1&&v[0]>bw&&v[0]<w-bw&&v[1]>56&&v[1]<h-20)||blockers.some(r=>v[0]>r[0]&&v[0]<r[2]&&v[1]>r[1]&&v[1]<r[3])||placed.some(r=>v[0]+bw>r[0]&&v[0]-bw<r[2]&&v[1]>r[1]&&v[1]-bh<r[3]);
+    if(hide!==sg.hidden){sg.el.classList.toggle('off',hide);sg.hidden=hide}
+    if(!hide){placed.push([v[0]-bw,v[1]-bh,v[0]+bw,v[1]]);sg.el.style.transform='translate3d('+v[0].toFixed(1)+'px,'+v[1].toFixed(1)+'px,0) translate(-50%,-100%) scale('+s.toFixed(3)+')'}
+   }
   }
   schedule();
  }
@@ -593,7 +617,9 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   popBall(b){b.dead=true;for(let k=0;k<14;k++)bursts.push({x:b.x,y:b.y,z:b.z,vx:(Math.random()-.5)*4,vy:Math.random()*4,vz:(Math.random()-.5)*4,t:.3,s:.3,r:1,g:1,b:1})},
   goTo(x,z){target={x:Math.max(-24,Math.min(maxX(),x)),z:Math.max(-30,Math.min(20,z))};autoInteract=null;setOverview(false)},
   nearestStar(){let best=null;for(const st of STARS)if(!gotStars.has(st.i)){let d=Math.hypot(st.x-player.x,st.z-player.z);if(!best||d<best.d)best={...st,d}}return best},
-  dress(look){avatar.splice(0,avatar.length,...person(0,0,'player',look));avatarDirty=true},
+  dress(look){avatar.splice(0,avatar.length,...person(0,0,'player',look));avatarDirty=true;sledMesh.splice(0,sledMesh.length,...sledFaces(look.sled?.body,look.sled?.runner));sledDirty=true},
+  // Text in the world that is not a place to visit: [{x,y,z,text,mesh?}]. Lantern signs also draw a lantern on the lake.
+  setSigns(list){for(const sg of signs)sg.el.remove();signs=(list||[]).map((sg,n)=>{let el=document.createElement('span');el.className='marker sign off'+(sg.mesh?' sign-'+sg.mesh:'');el.textContent=sg.text;el.setAttribute('aria-hidden','true');markerRoot.append(el);return {...sg,n,el,hidden:true}})},
   setGPS(v){gps=v;target=null},setPosition(x,z){player.x=Math.max(-24,Math.min(maxX(),x));player.z=Math.max(-30,Math.min(20,z))},
   setWeather(kind){wxTarget=WX[kind]||WX.clear;worldEl.dataset.weather=WX[kind]?kind:'clear'},
   setExpanded(on){if(free||expanded===!!on)return;expanded=!!on;worldEl.classList.toggle('expanded',expanded);if(expanded)say('The Frozen Lake is open! Head east past the music hall.')},

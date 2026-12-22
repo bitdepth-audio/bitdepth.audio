@@ -25,8 +25,8 @@
 <link rel="stylesheet" href="holiday.css">
 <link rel="stylesheet" href="village.css?v=8">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Frostlight Village","url":"https://bitdepth.audio/holiday/","gamePlatform":"Web browser","isAccessibleForFree":true}</script>
-<script>if (new URLSearchParams(location.hash.slice(1)).get('pass')) location.replace('pass.html'+location.hash)</script>
-<link rel="stylesheet" href="festival/style.css?v=5">
+<script>{let t=new URLSearchParams(location.hash.slice(1)).get('pass');try{if(t&&/^frostlight-(weather|expansion|voice)$/.test(JSON.parse(atob(t.split('.')[0].replace(/-/g,'+').replace(/_/g,'/'))).p))location.replace('pass.html'+location.hash)}catch{}}</script>
+<link rel="stylesheet" href="festival/style.css?v=6">
 </head>
 <body>
 <main class="world" aria-label="Frostlight Village">
@@ -100,6 +100,7 @@
    <p>Up to three hours of festival music and lessons. Free to rewind.</p>
   </div>
   <div class="f-space"><strong>Pick the next sound</strong><small id="fClock">Connecting…</small></div>
+  <p id="fRequest" role="status"></p>
   <div id="fVotes"><button data-genre="riddim">Riddim <i>0</i></button><button data-genre="breaks">Breaks <i>0</i></button><button data-genre="house">House <i>0</i></button><button data-genre="ambient">Ambient <i>0</i></button></div>
   <p id="fBallot" role="status">The crowd chooses the next 30 seconds. Change your vote anytime.</p>
  </div>
@@ -133,5 +134,5 @@
  <p id="fNote" role="status"></p>
 </dialog>
 </main>
-<script type="module" src="play.js?v=market1"></script>
+<script type="module" src="play.js?v=items1"></script>
 </body></html>

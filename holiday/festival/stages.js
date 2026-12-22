@@ -75,8 +75,12 @@ export function mountFestival(world,quiet){
   if(!box.open||d.now<(room?.now||0))return;
   if(room?.round!==d.round){
    choice='';if(mode==='party')tune(d.winner||set[d.round%12]);
-   text('fBallot',d.winner?'The crowd chose '+titles[d.winner]+'. Vote for the next passage.':'Choose the next 30 seconds. Change your vote anytime.');
+   text('fBallot',d.request?'Song request: '+titles[d.request.genre]+', requested by '+d.request.by+'. Vote for the next passage.':d.winner?'The crowd chose '+titles[d.winner]+'. Vote for the next passage.':'Choose the next 30 seconds. Change your vote anytime.');
+   if(mode==='party'&&d.request)text('fDesc','Requested by '+d.request.by);
   }
+  // The stage board: the song request playing now and the next one (village items, items.mjs).
+  const board=d.request?'♫ Now: '+titles[d.request.genre]+' · requested by '+d.request.by:d.next?'♫ Up next: '+titles[d.next.genre]+' · requested by '+d.next.by:'';
+  if($('fRequest').textContent!==board)text('fRequest',board);
   room=d;localEnd=Date.now()+d.until-d.now;
   for(const el of votes){el.disabled=false;el.querySelector('i').textContent=d.votes[el.dataset.genre];el.setAttribute('aria-pressed',String(choice===el.dataset.genre))}
   text('fPlaces',Object.entries(d.places).map(([s,n])=>s+' · '+n).join('    ')||'No regions shared yet.');

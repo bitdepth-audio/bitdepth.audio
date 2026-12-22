@@ -54,6 +54,21 @@ FROSTLIGHT = {
                              "For good, on this device", ONLY_YOU, {"market": False}),
     "frostlight-voice": ("Voice Pass", "7 days of 1:1 voice calls with adults who accept your call. Adults only.",
                          "7 days", "Only the people you call", {"market": False, "adult": True}),
+    # Village items (holiday/items.js, items.mjs). Their effect is in the festival game, so they
+    # go on the stalls once the feed lists them.
+    "frostlight-name-a-star": ("Name a Star", "One star in the Frostlight sky with the name you choose on it.",
+                               "30 days from when you name it", "Everyone in the village", {}),
+    "frostlight-song-request": ("Song Request", "Your pick of the festival's four sounds plays on the Party stage for one 30-second round, "
+                                "the next free one, with your name on the stage board.",
+                                "One 30-second round", "Everyone at the Party stage", {}),
+    "frostlight-gifts-for-everyone": ("Gifts for Everyone", "Everyone in the village in the next 2 minutes gets the Gift Wrap sweater "
+                                      "for their character, with a note saying it is from you. Cosmetic only.",
+                                      "24 hours for each player", "Everyone in the village", {}),
+    "frostlight-patterns": ("Sweater & Sled Patterns", "Three sweater patterns and three sled colours for your character. "
+                            "Cosmetic only: no speed or other advantage.",
+                            "For good, on this device", "You, on your screen", {}),
+    "frostlight-lantern": ("Lantern on the Lake", "A glowing lantern on the Frozen Lake with the name you choose on it.",
+                           "All season, until January 6, 2027", "Everyone who visits the lake", {}),
 }
 
 
