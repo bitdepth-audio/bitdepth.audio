@@ -1,3 +1,4 @@
+import {store} from '../store.js';
 const $=s=>document.getElementById(s);
 const gold='#ffdd83',mint='#95ffda',ink='#112443',rose='#ff93ab',violet='#bcb4ff';
 const tau=Math.PI*2, pulse=60/72;
@@ -7,7 +8,7 @@ export function arcade({world,music,startSong}){
  const heading=$('peaTitle'),hint=$('peaHint'),counts=$('peaCount'),panel=$('peaKeys');
  const stars=Array.from({length:86},()=>[Math.random()*600,Math.random()*243,Math.random()*2+.5]);
  let mode='idle',score=0,clock=0,raf=0,last=0,ship=1,target=1,notes=[],next=0,show=0,lit=-1,litUntil=0,drop=0,flash=[],ctx,best=0,waiting=false,hitId=-1,tally=0;
- try{best=Number(localStorage.getItem('frostlight-pea-medals'))||0}catch{}
+ best=Number(store.get('frostlight-pea-medals'))||0;
  const card=()=>{$('peaMedal').textContent=best>=3?'✦ Aurora champion':best?best+' / 3 stars earned':'Three games inside one ship'};
  card();
  const say=s=>{hint.textContent=s};
@@ -95,7 +96,7 @@ export function arcade({world,music,startSong}){
   if(score===6)win(3);
  }
  function win(n){
-  best=Math.max(n,best);try{localStorage.setItem('frostlight-pea-medals',String(best))}catch{}card();
+  best=Math.max(n,best,store.update('frostlight-pea-medals',s=>Math.max(Number(s)||0,n)));card();
   setup('won',['','A hatch opens!','A hidden dance floor!','Aurora champion'][n],['','Five stars power the saucer. A tune is waiting inside.','You cracked the code. Now light the bells on the dance floor.','The Snow Peas light the sky for you. You earned '+tally+' of 12 beat points.'][n]);
   counts.textContent='★'.repeat(n)+'☆'.repeat(3-n);burst(300,104);
   world.burst(6,12,[.5,.94,.98],n*7);

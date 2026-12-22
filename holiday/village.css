@@ -44,6 +44,18 @@ main.world{height:100vh;height:100dvh;width:100%;border:0}
 @media(max-width:370px){.world .game-controls{grid-template-columns:repeat(3,36px)}.world .game-controls button{padding:6px;min-width:0}.hud-actions>button{padding:8px 6px}.world-title{left:8px}.world-title h1{font-size:19px}}
 @media(max-height:510px){.world-title .eyebrow,.game-guide.faded{display:none}.world-title h1{font-size:24px}.quest-tracker{top:55px}.game-guide{max-width:280px}.quest-tracker button{padding:3px 0}.world-title{top:8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#extras path{display:none}
+#extras[data-style=crown] .crown,#extras[data-style=fox] .fox,#extras[data-style=phones] .phones{display:block}
+#snowshop{margin-top:14px;background:#142f38;border:1px solid #345760;border-radius:14px;padding:12px 14px}
+#snowshop summary{cursor:pointer;color:var(--gold2);font-weight:650;font-size:14px}
+#balance{float:right;color:var(--mint)}
+#goods>div{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:6px 0;border-top:1px solid #ffffff17}
+#goods button{background:#214954;color:#d4fff4;font-size:13px;padding:8px 12px}
+#goods button:disabled{color:#b2bec0;background:#19333c;cursor:default}
+#receipt{color:var(--mint);font-size:12px}
+#history summary{font-size:12px;color:#c3d2d1;margin-top:12px}
+#closet #ledger{list-style:none;padding:0;font-variant-numeric:tabular-nums;white-space:pre-wrap}
+@media(max-width:370px){#wardrobe{font-size:11px;padding-inline:3px}}
 
 .world:not(.first-person) .crosshair{display:none}
 #stars{background:linear-gradient(135deg,#3b2e14ee,#5a4219ee);color:#ffe4a3;border-color:#f4c680}
@@ -122,4 +134,18 @@ main.world{height:100vh;height:100dvh;width:100%;border:0}
  .world .touch::after{content:'Walk';grid-column:1;grid-row:1;align-self:end;justify-self:center;font:700 12px Inter,system-ui,sans-serif;color:#fff1cc;text-shadow:0 1px 3px #000}
  .world .game-guide{bottom:128px}
  .g-throw::after{content:'Throw';position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;font:700 12px Inter,system-ui,sans-serif;color:#fff1cc;text-shadow:0 1px 3px #000}
+}
+.world #toSlope{position:absolute;z-index:5;top:16px;right:236px;min-height:46px;padding:0 18px;border-radius:15px;background:#ffdc94;color:#162341;border:1px solid #fff4c9;font-size:14px;font-weight:750;box-shadow:0 5px 14px #08142342}
+.world.game-mode.menu-open .quest-tracker{display:block;top:90px;left:16px}
+.world.game-mode.menu-open .world-title{visibility:hidden}
+@media(max-width:760px){
+ .world #toSlope{top:auto;right:auto;bottom:16px;left:50%;transform:translateX(-50%);min-height:44px;padding:0 14px;font-size:13px;white-space:nowrap}
+ .world.game-mode.menu-open .quest-tracker{top:126px;left:10px}
+ .world.game-mode.menu-open .game-controls{top:126px;max-width:44vw}
+ .world.game-mode.menu-open .hud-actions{max-height:calc(100% - 248px);overflow:auto}
+}
+@media(max-width:460px){.world #toSlope{left:auto;right:12px;bottom:150px;transform:none}}
+@media(max-width:359px){
+ .world .g-info small{font-size:9px}
+ .world #toSlope{padding:0 6px;font-size:12px}
 }

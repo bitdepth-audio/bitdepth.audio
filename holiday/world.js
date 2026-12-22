@@ -1,9 +1,12 @@
+import {elfTeam,guideElves} from './elves.js';
 import {makeWorldRules} from './world-rules.js';
 import {sleighProgress} from './season.js?v=1';
+import {store} from './store.js';
 // Frostlight Village: a compact scene graph rendered with WebGL (Canvas 2D fallback).
 export function createWorld(canvas, markerRoot, interact, free = false) {
+ const elves=free?elfTeam():[];
  const keys=new Set(), player={x:0,z:6}, faces=[];
- let seed=71,w=1,h=1,dpr=1,clock=0,last=0,gps=null,target=null,yaw=0,pitch=-.03,overview=false,firstPerson=false,heading=Math.PI,vel={x:0,z:0},camFresh=true,celebrating=false,stepPhase=0,autoInteract=null,dragging=false,px=0,py=0,walk=0,visible=true,raf=0,updates=0;
+ let suspended=false,seed=71,w=1,h=1,dpr=1,clock=0,last=0,gps=null,target=null,yaw=0,pitch=-.03,overview=false,firstPerson=false,heading=Math.PI,vel={x:0,z:0},camFresh=true,celebrating=false,stepPhase=0,autoInteract=null,dragging=false,px=0,py=0,walk=0,visible=true,raf=0,updates=0;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,coarse=matchMedia('(pointer: coarse)').matches;
  const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
  const add=(pts,color)=>faces.push({pts,color});
@@ -48,6 +51,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   let x=(rand()-.5)*90,z=(rand()-.68)*80;
   if(Math.abs(x)<10&&z>-23&&z<8)continue;
   if(Math.hypot(x+15,z-13)<9.5)continue;
+  if(free&&x>-22&&x<45&&z>-10&&z<7)continue;
   if(Math.hypot(x-36,z+10)<11||Math.hypot(x-44,z+1)<4)continue;
   const treeSize=.55+rand()*.85;
   if(x>2&&x<24&&z>6&&z<18)continue;
@@ -115,6 +119,21 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    cone(x,.55,z,.54,.85,coat);ball(x,1.55,z,.35,look.skin||'#f1bb91');
    cone(x,1.78,z,.42,.53,look.hat||coat);ball(x,2.28,z,.12,'#f0ebd9');
    if(kind==='player'){
+    if(look.accessory==='crown'){
+     box(x,2.06,z,.39,.15,.36,gold);
+     for(const dx of [-.31,0,.31])box(x+dx,2.18,z+.30,.07,.22,.06,'#ffda7f');
+    }else if(look.accessory==='fox'){
+     for(const dir of [-1,1]){
+      cone(x+dir*.32,2.03,z,.16,.46,'#d97336');
+      box(x+dir*.32,2.09,z+.15,.085,.18,.025,'#ffdeb3');
+     }
+    }else if(look.accessory==='phones'){
+     box(x,2.17,z,.50,.09,.1,'#222f46');
+     for(const dir of [-1,1]){
+      box(x+dir*.45,1.6,z,.06,.6,.10,'#222f46');
+      box(x+dir*.46,1.42,z,.14,.36,.23,'#5ce2cd');
+     }
+    }
     box(x,1.17,z,.42,.15,.4,look.scarf||gold);
     box(x+.24, .84,z+.42,.085,.44,.05,look.scarf||gold);
     for(const dir of [-1,1]){
@@ -153,9 +172,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  gift(-3,-3,'#b7474a');gift(4,-4,'#38877e');gift(2,-9,'#9c537e');gift(-5,-10,'#c15848');
  let avatarDirty=false;
  const sledFaces=(body='#b83f42',runner='#e6b86c')=>{let a=faces.length;box(0,.05,0,.38,.12,.75,body);box(-.3,0,0,.05,.08,.8,runner);box(.3,0,0,.05,.08,.8,runner);box(0,.17,.68,.38,.18,.07,body);return faces.splice(a)};
- const sledMesh=sledFaces();
- // Faces that build({box,ball,cone}) adds around the origin (village items).
- const shape=build=>{let a=faces.length;build({box,ball,cone});return faces.splice(a)};
+ const sledMesh=sledFaces(),shape=build=>{let a=faces.length;build({box,ball,cone});return faces.splice(a)};
  // Santa's sleigh and three reindeer for the Christmas flyover, facing +z like the sled.
  const sleighMesh=(()=>{let a=faces.length;box(0,0,0,.6,.35,1,'#b83f42');box(0,.35,-.7,.6,.45,.3,'#b83f42');box(-.5,-.15,0,.06,.08,1.2,'#e6b86c');box(.5,-.15,0,.06,.08,1.2,'#e6b86c');
   box(0,.35,-.1,.28,.5,.25,'#b63837');ball(0,1,-.1,.2,'#f0bc91');box(0,1.17,-.1,.22,.12,.22,'#b63837');ball(0,1.36,-.1,.07,'#fff3d4');box(0,.35,.45,.38,.4,.3,'#c15848');box(0,.55,.45,.06,.25,.31,'#f5c675');
@@ -247,6 +264,27 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   box(24.2,1.2,-6,.06,1,.9,'#e6b86c');box(24.28,1.45,-6,.03,.5,.6,'#694333');
  }
  const gate=faces.splice(0);
+ // Hats, striped mittens and two parcel states share the same few meshes.
+ function elfModel(i,parcel){
+  const start=faces.length,coat=['#ba333d','#318965','#5683c4','#cb692b'][i],trim=['#37b687','#e24d48','#ffca72','#87dbc9'][i],skin=['#efb185','#a96543','#ffcd99','#865136'][i];
+  for(const dir of [-1,1]){
+   box(.13*dir,.03,0,.085,.3,.09,'#313b48');
+   box(.13*dir,.02,.04,.109,.12,.155,'#613e31');
+   box(.285*dir,.34,.03,.07,.25,.1,coat);
+   box(.285*dir,.32,.11,.08,.11,.1,trim);
+  }
+  box(0,.24,0,.224,.39,.17,coat);box(0,.26,0,.229,.07,.175,'#432e25');
+  box(0,.55,0,.25,.11,.21,trim);box(0,.66,0,.236,.32,.216,skin);
+  for(const dir of [-1,1]){
+   box(.255*dir,.76,0,.055,.12,.07,skin);
+   box(.096*dir,.76,.216,.027,.065,.014,'#222539');
+  }
+  box(0,.9,0,.275,.09,.25,'#fff5d0');cone(0,.99,0,.24,.39,coat);ball(0,1.38,0,.066,'#ffd588');
+  if(parcel){box(0,.32,-.245,.195,.34,.12,trim);box(0,.32,-.37,.034,.35,.014,gold);box(0,.46,-.25,.2,.055,.134,gold)}
+  return faces.splice(start);
+ }
+ const models=Array.from({length:8},(_,i)=>elfModel(i%4,i>3));
+ const elfHeight=a=>.04+(a.skate?.10:a.delay>0||reduced?0:Math.abs(Math.sin(a.step))*.065);
  let evolved=[],evolutionEpoch=-1,evolvedDirty=true;
  const plots=new Map();
  function buildPlot(author,plan){
@@ -306,14 +344,6 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  function project(p){let v=sub(p,C.cam),d=dot(v,C.forward);return [w*.5+dot(v,C.right)*C.scale/d,h*C.cy-dot(v,C.up)*C.scale/d,d]}
  // The same projection into an object's x, y, d: no allocation.
  function projectTo(x,y,z,o){let c=C.cam,F=C.forward,R=C.right,U=C.up,vx=x-c[0],vy=y-c[1],vz=z-c[2],d=vx*F[0]+vy*F[1]+vz*F[2];o.x=w*.5+(vx*R[0]+vy*R[1]+vz*R[2])*C.scale/d;o.y=h*C.cy-(vx*U[0]+vy*U[1]+vz*U[2])*C.scale/d;o.d=d}
- // Is a sphere at least partly on screen? Distance to each side plane of the same pinhole view.
- function onScreen(x,y,z,r){
-  let c=C.cam,F=C.forward,R=C.right,U=C.up,vx=x-c[0],vy=y-c[1],vz=z-c[2],d=vx*F[0]+vy*F[1]+vz*F[2];
-  if(d<-r)return false;
-  let kx=w*.5/C.scale,kt=h*C.cy/C.scale,kb=h*(1-C.cy)/C.scale,sx=Math.abs(vx*R[0]+vy*R[1]+vz*R[2]),sy=vx*U[0]+vy*U[1]+vz*U[2];
-  return sx-kx*d<=r*Math.sqrt(1+kx*kx)&&sy-kt*d<=r*Math.sqrt(1+kt*kt)&&-sy-kb*d<=r*Math.sqrt(1+kb*kb);
- }
-
  // Per-face lighting is baked into vertex colours; glowing colours are flagged.
  const glow={'#ffca72':1,'#ffd588':1,'#ffd18a':1,'#66cfbd':1,'#ffc778':2,'#81efcf':2};
  const L=norm([.35,.85,.4]);
@@ -342,161 +372,100 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   return {data,chunks};
  }
  const staticChunks=chunked(statics);
- const instData=new Float32Array(64*4),copy=(i,x,y,z,rot)=>{i*=4;instData[i]=x;instData[i+1]=y;instData[i+2]=z;instData[i+3]=rot};
- const renderer=makeGL()||make2D();
-
- function makeGL(){
-  // WebGL2 where there is one (native VAOs and instancing), WebGL1 with their extensions, then without them.
-  const opts={antialias:!(coarse&&(devicePixelRatio||1)>=2),alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:false};
-  let gl,gl2=false;for(const k of ['webgl2','webgl']){try{gl=canvas.getContext(k,opts)}catch{}if(gl){gl2=k==='webgl2';break}}
-  if(!gl)return null;
-  const sh=(type,src)=>{let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s};
-  const prog=(vs,fs)=>{let p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.bindAttribLocation(p,0,'p');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
-   let u={},a={};for(let i=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i--;){let n=gl.getActiveUniform(p,i).name;u[n]=gl.getUniformLocation(p,n)}
-   for(let i=gl.getProgramParameter(p,gl.ACTIVE_ATTRIBUTES);i--;){let n=gl.getActiveAttrib(p,i).name;a[n]=gl.getAttribLocation(p,n)}return {p,u,a}};
-  const CAM='uniform vec3 cam,R,U,F;uniform float S,W,H,CY;\nvec4 proj(vec3 q){vec3 v=q-cam;float d=dot(v,F);return vec4(2.*S/W*dot(v,R),2.*S/H*dot(v,U)+(1.-2.*CY)*d,1.0012*d-.3,d);}\n';
-  const NPCS=Math.max(1,npcs.length);
-  let P,sky,snowP,fw,fwBuf,glowP,glowBuf,glowCap=0,bufs={},snowBuf,snowCount=reduced?300:1000,inst,vx,instBuf,starBuf,starSet=null,starSize=-1,nStars=0,chunks=[],lay={};
-  const npcO=new Float32Array(NPCS*4),starData=new Float32Array(STARS.length*8);
-  // GL2 natively, else the WebGL1 extensions; without them each draw binds its attributes as before.
-  const vao=()=>gl2?gl.createVertexArray():vx?vx.createVertexArrayOES():null;
-  const bindVao=v=>gl2?gl.bindVertexArray(v):vx&&vx.bindVertexArrayOES(v);
-  const divisor=(i,d)=>gl2?gl.vertexAttribDivisor(i,d):inst.vertexAttribDivisorANGLE(i,d);
-  const drawInst=(n,count)=>gl2?gl.drawArraysInstanced(gl.TRIANGLES,0,n,count):inst.drawArraysInstancedANGLE(gl.TRIANGLES,0,n,count);
-  // A vertex layout is recorded once into a VAO; with no VAO it is replayed for each draw and undone after.
-  function layout(attach){let l={attach,on:[],vao:vao()};if(l.vao){bindVao(l.vao);attach(l);bindVao(null)}return l}
-  function attr(l,loc,buf,size,stride,off,div){if(loc===undefined||loc<0)return;gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,size,gl.FLOAT,false,stride,off);if(div)divisor(loc,1);l.on.push(loc,div?1:0)}
-  function use(l){if(l.vao)bindVao(l.vao);else{l.on.length=0;l.attach(l)}}
-  function done(l){if(l.vao)return;for(let i=0;i<l.on.length;i+=2){gl.disableVertexAttribArray(l.on[i]);if(l.on[i+1])divisor(l.on[i],0)}}
-  const meshAttrs=(l,b)=>{attr(l,P.a.p,b,3,28,0);attr(l,P.a.c,b,3,28,12);attr(l,P.a.e,b,1,28,24)};
-  const meshL=b=>lay[b.name]||(lay[b.name]=layout(l=>meshAttrs(l,b)));
-  const fwShows=[[0,0,0,0],[1.4,40,0,-8]],fwCyc=[];
-  function init(){
-   P=prog(CAM+'attribute vec3 p;attribute vec3 c;attribute float e;attribute vec4 o;attribute float k;uniform vec4 npc['+NPCS+'];uniform float fd,ia,ta;varying vec3 vc;varying float ve,vf,vh;void main(){vec4 m=k<-.5?o:npc[int(k+.5)];if(ia>.5){m.y+=sin(ta*2.+m.w)*.18;m.w=ta*1.6+m.w;}float cr=cos(m.w),sr=sin(m.w);vec3 q=vec3(p.x*cr+p.z*sr,p.y,-p.x*sr+p.z*cr)+m.xyz;gl_Position=proj(q);vc=c;ve=e;float d=length(q-cam);vf=1.-exp(-pow(d*fd,1.55));vh=q.x*1.7+q.z*2.3+q.y*3.1;}',
-    'precision mediump float;uniform vec3 fogc,tint;uniform float t;varying vec3 vc;varying float ve,vf,vh;void main(){vec3 c=vc;float f=vf;if(ve>1.5){c*=.8+.5*(.5+.5*sin(t*2.4+vh));f*=.45;}else if(ve>.5){c*=1.12;f*=.55;}else c*=tint;gl_FragColor=vec4(mix(c,fogc,f),1.);}');
-   sky=prog('attribute vec2 p;void main(){gl_Position=vec4(p,.9999,1.);}',
-    'precision highp float;uniform vec3 R,U,F,fogc;uniform float S,W,H,CY,D,t,aur,star,warm;\n'+
-    'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\n'+
-    'void main(){float sx=gl_FragCoord.x/D,sy=H-gl_FragCoord.y/D;vec3 dir=normalize(F+R*(sx-W*.5)/S+U*(H*CY-sy)/S);float el=dir.y,az=atan(dir.x,-dir.z);\n'+
-    'vec3 col=mix(fogc,vec3(.36,.6,.62),smoothstep(0.,.12,el));col=mix(col,vec3(.13,.3,.38),smoothstep(.08,.34,el));col=mix(col,vec3(.05,.12,.18),smoothstep(.3,.85,el));\n'+
-    'if(el<0.)col=mix(fogc,vec3(.62,.78,.8),smoothstep(0.,-.4,el));\n'+
-    'vec3 gold=mix(fogc,vec3(.98,.62,.46),smoothstep(0.,.1,el));gold=mix(gold,vec3(.52,.36,.5),smoothstep(.08,.32,el));gold=mix(gold,vec3(.14,.13,.27),smoothstep(.3,.85,el));col=mix(col,el<0.?col:gold,warm);\n'+
-    'col=mix(col,col*vec3(.55,.62,.8),clamp(star-1.,0.,1.)*smoothstep(-.05,.2,el));\n'+
-    'if(el>-.02&&el<.75&&aur>0.)for(int k=0;k<2;k++){float fk=float(k);float c=.3+fk*.09+.05*sin(az*2.3+t*.05+fk*2.)+.025*sin(az*6.1-t*.09);float b=exp(-pow((el-c)/(.045+fk*.02),2.));float st=.55+.45*sin(az*48.+sin(az*4.+t*.17)*5.+fk);\n'+
-    'vec3 ac=mix(vec3(.42,.95,.74),vec3(.62,.6,.98),smoothstep(-.03,.07,el-c)+fk*.4);col+=ac*b*st*(.42-fk*.17)*aur*smoothstep(-.02,.1,el);}\n'+
-    'if(el>.04){vec2 g=vec2(az*52.,el*104.);vec2 cl=floor(g);float hs=hash(cl);if(hs>1.-.028*max(star,.3)){vec2 o=fract(g)-.5-(vec2(hash(cl+3.),hash(cl+7.))-.5)*.6;float s=smoothstep(.16,0.,length(o))*(.55+.45*sin(t*(1.5+hs*3.)+hs*90.))*min(star,1.6);col+=vec3(.9,.97,1.)*s*smoothstep(.04,.25,el);}}\n'+
-    'vec3 md=normalize(vec3(.62,.3,-.72));float m=dot(dir,md);col+=vec3(1.,.95,.82)*(smoothstep(.9997,.99982,m)*.9+pow(max(m,0.),500.)*.25+pow(max(m,0.),30.)*.06)*clamp(star*1.5,0.,1.);\n'+
-    'gl_FragColor=vec4(col,1.);}');
-   snowP=prog(CAM+'attribute vec4 p;uniform float t,D,sp,wind,am;varying float va;void main(){vec3 box=vec3(30.,14.,30.);vec3 q=p.xyz+vec3(sin(t*.6+p.w*20.)*.7+t*wind*(.6+p.w*.8),-t*sp*(.7+p.w*.8),cos(t*.4+p.w*13.)*.5);q=mod(q-cam+box*.5,box)-box*.5+cam;q.y=mod(q.y,14.)-1.;vec4 c=proj(q);gl_Position=c;float d=max(c.w,.3);gl_PointSize=clamp((.035+p.w*.04)*S/d*D,1.,9.*D);va=am*clamp(1.2-d/40.,0.,1.)*(.55+p.w*.45);}',
-    'precision mediump float;varying float va;void main(){vec2 c=gl_PointCoord-.5;float a=smoothstep(.5,.15,length(c))*va;gl_FragColor=vec4(1.,1.,1.,a);}');
-   fw=prog(CAM+'attribute vec4 a;uniform float t,D;varying vec3 vcol;varying float va;uniform vec3 fc;float h(float n){return fract(sin(n)*43758.5453);}void main(){float b=a.w,per=2.8,ph=t/per+b*.37,cyc=floor(ph),f=fract(ph),sd=cyc*7.13+b*3.1;vec3 c=vec3(fc.x+(h(sd)-.5)*12.,13.+h(sd+1.)*6.,fc.z+(h(sd+2.)-.5)*8.);float e=1.-pow(1.-min(f*1.6,1.),3.);vec3 q=c+a.xyz*e*(4.5+h(sd+3.)*2.5)-vec3(0.,f*f*3.5,0.);vec4 cp=proj(q);gl_Position=cp;gl_PointSize=clamp(.16*S/max(cp.w,1.)*D,1.,10.*D);float k=h(sd+4.);vcol=k<.25?vec3(1.,.78,.42):k<.5?vec3(.5,1.,.84):k<.75?vec3(1.,.45,.5):vec3(.75,.68,1.);va=pow(1.-f,1.4)*step(.04,f);}',
-    'precision mediump float;varying vec3 vcol;varying float va;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(vcol*va*smoothstep(.5,0.,d)*1.6,1.);}');
-   glowP=prog(CAM+'attribute vec4 a;attribute vec4 c;uniform float D,sb,ta;varying vec4 vc;void main(){vec3 q=a.xyz;float s=a.w;vc=c;if(sb>.5){q.y+=sin(ta*2.+a.w)*.18;s=1.6;vc.a*=.75+.25*sin(ta*3.+a.w*1.7);}vec4 cp=proj(q);gl_Position=cp;gl_PointSize=clamp(s*S/max(cp.w,.5)*D,1.,90.*D);}',
-    'precision mediump float;varying vec4 vc;void main(){float d=length(gl_PointCoord-.5)*2.;float g=pow(max(0.,1.-d),2.2);gl_FragColor=vec4(vc.rgb*vc.a*g,1.);}');
-   glowBuf=gl.createBuffer();glowCap=0;
-   // Stars and shadows draw as instances: one call each, an offset and turn per copy.
-   inst=gl2||gl.getExtension('ANGLE_instanced_arrays');vx=gl2?null:gl.getExtension('OES_vertex_array_object');lay={};starSet=null;
-   instBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,instBuf);gl.bufferData(gl.ARRAY_BUFFER,instData.byteLength,gl.DYNAMIC_DRAW);
-   starBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,starBuf);gl.bufferData(gl.ARRAY_BUFFER,starData.byteLength,gl.DYNAMIC_DRAW);
-   let fwd=[];for(let b=0;b<6;b++)for(let i=0;i<70;i++){let u=Math.random()*2-1,th=Math.random()*Math.PI*2,r=Math.sqrt(1-u*u);fwd.push(r*Math.cos(th),u,r*Math.sin(th),b)}
-   fwBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,fwBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(fwd),gl.STATIC_DRAW);
-   bufs={};
-   const up=(name,data)=>{let b=bufs[name]||gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);bufs[name]=b;b.name=name;b.n=data.length/7};
-   up('static',staticChunks.data);chunks=staticChunks.chunks;up('avatar',mesh(avatar));up('lake',mesh(lake));up('gate',mesh(gate));up('skaterA',mesh(skaterA));up('skaterB',mesh(skaterB));up('star',mesh(starMesh));up('carry',mesh(carryMesh));up('sled',mesh(sledMesh));up('sleigh',mesh(sleighMesh));up('shadow',mesh(shadowMesh));
-   // The villagers share one buffer; k picks each vertex's offset and turn from the npc uniforms, so they draw in one call.
-   {let parts=npcs.map(n=>mesh(n.mesh)),all=new Float32Array(parts.reduce((a,m)=>a+m.length,0)),ks=new Float32Array(all.length/7),o=0;
-    parts.forEach((m,i)=>{all.set(m,o);ks.fill(i,o/7,(o+m.length)/7);o+=m.length});up('npcs',all);let kb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,kb);gl.bufferData(gl.ARRAY_BUFFER,ks,gl.STATIC_DRAW);
-    lay.npcs=layout(l=>{meshAttrs(l,bufs.npcs);attr(l,P.a.k,kb,1,0,0)})}
-   // Shadows copy offsets from instBuf; stars from starBuf, which holds each star's rest position and index and changes only when one is picked up.
-   if(inst){lay.shadow=layout(l=>{meshAttrs(l,bufs.shadow);attr(l,P.a.o,instBuf,4,0,0,true)});lay.star=layout(l=>{meshAttrs(l,bufs.star);attr(l,P.a.o,starBuf,4,32,0,true)})}
-   lay.starGlow=layout(l=>{attr(l,glowP.a.a,starBuf,4,32,0);attr(l,glowP.a.c,starBuf,4,32,16)});evolvedDirty=true;bufs.up=up;
-   bufs.quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bufs.quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-   let s=new Float32Array(snowCount*8),r=1;for(let i=0;i<s.length;i++){r=(r*16807)%2147483647;s[i]=(r/2147483647)*(i%4===3?1:i%4===1?14:30)}
-   snowBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,snowBuf);gl.bufferData(gl.ARRAY_BUFFER,s,gl.STATIC_DRAW);
-   lay.sky=layout(l=>attr(l,sky.a.p,bufs.quad,2,0,0));lay.snow=layout(l=>attr(l,snowP.a.p,snowBuf,4,0,0));lay.fw=layout(l=>attr(l,fw.a.a,fwBuf,4,0,0));
-   lay.glow=layout(l=>{attr(l,glowP.a.a,glowBuf,4,32,0);attr(l,glowP.a.c,glowBuf,4,32,16)});
-   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
-  }
-  init();
-  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);raf=0});
-  canvas.addEventListener('webglcontextrestored',()=>{init();schedule()});
-  function camU(pr){let u=pr.u;gl.uniform3fv(u.cam,C.cam);gl.uniform3fv(u.R,C.right);gl.uniform3fv(u.U,C.up);gl.uniform3fv(u.F,C.forward);gl.uniform1f(u.S,C.scale);gl.uniform1f(u.W,w);gl.uniform1f(u.H,h);gl.uniform1f(u.CY,C.cy)}
-  // Glow points (stars, balls, beacons, bursts) go into one reused array: no per-frame allocation.
-  let glowData=new Float32Array(1024),gn=0;
-  function glow(x,y,z,size,r,g,b,a){if(gn+8>glowData.length){let d=new Float32Array(glowData.length*2);d.set(glowData);glowData=d}let o=gn;glowData[o]=x;glowData[o+1]=y;glowData[o+2]=z;glowData[o+3]=size;glowData[o+4]=r;glowData[o+5]=g;glowData[o+6]=b;glowData[o+7]=a;gn+=8}
-  function drawMesh(b,x=0,y=0,z=0,rot=0){let l=meshL(b);use(l);gl.vertexAttrib4f(P.a.o,x,y,z,rot);gl.drawArrays(gl.TRIANGLES,0,b.n);done(l)}
-  // n copies of b at the offsets in data (4 floats each, every `step`); one instanced call where the GPU can.
-  function drawCopies(name,n,data,step=4){
-   if(!n)return;
-   if(!inst){for(let i=0;i<n*step;i+=step)drawMesh(bufs[name],data[i],data[i+1],data[i+2],data[i+3]);return}
-   let l=lay[name];use(l);drawInst(bufs[name].n,n);done(l);
-  }
-  // The static chunks on screen, merged into runs of neighbouring ranges.
-  function drawStatic(){
-   let l=meshL(bufs.static);use(l);gl.vertexAttrib4f(P.a.o,0,0,0,0);
-   let from=-1,to=0;
-   for(let i=0;i<chunks.length;i++){const c=chunks[i];
-    if(onScreen(c.x,c.y,c.z,c.r)){if(from<0)from=c.first;else if(c.first!==to){gl.drawArrays(gl.TRIANGLES,from,to-from);from=c.first}to=c.first+c.n}
+ // The renderer (render.js) draws one frame from a Float32Array this packs; F names its fields. Where the browser
+ // can, render.js runs in a module Worker on an OffscreenCanvas, so this thread only simulates and moves the labels;
+ // else it runs here, and with no WebGL, Canvas 2D does (make2D).
+ const F={cam:0,R:3,U:6,F:9,S:12,CY:13,W:14,H:15,D:16,CW:17,CH:18,t:19,fog:20,tint:23,fd:26,snow:27,sp:28,wind:29,aur:30,star:31,warm:32,heavy:33,
+  px:34,py:35,pz:36,bob:37,head:38,sl:39,pr:42,gn:44,lite:45,overview:46,first:47,expanded:48,festive:49,celebrating:50,carrying:51,sled:52,npc:56};
+ // The fireworks shows: clock offset, x, -, z. The Christmas finale adds the second, over the lake.
+ const fwShows=[[0,0,0,0],[1.4,40,0,-8]],fwCyc=[];
+ // After the villagers (4 floats each) come the couriers (6: model, x, height, z, turn, stride), then the glow points.
+ const E0=F.npc+Math.max(1,npcs.length)*4,G0=E0+elves.length*6,starData=new Float32Array(STARS.length*8);
+ const early=window.frostlightRender||null;window.frostlightRender=null;
+ let renderer=null,worker=null,frame=new Float32Array(G0+1024),cap=frame.length,frames=[],out=0,pk=frame,gn=0,cw=0,ch=0,presented=0,glCount=null,api=null,starSet=null,starSize=-1;
+ const evolvedMesh=()=>mesh(evolved.concat(...plots.values()));
+ function scene(){
+  let parts=npcs.map(n=>mesh(n.mesh)),all=new Float32Array(parts.reduce((a,m)=>a+m.length,0)),ks=new Float32Array(all.length/7),o=0;
+  parts.forEach((m,i)=>{all.set(m,o);ks.fill(i,o/7,(o+m.length)/7);o+=m.length});
+  avatarDirty=evolvedDirty=false;starSet=null;
+  const meshes={static:staticChunks.data,avatar:mesh(avatar),lake:mesh(lake),gate:mesh(gate),skaterA:mesh(skaterA),skaterB:mesh(skaterB),star:mesh(starMesh),carry:mesh(carryMesh),sled:mesh(sledMesh),sleigh:mesh(sleighMesh),shadow:mesh(shadowMesh),npcs:all,evolved:evolvedMesh()};
+  models.forEach((m,i)=>meshes['elf'+i]=mesh(m));
+  return {F,shows:fwShows,aa:!(coarse&&(devicePixelRatio||1)>=2),reduced,npcs:npcs.length,elves:elves.length,models:models.length,stars:STARS.length,npcK:ks,chunks:staticChunks.chunks,meshes};
+ }
+ // On the page: render.js on this thread, else Canvas 2D.
+ async function local(){
+  try{const {makeGL}=await import('./render.js?v=w1');renderer=makeGL(canvas,scene())}catch(e){console.error(e)}
+  if(!renderer)renderer=make2D();api=renderer.api||'2d';scaleRange();resize();schedule();
+ }
+ // In the worker index.html started (pass.html draws here), which has the canvas and says whether WebGL came up
+ // there. If it didn't, the canvas is already gone, so the page reloads once to draw here. Frames come back once
+ // drawn (or skipped for a newer one) and are reused; with two out, a frame isn't sent.
+ function start(){
+  if(!early){local();return}
+  worker=early.w;
+  const page=()=>{try{sessionStorage.setItem('frostlight-render','page');location.reload()}catch{}};
+  const back=f=>{out--;if(f.length===cap)frames.push(f)};
+  const on=m=>{
+   if(m.type==='shown'){back(m.f);presented++;glCount??={calls:0,draws:0};glCount.calls=m.calls;glCount.draws=m.draws;if(m.dt&&!covered)adapt(m.dt,performance.now())}
+   else if(m.type==='skipped')back(m.f);
+   else if(m.type==='error'&&!presented)page();
+   else if(m.type==='probe'){
+    if(!m.api){page();return}
+    api=m.api;const s=scene();
+    worker.postMessage({type:'init',scene:s,count:!!window.__perf},[s.npcK.buffer,...Object.values(s.meshes).map(a=>a.buffer)]);
+    renderer={gl:true};frames=[frame];frame=null;scaleRange();resize();schedule();
    }
-   if(from>=0)gl.drawArrays(gl.TRIANGLES,from,to-from);
-   done(l);
-  }
-  // The uncollected stars: rest position and index, then the glow colour. Rebuilt only when the set changes.
-  function syncStars(){
-   if(starSet===gotStars&&starSize===gotStars.size)return;starSet=gotStars;starSize=gotStars.size;nStars=0;
-   for(const st of STARS)if(!gotStars.has(st.i)){let o=nStars++*8;starData[o]=st.x;starData[o+1]=1.25+hgt(st.x,st.z);starData[o+2]=st.z;starData[o+3]=st.i;starData[o+4]=1;starData[o+5]=.8;starData[o+6]=.42;starData[o+7]=.55}
-   gl.bindBuffer(gl.ARRAY_BUFFER,starBuf);gl.bufferSubData(gl.ARRAY_BUFFER,0,starData);
-  }
-  return {gl:true,draw(){
-   if(gl.isContextLost())return;
-   if(avatarDirty){bufs.up('avatar',mesh(avatar));bufs.up('sled',mesh(sledMesh));avatarDirty=false}
-   if(evolvedDirty){bufs.up('evolved',mesh(evolved.concat(...plots.values())));evolvedDirty=false}
-   gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.DEPTH_BUFFER_BIT);
-   // Scene.
-   syncStars();
-   gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.useProgram(P.p);camU(P);gl.uniform3fv(P.u.fogc,wx.fog);gl.uniform3fv(P.u.tint,wx.tint);gl.uniform1f(P.u.t,clock);gl.uniform1f(P.u.ta,clock);gl.uniform1f(P.u.ia,0);gl.uniform1f(P.u.fd,(overview?.0055:.0115)*wx.fd);gl.vertexAttrib1f(P.a.k,-1);
-   drawStatic();if(onScreen(35,4,-9,16))drawMesh(bufs.lake);if(!expanded)drawMesh(bufs.gate);if(bufs.evolved)drawMesh(bufs.evolved);
-   let ns=0;for(let i=0;i<npcs.length;i++){let n=npcs[i],o=i*4;npcO[o]=n.x;npcO[o+1]=Math.abs(Math.sin(n.walk))*.06+(n.wave>0?Math.abs(Math.sin(n.wave*10))*.25:0);npcO[o+2]=n.z;npcO[o+3]=n.h;if(onScreen(n.x,1.2,n.z,1.6))copy(ns++,n.x,0,n.z,0)}
-   if(ns){gl.uniform4fv(P.u['npc[0]'],npcO);use(lay.npcs);gl.drawArrays(gl.TRIANGLES,0,bufs.npcs.n);done(lay.npcs)}
-   if(!firstPerson||overview){let py=hgt(player.x,player.z),sl=py>.05&&Math.hypot(vel.x,vel.z)>2.2,bob=sl?0:Math.abs(Math.sin(walk))*.07;copy(ns++,player.x,py,player.z,0);if(sl)drawMesh(bufs.sled,player.x,py,player.z,heading);drawMesh(bufs.avatar,player.x,bob+py+(sl?.2:0),player.z,heading);if(carrying)drawMesh(bufs.carry,player.x,2.55+bob+py+Math.sin(clock*4)*.06,player.z,heading+clock*.8)}
-   if(ns){gl.bindBuffer(gl.ARRAY_BUFFER,instBuf);gl.bufferSubData(gl.ARRAY_BUFFER,0,instData,0,ns*4)}drawCopies('shadow',ns,instData);
-   // Stars bob and spin in the vertex shader (ia), from their rest positions.
-   gl.uniform1f(P.u.ia,1);drawCopies('star',nStars,starData,8);gl.uniform1f(P.u.ia,0);
-   if(expanded){let a=clock*.45;drawMesh(bufs.skaterA,36+Math.cos(a)*5.6,.06,-10+Math.sin(a)*3.4);drawMesh(bufs.skaterB,36+Math.cos(-a*.8+2)*3.2,.06,-10+Math.sin(-a*.8+2)*2.1)}
-   for(const [k,p] of props){let n='prop:'+k;if(p.new||!bufs[n]){bufs.up(n,mesh(p.faces));p.new=false}drawMesh(bufs[n])}
-   {let sl=sleighAt();if(sl)drawMesh(bufs.sleigh,sl.x,sl.y,sl.z,Math.atan2(80,6))}
-   if(present)drawMesh(bufs.carry,present.x,.15+Math.abs(Math.sin(clock*2))*.15,present.z,clock*.8);
-   // Sky, after the scene: with the depth test a GPU skips every pixel the scene covers.
-   gl.useProgram(sky.p);gl.depthMask(false);
-   let u=sky.u;gl.uniform3fv(u.R,C.right);gl.uniform3fv(u.U,C.up);gl.uniform3fv(u.F,C.forward);gl.uniform3fv(u.fogc,wx.fog);gl.uniform1f(u.aur,wx.aur);gl.uniform1f(u.star,wx.star);gl.uniform1f(u.warm,wx.warm);gl.uniform1f(u.S,C.scale);gl.uniform1f(u.W,w);gl.uniform1f(u.H,h);gl.uniform1f(u.CY,C.cy);gl.uniform1f(u.D,dpr);gl.uniform1f(u.t,clock);
-   use(lay.sky);gl.drawArrays(gl.TRIANGLES,0,3);done(lay.sky);
-   // Snow.
-   gl.useProgram(snowP.p);camU(snowP);gl.uniform1f(snowP.u.t,clock);gl.uniform1f(snowP.u.D,dpr);gl.uniform1f(snowP.u.sp,(reduced?.35:1)*wx.sp);gl.uniform1f(snowP.u.wind,reduced?wx.wind*.3:wx.wind);gl.uniform1f(snowP.u.am,Math.min(1,wx.snow*1.4));
-   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
-   let nSnow=Math.round(snowCount*Math.min(1,wx.snow+heavy*.5)*(1+heavy)*(lite?.5:1));
-   if(nSnow){use(lay.snow);gl.drawArrays(gl.POINTS,0,nSnow);done(lay.snow)}
-   // Star glows bob and twinkle in the vertex shader (sb) from the same buffer as the stars.
-   gl.useProgram(glowP.p);camU(glowP);gl.uniform1f(glowP.u.D,dpr);gl.uniform1f(glowP.u.ta,clock);gl.blendFunc(gl.ONE,gl.ONE);
-   if(nStars){gl.uniform1f(glowP.u.sb,1);use(lay.starGlow);gl.drawArrays(gl.POINTS,0,nStars);done(lay.starGlow)}
-   {gn=0;
-    for(const b of balls)glow(b.x,b.y,b.z,.7,.95,.98,1,.95);
-    for(const be of beacons){let pul=.7+.3*Math.sin(clock*4+(be.ph||0));glow(be.x,be.y??1.2,be.z,be.s||2,be.r,be.g,be.b,(be.a??.7)*pul)}
-    // Map waypoint: a mint column of light.
-    if(waypoint)for(let y=0;y<6;y++)glow(waypoint.x,.5+y*1.2+hgt(waypoint.x,waypoint.z),waypoint.z,2.3-y*.22,.45,1,.85,.75*(.75+.25*Math.sin(clock*3-y)));
-    {let sl=sleighAt();if(sl){let dx=80/Math.hypot(80,6),dz=6/Math.hypot(80,6),f=5.5*1.6;glow(sl.x+dx*f,sl.y+1.2,sl.z+dz*f,1.1,1,.25,.2,.95);for(let i=1;i<9;i++)glow(sl.x-dx*i*1.4,sl.y+.3+Math.sin(clock*3+i)*.3,sl.z-dz*i*1.4,1.2-i*.1,1,.85,.5,.6-i*.06)}}
-    if(present)glow(present.x,1,present.z,2.2,1,.82,.4,.6*(.7+.3*Math.sin(clock*4)));
-    for(const b of bursts){let k=b.t/1.1;glow(b.x,b.y,b.z,b.s*(1-k*.5),b.r,b.g,b.b,Math.max(0,1-k))}
-    if(gn){gl.uniform1f(glowP.u.sb,0);gl.bindBuffer(gl.ARRAY_BUFFER,glowBuf);if(glowCap!==glowData.length){gl.bufferData(gl.ARRAY_BUFFER,glowData.byteLength,gl.DYNAMIC_DRAW);glowCap=glowData.length}gl.bufferSubData(gl.ARRAY_BUFFER,0,glowData,0,gn);
-     use(lay.glow);gl.drawArrays(gl.POINTS,0,gn/8);done(lay.glow)}}
-   // The Christmas finale adds a second show over the lake; each new burst reports its distance for a soft boom.
-   if(expanded&&!reduced){let bound=false;
-    for(let i=0;i<(festive?2:1);i++){let sh=fwShows[i],off=sh[0],fx=i?sh[1]:celebrating?player.x:36,fz=i?sh[3]:celebrating?player.z-10:-12;
-     if(onScreen(fx,15,fz,15)){if(!bound){bound=true;gl.useProgram(fw.p);camU(fw);gl.uniform1f(fw.u.D,dpr);gl.blendFunc(gl.ONE,gl.ONE);use(lay.fw)}
-      gl.uniform3f(fw.u.fc,fx,0,fz);gl.uniform1f(fw.u.t,clock+off);gl.drawArrays(gl.POINTS,0,420)}
-     for(let b=0;b<6;b++){let cyc=Math.floor((clock+off)/2.8+b*.37),j=i*6+b;if(festive&&fwCyc[j]!==undefined&&cyc!==fwCyc[j])booms.push(Math.hypot(fx-player.x,fz-player.z));fwCyc[j]=cyc}}
-    if(bound)done(lay.fw)}
-   gl.disable(gl.BLEND);gl.depthMask(true);bindVao(null);
-  }};
+  };
+  worker.onmessage=({data})=>on(data);worker.onerror=e=>{e.preventDefault();on({type:'error'})};
+  for(const m of early.q)on(m);
+ }
+
+ function addGlow(x,y,z,size,r,g,b,a){if(G0+gn+8>pk.length){let d=new Float32Array(G0+(pk.length-G0)*2);d.set(pk);pk=d;cap=d.length}let o=G0+gn;pk[o]=x;pk[o+1]=y;pk[o+2]=z;pk[o+3]=size;pk[o+4]=r;pk[o+5]=g;pk[o+6]=b;pk[o+7]=a;gn+=8}
+ // This frame's camera, weather, avatar, villagers and glow points, into f (or a grown copy, which it returns).
+ function pack(f){
+  pk=f;
+  for(let i=0;i<3;i++){f[F.cam+i]=C.cam[i];f[F.R+i]=C.right[i];f[F.U+i]=C.up[i];f[F.F+i]=C.forward[i];f[F.fog+i]=wx.fog[i];f[F.tint+i]=wx.tint[i]}
+  f[F.S]=C.scale;f[F.CY]=C.cy;f[F.W]=w;f[F.H]=h;f[F.D]=dpr;f[F.CW]=cw;f[F.CH]=ch;f[F.t]=clock;
+  f[F.fd]=wx.fd;f[F.snow]=wx.snow;f[F.sp]=wx.sp;f[F.wind]=wx.wind;f[F.aur]=wx.aur;f[F.star]=wx.star;f[F.warm]=wx.warm;f[F.heavy]=heavy;
+  let py=hgt(player.x,player.z),sl=py>.05&&Math.hypot(vel.x,vel.z)>2.2;
+  f[F.px]=player.x;f[F.py]=py;f[F.pz]=player.z;f[F.bob]=sl?0:Math.abs(Math.sin(walk))*.07;f[F.head]=heading;f[F.sled]=+sl;
+  f[F.lite]=+lite;f[F.overview]=+overview;f[F.first]=+firstPerson;f[F.expanded]=+expanded;f[F.festive]=+festive;f[F.celebrating]=+celebrating;f[F.carrying]=+carrying;
+  {let s=sleighAt();f[F.sl]=s?s.x:NaN;f[F.sl+1]=s?s.y:0;f[F.sl+2]=s?s.z:0}
+  f[F.pr]=present?present.x:NaN;f[F.pr+1]=present?present.z:0;
+  for(let i=0;i<npcs.length;i++){let n=npcs[i],o=F.npc+i*4;f[o]=n.x;f[o+1]=Math.abs(Math.sin(n.walk))*.06+(n.wave>0?Math.abs(Math.sin(n.wave*10))*.25:0);f[o+2]=n.z;f[o+3]=n.h}
+  for(let i=0;i<elves.length;i++){let a=elves[i],o=E0+i*6;f[o]=a.i%4+4*a.cargo;f[o+1]=a.x;f[o+2]=elfHeight(a);f[o+3]=a.z;f[o+4]=a.yaw;f[o+5]=a.skate||a.delay>0||reduced?0:.104*Math.sin(a.step)}
+  gn=0;
+   for(const b of balls)addGlow(b.x,b.y,b.z,.7,.95,.98,1,.95);
+   for(const be of beacons){let pul=.7+.3*Math.sin(clock*4+(be.ph||0));addGlow(be.x,be.y??1.2,be.z,be.s||2,be.r,be.g,be.b,(be.a??.7)*pul)}
+   // Map waypoint: a mint column of light.
+   if(waypoint)for(let y=0;y<6;y++)addGlow(waypoint.x,.5+y*1.2+hgt(waypoint.x,waypoint.z),waypoint.z,2.3-y*.22,.45,1,.85,.75*(.75+.25*Math.sin(clock*3-y)));
+   {let sl=sleighAt();if(sl){let dx=80/Math.hypot(80,6),dz=6/Math.hypot(80,6),f=5.5*1.6;addGlow(sl.x+dx*f,sl.y+1.2,sl.z+dz*f,1.1,1,.25,.2,.95);for(let i=1;i<9;i++)addGlow(sl.x-dx*i*1.4,sl.y+.3+Math.sin(clock*3+i)*.3,sl.z-dz*i*1.4,1.2-i*.1,1,.85,.5,.6-i*.06)}}
+   if(present)addGlow(present.x,1,present.z,2.2,1,.82,.4,.6*(.7+.3*Math.sin(clock*4)));
+   for(const b of bursts){let k=b.t/1.1;addGlow(b.x,b.y,b.z,b.s*(1-k*.5),b.r,b.g,b.b,Math.max(0,1-k))}
+  pk[F.gn]=gn;return pk;
+ }
+ // The uncollected stars: rest position and index, then the glow colour. Sent only when the set changes.
+ function syncStars(){
+  if(starSet===gotStars&&starSize===gotStars.size)return;starSet=gotStars;starSize=gotStars.size;let nStars=0;
+ for(const st of STARS)if(!gotStars.has(st.i)){let o=nStars++*8;starData[o]=st.x;starData[o+1]=1.25+hgt(st.x,st.z);starData[o+2]=st.z;starData[o+3]=st.i;starData[o+4]=1;starData[o+5]=.8;starData[o+6]=.42;starData[o+7]=.55}
+  if(worker)worker.postMessage({type:'stars',data:starData,n:nStars});else renderer.stars(starData,nStars);
+ }
+ const sendMesh=(name,data)=>worker?worker.postMessage({type:'mesh',name,data},[data.buffer]):renderer.mesh(name,data);
+ // Each new firework burst reports its distance for a soft boom (WebGL only, as the 2D view draws none).
+ function fireworkBooms(){
+  for(let i=0;i<(festive?2:1);i++){let sh=fwShows[i],off=sh[0],fx=i?sh[1]:celebrating?player.x:36,fz=i?sh[3]:celebrating?player.z-10:-12;
+   for(let b=0;b<6;b++){let cyc=Math.floor((clock+off)/2.8+b*.37),j=i*6+b;if(festive&&fwCyc[j]!==undefined&&cyc!==fwCyc[j])booms.push(Math.hypot(fx-player.x,fz-player.z));fwCyc[j]=cyc}}
+ }
+ function paint(){
+  if(!renderer)return;
+  if(!renderer.gl){renderer.draw();presented++;return}
+  if(expanded&&!reduced)fireworkBooms();
+  if(avatarDirty){avatarDirty=false;sendMesh('avatar',mesh(avatar))}
+  if(evolvedDirty){evolvedDirty=false;sendMesh('evolved',evolvedMesh())}
+  syncStars();
+  if(!worker){frame=pack(frame);renderer.draw(frame);presented++;return}
+  let f=frames.pop();if(!f){if(out>=2)return;f=new Float32Array(cap)}
+  f=pack(f);out++;worker.postMessage({type:'frame',f},[f.buffer]);
  }
 
  function make2D(){
@@ -508,6 +477,17 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    let sk=ctx.createLinearGradient(0,0,0,h);sk.addColorStop(0,'#102b3b');sk.addColorStop(.42,'#39777e');sk.addColorStop(.7,'#91b8bc');sk.addColorStop(1,'#bddbda');ctx.fillStyle=sk;ctx.fillRect(0,0,w,h);
    ctx.fillStyle='#ddf6e9';for(let s of stars){ctx.globalAlpha=.35+s[2]*.3;ctx.fillRect(s[0]*w,s[1]*h,s[2],s[2])}ctx.globalAlpha=1;
    let list=[...statics,...lake,...(expanded?[]:gate),...evolved,...Array.from(plots.values()).flat(),...((overview||!firstPerson)?avatar.map(f=>({...f,pts:f.pts.map(p=>[p[0]+player.x,p[1],p[2]+player.z])})):[])],out=[];
+   if(carrying)for(const f of carryMesh)list.push({color:f.color,pts:f.pts.map(([x,y,z])=>[player.x+x,2.55+y,player.z+z])});
+   for(const st of STARS)if(!gotStars.has(st.i)){
+    list.push(...starMesh.map(f=>({color:f.color,pts:f.pts.map(([x,y,z])=>[st.x+x,1.25+hgt(st.x,st.z)+y+.18*Math.sin(clock*2+st.i),st.z+z])})));
+   }
+   for(const a of elves){
+    const q=project([a.x,.7,a.z]);
+    if(q[2]<.3||q[0]<-70||q[0]>w+70)continue;
+    const c=Math.cos(a.yaw),s=Math.sin(a.yaw);
+    for(const f of models[a.i%4+4*a.cargo])
+     list.push({color:f.color,pts:f.pts.map(([x,y,z])=>[a.x+c*x+s*z,elfHeight(a)+y,a.z+c*z-s*x])});
+   }
    for(let f of list){
     let cl=[],near=.15;
     for(let j=0;j<f.pts.length;j++){let a=f.pts[j],b=f.pts[(j+1)%f.pts.length],da=dot(sub(a,C.cam),C.forward),db=dot(sub(b,C.cam),C.forward);if(da>=near)cl.push(a);if((da>=near)!==(db>=near)){let t=(near-da)/(db-da);cl.push(a.map((v,k)=>v+(b[k]-v)*t))}}
@@ -518,6 +498,13 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    }
    out.sort((a,b)=>b.z-a.z);
    for(let f of out){ctx.beginPath();ctx.moveTo(f.ps[0][0],f.ps[0][1]);for(let i=1;i<f.ps.length;i++)ctx.lineTo(f.ps[i][0],f.ps[i][1]);ctx.closePath();ctx.fillStyle=ctx.strokeStyle=f.col;ctx.fill();ctx.lineWidth=.6;ctx.stroke()}
+   for(const b of beacons){
+    const [x,y,d]=project([b.x,b.y??1.2,b.z]);
+    if(d<.3)continue;
+    const s=(b.s||2)*C.scale/d;
+    ctx.globalAlpha=b.a??.7;ctx.strokeStyle='rgb('+[b.r,b.g,b.b].map(a=>Math.round(255*a)).join(',')+')';
+    ctx.beginPath();ctx.arc(x,y,s*.35,0,Math.PI*2);ctx.lineWidth=Math.max(2,s*.06);ctx.stroke();
+   }
    ctx.fillStyle='#fff';for(let n=Math.round(85*(1+heavy)),i=0;i<n;i++){let f=flakes[i];let x=(f[0]*w+Math.sin(clock*.5+f[1]*15)*20+w)%w,y=(f[1]*h+clock*(12+f[2]*12))%h;ctx.globalAlpha=.35+f[2]*.2;ctx.beginPath();ctx.arc(x,y,f[2],0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
   }};
  }
@@ -526,27 +513,28 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  // little visible gain); Low draws at up to 1x with half the snow. Either way the render scale steps down while
  // frames run over budget (30 fps on touch screens, 60 on desktop) and back up once they fit; at the bottom of
  // its range, the snow halves too.
- let quality='high';try{if(localStorage.getItem('frostlight-quality')==='low')quality='low'}catch{}
+ let quality=store.get('frostlight-quality')==='low'?'low':'high';
  const budget=coarse?1000/30:1000/60;
  let topDpr=1,floorDpr=1,lite=false,over=0,under=0,upWait=3000,lastUp=-1e9;
- function scaleRange(){let d=devicePixelRatio||1;topDpr=renderer.gl?Math.min(d,quality==='low'?1:coarse?1.5:2):Math.min(d,1.5);floorDpr=Math.min(topDpr,quality==='low'?.5:.75);dpr=topDpr;lite=quality==='low';over=under=0}
+ function scaleRange(){let d=devicePixelRatio||1;topDpr=!renderer||renderer.gl?Math.min(d,quality==='low'?1:coarse?1.5:2):Math.min(d,1.5);floorDpr=Math.min(topDpr,quality==='low'?.5:.75);dpr=topDpr;lite=quality==='low';over=under=0}
  scaleRange();
  function adapt(ms,now){
   if(ms>budget*1.35){under=0;if((over+=ms)>750){over=0;if(dpr>floorDpr+.01){dpr=Math.max(floorDpr,dpr*.85);if(now-lastUp<5000)upWait=Math.min(30000,upWait*2);resize()}else lite=true}}
   else if(ms<budget*1.1){over=Math.max(0,over-ms);if((under+=ms)>upWait){under=0;if(lite&&quality!=='low')lite=false;else if(dpr<topDpr-.01){dpr=Math.min(topDpr,dpr/.85);lastUp=now;resize()}}}
   else under=0;
  }
- function setQuality(q){quality=q==='low'?'low':'high';try{localStorage.setItem('frostlight-quality',quality)}catch{}scaleRange();resize();syncQuality()}
- function resize(){let r=canvas.getBoundingClientRect();w=r.width;h=r.height;let cw=Math.round(w*dpr),ch=Math.round(h*dpr);if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch}}
- new ResizeObserver(resize).observe(canvas);resize();
+ function setQuality(q){quality=q==='low'?'low':'high';store.set('frostlight-quality',quality);scaleRange();resize();syncQuality()}
+ // In a worker the canvas is the worker's: the frame carries its size.
+ function resize(){let r=canvas.getBoundingClientRect();w=r.width;h=r.height;cw=Math.round(w*dpr);ch=Math.round(h*dpr);if(!early&&(canvas.width!==cw||canvas.height!==ch)){canvas.width=cw;canvas.height=ch}}
+ new ResizeObserver(resize).observe(canvas);resize();start();
  new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)schedule()}).observe(canvas);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule()});
  // A modal dialog (the festival, the closet, progress) over the village: keep it moving, repaint less.
  let covered=false,peaGame=null;
  new MutationObserver(()=>{covered=!!document.querySelector('dialog[open]')}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
  // schedule() starts the loop after a pause (dt restarts); next() continues it, keeping the frame clock.
- function schedule(){if(!raf&&visible&&!document.hidden){last=0;raf=requestAnimationFrame(draw)}}
- function next(){if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(draw)}
+ function schedule(){if(!suspended&&!raf&&visible&&!document.hidden){last=0;raf=requestAnimationFrame(draw)}}
+ function next(){if(!suspended&&!raf&&visible&&!document.hidden)raf=requestAnimationFrame(draw)}
 
  let markerHidden=points.map(()=>null),blockers=[],markW=[];
  const tags=points.map((p,i)=>({i,x:0,y:0,d:0,s:1,tx:NaN,ty:NaN,ts:NaN})),near=tags.slice(),placed=new Float64Array(points.length*4),byDepth=(a,b)=>a.d-b.d;
@@ -568,10 +556,12 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  }
  const p0w=i=>{let el=marks[i],off=el.classList.contains('off');if(off)el.classList.remove('off');let v=el.offsetWidth;if(off)el.classList.add('off');return markW[i]=v||p0wGuess(i)};
  const p0wGuess=i=>points[i][3].length*8+26,p5=i=>points[i][5];
- function measureHud(){let b=canvas.getBoundingClientRect();blockers=[...canvas.parentElement.querySelectorAll('.g-badge,.g-mission:not([hidden]),.map-mini,.map-arrow:not([hidden]),.g-menu,.quest-tracker,.game-controls,.hud-actions,.world-title h1,.world-bottom>*:not(.faded)')].map(e=>{let r=e.getBoundingClientRect();return [r.left-b.left-50,r.top-b.top-6,r.right-b.left+50,r.bottom-b.top+36]}).filter(r=>r[2]-r[0]>100)}
+ function measureHud(){let b=canvas.getBoundingClientRect();blockers=[...canvas.parentElement.querySelectorAll('.g-badge,.g-mission:not([hidden]),.map-mini,.map-arrow:not([hidden]),.g-menu,#toSlope,.quest-tracker,.game-controls,.hud-actions,.world-title h1,.world-bottom>*:not(.faded)')].map(e=>{let r=e.getBoundingClientRect();return [r.left-b.left-50,r.top-b.top-6,r.right-b.left+50,r.bottom-b.top+36]}).filter(r=>r[2]-r[0]>100)}
  function draw(t){
-  raf=0;if(!visible||document.hidden)return;
-  if(last&&!covered)adapt(t-last,t);
+  raf=0;if(suspended||!visible||document.hidden)return;
+  if(last&&!covered&&!worker)adapt(t-last,t);
+  // Behind a dialog the guest stands still and the game's clocks (deliveries, laps) stop; the village keeps moving.
+  if(covered){keys.clear();vel.x=vel.z=0}
   let dt=last?Math.min(.05,(t-last)/1000):0.016;last=t;clock+=dt;easeWeather(dt);
   if(updates%30===0)measureHud();
   let dx=(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0);
@@ -580,7 +570,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   if(!overview){let a=dx,b=dz;dx=a*Math.cos(yaw)-b*Math.sin(yaw);dz=a*Math.sin(yaw)+b*Math.cos(yaw)}
   if(target&&!dx&&!dz){dx=target.x-player.x;dz=target.z-player.z;if(Math.hypot(dx,dz)<.2){target=null;dx=dz=0;if(autoInteract){let kind=autoInteract;autoInteract=null;mark(kind);interact(kind)}}}
   let mag=Math.hypot(dx,dz),ice=((player.x-36)/9)**2+((player.z+10)/6.5)**2<1,py0=hgt(player.x,player.z),sled=py0>.05;
-  if(!gps){
+  if(!gps&&!covered){
    let ux=mag?dx/mag:0,uz=mag?dz/mag:0;
    if(sled){let e=.05,gx=(hgt(player.x+e,player.z)-hgt(player.x-e,player.z))/(2*e),gz=(hgt(player.x,player.z+e)-hgt(player.x,player.z-e))/(2*e);
     let up=mag&&(ux*gx+uz*gz)>0?.25:1;vel.x+=(-gx*11*up+ux*6*speedMul)*dt;vel.z+=(-gz*11*up+uz*6*speedMul)*dt;let f=Math.exp(-dt*(mag?.6:.45));vel.x*=f;vel.z*=f;let sp=Math.hypot(vel.x,vel.z);if(sp<5.5*speedMul&&mag){vel.x+=(ux*5.2*speedMul-vel.x)*Math.min(1,dt*3);vel.z+=(uz*5.2*speedMul-vel.z)*Math.min(1,dt*3)}if(sp>13){vel.x*=13/sp;vel.z*=13/sp}}
@@ -615,13 +605,14 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   {let j=0;for(let i=0;i<balls.length;i++)if(!balls[i].dead)balls[j++]=balls[i];balls.length=j}
   {let sp=Math.hypot(vel.x,vel.z);
    if(trail&&sp>1.2&&!reduced){trailT+=dt;while(trailT>.035){trailT-=.035;spark(player.x-vel.x*.05+(Math.random()-.5)*.3,.35+Math.random()*.5,player.z-vel.z*.05+(Math.random()-.5)*.3,(Math.random()-.5)*.6,.8+Math.random(),(Math.random()-.5)*.6,.35,.28,trail[0],trail[1],trail[2])}}
-   if(tick)try{tickInfo.x=player.x;tickInfo.z=player.z;tickInfo.speed=sp;tickInfo.ice=ice;tickInfo.sled=hgt(player.x,player.z)>.05;tickInfo.dt=dt;tick(tickInfo)}catch(e){console.error(e)}}
+   if(tick&&!covered)try{tickInfo.x=player.x;tickInfo.z=player.z;tickInfo.speed=sp;tickInfo.ice=ice;tickInfo.sled=hgt(player.x,player.z)>.05;tickInfo.dt=dt;tick(tickInfo)}catch(e){console.error(e)}}
   camK=dt*6;
   if(updates++%30===0)window.dispatchEvent(new CustomEvent('holiday-position',{detail:{x:player.x,z:player.z}}));
   if(w&&h){
+   guideElves(elves,reduced?dt*.45:dt,player);
    // Behind a dialog the village keeps moving but repaints every third frame, behind the arcade one frame in 45.
    if(covered&&updates%((peaGame??=document.getElementById('peaGame'))&&!peaGame.hidden?45:3)!==1){next();return}
-   camera();renderer.draw();
+   camera();paint();
    if(booms.length){if(boom)for(const d of booms)try{boom(d)}catch{}booms.length=0}
    labels(dt);
   }
@@ -682,7 +673,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   const action=document.createElement('button');action.textContent='Character';action.id='wardrobe';
   controls.prepend(action);
  }
- const typing=e=>/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||document.querySelector('dialog[open]');
+ const typing=e=>suspended||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||document.querySelector('dialog[open]');
  const inView=()=>{let r=worldEl.getBoundingClientRect();return r.top<innerHeight*.5&&r.bottom>innerHeight*.5};
  function key(e,on){let k=e.key.toLowerCase();if(!['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k))return;if(!on){keys.delete(k);return}if(typing(e)||e.metaKey||e.ctrlKey||e.altKey||!inView())return;e.preventDefault();keys.add(k)}
  window.addEventListener('keydown',e=>{key(e,true);if(e.key.toLowerCase()==='e'&&!typing(e)&&!e.repeat&&!e.metaKey&&!e.ctrlKey&&!e.altKey)useNearby()});window.addEventListener('keyup',e=>key(e,false));window.addEventListener('blur',()=>keys.clear());
@@ -722,8 +713,9 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  window.addEventListener('blur',stop);
  schedule();
  return {position:player,say,setOverview,buildPlot,
+  suspend(on){suspended=on;keys.clear();last=0;if(!on)schedule()},
   stars:{total:STARS.length,get count(){return gotStars.size}},
-  setStars(ids){gotStars=new Set((ids||[]).filter(i=>i>=0&&i<STARS.length))},
+  setStars(ids){gotStars=new Set((Array.isArray(ids)?ids:[]).filter(i=>i>=0&&i<STARS.length))},
   celebrate(on=true){celebrating=on},
   setBeacons(list){beacons=list||[]},setCarry(on){carrying=!!on},setSpeed(m){speedMul=m||1},setTrail(rgb){trail=rgb||null},onTick(cb){tick=cb},
   // Map support: the waypoint column, mission goals, open quests, remaining stars and the camera's ground direction.
@@ -744,9 +736,8 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   screen(x,y,z){if(!C.cam)return null;let v=project([x,y+hgt(x,z),z]);return {x:v[0],y:v[1],d:v[2],w,h}},
   nearestStar(){let best=null;for(const st of STARS)if(!gotStars.has(st.i)){let d=Math.hypot(st.x-player.x,st.z-player.z);if(!best||d<best.d)best={...st,d}}return best},
   dress(look){avatar.splice(0,avatar.length,...person(0,0,'player',look),...(look.wear?shape(look.wear):[]));sledMesh.splice(0,sledMesh.length,...sledFaces(look.sled?.body,look.sled?.runner));avatarDirty=true},
-  // A shape(build) in world coordinates, drawn in one call; the same name replaces it.
-  setProp(name,build){props.set(name,{faces:shape(build),new:true})},
-  get quality(){return quality},setQuality,get render(){return {quality,dpr,lite,canvas:[canvas.width,canvas.height]}},
+  setProp(name,build){const data=mesh(shape(build));props.set(name,name);sendMesh('prop:'+name,data)},
+  get quality(){return quality},setQuality,get render(){return {quality,dpr,lite,canvas:[cw,ch],worker:!!worker,api,presented,gl:glCount}},
   setGPS(v){gps=v;target=null},setPosition(x,z){player.x=Math.max(-24,Math.min(maxX(),x));player.z=Math.max(-30,Math.min(20,z))},
   setFestive(on){festive=!!on},onBoom(cb){boom=cb},setPresent(at){present=at||null},
   setWeather(kind){wxTarget=WX[kind]||WX.clear;worldEl.dataset.weather=WX[kind]?kind:'clear'},
