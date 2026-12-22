@@ -35,6 +35,11 @@
 <!-- sale-banner:end -->
 <main class="world" aria-label="Frostlight Village">
 <canvas id="scene" aria-label="Walk with WASD, the arrow keys or a tap on the ground. Drag to look around."></canvas>
+<!-- The render worker (see world.js) starts here, before the first paint, and makes its WebGL context at once: made
+later, a context waits behind the page's first frames, most of a second on a mid phone. render.js follows at fetch()'s
+high priority (a Worker's own script request is low) and the worker imports it; until then the worker keeps
+world.js's messages, and world.js reads the worker's from q. #render=page draws on the page instead, to compare. -->
+<script>try{let c=document.getElementById("scene"),g=c.transferControlToOffscreen&&!/render=page/.test(location.hash)&&sessionStorage.getItem("frostlight-render")!=="page"&&new OffscreenCanvas(1,1),x=g&&(g.getContext("webgl2")||g.getContext("webgl"));if(x){x.getExtension("WEBGL_lose_context")?.loseContext();let q=[],o=c.transferControlToOffscreen(),w=new Worker(URL.createObjectURL(new Blob(['let b=self.boot={q:[]};onmessage=async({data:m})=>{if(m.type==="canvas"){b.canvas=m.canvas;let api=null;for(const k of ["webgl2","webgl"]){try{if(m.canvas.getContext(k,{antialias:m.aa,alpha:false,powerPreference:"high-performance",preserveDrawingBuffer:false})){api=k;break}}catch{}}postMessage({type:"probe",api})}else if(m.type==="code"){try{if(!m.code)throw 0;await import(URL.createObjectURL(new Blob([m.code],{type:"text/javascript"})))}catch{postMessage({type:"error"})}}else b.q.push(m)}'],{type:"text/javascript"})),{type:"module",name:"frostlight-render"});w.onmessage=e=>q.push(e.data);w.onerror=()=>q.push({type:"error"});w.postMessage({type:"canvas",canvas:o,aa:!(matchMedia("(pointer: coarse)").matches&&devicePixelRatio>=2)},[o]);fetch("render.js?v=w1").then(r=>r.ok?r.text():"").catch(()=>"").then(code=>w.postMessage({type:"code",code}));window.frostlightRender={w,q}}}catch{}</script>
 <div class="world-title"><div class="eyebrow"><span class="pulse"></span> BITDEPTH AUDIO</div><h1>Frostlight Village</h1></div>
 <div id="markers" class="markers"></div>
 <div class="world-bottom"><div class="touch" aria-label="Walk controls"><button data-key="w" aria-label="Forward">↑</button><button data-key="a" aria-label="Left">←</button><button data-key="s" aria-label="Back">↓</button><button data-key="d" aria-label="Right">→</button></div></div>
@@ -139,8 +144,8 @@
 </dialog>
 </main>
 <!-- Every module play.js needs before the first frame, so they load in one round trip (perf.test.mjs checks the list). -->
-<link rel="modulepreload" href="world.js?v=perf6"><link rel="modulepreload" href="world-rules.js"><link rel="modulepreload" href="season.js?v=1"><link rel="modulepreload" href="game.js?v=market4">
+<link rel="modulepreload" href="world.js?v=perf7"><link rel="modulepreload" href="world-rules.js"><link rel="modulepreload" href="season.js?v=1"><link rel="modulepreload" href="game.js?v=market4">
 <link rel="modulepreload" href="festival/stages.js?v=8"><link rel="modulepreload" href="festival/builders.js"><link rel="modulepreload" href="festival/replay.js?v=3">
-<script type="module" src="play.js?v=perf6"></script>
+<script type="module" src="play.js?v=perf7"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "984f8078410a4974a9859e4779ce409d"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>

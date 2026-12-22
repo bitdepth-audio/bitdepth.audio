@@ -154,6 +154,27 @@ attributes as before. Star shards bob, spin and twinkle in the vertex shader
 from a buffer that changes only when one is picked up, and the villagers share
 one buffer and draw in one call.
 
+The renderer is render.js. Where the browser has WebGL on an OffscreenCanvas, it
+runs in a Worker and the page's thread only simulates, moves the labels and runs
+the HUD. world.js packs each frame into one Float32Array: camera, weather,
+avatar, villagers and glow points. The frame goes to the worker as a
+transferable and comes back to be reused, with at most two out at a time.
+Meshes go over once, plus again when the avatar's clothes or the village
+change. Stars go over when one is picked up. The worker draws the newest frame
+on its own animation frame and reports how long the frame before it took, and
+the render scale adapts to that.
+
+A small script in index.html starts the worker before the first paint, and the
+worker makes its WebGL context at once: a context made after the page's first
+frames waits behind them, most of a second on the 3G phone profile. render.js
+follows through fetch(), which gets high priority where a Worker's own script
+request doesn't, and the worker imports it. Without WebGL on an OffscreenCanvas
+(Safari 16, say), the script does nothing and world.js imports render.js on
+the page, then falls back to Canvas 2D without WebGL. If the worker's context
+fails anyway, the page reloads once and draws on the page for the rest of the
+session. `#render=page` draws on the page too, to compare the two on a device.
+pass.html draws on the page.
+
 A guest lands straight in the world: the script also fails when a modal dialog
 or an alert is open from navigation until the page settles (`blocking` in the
 budget). The first thing to do is shown, not asked: a big arrow over the nearest
@@ -200,4 +221,10 @@ shop.js on the first Market visit, so neither counts.
 WebGL2 with VAOs and the stars and villagers in shaders (frostlight-perf-gpu)
 adds about 1.4 KB of world.js. On top of the Market and the map it measures
 71.3 KB all and 53.2 KB script, so the limits are now 71800/53600 B. That is
+still under the 83 KB target.
+
+The render worker (frostlight-perf-worker) adds about 5 KB: render.js is its own
+8.1 KB file, the frame packing and worker start add to world.js and index.html,
+and the two files compress apart. On top of the GPU step and the trust pages it
+measures 76.8 KB all and 57.3 KB script, so the limits are now 77500/58000 B,
 still under the 83 KB target.

@@ -66,3 +66,8 @@ test('hotFunctions ranks self time and leaves out idle', () => {
  assert.deepEqual(hot.map(h => h.fn), ['draw world.js:10', 'hgt world.js:5']);
  assert.equal(hot[0].share, 66.7);
 });
+test('the render worker and the page fallback load the same render.js', () => {
+ const root = new URL('./', import.meta.url), read = f => readFileSync(new URL(f, root), 'utf8');
+ const worker = read('index.html').match(/fetch\("(render\.js[^"]*)"\)/)[1], page = read('world.js').match(/import\('\.\/(render\.js[^']*)'\)/)[1];
+ assert.equal(worker, page);
+});
