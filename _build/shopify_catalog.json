@@ -433,5 +433,40 @@
       "price": "19.99",
       "compare_at": "39.00"
     }
+  },
+  "holiday": {
+    "frostlight-community-support": {
+      "product_gid": "gid://shopify/Product/16370065571862",
+      "product_id": "16370065571862",
+      "handle": "frostlight-community-support",
+      "title": "Frostlight Village Community Support",
+      "variant_gid": "gid://shopify/ProductVariant/72094248435734",
+      "variant_id": "72094248435734",
+      "sku": "FROSTLIGHT-SUPPORT",
+      "price": "0.99",
+      "compare_at": ""
+    },
+    "new-life-frostlight-remix-kit": {
+      "product_gid": "gid://shopify/Product/16370243895318",
+      "product_id": "16370243895318",
+      "handle": "new-life-frostlight-remix-kit",
+      "title": "New Life \u2022 Frostlight Remix Kit",
+      "variant_gid": "gid://shopify/ProductVariant/72094693097494",
+      "variant_id": "72094693097494",
+      "sku": "FROSTLIGHT-REMIX-144",
+      "price": "0.99",
+      "compare_at": ""
+    },
+    "bitdepth-audio-gift-card": {
+      "product_gid": "gid://shopify/Product/16370032967702",
+      "product_id": "16370032967702",
+      "handle": "bitdepth-audio-gift-card",
+      "title": "Bitdepth Audio Gift Card",
+      "variant_gid": "gid://shopify/ProductVariant/72094164353046",
+      "variant_id": "72094164353046",
+      "sku": "",
+      "price": "10.00",
+      "compare_at": ""
+    }
   }
 }
