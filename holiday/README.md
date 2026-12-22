@@ -85,6 +85,15 @@ Wish lists can include passes, and shared wish lists let friends buy them as gif
 away with a link, or put in Santa's sack. Dropping a pass in the sack revokes the giver's link and mints a fresh one
 for a stranger to claim, limited to one claim per visitor every 12 hours.
 
+## Holiday calendar
+
+`season.js` reads the player's local clock once a second, so each window starts live without a reload.
+Through December there is a countdown to Christmas on the festival button and in the festival panel. From 5 pm on
+Christmas Eve to the end of Christmas Day: Santa's sleigh flies over at the top of every hour, a second fireworks
+show lights the lake, snow falls heavier, and every player finds one wrapped gift in the square (a Candy cane trail, kept on
+this device). Finale fireworks make a soft low boom only when music is on, scaled by its volume and distance from the lake.
+From Dec 26 the copy is "Winter Festival" with a countdown to New Year. `node --test` fakes Date for each window.
+
 ## Performance budget
 
 `node holiday/perf.mjs` serves the site locally (gzip as GitHub Pages serves it)
@@ -102,6 +111,12 @@ playwright install chromium`. Without a GPU, WebGL goes through SwiftShader, so
 fps numbers measure the machine more than the game, and the fps limits only
 catch a stall. Frame times also swing with the machine's load; browser CPU per
 frame doesn't, so compare changes with it.
+
+A guest lands straight in the world: the script also fails when a modal dialog
+or an alert is open from navigation until the page settles (`blocking` in the
+budget). The first thing to do is shown, not asked: a big arrow over the nearest
+star shard, then over Santa, walks the player there when tapped (`pointAt` in
+game.js, tested in `game.test.mjs`).
 
 What keeps the first load small and fast: the festival video's poster
 (`cells.jpg`) loads when the party stage opens, not with the village, and so do
@@ -128,3 +143,9 @@ they move, and which labels show is decided at most 10 times a second; the
 mission card changes the DOM at most 5 times a second and only when its text
 changes. Everything stops while the tab is hidden or the game is scrolled out
 of view.
+
+The Christmas finale (season.js, the sleigh, the second fireworks show and the
+wrapped gift) costs about 2.2 KB more on first load: 71.2 KB all and 53.2 KB
+script, against 67.4 KB and 49.0 KB on 5a8a070. The first-load limits went
+from 69000/51000 to 72000/54000 B with it. Merged with the frame work (frostlight-perf-4) it measures 68.8 KB
+all and 50.7 KB script, and the limits are 70500/52500 B.

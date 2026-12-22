@@ -1,4 +1,5 @@
 import {makeWorldRules} from './world-rules.js';
+import {sleighProgress} from './season.js?v=1';
 // Frostlight Village: a compact scene graph rendered with WebGL (Canvas 2D fallback).
 export function createWorld(canvas, markerRoot, interact, free = false) {
  const keys=new Set(), player={x:0,z:6}, faces=[];
@@ -145,6 +146,16 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  gift(-3,-3,'#b7474a');gift(4,-4,'#38877e');gift(2,-9,'#9c537e');gift(-5,-10,'#c15848');
  let avatarDirty=false;
  const sledMesh=(()=>{let a=faces.length;box(0,.05,0,.38,.12,.75,'#b83f42');box(-.3,0,0,.05,.08,.8,'#e6b86c');box(.3,0,0,.05,.08,.8,'#e6b86c');box(0,.17,.68,.38,.18,.07,'#b83f42');return faces.splice(a)})();
+ // Santa's sleigh and three reindeer for the Christmas flyover, facing +z like the sled.
+ const sleighMesh=(()=>{let a=faces.length;box(0,0,0,.6,.35,1,'#b83f42');box(0,.35,-.7,.6,.45,.3,'#b83f42');box(-.5,-.15,0,.06,.08,1.2,'#e6b86c');box(.5,-.15,0,.06,.08,1.2,'#e6b86c');
+  box(0,.35,-.1,.28,.5,.25,'#b63837');ball(0,1,-.1,.2,'#f0bc91');box(0,1.17,-.1,.22,.12,.22,'#b63837');ball(0,1.36,-.1,.07,'#fff3d4');box(0,.35,.45,.38,.4,.3,'#c15848');box(0,.55,.45,.06,.25,.31,'#f5c675');
+  for(let i=0;i<3;i++){let z=1.8+i*1.3;box(0,.1,z,.18,.3,.5,'#8a5a3c');box(0,.4,z+.5,.1,.35,.12,'#8a5a3c');box(0,.7,z+.6,.12,.14,.22,'#8a5a3c');box(-.1,.85,z+.5,.02,.25,.02,'#e6d3a8');box(.1,.85,z+.5,.02,.25,.02,'#e6d3a8');
+   for(const dx of [-.12,.12])for(const dz of [-.35,.35])box(dx,-.25,z+dz,.04,.35,.04,'#5c3b28')}
+  box(0,.25,1.2,.03,.03,2.2,'#f5c675');return faces.splice(a).map(f=>({...f,pts:f.pts.map(q=>q.map(v=>v*1.6))}))})();
+ const sleighPos={x:0,y:0,z:0,k:0};
+ let sleighT=-1,sleighK=null;
+ // Worked out once per frame: the mesh and its glow share it.
+ function sleighAt(){if(!festive)return null;if(clock!==sleighT){sleighT=clock;sleighK=sleighProgress(new Date())}let k=sleighK;if(k===null)return null;let o=sleighPos;o.x=-35+k*80;o.y=6.4+Math.sin(k*Math.PI)*1.2;o.z=-30+k*6;o.k=k;return o}
  // Collectible star shards: a spinning octahedron with a halo, bobbing above the snow.
  const starMesh=(()=>{let a=faces.length,t=[0,.42,0],b=[0,-.42,0],r=.3,ring=[[r,0,0],[0,0,r],[-r,0,0],[0,0,-r]];for(let i=0;i<4;i++){let p=ring[i],q=ring[(i+1)%4];add([t,p,q],i%2?'#ffd588':'#ffc778');add([b,q,p],i%2?'#ffc778':'#ffd588')}return faces.splice(a)})();
  const shadowMesh=(()=>{let a=faces.length,pts=[];for(let j=0;j<14;j++){let an=j*2*Math.PI/14;pts.push([Math.cos(an)*.62,.05,Math.sin(an)*.5])}add(pts,'#8fb1b6');return faces.splice(a)})();
@@ -162,7 +173,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  const spare=[];
  function spark(x,y,z,vx,vy,vz,t,s,r,g,b){let o=spare.pop()||{};o.x=x;o.y=y;o.z=z;o.vx=vx;o.vy=vy;o.vz=vz;o.t=t;o.s=s;o.r=r;o.g=g;o.b=b;bursts.push(o)}
  const tickInfo={x:0,z:0,speed:0,ice:false,sled:false,dt:0};
- let gotStars=new Set(),bursts=[],beacons=[],carrying=false,speedMul=1,trail=null,tick=null,trailT=0;
+ let festive=false,heavy=0,boom=null,booms=[],present=null,gotStars=new Set(),bursts=[],beacons=[],carrying=false,speedMul=1,trail=null,tick=null,trailT=0;
  const carryMesh=(()=>{let a=faces.length;gift(0,0,'#c44654',false);return faces.splice(a).map(f=>({...f,pts:f.pts.map(p=>[p[0]*.5,p[1]*.5,p[2]*.5])}))})();
  // Three open pavilions on the south path.
  if(free)for(const [x,light,k] of [[6,'#72fbd4',0],[13,'#acd9ff',1],[20,'#ffd58b',2]]){
@@ -258,7 +269,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   aurora:{fog:[.42,.62,.66],tint:[.8,.93,.94],fd:.8,snow:.3,sp:.7,wind:0,aur:3,star:1.6,warm:0},
   golden:{fog:[.96,.8,.63],tint:[1.12,.97,.84],fd:.95,snow:.35,sp:.7,wind:.4,aur:0,star:.25,warm:1}};
  let wx=structuredClone(WX.clear),wxTarget=WX.clear,expanded=free;
- function easeWeather(dt){let k=1-Math.exp(-dt*.9);for(const key in wx){let v=wx[key],t=wxTarget[key];if(Array.isArray(v))for(let i=0;i<v.length;i++)v[i]+=(t[i]-v[i])*k;else wx[key]+=(t-v)*k}}
+ function easeWeather(dt){let k=1-Math.exp(-dt*.9);heavy+=((festive?1:0)-heavy)*k;for(const key in wx){let v=wx[key],t=wxTarget[key];if(Array.isArray(v))for(let i=0;i<v.length;i++)v[i]+=(t[i]-v[i])*k;else wx[key]+=(t-v)*k}}
  const maxX=()=>expanded?47:23.4;
  // Camera: a pinhole projection shared by WebGL, Canvas 2D and the HTML labels.
  const C={cam:[0,1.65,0],right:[1,0,0],up:[0,1,0],forward:[0,0,-1],scale:1,cy:.52};
@@ -333,6 +344,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    for(let i=gl.getProgramParameter(p,gl.ACTIVE_ATTRIBUTES);i--;){let n=gl.getActiveAttrib(p,i).name;a[n]=gl.getAttribLocation(p,n)}return {p,u,a}};
   const CAM='uniform vec3 cam,R,U,F;uniform float S,W,H,CY;\nvec4 proj(vec3 q){vec3 v=q-cam;float d=dot(v,F);return vec4(2.*S/W*dot(v,R),2.*S/H*dot(v,U)+(1.-2.*CY)*d,1.0012*d-.3,d);}\n';
   let P,sky,snowP,fw,fwBuf,glowP,glowBuf,glowCap=0,bufs={},snowBuf,snowCount=reduced?300:1000,inst,instBuf,chunks=[],npcBufs=[];
+  const fwShows=[[0,0,0,0],[1.4,40,0,-8]],fwCyc=[];
   function init(){
    P=prog(CAM+'attribute vec3 p;attribute vec3 c;attribute float e;attribute vec4 o;uniform float fd;varying vec3 vc;varying float ve,vf,vh;void main(){float cr=cos(o.w),sr=sin(o.w);vec3 q=vec3(p.x*cr+p.z*sr,p.y,-p.x*sr+p.z*cr)+o.xyz;gl_Position=proj(q);vc=c;ve=e;float d=length(q-cam);vf=1.-exp(-pow(d*fd,1.55));vh=q.x*1.7+q.z*2.3+q.y*3.1;}',
     'precision mediump float;uniform vec3 fogc,tint;uniform float t;varying vec3 vc;varying float ve,vf,vh;void main(){vec3 c=vc;float f=vf;if(ve>1.5){c*=.8+.5*(.5+.5*sin(t*2.4+vh));f*=.45;}else if(ve>.5){c*=1.12;f*=.55;}else c*=tint;gl_FragColor=vec4(mix(c,fogc,f),1.);}');
@@ -362,9 +374,9 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    fwBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,fwBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(fwd),gl.STATIC_DRAW);
    bufs={};
    const up=(name,data)=>{let b=bufs[name]||gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);bufs[name]=b;b.n=data.length/7};
-   up('static',staticChunks.data);chunks=staticChunks.chunks;up('avatar',mesh(avatar));up('lake',mesh(lake));up('gate',mesh(gate));up('skaterA',mesh(skaterA));up('skaterB',mesh(skaterB));up('star',mesh(starMesh));up('carry',mesh(carryMesh));up('sled',mesh(sledMesh));npcBufs=npcs.map((n,i)=>(up('npc'+i,mesh(n.mesh)),bufs['npc'+i]));up('shadow',mesh(shadowMesh));evolvedDirty=true;bufs.up=up;
+   up('static',staticChunks.data);chunks=staticChunks.chunks;up('avatar',mesh(avatar));up('lake',mesh(lake));up('gate',mesh(gate));up('skaterA',mesh(skaterA));up('skaterB',mesh(skaterB));up('star',mesh(starMesh));up('carry',mesh(carryMesh));up('sled',mesh(sledMesh));up('sleigh',mesh(sleighMesh));npcBufs=npcs.map((n,i)=>(up('npc'+i,mesh(n.mesh)),bufs['npc'+i]));up('shadow',mesh(shadowMesh));evolvedDirty=true;bufs.up=up;
    bufs.quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bufs.quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-   let s=new Float32Array(snowCount*4),r=1;for(let i=0;i<s.length;i++){r=(r*16807)%2147483647;s[i]=(r/2147483647)*(i%4===3?1:i%4===1?14:30)}
+   let s=new Float32Array(snowCount*8),r=1;for(let i=0;i<s.length;i++){r=(r*16807)%2147483647;s[i]=(r/2147483647)*(i%4===3?1:i%4===1?14:30)}
    snowBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,snowBuf);gl.bufferData(gl.ARRAY_BUFFER,s,gl.STATIC_DRAW);
    gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
   }
@@ -410,6 +422,8 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    ns=0;for(const st of STARS)if(!gotStars.has(st.i))copy(ns++,st.x,1.25+hgt(st.x,st.z)+Math.sin(clock*2+st.i)*.18,st.z,clock*1.6+st.i);
    drawCopies(bufs.star,ns);
    if(expanded){let a=clock*.45;drawMesh(bufs.skaterA,36+Math.cos(a)*5.6,.06,-10+Math.sin(a)*3.4);drawMesh(bufs.skaterB,36+Math.cos(-a*.8+2)*3.2,.06,-10+Math.sin(-a*.8+2)*2.1)}
+   {let sl=sleighAt();if(sl)drawMesh(bufs.sleigh,sl.x,sl.y,sl.z,Math.atan2(80,6))}
+   if(present)drawMesh(bufs.carry,present.x,.15+Math.abs(Math.sin(clock*2))*.15,present.z,clock*.8);
    gl.disableVertexAttribArray(P.a.p);gl.disableVertexAttribArray(P.a.c);gl.disableVertexAttribArray(P.a.e);
    // Sky, after the scene: with the depth test a GPU skips every pixel the scene covers.
    gl.useProgram(sky.p);gl.depthMask(false);
@@ -418,24 +432,30 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    // Snow.
    gl.useProgram(snowP.p);camU(snowP);gl.uniform1f(snowP.u.t,clock);gl.uniform1f(snowP.u.D,dpr);gl.uniform1f(snowP.u.sp,(reduced?.35:1)*wx.sp);gl.uniform1f(snowP.u.wind,reduced?wx.wind*.3:wx.wind);gl.uniform1f(snowP.u.am,Math.min(1,wx.snow*1.4));
    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
-   let nSnow=Math.round(snowCount*Math.min(1,wx.snow)*(lite?.5:1));
+   let nSnow=Math.round(snowCount*Math.min(1,wx.snow+heavy*.5)*(1+heavy)*(lite?.5:1));
    if(nSnow){gl.bindBuffer(gl.ARRAY_BUFFER,snowBuf);gl.enableVertexAttribArray(snowP.a.p);gl.vertexAttribPointer(snowP.a.p,4,gl.FLOAT,false,0,0);gl.drawArrays(gl.POINTS,0,nSnow);gl.disableVertexAttribArray(snowP.a.p)}
    {gn=0;for(const st of STARS)if(!gotStars.has(st.i)){let tw=.75+.25*Math.sin(clock*3+st.i*1.7);glow(st.x,1.25+hgt(st.x,st.z)+Math.sin(clock*2+st.i)*.18,st.z,1.6,1,.8,.42,.55*tw)}
     for(const b of balls)glow(b.x,b.y,b.z,.7,.95,.98,1,.95);
     for(const be of beacons){let pul=.7+.3*Math.sin(clock*4+(be.ph||0));glow(be.x,be.y??1.2,be.z,be.s||2,be.r,be.g,be.b,(be.a??.7)*pul)}
+    {let sl=sleighAt();if(sl){let dx=80/Math.hypot(80,6),dz=6/Math.hypot(80,6),f=5.5*1.6;glow(sl.x+dx*f,sl.y+1.2,sl.z+dz*f,1.1,1,.25,.2,.95);for(let i=1;i<9;i++)glow(sl.x-dx*i*1.4,sl.y+.3+Math.sin(clock*3+i)*.3,sl.z-dz*i*1.4,1.2-i*.1,1,.85,.5,.6-i*.06)}}
+    if(present)glow(present.x,1,present.z,2.2,1,.82,.4,.6*(.7+.3*Math.sin(clock*4)));
     for(const b of bursts){let k=b.t/1.1;glow(b.x,b.y,b.z,b.s*(1-k*.5),b.r,b.g,b.b,Math.max(0,1-k))}
     if(gn){gl.useProgram(glowP.p);camU(glowP);gl.uniform1f(glowP.u.D,dpr);gl.blendFunc(gl.ONE,gl.ONE);gl.bindBuffer(gl.ARRAY_BUFFER,glowBuf);if(glowCap!==glowData.length){gl.bufferData(gl.ARRAY_BUFFER,glowData.byteLength,gl.DYNAMIC_DRAW);glowCap=glowData.length}gl.bufferSubData(gl.ARRAY_BUFFER,0,glowData);
      gl.enableVertexAttribArray(glowP.a.a);gl.enableVertexAttribArray(glowP.a.c);gl.vertexAttribPointer(glowP.a.a,4,gl.FLOAT,false,32,0);gl.vertexAttribPointer(glowP.a.c,4,gl.FLOAT,false,32,16);gl.drawArrays(gl.POINTS,0,gn/8);gl.disableVertexAttribArray(glowP.a.a);gl.disableVertexAttribArray(glowP.a.c)}}
-   let fx=celebrating?player.x:36,fz=celebrating?player.z-10:-12;
-   if(expanded&&!reduced&&onScreen(fx,15,fz,15)){gl.useProgram(fw.p);camU(fw);gl.uniform3f(fw.u.fc,fx,0,fz);gl.uniform1f(fw.u.t,clock);gl.uniform1f(fw.u.D,dpr);gl.blendFunc(gl.ONE,gl.ONE);
-    gl.bindBuffer(gl.ARRAY_BUFFER,fwBuf);gl.enableVertexAttribArray(fw.a.a);gl.vertexAttribPointer(fw.a.a,4,gl.FLOAT,false,0,0);gl.drawArrays(gl.POINTS,0,420);gl.disableVertexAttribArray(fw.a.a)}
+   // The Christmas finale adds a second show over the lake; each new burst reports its distance for a soft boom.
+   if(expanded&&!reduced){let bound=false;
+    for(let i=0;i<(festive?2:1);i++){let sh=fwShows[i],off=sh[0],fx=i?sh[1]:celebrating?player.x:36,fz=i?sh[3]:celebrating?player.z-10:-12;
+     if(onScreen(fx,15,fz,15)){if(!bound){bound=true;gl.useProgram(fw.p);camU(fw);gl.uniform1f(fw.u.D,dpr);gl.blendFunc(gl.ONE,gl.ONE);gl.bindBuffer(gl.ARRAY_BUFFER,fwBuf);gl.enableVertexAttribArray(fw.a.a);gl.vertexAttribPointer(fw.a.a,4,gl.FLOAT,false,0,0)}
+      gl.uniform3f(fw.u.fc,fx,0,fz);gl.uniform1f(fw.u.t,clock+off);gl.drawArrays(gl.POINTS,0,420)}
+     for(let b=0;b<6;b++){let cyc=Math.floor((clock+off)/2.8+b*.37),j=i*6+b;if(festive&&fwCyc[j]!==undefined&&cyc!==fwCyc[j])booms.push(Math.hypot(fx-player.x,fz-player.z));fwCyc[j]=cyc}}
+    if(bound)gl.disableVertexAttribArray(fw.a.a)}
    gl.disable(gl.BLEND);gl.depthMask(true);
   }};
  }
 
  function make2D(){
   const ctx=canvas.getContext('2d'),shadeCache=new Map();
-  const stars=Array.from({length:150},()=>[rand(),rand()*.54,rand()*1.6+.3]),flakes=Array.from({length:85},()=>[rand(),rand(),rand()*1.8+.5]);
+  const stars=Array.from({length:150},()=>[rand(),rand()*.54,rand()*1.6+.3]),flakes=Array.from({length:170},()=>[rand(),rand(),rand()*1.8+.5]);
   function shade(col,f){let q=Math.round(f*12)/12,key=col+q;if(!shadeCache.has(key))shadeCache.set(key,'rgb('+rgb(col).map(v=>Math.min(255,Math.round(v*q))).join(',')+')');return shadeCache.get(key)}
   return {gl:false,draw(){
    ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -452,7 +472,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    }
    out.sort((a,b)=>b.z-a.z);
    for(let f of out){ctx.beginPath();ctx.moveTo(f.ps[0][0],f.ps[0][1]);for(let i=1;i<f.ps.length;i++)ctx.lineTo(f.ps[i][0],f.ps[i][1]);ctx.closePath();ctx.fillStyle=ctx.strokeStyle=f.col;ctx.fill();ctx.lineWidth=.6;ctx.stroke()}
-   ctx.fillStyle='#fff';for(let f of flakes){let x=(f[0]*w+Math.sin(clock*.5+f[1]*15)*20+w)%w,y=(f[1]*h+clock*(12+f[2]*12))%h;ctx.globalAlpha=.35+f[2]*.2;ctx.beginPath();ctx.arc(x,y,f[2],0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
+   ctx.fillStyle='#fff';for(let n=Math.round(85*(1+heavy)),i=0;i<n;i++){let f=flakes[i];let x=(f[0]*w+Math.sin(clock*.5+f[1]*15)*20+w)%w,y=(f[1]*h+clock*(12+f[2]*12))%h;ctx.globalAlpha=.35+f[2]*.2;ctx.beginPath();ctx.arc(x,y,f[2],0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
   }};
  }
 
@@ -555,7 +575,9 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   if(w&&h){
    // Behind a dialog the village keeps moving but repaints every third frame, behind the arcade one frame in 45.
    if(covered&&updates%((peaGame??=document.getElementById('peaGame'))&&!peaGame.hidden?45:3)!==1){next();return}
-   camera();renderer.draw();labels(dt);
+   camera();renderer.draw();
+   if(booms.length){if(boom)for(const d of booms)try{boom(d)}catch{}booms.length=0}
+   labels(dt);
   }
   next();
  }
@@ -666,10 +688,13 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   throwBall(dx,dz,speed=15,lift=3.2){if(balls.length>12)return;let m=Math.hypot(dx,dz)||1;heading=Math.atan2(dx,dz);balls.push({x:player.x+dx/m*.5,y:1.9+hgt(player.x,player.z),z:player.z+dz/m*.5,vx:dx/m*speed,vy:lift,vz:dz/m*speed,t:0})},
   popBall(b){b.dead=true;for(let k=0;k<14;k++)spark(b.x,b.y,b.z,(Math.random()-.5)*4,Math.random()*4,(Math.random()-.5)*4,.3,.3,1,1,1)},
   goTo(x,z){target={x:Math.max(-24,Math.min(maxX(),x)),z:Math.max(-30,Math.min(20,z))};autoInteract=null;setOverview(false)},
+  // Where a world point (y above the ground) is on screen, in CSS px; d<=0 is behind the camera.
+  screen(x,y,z){if(!C.cam)return null;let v=project([x,y+hgt(x,z),z]);return {x:v[0],y:v[1],d:v[2],w,h}},
   nearestStar(){let best=null;for(const st of STARS)if(!gotStars.has(st.i)){let d=Math.hypot(st.x-player.x,st.z-player.z);if(!best||d<best.d)best={...st,d}}return best},
   dress(look){avatar.splice(0,avatar.length,...person(0,0,'player',look));avatarDirty=true},
   get quality(){return quality},setQuality,get render(){return {quality,dpr,lite,canvas:[canvas.width,canvas.height]}},
   setGPS(v){gps=v;target=null},setPosition(x,z){player.x=Math.max(-24,Math.min(maxX(),x));player.z=Math.max(-30,Math.min(20,z))},
+  setFestive(on){festive=!!on},onBoom(cb){boom=cb},setPresent(at){present=at||null},
   setWeather(kind){wxTarget=WX[kind]||WX.clear;worldEl.dataset.weather=WX[kind]?kind:'clear'},
   setExpanded(on){if(free||expanded===!!on)return;expanded=!!on;worldEl.classList.toggle('expanded',expanded);if(expanded)say('The Frozen Lake is open! Head east past the music hall.')},
   walkTo(kind){let p=points.find(v=>v[4]===kind);if(!p)return;let dx=p[0]-player.x,dz=p[1]-player.z,d=Math.hypot(dx,dz)||1;yaw=Math.atan2(dx,-dz);pitch=0;setOverview(false);autoInteract=kind;target={x:Math.min(maxX(),p[0]-dx/d*2.5),z:p[1]-dz/d*2.5};say('Walking to '+p[3].replace(/^\S+ /,'')+'…')}};
