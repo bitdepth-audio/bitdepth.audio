@@ -84,6 +84,8 @@ export function mountFestival(world,quiet){
    choice='';if(mode==='party')tune(d.winner||set[d.round%12]);
    text('fBallot',d.winner?'The crowd chose '+titles[d.winner]+'. Vote for the next passage.':'Choose the next 30 seconds. Change your vote anytime.');
   }
+  // The stage board: the song requests playing now and next (village items, festival-room.mjs).
+  if($('fRequest').textContent!==(d.board||''))text('fRequest',d.board||'');
   room=d;localEnd=Date.now()+d.until-d.now;
   for(const el of votes){el.disabled=false;el.querySelector('i').textContent=d.votes[el.dataset.genre];el.setAttribute('aria-pressed',String(choice===el.dataset.genre))}
   text('fPlaces',Object.entries(d.places).map(([s,n])=>s+' · '+n).join('    ')||'No regions shared yet.');

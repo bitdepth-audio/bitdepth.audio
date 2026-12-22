@@ -152,7 +152,10 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  const santa=person(-6,-5,'santa'),snow=person(7,-8,'snow'),avatar=person(0,0,'player'),skaterA=person(0,0,'skater'),skaterB=person(0,0,'santa');
  gift(-3,-3,'#b7474a');gift(4,-4,'#38877e');gift(2,-9,'#9c537e');gift(-5,-10,'#c15848');
  let avatarDirty=false;
- const sledMesh=(()=>{let a=faces.length;box(0,.05,0,.38,.12,.75,'#b83f42');box(-.3,0,0,.05,.08,.8,'#e6b86c');box(.3,0,0,.05,.08,.8,'#e6b86c');box(0,.17,.68,.38,.18,.07,'#b83f42');return faces.splice(a)})();
+ const sledFaces=(body='#b83f42',runner='#e6b86c')=>{let a=faces.length;box(0,.05,0,.38,.12,.75,body);box(-.3,0,0,.05,.08,.8,runner);box(.3,0,0,.05,.08,.8,runner);box(0,.17,.68,.38,.18,.07,body);return faces.splice(a)};
+ const sledMesh=sledFaces();
+ // Faces that build({box,ball,cone}) adds around the origin (village items).
+ const shape=build=>{let a=faces.length;build({box,ball,cone});return faces.splice(a)};
  // Santa's sleigh and three reindeer for the Christmas flyover, facing +z like the sled.
  const sleighMesh=(()=>{let a=faces.length;box(0,0,0,.6,.35,1,'#b83f42');box(0,.35,-.7,.6,.45,.3,'#b83f42');box(-.5,-.15,0,.06,.08,1.2,'#e6b86c');box(.5,-.15,0,.06,.08,1.2,'#e6b86c');
   box(0,.35,-.1,.28,.5,.25,'#b63837');ball(0,1,-.1,.2,'#f0bc91');box(0,1.17,-.1,.22,.12,.22,'#b63837');ball(0,1.36,-.1,.07,'#fff3d4');box(0,.35,.45,.38,.4,.3,'#c15848');box(0,.55,.45,.06,.25,.31,'#f5c675');
@@ -180,7 +183,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  const spare=[];
  function spark(x,y,z,vx,vy,vz,t,s,r,g,b){let o=spare.pop()||{};o.x=x;o.y=y;o.z=z;o.vx=vx;o.vy=vy;o.vz=vz;o.t=t;o.s=s;o.r=r;o.g=g;o.b=b;bursts.push(o)}
  const tickInfo={x:0,z:0,speed:0,ice:false,sled:false,dt:0};
- let festive=false,heavy=0,boom=null,booms=[],present=null,gotStars=new Set(),bursts=[],beacons=[],waypoint=null,goals=[],carrying=false,speedMul=1,trail=null,tick=null,trailT=0;
+ let props=new Map(),festive=false,heavy=0,boom=null,booms=[],present=null,gotStars=new Set(),bursts=[],beacons=[],waypoint=null,goals=[],carrying=false,speedMul=1,trail=null,tick=null,trailT=0;
  const carryMesh=(()=>{let a=faces.length;gift(0,0,'#c44654',false);return faces.splice(a).map(f=>({...f,pts:f.pts.map(p=>[p[0]*.5,p[1]*.5,p[2]*.5])}))})();
  // Three open pavilions on the south path.
  if(free)for(const [x,light,k] of [[6,'#72fbd4',0],[13,'#acd9ff',1],[20,'#ffd58b',2]]){
@@ -446,7 +449,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   }
   return {gl:true,draw(){
    if(gl.isContextLost())return;
-   if(avatarDirty){bufs.up('avatar',mesh(avatar));avatarDirty=false}
+   if(avatarDirty){bufs.up('avatar',mesh(avatar));bufs.up('sled',mesh(sledMesh));avatarDirty=false}
    if(evolvedDirty){bufs.up('evolved',mesh(evolved.concat(...plots.values())));evolvedDirty=false}
    gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.DEPTH_BUFFER_BIT);
    // Scene.
@@ -460,6 +463,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    // Stars bob and spin in the vertex shader (ia), from their rest positions.
    gl.uniform1f(P.u.ia,1);drawCopies('star',nStars,starData,8);gl.uniform1f(P.u.ia,0);
    if(expanded){let a=clock*.45;drawMesh(bufs.skaterA,36+Math.cos(a)*5.6,.06,-10+Math.sin(a)*3.4);drawMesh(bufs.skaterB,36+Math.cos(-a*.8+2)*3.2,.06,-10+Math.sin(-a*.8+2)*2.1)}
+   for(const [k,p] of props){let n='prop:'+k;if(p.new||!bufs[n]){bufs.up(n,mesh(p.faces));p.new=false}drawMesh(bufs[n])}
    {let sl=sleighAt();if(sl)drawMesh(bufs.sleigh,sl.x,sl.y,sl.z,Math.atan2(80,6))}
    if(present)drawMesh(bufs.carry,present.x,.15+Math.abs(Math.sin(clock*2))*.15,present.z,clock*.8);
    // Sky, after the scene: with the depth test a GPU skips every pixel the scene covers.
@@ -739,7 +743,9 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   // Where a world point (y above the ground) is on screen, in CSS px; d<=0 is behind the camera.
   screen(x,y,z){if(!C.cam)return null;let v=project([x,y+hgt(x,z),z]);return {x:v[0],y:v[1],d:v[2],w,h}},
   nearestStar(){let best=null;for(const st of STARS)if(!gotStars.has(st.i)){let d=Math.hypot(st.x-player.x,st.z-player.z);if(!best||d<best.d)best={...st,d}}return best},
-  dress(look){avatar.splice(0,avatar.length,...person(0,0,'player',look));avatarDirty=true},
+  dress(look){avatar.splice(0,avatar.length,...person(0,0,'player',look),...(look.wear?shape(look.wear):[]));sledMesh.splice(0,sledMesh.length,...sledFaces(look.sled?.body,look.sled?.runner));avatarDirty=true},
+  // A shape(build) in world coordinates, drawn in one call; the same name replaces it.
+  setProp(name,build){props.set(name,{faces:shape(build),new:true})},
   get quality(){return quality},setQuality,get render(){return {quality,dpr,lite,canvas:[canvas.width,canvas.height]}},
   setGPS(v){gps=v;target=null},setPosition(x,z){player.x=Math.max(-24,Math.min(maxX(),x));player.z=Math.max(-30,Math.min(20,z))},
   setFestive(on){festive=!!on},onBoom(cb){boom=cb},setPresent(at){present=at||null},

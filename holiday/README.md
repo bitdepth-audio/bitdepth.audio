@@ -36,6 +36,29 @@ Weather Change and Frozen Lake stay off the stalls (`market: false`) even once t
 festival game the lake is already open to everyone, and shared weather only shows on pass.html, so the
 copy would promise more than the purchase gives.
 
+## Village items
+
+Five small items, each a row in `shopify-frostlight-products.csv` and a stall in the Market once the live
+feed lists it. Each has one fixed effect, stated with its price and duration in the copy:
+
+- Name a Star ($0.99): a star with the buyer's chosen name in the sky for 30 days, shown to everyone.
+- Song Request ($0.99): one of the festival's four sounds plays on the Party stage for the next free
+  30-second round, with "requested by" and the name on the stage board. Requests play in order and beat the vote.
+- Gifts for Everyone ($1.99): every village that checks in within 2 minutes gets the Gift Wrap sweater for
+  24 hours and a note naming the sender ("a kind visitor" without a name).
+- Sweater & Sled Patterns ($1.99): three sweater patterns and three sled colours, kept on the device. Cosmetic only.
+- Lantern on the Lake ($1.99): a named lantern on the Frozen Lake until January 6, 2027.
+
+Fulfilment is the pass flow above: bloom-delivery signs a `#pass=` link for the item's handle on the thank-you
+page. index.html sends every pass to pass.html, and pass.html sends these back to the festival game as `#item=`
+(so the first load carries none of this). There `items.js` loads at once, keeps them, opens 🎁 Village items, and spends them on the world service's `/item` route
+(`items.mjs`). Shared state (stars, lanterns, gifts, song requests) lives in the service's durable store and
+reaches every village through `/world-stats`. Nothing shows, polls or applies until `shop.js` has the item
+from the live feed, so the items stay hidden until the products are imported. Otherwise `items.js` (and
+`shop.js`) load on the guest's first key or tap, like the map. Names pass `cleanName` (no
+links). `items.test.mjs` covers each effect, the feed gating and the copy. A change to the service needs
+`./deploy-voice.sh`.
+
 ## Commerce
 
 Art, music, artwork downloads and gift links are free. Optional $0.99 contributions support Bitdepth Audio and do not purchase a commission or qualify as charitable donations. The old commission product is archived as a draft to preserve existing orders. Shopify gift cards remain optional at USD 10, 25 and 50.
@@ -201,3 +224,10 @@ WebGL2 with VAOs and the stars and villagers in shaders (frostlight-perf-gpu)
 adds about 1.4 KB of world.js. On top of the Market and the map it measures
 71.3 KB all and 53.2 KB script, so the limits are now 71800/53600 B. That is
 still under the 83 KB target.
+
+The village items add about 0.6 KB (the world's `shape`, `setProp` and
+`look.wear` hooks, the sled's paint, the item loader and the stage board line):
+72312 B all and 53705 B script against 71749/53170 on acc18f9. The limits
+went from 71800/53600 to 72800/54100 B with it.
+items.js, items.css, shop.js and the item meshes load with the map on the first
+key or tap (at once for an `#item=` link), so none of them counts.

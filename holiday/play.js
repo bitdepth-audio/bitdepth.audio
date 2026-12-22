@@ -1,5 +1,5 @@
-import {createWorld} from './world.js?v=perf6';
-import {mountFestival} from './festival/stages.js?v=8';
+import {createWorld} from './world.js?v=items1';
+import {mountFestival} from './festival/stages.js?v=9';
 import {watchSeason,fireworkGain} from './season.js?v=1';
 const $=id=>document.getElementById(id);
 // The Market loads on first use, so it stays out of the first load (perf-budget.json).
@@ -103,12 +103,13 @@ const wardrobe={
  scarf:['Scarf',['Amber','#ffc25e'],['Mint','#89e4cf'],['Sky','#83bfea'],['Rose','#ff889a'],['Cream','#f7efd9']],
  skin:['Skin',['Sand','#f0bc91'],['Umber','#673f31'],['Bronze','#9d6043'],['Caramel','#cd8f60'],['Peach','#ffe0bf']]
 };
-let look={};
+let look={},items=null;
 try{look=JSON.parse(localStorage.getItem('frostlight-look')||'{}')||{}}catch{}
 function dress(){
  for(const key of Object.keys(wardrobe))$('portrait').style.setProperty('--'+key,look[key]);
- for(const b of $('palette').querySelectorAll('button'))b.setAttribute('aria-pressed',String(look[b.dataset.part]===b.value));
- world.dress(look);
+ for(const b of $('palette').querySelectorAll('button'))b.setAttribute('aria-pressed',String((look[b.dataset.part]||'')===b.value));
+ // Village item patterns and sleds stay names (ignored) until items.js allows them.
+ world.dress(items?.look(look)||look);
  try{localStorage.setItem('frostlight-look',JSON.stringify(look))}catch{$('saveNote').textContent='Your outfit stays until you leave this page.'}
 }
 for(const [key,[label,...colors]] of Object.entries(wardrobe)){
@@ -204,9 +205,12 @@ world.onBoom(distance=>{
  }catch{}
 });
 import('./game.js?v=market4').then(m=>m.startGame({world,ring,sky,play,season:()=>current})).catch(e=>console.error(e));
-// The map loads on the guest's first key or tap, so it stays out of the first load (perf-budget.json). A first M opens it.
+// The map and the village items (at once for an #item= link) load on the first key or tap, out of the first load (perf-budget.json). A first M opens the map.
+let itemsLoad=null;
+const loadItems=()=>itemsLoad??=import('./items.js?v=1').then(m=>m.mountItems({world,look:()=>look,setLook:p=>{Object.assign(look,p);dress()},openCloset:()=>$('closet').showModal()})).then(m=>{if(items=m)dress()},e=>console.error(e));
+if(location.hash.includes('item='))loadItems();
 let mapLoad=null;
-const loadMap=e=>{mapLoad??=import('./map.js?v=4').then(m=>{let map=m.mountMap(world,document.querySelector('.world'));if((e.key==='m'||e.key==='M')&&!document.querySelector('dialog[open]'))map.open();return map}).catch(err=>console.error(err))};
+const loadMap=e=>{loadItems();mapLoad??=import('./map.js?v=4').then(m=>{let map=m.mountMap(world,document.querySelector('.world'));if((e.key==='m'||e.key==='M')&&!document.querySelector('dialog[open]'))map.open();return map}).catch(err=>console.error(err))};
 for(const t of ['keydown','pointerdown'])window.addEventListener(t,loadMap,{once:true,passive:true});
 for(const a of document.querySelectorAll('#fest a.kit'))a.onclick=e=>{e.preventDefault();$('fest').close();openMarket('new-life-frostlight-remix-kit')};
 // Ambient wind: a soft, slowly breathing bed of filtered noise once audio is unlocked.

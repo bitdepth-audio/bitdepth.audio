@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="village.css?v=8">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Frostlight Village","url":"https://bitdepth.audio/holiday/","gamePlatform":"Web browser","isAccessibleForFree":true}</script>
 <script>if (new URLSearchParams(location.hash.slice(1)).get('pass')) location.replace('pass.html'+location.hash)</script>
-<link rel="stylesheet" href="festival/style.css?v=6">
+<link rel="stylesheet" href="festival/style.css?v=7">
 </head>
 <body>
 <!-- sale-banner:start -->
@@ -105,6 +105,7 @@
    <p>Up to three hours of festival music and lessons. Free to rewind.</p>
   </div>
   <div class="f-space"><strong>Pick the next sound</strong><small id="fClock">Connecting…</small></div>
+  <p id="fRequest" role="status"></p>
   <div id="fVotes"><button data-genre="riddim">Riddim <i>0</i></button><button data-genre="breaks">Breaks <i>0</i></button><button data-genre="house">House <i>0</i></button><button data-genre="ambient">Ambient <i>0</i></button></div>
   <p id="fBallot" role="status">The crowd chooses the next 30 seconds. Change your vote anytime.</p>
  </div>
@@ -139,8 +140,8 @@
 </dialog>
 </main>
 <!-- Every module play.js needs before the first frame, so they load in one round trip (perf.test.mjs checks the list). -->
-<link rel="modulepreload" href="world.js?v=perf6"><link rel="modulepreload" href="world-rules.js"><link rel="modulepreload" href="season.js?v=1"><link rel="modulepreload" href="game.js?v=market4">
-<link rel="modulepreload" href="festival/stages.js?v=8"><link rel="modulepreload" href="festival/builders.js"><link rel="modulepreload" href="festival/replay.js?v=3">
-<script type="module" src="play.js?v=perf6"></script>
+<link rel="modulepreload" href="world.js?v=items1"><link rel="modulepreload" href="world-rules.js"><link rel="modulepreload" href="season.js?v=1"><link rel="modulepreload" href="game.js?v=market4">
+<link rel="modulepreload" href="festival/stages.js?v=9"><link rel="modulepreload" href="festival/builders.js"><link rel="modulepreload" href="festival/replay.js?v=3">
+<script type="module" src="play.js?v=items1"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "984f8078410a4974a9859e4779ce409d"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>
