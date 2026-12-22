@@ -1,0 +1,11 @@
+{
+ "_note": "limit fails holiday/perf.mjs; target is the goal, printed only. Bytes are exact (gzip as GitHub Pages serves). Times and fps come from headless Chromium with SwiftShader WebGL and need 2+ CPUs; the fps limits only catch a stall.",
+ "mobile": {
+  "limit": {"interactiveMs": 4000, "fps": {"village": 5, "lake": 5, "festival": 4}, "firstLoad": {"all": 69000, "js": 51000}, "errors": 0, "blocking": 0},
+  "target": {"interactiveMs": 3000, "fps": {"village": 30, "lake": 30, "festival": 30}, "firstLoad": {"all": 83000}}
+ },
+ "desktop": {
+  "limit": {"interactiveMs": 2000, "fps": {"village": 5, "lake": 5, "festival": 4}, "firstLoad": {"all": 69000, "js": 51000}, "errors": 0, "blocking": 0},
+  "target": {"fps": {"village": 60, "lake": 60, "festival": 60}, "firstLoad": {"all": 83000}}
+ }
+}

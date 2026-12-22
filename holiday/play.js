@@ -1,8 +1,8 @@
-import {createWorld} from './world.js?v=market1';
-import {mountMap} from './map.js?v=2';
-import {mountFestival} from './festival/stages.js?v=5';
-import {openMarket} from './shop.js?v=1';
+import {createWorld} from './world.js?v=market2';
+import {mountFestival} from './festival/stages.js?v=6';
 const $=id=>document.getElementById(id);
+// The Market loads on first use, so it stays out of the first load (perf-budget.json).
+const openMarket=(...a)=>import('./shop.js?v=1').then(m=>m.openMarket(...a)).catch(e=>console.error(e));
 const world=createWorld($('scene'),$('markers'),interact,true);window.frostlightWorld=world;
 const hud=document.querySelector('.hud-actions');
 function action(id,label,run){
@@ -177,8 +177,11 @@ window.addEventListener('frostlight-step',e=>{
 // Unlock the audio context on the first gesture so footsteps can play.
 window.addEventListener('pointerdown',()=>{if(!ctx&&window.AudioContext){try{ctx=new AudioContext()}catch{}}else if(!$('fest').open)ctx?.resume?.().catch(()=>{})},{once:false,passive:true});
 window.addEventListener('keydown',()=>{if(!ctx&&window.AudioContext){try{ctx=new AudioContext()}catch{}}},{passive:true});
-import('./game.js?v=7').then(m=>m.startGame({world,ring,sky,play})).catch(e=>console.error(e));
-mountMap(world,document.querySelector('.world'));
+import('./game.js?v=market2').then(m=>m.startGame({world,ring,sky,play})).catch(e=>console.error(e));
+// The map loads on the guest's first key or tap, so it stays out of the first load (perf-budget.json). A first M opens it.
+let mapLoad=null;
+const loadMap=e=>{mapLoad??=import('./map.js?v=3').then(m=>{let map=m.mountMap(world,document.querySelector('.world'));if((e.key==='m'||e.key==='M')&&!document.querySelector('dialog[open]'))map.open();return map}).catch(err=>console.error(err))};
+for(const t of ['keydown','pointerdown'])window.addEventListener(t,loadMap,{once:true,passive:true});
 for(const a of document.querySelectorAll('#fest a.kit'))a.onclick=e=>{e.preventDefault();$('fest').close();openMarket('new-life-frostlight-remix-kit')};
 // Ambient wind: a soft, slowly breathing bed of filtered noise once audio is unlocked.
 const festival=mountFestival(world,()=>{

@@ -51,7 +51,8 @@ export function mountFestival(world,quiet){
   $('fParty').hidden=name!=='party';$('fRest').hidden=name==='party';
   tune(name==='party'?(room?.winner||set[(room?.round||0)%12]):'ambient');vol();
   if(name==='party'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-   if(!film.src)film.src='festival/cells.mp4';film.play().catch(()=>{});
+   // The poster loads with the party stage, not with the village.
+   film.poster||='festival/cells.jpg';if(!film.src)film.src='festival/cells.mp4';film.play().catch(()=>{});
   }else film.pause();
  }
  function scatter(n){
