@@ -155,6 +155,26 @@ def main():
             if not ok:
                 err(f"{rel}: broken internal link/asset {url}")
 
+    # A sale banner is only ever whole: hidden in the markup, shown by the end-date guard.
+    for f in html_files:
+        txt = f.read_text(errors="ignore")
+        rel = f.relative_to(REPO).as_posix()
+        if "sale-banner" not in txt:
+            continue
+        m = re.search(r"<!-- sale-banner:start -->(.*?)<!-- sale-banner:end -->", txt, re.S)
+        if not m:
+            err(f"{rel}: sale banner without its start/end markers")
+            continue
+        block = m.group(1)
+        if not re.search(r'<div id="sale-banner" hidden[ >]', block):
+            err(f"{rel}: sale banner is not hidden by default")
+        if not re.search(r'if\(Date\.now\(\)<Date\.parse\("\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ"\)\)document\.getElementById\("sale-banner"\)\.hidden=false;', block):
+            err(f"{rel}: sale banner without its end-date guard")
+        if txt.count("sale-banner:start") != 1 or "sale-banner" in txt.replace(m.group(0), ""):
+            err(f"{rel}: sale banner outside its one marked block")
+        if rel.startswith(("dashboard/", "holiday/festival/")):
+            err(f"{rel}: sale banner on a page that must not have one")
+
     # Sitemap completeness (excluding noindex pages)
     disk_urls = set()
     for p in REPO.rglob("index.html"):
