@@ -1,5 +1,5 @@
-import {createWorld} from './world.js?v=perf1';
-import {mountFestival} from './festival/stages.js?v=6';
+import {createWorld} from './world.js?v=perf2';
+import {mountFestival} from './festival/stages.js?v=7';
 const $=id=>document.getElementById(id);
 const world=createWorld($('scene'),$('markers'),interact,true);window.frostlightWorld=world;
 const hud=document.querySelector('.hud-actions');
@@ -173,7 +173,7 @@ window.addEventListener('frostlight-step',e=>{
 // Unlock the audio context on the first gesture so footsteps can play.
 window.addEventListener('pointerdown',()=>{if(!ctx&&window.AudioContext){try{ctx=new AudioContext()}catch{}}else if(!$('fest').open)ctx?.resume?.().catch(()=>{})},{once:false,passive:true});
 window.addEventListener('keydown',()=>{if(!ctx&&window.AudioContext){try{ctx=new AudioContext()}catch{}}},{passive:true});
-import('./game.js?v=6').then(m=>m.startGame({world,ring,sky,play})).catch(e=>console.error(e));
+import('./game.js?v=7').then(m=>m.startGame({world,ring,sky,play})).catch(e=>console.error(e));
 // Ambient wind: a soft, slowly breathing bed of filtered noise once audio is unlocked.
 const festival=mountFestival(world,()=>{
  first=false;song.pause();muted=true;
