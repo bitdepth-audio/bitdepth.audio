@@ -192,8 +192,11 @@ game.js, tested in `game.test.mjs`).
 
 What keeps the first load small and fast: the festival video's poster
 (`cells.jpg`) loads when the party stage opens, not with the village, and so do
-the arcade and the starlings (`perf.test.mjs` checks they stay out of the
-startup graph). `index.html` modulepreloads every module that play.js needs
+the arcade and the starlings. The festival dialog itself (`festival/room.js`,
+with its replay player) loads when the festival first opens, or as its button
+is pressed or hovered; `festival/stages.js`, which the village starts with,
+keeps only the builders, the build clock and the ways in (`perf.test.mjs`
+checks all of these stay out of the startup graph). `index.html` modulepreloads every module that play.js needs
 before the first frame, so the module graph arrives in one round trip instead
 of four. If you add or rename an import, or change its `?v=`, update the list
 too: `perf.test.mjs` fails when the two differ.
@@ -237,3 +240,7 @@ The render worker (frostlight-perf-worker) adds about 5 KB: render.js is its own
 index.html, and the two files compress apart. On top of the snowflake wallet it
 measures 82.1 KB all and 62.0 KB script, so the limits are now 82800/62500 B.
 That is 0.9 KB under the 83 KB target.
+
+Splitting the festival (festival/room.js loads on first open, with its replay
+player) takes 6.9 KB off the first load: 75.2 KB all and 55.1 KB script, against
+82.1 KB and 62.0 KB, one request fewer. The limits are now 75900/55700 B.

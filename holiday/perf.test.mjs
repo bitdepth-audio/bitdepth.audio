@@ -54,10 +54,10 @@ test('index.html preloads the whole module graph play.js starts with, and nothin
  const preloads = new Set([...html.matchAll(/<link rel="modulepreload" href="([^"]+)">/g)].map(m => new URL(m[1], root).href));
  assert.deepEqual([...preloads].sort(), [...seen].sort());
 });
-test('the arcade and the starlings load with the festival, not with the village', () => {
+test('the festival dialog, its replay, the arcade and the starlings load with the festival, not with the village', () => {
  const names = [...startGraph().seen].map(h => new URL(h).pathname.replace(/^.*\/holiday\//, ''));
  assert.ok(names.includes('festival/stages.js'));
- for (const lazy of ['festival/arcade.js', 'festival/flock.js']) assert.ok(!names.includes(lazy), lazy);
+ for (const lazy of ['festival/room.js', 'festival/replay.js', 'festival/arcade.js', 'festival/flock.js']) assert.ok(!names.includes(lazy), lazy);
 });
 test('hotFunctions ranks self time and leaves out idle', () => {
  const f = (id, name, line) => ({id, callFrame: {functionName: name, url: 'http://x/holiday/world.js?v=1', lineNumber: line}});

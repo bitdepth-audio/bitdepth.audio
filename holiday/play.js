@@ -1,6 +1,6 @@
 import {createWorld} from './world.js?v=perf8';
 import {walletState,transact,rewards,styles} from './snowflakes.js';
-import {mountFestival} from './festival/stages.js?v=8';
+import {mountFestival} from './festival/stages.js?v=10';
 import {watchSeason,fireworkGain} from './season.js?v=1';
 const $=id=>document.getElementById(id);
 // The Market loads on first use, so it stays out of the first load (perf-budget.json).
