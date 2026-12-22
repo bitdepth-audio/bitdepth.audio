@@ -84,3 +84,30 @@ the shared `FROSTLIGHT_PASS_SECRET` (a Fly secret on both apps).
 Wish lists can include passes, and shared wish lists let friends buy them as gifts. Unused passes can be given
 away with a link, or put in Santa's sack. Dropping a pass in the sack revokes the giver's link and mints a fresh one
 for a stranger to claim, limited to one claim per visitor every 12 hours.
+
+## Performance budget
+
+`node holiday/perf.mjs` serves the site locally (gzip as GitHub Pages serves it)
+and loads /holiday/ in headless Chromium, on a mid phone (4x CPU slowdown,
+DevTools 3G network) and on desktop. It prints the first interactive frame, the
+steady fps in the village, on the lake and at the festival, and the first-load
+bytes, and exits 1 when one is past its limit in `perf-budget.json`. The
+budget's targets are printed beside the limits. Install Playwright anywhere it
+resolves from the working directory: `npm i --no-save playwright && npx
+playwright install chromium`. Without a GPU, WebGL goes through SwiftShader, so
+fps numbers measure the machine more than the game, and the fps limits only
+catch a stall.
+
+A guest lands straight in the world: the script also fails when a modal dialog
+or an alert is open from navigation until the page settles (`blocking` in the
+budget). The first thing to do is shown, not asked: a big arrow over the nearest
+star shard, then over Santa, walks the player there when tapped (`pointAt` in
+game.js, tested in `game.test.mjs`).
+
+What keeps the first load small and fast: the festival video's poster
+(`cells.jpg`) loads when the party stage opens, not with the village.
+`index.html` modulepreloads every module that play.js needs before the first
+frame, so the module graph arrives in one round trip instead of four. If you add
+or rename an import, or change its `?v=`, update the list too: `perf.test.mjs`
+fails when the two differ. Touch screens draw the WebGL canvas at no more than
+1.5x, and the frame loop allocates no arrays.

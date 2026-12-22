@@ -43,6 +43,19 @@ function today(){let d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-
 function dailyFor(date){let h=0;for(const c of date)h=(h*31+c.charCodeAt(0))>>>0;let pool=DAILY.slice(),out=[];while(out.length<3){h=(h*1664525+1013904223)>>>0;out.push(pool.splice(h%pool.length,1)[0])}return out}
 function level(xp){let l=1;for(let i=1;i<LEVELS.length;i++)if(xp>=LEVELS[i])l=i+1;return l}
 
+// Where the "go here" pointer sits for a target at screen point s (world.screen): over the target
+// when it is on screen, else on the screen edge toward it. m: margins kept clear of the HUD.
+export function pointAt(s,m={top:150,side:44,bottom:130}){
+ let {x,y,d,w,h}=s;
+ if(d>1&&x>=m.side&&x<=w-m.side&&y>=m.top&&y<=h-m.bottom)return {on:true,x,y,angle:Math.PI/2};
+ let cx=w/2,cy=(m.top+h-m.bottom)/2,dx=x-cx,dy=y-cy;
+ // Behind the camera the projection flips: point the other way, and down toward the player.
+ if(d<=0){dx=-dx;dy=Math.abs(dy)+h}
+ let t=Math.min(dx?(w/2-m.side)/Math.abs(dx):Infinity,dy?(dy>0?h-m.bottom-cy:cy-m.top)/Math.abs(dy):Infinity);
+ if(!isFinite(t))t=0;
+ return {on:false,x:cx+dx*t,y:cy+dy*t,angle:Math.atan2(dy,dx)};
+}
+
 export function startGame({world,ring,sky,play}){
  const $=id=>document.getElementById(id),worldEl=document.querySelector('.world');
  let p={xp:0,sparks:0,stars:0,gifts:0,streak:0,bestStreak:0,races:0,bestLap:0,dist:0,iceDist:0,ach:[],trail:null,tutorial:0,frenzies:0,bestFrenzy:0,daily:null,dailyDays:0,villagerGifts:0,topSled:0,id:'',name:''};
@@ -139,8 +152,8 @@ export function startGame({world,ring,sky,play}){
  function setMission(html,timer){mission.innerHTML=html;mission.classList.toggle('timed',!!timer);mission.hidden=!html}
  const step=()=>p.stars<1?0:p.gifts<1?1:p.races<1?2:3;
  function tutorial(){p.tutorial=step();
-  if(p.tutorial===0)setMission('<b>✦ Grab the glowing star</b><span>Click the snow or use WASD to walk</span>');
-  else if(p.tutorial===1)setMission('<b>🎅 Santa needs a helper</b><span>Walk over to Santa for your first delivery</span>');
+  if(p.tutorial===0)setMission('<b>✦ Grab the glowing star</b><span>'+(touch?'Tap the big arrow, or tap the snow to walk':'Click the big arrow, or walk with the arrow keys')+'</span>');
+  else if(p.tutorial===1)setMission('<b>🎅 Santa needs a helper</b><span>'+(touch?'Tap the big arrow':'Click the big arrow')+' to walk over to Santa</span>');
   else if(p.tutorial===2)setMission('<b>⛸ Try the ice race</b><span>Head east to the Frozen Lake and skate into the gold ring</span>');
   else setMission('');
  }
@@ -191,8 +204,28 @@ const touch=matchMedia('(pointer: coarse)').matches;
  const throwBtn=el('button','g-throw','❄');throwBtn.setAttribute('aria-label','Throw a snowball');worldEl.append(throwBtn);
  throwBtn.onpointerdown=e=>{e.preventDefault();aimThrow()};
  window.addEventListener('keydown',e=>{if((e.code==='Space'||e.key==='f'||e.key==='F')&&!e.repeat&&!document.querySelector('dialog[open]')&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();aimThrow()}});
+ // The first things to do: a big arrow over the nearest star, then over Santa. Tap it to walk there.
+ const point=el('button','g-point');point.hidden=true;
+ const arrow=el('span','g-arrow','➜'),pointLabel=el('span','g-plabel');arrow.setAttribute('aria-hidden','true');point.append(arrow,pointLabel);worldEl.append(point);
+ let pointT=1,pointFor=null,pointKey='';
+ point.onclick=()=>{if(!pointFor)return;world.goTo(pointFor.x,pointFor.z);world.say(pointFor.say)};
+ function guide(dt){
+  if((pointT+=dt)<.1)return;pointT=0;
+  let st=job||race||frenzy?3:step(),n=st===0?world.nearestStar():null;
+  pointFor=n?{x:n.x,z:n.z,y:1.9,label:'Star',aria:'Walk to the nearest star',say:'✦ Off to the star!'}
+   :st===1?{x:SANTA.x+1.2,z:SANTA.z+1.2,y:3.4,label:'Santa',aria:'Walk to Santa',say:'🎅 Off to see Santa!'}:null;
+  let s=pointFor&&!worldEl.classList.contains('menu-open')&&!document.querySelector('dialog[open]')&&world.screen(pointFor.x,pointFor.y,pointFor.z);
+  if(!s||!s.w){if(!point.hidden)point.hidden=true;return}
+  let at=pointAt(s);
+  if(point.hidden)point.hidden=false;
+  if(pointKey!==pointFor.label){pointKey=pointFor.label;pointLabel.textContent=pointFor.label;point.setAttribute('aria-label',pointFor.aria)}
+  point.classList.toggle('edge',!at.on);
+  point.style.transform='translate3d('+at.x.toFixed(0)+'px,'+at.y.toFixed(0)+'px,0) translate(-50%,'+(at.on?'-100%':'-50%')+')';
+  arrow.style.transform='rotate('+at.angle.toFixed(2)+'rad)';
+ }
  let lastPos=null,sledPop=false;
  world.onTick(({x,z,speed,ice,sled,dt})=>{
+  guide(dt);
   if(sled&&speed>(p.topSled||0)){p.topSled=speed;if(speed>8&&!sledPop){sledPop=true;popText('Wheee! '+speed.toFixed(1)+' m/s')}}if(!sled)sledPop=false;
   let jumped=false;if(lastPos){let d=Math.hypot(x-lastPos.x,z-lastPos.z);if(d<3){p.dist+=d;if(ice)p.iceDist+=d;if(d>0)bump('walk800',d);if(ice&&d>0)bump('skate300',d)}else jumped=true}lastPos={x,z};
   if(jumped&&race){race=null;popText('Race cancelled · no shortcuts!','miss');beacons()}
