@@ -1,4 +1,3 @@
-import {arcade} from './arcade.js?v=1';
 import {starlings} from './flock.js';
 import {startBuilders} from './builders.js';
 import {setupReplay} from './replay.js?v=3';
@@ -38,7 +37,14 @@ export function mountFestival(world,quiet){
   if(mode==='party')text('fStage','01   /   PARTY   ·   '+titles[k].toUpperCase());
  }
  $('fPlay').onclick=()=>playing?pause():play();
- const games=arcade({world,music:song,startSong:play});
+ // The arcade loads with the festival, not with the village.
+ let arcade=null;
+ const games={
+  load:()=>arcade??=import('./arcade.js?v=1').then(m=>m.arcade({world,music:song,startSong:play}),e=>{arcade=null;throw e}),
+  open(){games.load().then(g=>g.open()).catch(e=>console.error(e))},
+  close(){arcade?.then(g=>g.close()).catch(()=>{})}
+ };
+ $('peaPlay').onclick=()=>games.open();
  function stage(name){
   if(mode===name&&box.open)return;
   games.close();
@@ -134,7 +140,7 @@ export function mountFestival(world,quiet){
  }
  function open(name='party'){
   if(box.open)return stage(name);
-  quiet();box.showModal();replay.open();stage(name);box.scrollTop=0;
+  quiet();box.showModal();replay.open();stage(name);box.scrollTop=0;games.load().catch(()=>{});
   if(!['#festival','#arcade'].includes(location.hash))history.replaceState(null,'','#festival');
   sync();let check=0;
   timer=setInterval(()=>{if(++check%5===0||(room&&Date.now()>=localEnd))sync()},1000);

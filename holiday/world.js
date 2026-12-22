@@ -1,8 +1,10 @@
+import {elfTeam,guideElves} from './elves.js';
 import {makeWorldRules} from './world-rules.js';
 // Frostlight Village: a compact scene graph rendered with WebGL (Canvas 2D fallback).
 export function createWorld(canvas, markerRoot, interact, free = false) {
+ const elves=free?elfTeam():[];
  const keys=new Set(), player={x:0,z:6}, faces=[];
- let seed=71,w=1,h=1,dpr=1,clock=0,last=0,gps=null,target=null,yaw=0,pitch=-.03,overview=false,firstPerson=false,heading=Math.PI,vel={x:0,z:0},camPos=null,celebrating=false,stepPhase=0,autoInteract=null,dragging=false,px=0,py=0,walk=0,visible=true,raf=0,updates=0;
+ let suspended=false,seed=71,w=1,h=1,dpr=1,clock=0,last=0,gps=null,target=null,yaw=0,pitch=-.03,overview=false,firstPerson=false,heading=Math.PI,vel={x:0,z:0},camPos=null,celebrating=false,stepPhase=0,autoInteract=null,dragging=false,px=0,py=0,walk=0,visible=true,raf=0,updates=0;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
  const add=(pts,color)=>faces.push({pts,color});
@@ -47,6 +49,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   let x=(rand()-.5)*90,z=(rand()-.68)*80;
   if(Math.abs(x)<10&&z>-23&&z<8)continue;
   if(Math.hypot(x+15,z-13)<9.5)continue;
+  if(free&&x>-22&&x<45&&z>-10&&z<7)continue;
   if(Math.hypot(x-36,z+10)<11||Math.hypot(x-44,z+1)<4)continue;
   const treeSize=.55+rand()*.85;
   if(x>2&&x<24&&z>6&&z<18)continue;
@@ -107,6 +110,21 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    cone(x,.55,z,.54,.85,coat);ball(x,1.55,z,.35,look.skin||'#f1bb91');
    cone(x,1.78,z,.42,.53,look.hat||coat);ball(x,2.28,z,.12,'#f0ebd9');
    if(kind==='player'){
+    if(look.accessory==='crown'){
+     box(x,2.06,z,.39,.15,.36,gold);
+     for(const dx of [-.31,0,.31])box(x+dx,2.18,z+.30,.07,.22,.06,'#ffda7f');
+    }else if(look.accessory==='fox'){
+     for(const dir of [-1,1]){
+      cone(x+dir*.32,2.03,z,.16,.46,'#d97336');
+      box(x+dir*.32,2.09,z+.15,.085,.18,.025,'#ffdeb3');
+     }
+    }else if(look.accessory==='phones'){
+     box(x,2.17,z,.50,.09,.1,'#222f46');
+     for(const dir of [-1,1]){
+      box(x+dir*.45,1.6,z,.06,.6,.10,'#222f46');
+      box(x+dir*.46,1.42,z,.14,.36,.23,'#5ce2cd');
+     }
+    }
     box(x,1.17,z,.42,.15,.4,look.scarf||gold);
     box(x+.24, .84,z+.42,.085,.44,.05,look.scarf||gold);
     for(const dir of [-1,1]){
@@ -222,6 +240,27 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   box(24.2,1.2,-6,.06,1,.9,'#e6b86c');box(24.28,1.45,-6,.03,.5,.6,'#694333');
  }
  const gate=faces.splice(0);
+ // Hats, striped mittens and two parcel states share the same few meshes.
+ function elfModel(i,parcel){
+  const start=faces.length,coat=['#ba333d','#318965','#5683c4','#cb692b'][i],trim=['#37b687','#e24d48','#ffca72','#87dbc9'][i],skin=['#efb185','#a96543','#ffcd99','#865136'][i];
+  for(const dir of [-1,1]){
+   box(.13*dir,.03,0,.085,.3,.09,'#313b48');
+   box(.13*dir,.02,.04,.109,.12,.155,'#613e31');
+   box(.285*dir,.34,.03,.07,.25,.1,coat);
+   box(.285*dir,.32,.11,.08,.11,.1,trim);
+  }
+  box(0,.24,0,.224,.39,.17,coat);box(0,.26,0,.229,.07,.175,'#432e25');
+  box(0,.55,0,.25,.11,.21,trim);box(0,.66,0,.236,.32,.216,skin);
+  for(const dir of [-1,1]){
+   box(.255*dir,.76,0,.055,.12,.07,skin);
+   box(.096*dir,.76,.216,.027,.065,.014,'#222539');
+  }
+  box(0,.9,0,.275,.09,.25,'#fff5d0');cone(0,.99,0,.24,.39,coat);ball(0,1.38,0,.066,'#ffd588');
+  if(parcel){box(0,.32,-.245,.195,.34,.12,trim);box(0,.32,-.37,.034,.35,.014,gold);box(0,.46,-.25,.2,.055,.134,gold)}
+  return faces.splice(start);
+ }
+ const models=Array.from({length:8},(_,i)=>elfModel(i%4,i>3));
+ const elfHeight=a=>.04+(a.skate?.10:a.delay>0||reduced?0:Math.abs(Math.sin(a.step))*.065);
  let evolved=[],evolutionEpoch=-1,evolvedDirty=true;
  const plots=new Map();
  function buildPlot(author,plan){
@@ -303,7 +342,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   const CAM='uniform vec3 cam,R,U,F;uniform float S,W,H,CY;\nvec4 proj(vec3 q){vec3 v=q-cam;float d=dot(v,F);return vec4(2.*S/W*dot(v,R),2.*S/H*dot(v,U)+(1.-2.*CY)*d,1.0012*d-.3,d);}\n';
   let P,sky,snowP,fw,fwBuf,glowP,glowBuf,bufs={},snowBuf,snowCount=reduced?300:1000;
   function init(){
-   P=prog(CAM+'attribute vec3 p;attribute vec3 c;attribute float e;uniform vec3 off;uniform float fd,rot;varying vec3 vc;varying float ve,vf,vh;void main(){float cr=cos(rot),sr=sin(rot);vec3 q=vec3(p.x*cr+p.z*sr,p.y,-p.x*sr+p.z*cr)+off;gl_Position=proj(q);vc=c;ve=e;float d=length(q-cam);vf=1.-exp(-pow(d*fd,1.55));vh=q.x*1.7+q.z*2.3+q.y*3.1;}',
+   P=prog(CAM+'attribute vec3 p;attribute vec3 c;attribute float e;uniform vec3 off;uniform float fd,rot,stride;varying vec3 vc;varying float ve,vf,vh;void main(){float cr=cos(rot),sr=sin(rot);float z=p.z+(p.y<.24?sign(p.x)*stride:0.);vec3 q=vec3(p.x*cr+z*sr,p.y,-p.x*sr+z*cr)+off;gl_Position=proj(q);vc=c;ve=e;float d=length(q-cam);vf=1.-exp(-pow(d*fd,1.55));vh=q.x*1.7+q.z*2.3+q.y*3.1;}',
     'precision mediump float;uniform vec3 fogc,tint;uniform float t;varying vec3 vc;varying float ve,vf,vh;void main(){vec3 c=vc;float f=vf;if(ve>1.5){c*=.8+.5*(.5+.5*sin(t*2.4+vh));f*=.45;}else if(ve>.5){c*=1.12;f*=.55;}else c*=tint;gl_FragColor=vec4(mix(c,fogc,f),1.);}');
    sky=prog('attribute vec2 p;void main(){gl_Position=vec4(p,.9999,1.);}',
     'precision highp float;uniform vec3 R,U,F,fogc;uniform float S,W,H,CY,D,t,aur,star,warm;\n'+
@@ -329,6 +368,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    fwBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,fwBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(fwd),gl.STATIC_DRAW);
    bufs={};
    const up=(name,data)=>{let b=bufs[name]||gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);bufs[name]=b;b.n=data.length/7};
+   models.forEach((m,i)=>up('elf'+i,mesh(m)));
    up('static',mesh(statics));up('avatar',mesh(avatar));up('lake',mesh(lake));up('gate',mesh(gate));up('skaterA',mesh(skaterA));up('skaterB',mesh(skaterB));up('star',mesh(starMesh));up('carry',mesh(carryMesh));up('sled',mesh(sledMesh));npcs.forEach((n,i)=>up('npc'+i,mesh(n.mesh)));up('shadow',mesh(shadowMesh));evolvedDirty=true;bufs.up=up;
    bufs.quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bufs.quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
    let s=new Float32Array(snowCount*4),r=1;for(let i=0;i<s.length;i++){r=(r*16807)%2147483647;s[i]=(r/2147483647)*(i%4===3?1:i%4===1?14:30)}
@@ -359,6 +399,11 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    if(!firstPerson||overview){let py=hgt(player.x,player.z),sl=py>.05&&Math.hypot(vel.x,vel.z)>2.2,bob=sl?0:Math.abs(Math.sin(walk))*.07;drawMesh(bufs.shadow,player.x,py,player.z);if(sl)drawMesh(bufs.sled,player.x,py,player.z,heading);drawMesh(bufs.avatar,player.x,bob+py+(sl?.2:0),player.z,heading);if(carrying)drawMesh(bufs.carry,player.x,2.55+bob+py+Math.sin(clock*4)*.06,player.z,heading+clock*.8)}
    for(const st of STARS)if(!gotStars.has(st.i))drawMesh(bufs.star,st.x,1.25+hgt(st.x,st.z)+Math.sin(clock*2+st.i)*.18,st.z,clock*1.6+st.i);
    if(expanded){let a=clock*.45;drawMesh(bufs.skaterA,36+Math.cos(a)*5.6,.06,-10+Math.sin(a)*3.4);drawMesh(bufs.skaterB,36+Math.cos(-a*.8+2)*3.2,.06,-10+Math.sin(-a*.8+2)*2.1)}
+   for(const a of elves){
+    gl.uniform1f(P.u.stride,a.skate||a.delay>0||reduced?0:.104*Math.sin(a.step));
+    drawMesh(bufs['elf'+(a.i%4+4*a.cargo)],a.x,elfHeight(a),a.z,a.yaw);
+   }
+   gl.uniform1f(P.u.stride,0);
    for(const k of ['p','c','e'])gl.disableVertexAttribArray(P.a[k]);
    // Snow.
    gl.useProgram(snowP.p);camU(snowP);gl.uniform1f(snowP.u.t,clock);gl.uniform1f(snowP.u.D,dpr);gl.uniform1f(snowP.u.sp,(reduced?.35:1)*wx.sp);gl.uniform1f(snowP.u.wind,reduced?wx.wind*.3:wx.wind);gl.uniform1f(snowP.u.am,Math.min(1,wx.snow*1.4));
@@ -386,6 +431,17 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    let sk=ctx.createLinearGradient(0,0,0,h);sk.addColorStop(0,'#102b3b');sk.addColorStop(.42,'#39777e');sk.addColorStop(.7,'#91b8bc');sk.addColorStop(1,'#bddbda');ctx.fillStyle=sk;ctx.fillRect(0,0,w,h);
    ctx.fillStyle='#ddf6e9';for(let s of stars){ctx.globalAlpha=.35+s[2]*.3;ctx.fillRect(s[0]*w,s[1]*h,s[2],s[2])}ctx.globalAlpha=1;
    let list=[...statics,...lake,...(expanded?[]:gate),...evolved,...Array.from(plots.values()).flat(),...((overview||!firstPerson)?avatar.map(f=>({...f,pts:f.pts.map(p=>[p[0]+player.x,p[1],p[2]+player.z])})):[])],out=[];
+   if(carrying)for(const f of carryMesh)list.push({color:f.color,pts:f.pts.map(([x,y,z])=>[player.x+x,2.55+y,player.z+z])});
+   for(const st of STARS)if(!gotStars.has(st.i)){
+    list.push(...starMesh.map(f=>({color:f.color,pts:f.pts.map(([x,y,z])=>[st.x+x,1.25+hgt(st.x,st.z)+y+.18*Math.sin(clock*2+st.i),st.z+z])})));
+   }
+   for(const a of elves){
+    const q=project([a.x,.7,a.z]);
+    if(q[2]<.3||q[0]<-70||q[0]>w+70)continue;
+    const c=Math.cos(a.yaw),s=Math.sin(a.yaw);
+    for(const f of models[a.i%4+4*a.cargo])
+     list.push({color:f.color,pts:f.pts.map(([x,y,z])=>[a.x+c*x+s*z,elfHeight(a)+y,a.z+c*z-s*x])});
+   }
    for(let f of list){
     let cl=[],near=.15;
     for(let j=0;j<f.pts.length;j++){let a=f.pts[j],b=f.pts[(j+1)%f.pts.length],da=dot(sub(a,C.cam),C.forward),db=dot(sub(b,C.cam),C.forward);if(da>=near)cl.push(a);if((da>=near)!==(db>=near)){let t=(near-da)/(db-da);cl.push(a.map((v,k)=>v+(b[k]-v)*t))}}
@@ -396,6 +452,13 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    }
    out.sort((a,b)=>b.z-a.z);
    for(let f of out){ctx.beginPath();ctx.moveTo(f.ps[0][0],f.ps[0][1]);for(let i=1;i<f.ps.length;i++)ctx.lineTo(f.ps[i][0],f.ps[i][1]);ctx.closePath();ctx.fillStyle=ctx.strokeStyle=f.col;ctx.fill();ctx.lineWidth=.6;ctx.stroke()}
+   for(const b of beacons){
+    const [x,y,d]=project([b.x,b.y??1.2,b.z]);
+    if(d<.3)continue;
+    const s=(b.s||2)*C.scale/d;
+    ctx.globalAlpha=b.a??.7;ctx.strokeStyle='rgb('+[b.r,b.g,b.b].map(a=>Math.round(255*a)).join(',')+')';
+    ctx.beginPath();ctx.arc(x,y,s*.35,0,Math.PI*2);ctx.lineWidth=Math.max(2,s*.06);ctx.stroke();
+   }
    ctx.fillStyle='#fff';for(let f of flakes){let x=(f[0]*w+Math.sin(clock*.5+f[1]*15)*20+w)%w,y=(f[1]*h+clock*(12+f[2]*12))%h;ctx.globalAlpha=.35+f[2]*.2;ctx.beginPath();ctx.arc(x,y,f[2],0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
   }};
  }
@@ -407,14 +470,16 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  new ResizeObserver(resize).observe(canvas);resize();
  new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)schedule()}).observe(canvas);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule()});
- function schedule(){if(!raf&&visible&&!document.hidden){last=0;raf=requestAnimationFrame(draw)}}
+ function schedule(){if(!suspended&&!raf&&visible&&!document.hidden)raf=requestAnimationFrame(draw)}
 
  let markerHidden=points.map(()=>null),blockers=[],markW=[];
  const p0w=i=>{let el=marks[i],off=el.classList.contains('off');if(off)el.classList.remove('off');let v=el.offsetWidth;if(off)el.classList.add('off');return markW[i]=v||p0wGuess(i)};
  const p0wGuess=i=>points[i][3].length*8+26,p5=i=>points[i][5];
- function measureHud(){let b=canvas.getBoundingClientRect();blockers=[...canvas.parentElement.querySelectorAll('.g-badge,.g-mission:not([hidden]),.g-menu,.quest-tracker,.game-controls,.hud-actions,.world-title h1,.world-bottom>*:not(.faded)')].map(e=>{let r=e.getBoundingClientRect();return [r.left-b.left-50,r.top-b.top-6,r.right-b.left+50,r.bottom-b.top+36]}).filter(r=>r[2]-r[0]>100)}
+ function measureHud(){let b=canvas.getBoundingClientRect();blockers=[...canvas.parentElement.querySelectorAll('.g-badge,.g-mission:not([hidden]),.g-menu,#toSlope,.quest-tracker,.game-controls,.hud-actions,.world-title h1,.world-bottom>*:not(.faded)')].map(e=>{let r=e.getBoundingClientRect();return [r.left-b.left-50,r.top-b.top-6,r.right-b.left+50,r.bottom-b.top+36]}).filter(r=>r[2]-r[0]>100)}
  function draw(t){
-  raf=0;if(!visible||document.hidden)return;
+  raf=0;if(suspended||!visible||document.hidden)return;
+  // Wardrobe and achievements must not consume delivery or lap time.
+  if(document.querySelector('dialog[open]')){keys.clear();last=0;schedule();return}
   let dt=last?Math.min(.05,(t-last)/1000):0.016;last=t;clock+=dt;easeWeather(dt);
   if(dt>.026){if(++slow>45&&dpr>1){dpr=Math.max(1,dpr-.25);slow=0;resize()}}else slow=Math.max(0,slow-1);
   let dx=(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0);
@@ -462,9 +527,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   camK=dt*6;
   if(updates++%30===0)window.dispatchEvent(new CustomEvent('holiday-position',{detail:{x:player.x,z:player.z}}));
   if(w&&h){
-   // Keep the simulation moving behind the arcade without repainting the obscured village.
-   const arcade=document.getElementById('peaGame');
-   if(arcade&&!arcade.hidden&&arcade.closest('dialog')?.open&&updates%45!==1){schedule();return}
+   guideElves(elves,reduced?dt*.45:dt,player);
    camera();renderer.draw();
    if(updates%30===1)measureHud();
    // Labels: nearest first; skip any that would overlap the HUD or a nearer label.
@@ -528,7 +591,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   const action=document.createElement('button');action.textContent='Character';action.id='wardrobe';
   controls.prepend(action);
  }
- const typing=e=>/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||document.querySelector('dialog[open]');
+ const typing=e=>suspended||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||document.querySelector('dialog[open]');
  const inView=()=>{let r=worldEl.getBoundingClientRect();return r.top<innerHeight*.5&&r.bottom>innerHeight*.5};
  function key(e,on){let k=e.key.toLowerCase();if(!['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k))return;if(!on){keys.delete(k);return}if(typing(e)||e.metaKey||e.ctrlKey||e.altKey||!inView())return;e.preventDefault();keys.add(k)}
  window.addEventListener('keydown',e=>{key(e,true);if(e.key.toLowerCase()==='e'&&!typing(e)&&!e.repeat&&!e.metaKey&&!e.ctrlKey&&!e.altKey)useNearby()});window.addEventListener('keyup',e=>key(e,false));window.addEventListener('blur',()=>keys.clear());
@@ -568,8 +631,9 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  window.addEventListener('blur',stop);
  schedule();
  return {position:player,say,setOverview,buildPlot,
+  suspend(on){suspended=on;keys.clear();last=0;if(!on)schedule()},
   stars:{total:STARS.length,get count(){return gotStars.size}},
-  setStars(ids){gotStars=new Set((ids||[]).filter(i=>i>=0&&i<STARS.length))},
+  setStars(ids){gotStars=new Set((Array.isArray(ids)?ids:[]).filter(i=>i>=0&&i<STARS.length))},
   celebrate(on=true){celebrating=on},
   setBeacons(list){beacons=list||[]},setCarry(on){carrying=!!on},setSpeed(m){speedMul=m||1},setTrail(rgb){trail=rgb||null},onTick(cb){tick=cb},
   burst(x,z,rgb=[1,.8,.4],n=30){for(let k=0;k<n;k++){let a=Math.random()*Math.PI*2,u=Math.random()*2-1,r=Math.sqrt(1-u*u),s=2+Math.random()*3;bursts.push({x,y:1.4,z,vx:r*Math.cos(a)*s,vy:u*s+2,vz:r*Math.sin(a)*s,t:0,s:.35+Math.random()*.3,r:rgb[0],g:rgb[1],b:rgb[2]})}},
