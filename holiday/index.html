@@ -26,9 +26,13 @@
 <link rel="stylesheet" href="village.css?v=8">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Frostlight Village","url":"https://bitdepth.audio/holiday/","gamePlatform":"Web browser","isAccessibleForFree":true}</script>
 <script>if (new URLSearchParams(location.hash.slice(1)).get('pass')) location.replace('pass.html'+location.hash)</script>
-<link rel="stylesheet" href="festival/style.css?v=5">
+<link rel="stylesheet" href="festival/style.css?v=6">
 </head>
 <body>
+<!-- sale-banner:start -->
+<div id="sale-banner" hidden style="background:#f4b740;color:#120c00;text-align:center;font:600 14px/1.4 Inter,system-ui,-apple-system,sans-serif;padding:9px max(14px, env(safe-area-inset-left, 0px))"><a href="https://shop.bitdepth.audio/discount/HOLIDAY25?redirect=%2Fcollections%2Fall&amp;utm_source=bitdepth.audio&amp;utm_medium=banner&amp;utm_campaign=holiday25" style="color:inherit;text-decoration:none">Holiday sale: 25% off everything. Code <strong>HOLIDAY25</strong>, ends Jan 1. <span style="text-decoration:underline;white-space:nowrap">Shop the sale →</span></a></div>
+<script>if(Date.now()<Date.parse("2027-01-02T06:59:00Z"))document.getElementById("sale-banner").hidden=false;</script>
+<!-- sale-banner:end -->
 <main class="world" aria-label="Frostlight Village">
 <canvas id="scene" aria-label="Walk with WASD, the arrow keys or a tap on the ground. Drag to look around."></canvas>
 <div class="world-title"><div class="eyebrow"><span class="pulse"></span> BITDEPTH AUDIO</div><h1>Frostlight Village</h1></div>
@@ -82,6 +86,7 @@
  <div class="f-top"><div><b>FROSTLIGHT  /  WINTER FESTIVAL</b>
  <h2 id="festTitle">A place by the fire</h2></div><button id="fLeave" aria-label="Return to the village">×</button></div>
  <p class="welcome">Feeling lost or left out? There’s a spot for you here. Come alone or bring a friend. No ticket or account needed.</p>
+ <p id="fSeason" hidden></p>
  <nav aria-label="Festival stages"><button data-stage="party">♫ Party</button><button data-stage="meditate">◯ Meditate</button><button data-stage="pray">✧ Pray</button></nav>
  <div id="peaLaunch">
   <svg viewBox="0 0 126 100" width="94" aria-hidden="true">
@@ -120,7 +125,7 @@
  <div class="f-tools">
  <details><summary>Remix New Life · $0.99 USD</summary>
   <p>Four 30-second stereo WAV stems at 144 BPM, a reference mix and a guide. Pay once and download from your order page for personal, noncommercial remixing. The festival and audience votes stay free.</p>
-  <a class="kit" href="https://shop.bitdepth.audio/products/new-life-frostlight-remix-kit" target="_blank" rel="noopener noreferrer">Get the remix kit ↗</a>
+  <a class="kit" href="/go/new-life-frostlight-remix-kit/" target="_blank" rel="noopener">Get the remix kit ↗</a>
  </details>
  <details><summary>Watch the village build itself</summary>
   <p>Every 30 seconds a villager writes and runs a tiny building program in your game. Five plots grow along the north path.</p>
@@ -147,7 +152,8 @@
 </dialog>
 </main>
 <!-- Every module play.js needs before the first frame, so they load in one round trip (perf.test.mjs checks the list). -->
-<link rel="modulepreload" href="world.js?v=wallet1"><link rel="modulepreload" href="world-rules.js"><link rel="modulepreload" href="elves.js"><link rel="modulepreload" href="snowflakes.js"><link rel="modulepreload" href="game.js?v=wallet1">
-<link rel="modulepreload" href="festival/stages.js?v=7"><link rel="modulepreload" href="festival/flock.js"><link rel="modulepreload" href="festival/builders.js"><link rel="modulepreload" href="festival/replay.js?v=3">
-<script type="module" src="play.js?v=wallet1"></script>
+<link rel="modulepreload" href="world.js?v=wallet3"><link rel="modulepreload" href="world-rules.js"><link rel="modulepreload" href="elves.js"><link rel="modulepreload" href="snowflakes.js"><link rel="modulepreload" href="season.js?v=1"><link rel="modulepreload" href="game.js?v=wallet3">
+<link rel="modulepreload" href="festival/stages.js?v=8"><link rel="modulepreload" href="festival/builders.js"><link rel="modulepreload" href="festival/replay.js?v=3">
+<script type="module" src="play.js?v=wallet3"></script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "984f8078410a4974a9859e4779ce409d"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>

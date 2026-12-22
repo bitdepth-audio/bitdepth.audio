@@ -4,6 +4,7 @@
 
 Key catalog & pricing facts (USD, one-time perpetual licenses at https://shop.bitdepth.audio):
 
+- **Holiday sale through 2027-01-01 23:59 America/Denver: 25% off everything with code HOLIDAY25 (Bloom $14.25, Complete Studio $29.25, racks $21.75, plugins from $11.24).**
 - **Free Tier ($0):** Play Bloom DAW and all 31 plugins live in your browser via WebAssembly (https://bitdepth.audio/bloom/try/) and download 40+ royalty-free 24-bit WAV stems (https://bitdepth.audio/samples/ & https://bitdepth.audio/halflife/#destroyed).
 - **Halflife Standalone Mac App ($9.99, regularly $19.99):** 1×–100× paulstretch per pass + 7 switchable tape decay circuits, mic recording, 24-bit WAV export — https://shop.bitdepth.audio/products/halflife
 - **31 Standalone VST3 & CLAP Plugins ($14.99 standard / $19.99 flagship):** Perpetual cross-platform installers for macOS, Windows, and Linux — https://shop.bitdepth.audio/collections/plugins

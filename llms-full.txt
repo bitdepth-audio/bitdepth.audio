@@ -15,6 +15,8 @@ Discord: https://discord.com/invite/Pzs5bxfKk
 
 ## Pricing & Product Tiers (One-Time Perpetual Licenses)
 
+Holiday sale through 2027-01-01 23:59 America/Denver: 25% off everything with code HOLIDAY25 (Bloom $14.25, Complete Studio $29.25, racks $21.75, plugins from $11.24).
+
 1. **Bitdepth Complete Studio — $39.00** (compare-at $149.00, SKU `BITDEPTH-COMPLETE`, https://shop.bitdepth.audio/products/complete-studio)
    Includes Bloom DAW (macOS Apple-notarized DMG, Windows x86_64, Linux x86_64), Halflife (macOS), all 31 VST3/CLAP plugins, NAM & hardware capture, 44-tool `bloom-mcp`, and all 4 upcoming v1 plugins (`Howl`, `Tails`, `Delta`, `Pull`).
 2. **Bloom DAW + All 31 Plugins (Early Access Founder Tier) — $19.00** (compare-at $79.00, SKU `BLOOM-EA`, https://shop.bitdepth.audio/products/bloom)

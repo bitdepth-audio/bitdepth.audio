@@ -1,338 +1,833 @@
 [
-  {
-    "id": "frostlight-weather",
-    "name": "Frostlight Weather Change",
-    "type": "frostlight",
-    "price": "0.99",
-    "description": "Change the village weather for everyone for 10 minutes, with your name in the sky",
-    "handle": "frostlight-weather"
-  },
-  {
-    "id": "frostlight-expansion",
-    "name": "Frozen Lake Expansion",
-    "type": "frostlight",
-    "price": "2.99",
-    "description": "Unlock the Frozen Lake district forever: ice rink, lighthouse and fireworks",
-    "handle": "frostlight-expansion"
-  },
-  {
-    "id": "frostlight-voice",
-    "name": "Frostlight Voice Pass",
-    "type": "frostlight",
-    "price": "0.99",
-    "description": "7 days of 1:1 voice calls with visitors who accept",
-    "handle": "frostlight-voice"
-  },
-  {
+ {
+  "id": "72079486320662",
+  "handle": "bloom",
+  "name": "Bloom + all 31 plugins",
+  "type": "core",
+  "kind": "studio",
+  "price": "19.00",
+  "description": "Bloom, a music-making app for Mac, Windows and Linux, with all 31 Bitdepth plugins. An early access download.",
+  "gets": "Bloom, a music-making app for Mac, Windows and Linux, with all 31 Bitdepth plugins. An early access download.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72079486320662",
-    "name": "Bloom DAW + All 31 Plugins",
-    "type": "core",
-    "price": "19.00",
-    "description": "Bitdepth Audio (Early Access)",
-    "handle": "bloom"
-  },
-  {
-    "id": "72079522496534",
-    "name": "Halflife",
-    "type": "core",
-    "price": "9.99",
-    "description": "100× Paulstretch & Tape Decay App (macOS)",
-    "handle": "halflife"
-  },
-  {
+    "price": "19.00"
+   }
+  ]
+ },
+ {
+  "id": "72091844411414",
+  "handle": "complete-studio",
+  "name": "Complete Studio",
+  "type": "core",
+  "kind": "studio",
+  "price": "39.00",
+  "description": "Bloom, Halflife and all 31 Bitdepth plugins in one download.",
+  "gets": "Bloom, Halflife and all 31 Bitdepth plugins in one download.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72091844411414",
-    "name": "Bitdepth Complete Studio",
-    "type": "core",
-    "price": "39.00",
-    "description": "Bloom DAW + Halflife + All 31 Plugins",
-    "handle": "complete-studio"
-  },
-  {
+    "price": "39.00"
+   }
+  ]
+ },
+ {
+  "id": "72079522496534",
+  "handle": "halflife",
+  "name": "Halflife",
+  "type": "core",
+  "kind": "studio",
+  "price": "9.99",
+  "description": "A Mac app that stretches any sound up to 100 times longer, with tape decay.",
+  "gets": "A Mac app that stretches any sound up to 100 times longer, with tape decay.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
+    "id": "72079522496534",
+    "price": "9.99"
+   }
+  ]
+ },
+ {
+  "id": "72092615082006",
+  "handle": "heavy-physical-rig",
+  "name": "Heavy & Physical Guitar Rig",
+  "type": "bundles",
+  "kind": "rack",
+  "price": "29.00",
+  "description": "6 plugins: Anvil, Halo, Tolex, Strata, Replica and Alnico.",
+  "gets": "6 plugins: Anvil, Halo, Tolex, Strata, Replica and Alnico.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092615082006",
-    "name": "Heavy & Physical Guitar Rig (6 Plugins)",
-    "type": "bundles",
-    "price": "29.00",
-    "description": "Bitdepth Audio",
-    "handle": "heavy-physical-rig"
-  },
-  {
+    "price": "29.00"
+   }
+  ]
+ },
+ {
+  "id": "72092615376918",
+  "handle": "time-tape-decay-suite",
+  "name": "Time, Tape & Decay Suite",
+  "type": "bundles",
+  "kind": "rack",
+  "price": "29.00",
+  "description": "6 plugins: Ribbon, Saga, Heirloom, Worldline, Eddy and Streak.",
+  "gets": "6 plugins: Ribbon, Saga, Heirloom, Worldline, Eddy and Streak.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092615376918",
-    "name": "Time, Tape & Decay Suite (Halflife + 6 Plugins)",
-    "type": "bundles",
-    "price": "29.00",
-    "description": "Bitdepth Audio",
-    "handle": "time-tape-decay-suite"
-  },
-  {
+    "price": "29.00"
+   }
+  ]
+ },
+ {
+  "id": "72092615507990",
+  "handle": "living-space-neural-fx",
+  "name": "Living Space & Neural FX",
+  "type": "bundles",
+  "kind": "rack",
+  "price": "29.00",
+  "description": "5 plugins: Engram, Revenant, Aeolian, Smear and Vault.",
+  "gets": "5 plugins: Engram, Revenant, Aeolian, Smear and Vault.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092615507990",
-    "name": "Living Space & Neural FX Bundle (5 Plugins)",
-    "type": "bundles",
-    "price": "29.00",
-    "description": "Bitdepth Audio",
-    "handle": "living-space-neural-fx"
-  },
-  {
+    "price": "29.00"
+   }
+  ]
+ },
+ {
+  "id": "72092615573526",
+  "handle": "zero-latency-mastering-chain",
+  "name": "Zero-Latency Mastering Chain",
+  "type": "bundles",
+  "kind": "rack",
+  "price": "29.00",
+  "description": "6 plugins: Lucid, Contour, Multiband, Ballast, Undertow and Meridian.",
+  "gets": "6 plugins: Lucid, Contour, Multiband, Ballast, Undertow and Meridian.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092615573526",
-    "name": "Zero-Latency Mastering & Low-End Chain (6 Plugins)",
-    "type": "bundles",
-    "price": "29.00",
-    "description": "Bitdepth Audio",
-    "handle": "zero-latency-mastering-chain"
-  },
-  {
+    "price": "29.00"
+   }
+  ]
+ },
+ {
+  "id": "72092615639062",
+  "handle": "surreal-instrument-collection",
+  "name": "Surreal Instrument Collection",
+  "type": "bundles",
+  "kind": "rack",
+  "price": "29.00",
+  "description": "7 plugins: Fracture, Splinter, Dynamo, Opal, Chime, Alnico and Shiver.",
+  "gets": "7 plugins: Fracture, Splinter, Dynamo, Opal, Chime, Alnico and Shiver.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092615639062",
-    "name": "Surreal Instrument Collection (7 Plugins)",
-    "type": "bundles",
-    "price": "29.00",
-    "description": "Bitdepth Audio",
-    "handle": "surreal-instrument-collection"
-  },
-  {
+    "price": "29.00"
+   }
+  ]
+ },
+ {
+  "id": "72092615737366",
+  "handle": "aeolian",
+  "name": "Aeolian",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "14.99",
+  "description": "A sympathetic string harp: twelve strings that ring with what you play. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "A sympathetic string harp: twelve strings that ring with what you play. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092615737366",
-    "name": "Aeolian",
-    "type": "plugins",
-    "price": "14.99",
-    "description": "Sympathetic String Reverb Plugin (VST3/CLAP)",
-    "handle": "aeolian"
-  },
-  {
+    "price": "14.99"
+   }
+  ]
+ },
+ {
+  "id": "72092615802902",
+  "handle": "alnico",
+  "name": "Alnico",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "19.99",
+  "description": "A physically modelled guitar & bass DI. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "A physically modelled guitar & bass DI. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092615802902",
-    "name": "Alnico",
-    "type": "plugins",
-    "price": "19.99",
-    "description": "Guitar & Bass DI Plugin (VST3/CLAP)",
-    "handle": "alnico"
-  },
-  {
+    "price": "19.99"
+   }
+  ]
+ },
+ {
+  "id": "72092615901206",
+  "handle": "anvil",
+  "name": "Anvil",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "19.99",
+  "description": "A modern high-gain amp head with Drop & Collapse pedals and CAB. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "A modern high-gain amp head with Drop & Collapse pedals and CAB. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092615901206",
-    "name": "Anvil",
-    "type": "plugins",
-    "price": "19.99",
-    "description": "High-Gain Amp Head Plugin (VST3/CLAP)",
-    "handle": "anvil"
-  },
-  {
+    "price": "19.99"
+   }
+  ]
+ },
+ {
+  "id": "72092615933974",
+  "handle": "ballast",
+  "name": "Ballast",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "14.99",
+  "description": "A psychoacoustic bass enhancer: bass that reads on phones and laptops. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "A psychoacoustic bass enhancer: bass that reads on phones and laptops. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092615933974",
-    "name": "Ballast",
-    "type": "plugins",
-    "price": "14.99",
-    "description": "Psychoacoustic Bass Enhancer Plugin (VST3/CLAP)",
-    "handle": "ballast"
-  },
-  {
+    "price": "14.99"
+   }
+  ]
+ },
+ {
+  "id": "72092616065046",
+  "handle": "chime",
+  "name": "Chime",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "14.99",
+  "description": "A polyphonic sine and saw synth. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "A polyphonic sine and saw synth. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092616065046",
-    "name": "Chime",
-    "type": "plugins",
-    "price": "14.99",
-    "description": "Polyphonic Synth Plugin (VST3/CLAP)",
-    "handle": "chime"
-  },
-  {
+    "price": "14.99"
+   }
+  ]
+ },
+ {
+  "id": "72092616163350",
+  "handle": "contour",
+  "name": "Contour",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "19.99",
+  "description": "A dynamic EQ with resonance control. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "A dynamic EQ with resonance control. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092616163350",
-    "name": "Contour",
-    "type": "plugins",
-    "price": "19.99",
-    "description": "Dynamic Resonance EQ Plugin (VST3/CLAP)",
-    "handle": "contour"
-  },
-  {
+    "price": "19.99"
+   }
+  ]
+ },
+ {
+  "id": "72092616228886",
+  "handle": "dynamo",
+  "name": "Dynamo",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "19.99",
+  "description": "A physical-modelling synth built from machinery that never existed. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "A physical-modelling synth built from machinery that never existed. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092616228886",
-    "name": "Dynamo",
-    "type": "plugins",
-    "price": "19.99",
-    "description": "Physical Modeling Synth Plugin (VST3/CLAP)",
-    "handle": "dynamo"
-  },
-  {
+    "price": "19.99"
+   }
+  ]
+ },
+ {
+  "id": "72092616294422",
+  "handle": "eddy",
+  "name": "Eddy",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "14.99",
+  "description": "A delay and chorus with modern and vintage motion. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "A delay and chorus with modern and vintage motion. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092616294422",
-    "name": "Eddy",
-    "type": "plugins",
-    "price": "14.99",
-    "description": "Delay & Chorus Plugin (VST3/CLAP)",
-    "handle": "eddy"
-  },
-  {
+    "price": "14.99"
+   }
+  ]
+ },
+ {
+  "id": "72092616425494",
+  "handle": "engram",
+  "name": "Engram",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "19.99",
+  "description": "A reverb that remembers what you played and answers with it. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "A reverb that remembers what you played and answers with it. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092616425494",
-    "name": "Engram",
-    "type": "plugins",
-    "price": "19.99",
-    "description": "Associative Reverb Plugin (VST3/CLAP)",
-    "handle": "engram"
-  },
-  {
+    "price": "19.99"
+   }
+  ]
+ },
+ {
+  "id": "72092616491030",
+  "handle": "forge",
+  "name": "Forge",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "14.99",
+  "description": "An amp-topology saturator: two clipping stages with interstage memory. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "An amp-topology saturator: two clipping stages with interstage memory. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092616491030",
-    "name": "Forge",
-    "type": "plugins",
-    "price": "14.99",
-    "description": "Amp Saturator Plugin (VST3/CLAP)",
-    "handle": "forge"
-  },
-  {
+    "price": "14.99"
+   }
+  ]
+ },
+ {
+  "id": "72092616622102",
+  "handle": "fracture",
+  "name": "Fracture",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "19.99",
+  "description": "A formant choir synth with vowel filter, stutter gate, shimmer and wavefold. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "A formant choir synth with vowel filter, stutter gate, shimmer and wavefold. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092616622102",
-    "name": "Fracture",
-    "type": "plugins",
-    "price": "19.99",
-    "description": "Formant & Glitch Synth Plugin (VST3/CLAP)",
-    "handle": "fracture"
-  },
-  {
+    "price": "19.99"
+   }
+  ]
+ },
+ {
+  "id": "72092616687638",
+  "handle": "halo",
+  "name": "Halo",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "19.99",
+  "description": "A high-headroom clean amp that blooms, with Still, Drift & CAB. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "A high-headroom clean amp that blooms, with Still, Drift & CAB. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092616687638",
-    "name": "Halo",
-    "type": "plugins",
-    "price": "19.99",
-    "description": "Clean Amp Head Plugin (VST3/CLAP)",
-    "handle": "halo"
-  },
-  {
+    "price": "19.99"
+   }
+  ]
+ },
+ {
+  "id": "72092616785942",
+  "handle": "heirloom",
+  "name": "Heirloom",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "14.99",
+  "description": "Reverse machines played back off a worn record. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "Reverse machines played back off a worn record. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092616785942",
-    "name": "Heirloom",
-    "type": "plugins",
-    "price": "14.99",
-    "description": "Lo-Fi Tape & Vinyl Plugin (VST3/CLAP)",
-    "handle": "heirloom"
-  },
-  {
+    "price": "14.99"
+   }
+  ]
+ },
+ {
+  "id": "72092617146390",
+  "handle": "lodestone",
+  "name": "Lodestone",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "14.99",
+  "description": "Magnetic distortion: the wave is a ball on a spring over a floor of magnets. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "Magnetic distortion: the wave is a ball on a spring over a floor of magnets. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092617146390",
-    "name": "Lodestone",
-    "type": "plugins",
-    "price": "14.99",
-    "description": "Magnetic Distortion Plugin (VST3/CLAP)",
-    "handle": "lodestone"
-  },
-  {
+    "price": "14.99"
+   }
+  ]
+ },
+ {
+  "id": "72092617211926",
+  "handle": "lucid",
+  "name": "Lucid",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "19.99",
+  "description": "Automatic mastering EQ: a hearing model steers a zero-latency 40-band EQ. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "Automatic mastering EQ: a hearing model steers a zero-latency 40-band EQ. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092617211926",
-    "name": "Lucid",
-    "type": "plugins",
-    "price": "19.99",
-    "description": "Automatic Mastering EQ Plugin (VST3/CLAP)",
-    "handle": "lucid"
-  },
-  {
+    "price": "19.99"
+   }
+  ]
+ },
+ {
+  "id": "72092617310230",
+  "handle": "meridian",
+  "name": "Meridian",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "14.99",
+  "description": "Pan and stereo image: drag the sound between two speakers and set its width. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "Pan and stereo image: drag the sound between two speakers and set its width. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092617310230",
-    "name": "Meridian",
-    "type": "plugins",
-    "price": "14.99",
-    "description": "Stereo Image & Pan Plugin (VST3/CLAP)",
-    "handle": "meridian"
-  },
-  {
+    "price": "14.99"
+   }
+  ]
+ },
+ {
+  "id": "72092617408534",
+  "handle": "multiband-comp",
+  "name": "Multiband",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "19.99",
+  "description": "A 3-band multiband compressor with four compressor styles. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "A 3-band multiband compressor with four compressor styles. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092617408534",
-    "name": "Multiband",
-    "type": "plugins",
-    "price": "19.99",
-    "description": "Multiband Compressor Plugin (VST3/CLAP)",
-    "handle": "multiband-comp"
-  },
-  {
+    "price": "19.99"
+   }
+  ]
+ },
+ {
+  "id": "72092617637910",
+  "handle": "opal",
+  "name": "Opal",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "14.99",
+  "description": "A 4-operator FM synth. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "A 4-operator FM synth. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092617637910",
-    "name": "Opal",
-    "type": "plugins",
-    "price": "14.99",
-    "description": "4-Op FM Synth Plugin (VST3/CLAP)",
-    "handle": "opal"
-  },
-  {
+    "price": "14.99"
+   }
+  ]
+ },
+ {
+  "id": "72092617703446",
+  "handle": "replica",
+  "name": "Replica",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "19.99",
+  "description": "Your hardware, captured: NAM models, Bloom captures and impulse responses. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "Your hardware, captured: NAM models, Bloom captures and impulse responses. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092617703446",
-    "name": "Replica",
-    "type": "plugins",
-    "price": "19.99",
-    "description": "NAM & IR Loader Plugin (VST3/CLAP)",
-    "handle": "replica"
-  },
-  {
+    "price": "19.99"
+   }
+  ]
+ },
+ {
+  "id": "72092617736214",
+  "handle": "revenant",
+  "name": "Revenant",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "19.99",
+  "description": "A listening machine that learns your playing and keeps playing when you stop. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "A listening machine that learns your playing and keeps playing when you stop. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092617736214",
-    "name": "Revenant",
-    "type": "plugins",
-    "price": "19.99",
-    "description": "Neural Learning FX Plugin (VST3/CLAP)",
-    "handle": "revenant"
-  },
-  {
+    "price": "19.99"
+   }
+  ]
+ },
+ {
+  "id": "72092617867286",
+  "handle": "ribbon",
+  "name": "Ribbon",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "14.99",
+  "description": "A tape echo with a real loop and an erase head you can turn down. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "A tape echo with a real loop and an erase head you can turn down. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092617867286",
-    "name": "Ribbon",
-    "type": "plugins",
-    "price": "14.99",
-    "description": "Tape Echo Plugin (VST3/CLAP)",
-    "handle": "ribbon"
-  },
-  {
+    "price": "14.99"
+   }
+  ]
+ },
+ {
+  "id": "72092617965590",
+  "handle": "saga",
+  "name": "Saga",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "14.99",
+  "description": "Reverse delays and reverbs in series, on a clock you can pull. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "Reverse delays and reverbs in series, on a clock you can pull. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092617965590",
-    "name": "Saga",
-    "type": "plugins",
-    "price": "14.99",
-    "description": "Reverse Delay & Reverb Plugin (VST3/CLAP)",
-    "handle": "saga"
-  },
-  {
+    "price": "14.99"
+   }
+  ]
+ },
+ {
+  "id": "72092618031126",
+  "handle": "shiver",
+  "name": "Shiver",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "14.99",
+  "description": "Tremolo with seven ways to move the sound, free or tempo-synced. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "Tremolo with seven ways to move the sound, free or tempo-synced. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092618031126",
-    "name": "Shiver",
-    "type": "plugins",
-    "price": "14.99",
-    "description": "Tube & Harmonic Tremolo Plugin (VST3/CLAP)",
-    "handle": "shiver"
-  },
-  {
+    "price": "14.99"
+   }
+  ]
+ },
+ {
+  "id": "72092618096662",
+  "handle": "smear",
+  "name": "Smear",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "14.99",
+  "description": "A soundscape generator: a garden of coupled resonators. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "A soundscape generator: a garden of coupled resonators. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092618096662",
-    "name": "Smear",
-    "type": "plugins",
-    "price": "14.99",
-    "description": "Resonator Soundscape Plugin (VST3/CLAP)",
-    "handle": "smear"
-  },
-  {
+    "price": "14.99"
+   }
+  ]
+ },
+ {
+  "id": "72092618162198",
+  "handle": "splinter",
+  "name": "Splinter",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "14.99",
+  "description": "An acoustic percussion instrument built from rimshots, shells, hoops, ride bells and stick shots. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "An acoustic percussion instrument built from rimshots, shells, hoops, ride bells and stick shots. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092618162198",
-    "name": "Splinter",
-    "type": "plugins",
-    "price": "14.99",
-    "description": "Acoustic Percussion Plugin (VST3/CLAP)",
-    "handle": "splinter"
-  },
-  {
+    "price": "14.99"
+   }
+  ]
+ },
+ {
+  "id": "72092618260502",
+  "handle": "strata",
+  "name": "Strata",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "19.99",
+  "description": "A five-state fuzz with exact-antiderivative ADAA and voltage-starved sputter. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "A five-state fuzz with exact-antiderivative ADAA and voltage-starved sputter. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092618260502",
-    "name": "Strata",
-    "type": "plugins",
-    "price": "19.99",
-    "description": "Circuit-Modeled Fuzz Plugin (VST3/CLAP)",
-    "handle": "strata"
-  },
-  {
+    "price": "19.99"
+   }
+  ]
+ },
+ {
+  "id": "72092618620950",
+  "handle": "streak",
+  "name": "Streak",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "14.99",
+  "description": "Pixel sorting for sound: grains masked by feature and re-laid into sorted streaks. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "Pixel sorting for sound: grains masked by feature and re-laid into sorted streaks. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092618620950",
-    "name": "Streak",
-    "type": "plugins",
-    "price": "14.99",
-    "description": "Spectral Grain Shifter Plugin (VST3/CLAP)",
-    "handle": "streak"
-  },
-  {
+    "price": "14.99"
+   }
+  ]
+ },
+ {
+  "id": "72092618653718",
+  "handle": "tolex",
+  "name": "Tolex",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "19.99",
+  "description": "A guitar cabinet, built rather than sampled. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "A guitar cabinet, built rather than sampled. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092618653718",
-    "name": "Tolex",
-    "type": "plugins",
-    "price": "19.99",
-    "description": "Physical Guitar Cabinet Plugin (VST3/CLAP)",
-    "handle": "tolex"
-  },
-  {
+    "price": "19.99"
+   }
+  ]
+ },
+ {
+  "id": "72092618850326",
+  "handle": "undertow",
+  "name": "Undertow",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "14.99",
+  "description": "A pitch-tracking sub made from the input's own fundamental. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "A pitch-tracking sub made from the input's own fundamental. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092618850326",
-    "name": "Undertow",
-    "type": "plugins",
-    "price": "14.99",
-    "description": "Pitch-Tracking Sub Plugin (VST3/CLAP)",
-    "handle": "undertow"
-  },
-  {
+    "price": "14.99"
+   }
+  ]
+ },
+ {
+  "id": "72092618948630",
+  "handle": "vault",
+  "name": "Vault",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "14.99",
+  "description": "A reverb with room, plate and other spaces. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "A reverb with room, plate and other spaces. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092618948630",
-    "name": "Vault",
-    "type": "plugins",
-    "price": "14.99",
-    "description": "Physical Space Reverb Plugin (VST3/CLAP)",
-    "handle": "vault"
-  },
-  {
+    "price": "14.99"
+   }
+  ]
+ },
+ {
+  "id": "72092619014166",
+  "handle": "worldline",
+  "name": "Worldline",
+  "type": "plugins",
+  "kind": "plugin",
+  "price": "19.99",
+  "description": "A time warp you draw: where in the past the playhead sits, step by step. A VST3/CLAP plugin for Bloom and other music apps.",
+  "gets": "A time warp you draw: where in the past the playhead sits, step by step. A VST3/CLAP plugin for Bloom and other music apps.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "options": [
+   {
     "id": "72092619014166",
-    "name": "Worldline",
-    "type": "plugins",
-    "price": "19.99",
-    "description": "Temporal Time Warp Plugin (VST3/CLAP)",
-    "handle": "worldline"
-  }
+    "price": "19.99"
+   }
+  ]
+ },
+ {
+  "id": "bitdepth-audio-gift-card",
+  "handle": "bitdepth-audio-gift-card",
+  "name": "Bitdepth gift card",
+  "type": "gift",
+  "kind": "gift-card",
+  "gets": "A gift card for the Bitdepth shop, sent by email, to spend on anything at shop.bitdepth.audio.",
+  "lasts": "Until it is spent",
+  "seen": "Whoever you give the code to",
+  "sale": false,
+  "options": [
+   {
+    "id": "72094164353046",
+    "title": "$10",
+    "price": "10.00"
+   },
+   {
+    "id": "72094164385814",
+    "title": "$25",
+    "price": "25.00"
+   },
+   {
+    "id": "72094164418582",
+    "title": "$50",
+    "price": "50.00"
+   }
+  ],
+  "price": "10.00",
+  "description": "A gift card for the Bitdepth shop, sent by email, to spend on anything at shop.bitdepth.audio."
+ },
+ {
+  "id": "72094693097494",
+  "handle": "new-life-frostlight-remix-kit",
+  "name": "New Life remix kit",
+  "type": "frostlight",
+  "kind": "music",
+  "gets": "Four 30-second WAV stems of New Life at 144 BPM, a reference mix and a guide, for personal remixing.",
+  "lasts": "Yours to keep",
+  "seen": "Only you",
+  "sale": false,
+  "options": [
+   {
+    "id": "72094693097494",
+    "price": "0.99"
+   }
+  ],
+  "price": "0.99",
+  "description": "Four 30-second WAV stems of New Life at 144 BPM, a reference mix and a guide, for personal remixing."
+ },
+ {
+  "id": "72094248435734",
+  "handle": "frostlight-community-support",
+  "name": "Support the village",
+  "type": "frostlight",
+  "kind": "support",
+  "gets": "A voluntary thank-you to Bitdepth Audio. You get nothing extra, everything stays free, and it is not a charitable donation.",
+  "lasts": "Once",
+  "seen": "Only you",
+  "sale": false,
+  "options": [
+   {
+    "id": "72094248435734",
+    "price": "0.99"
+   }
+  ],
+  "price": "0.99",
+  "description": "A voluntary thank-you to Bitdepth Audio. You get nothing extra, everything stays free, and it is not a charitable donation."
+ },
+ {
+  "id": "frostlight-weather",
+  "handle": "frostlight-weather",
+  "name": "Weather Change",
+  "type": "frostlight",
+  "kind": "game",
+  "price": "0.99",
+  "description": "One change of sky: blizzard, starry night, aurora storm or golden hour, with your name in it.",
+  "gets": "One change of sky: blizzard, starry night, aurora storm or golden hour, with your name in it.",
+  "lasts": "10 minutes",
+  "seen": "Everyone in the village at the time",
+  "sale": false,
+  "live": true,
+  "options": [
+   {
+    "price": "0.99"
+   }
+  ],
+  "market": false
+ },
+ {
+  "id": "frostlight-expansion",
+  "handle": "frostlight-expansion",
+  "name": "Frozen Lake",
+  "type": "frostlight",
+  "kind": "game",
+  "price": "2.99",
+  "description": "The Frozen Lake district on your device, and one more step on the community meter.",
+  "gets": "The Frozen Lake district on your device, and one more step on the community meter.",
+  "lasts": "For good, on this device",
+  "seen": "Only you",
+  "sale": false,
+  "live": true,
+  "options": [
+   {
+    "price": "2.99"
+   }
+  ],
+  "market": false
+ },
+ {
+  "id": "frostlight-voice",
+  "handle": "frostlight-voice",
+  "name": "Voice Pass",
+  "type": "frostlight",
+  "kind": "game",
+  "price": "0.99",
+  "description": "7 days of 1:1 voice calls with adults who accept your call. Adults only.",
+  "gets": "7 days of 1:1 voice calls with adults who accept your call. Adults only.",
+  "lasts": "7 days",
+  "seen": "Only the people you call",
+  "sale": false,
+  "live": true,
+  "options": [
+   {
+    "price": "0.99"
+   }
+  ],
+  "market": false,
+  "adult": true
+ }
 ]

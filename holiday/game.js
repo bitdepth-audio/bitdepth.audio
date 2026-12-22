@@ -13,6 +13,8 @@ const LEVELS=[0,40,110,210,340,500,700,940,1220,1540,1900,2300,2750,3250,3800,44
 const TITLES=['Snow Wanderer','Lantern Lighter','Gift Runner','Ice Glider','Bell Ringer','Star Seeker','Frost Courier','Aurora Chaser','Lake Legend','Village Hero','Northern Light','Midwinter Master','Snow Sovereign','Starlight Sage','Frostlight Legend','Polar Phenomenon','Winter Wizard','Eternal Snowfall','Cosmic Skater','Keeper of Frostlight'];
 const UNLOCKS={2:'Sparkle trail',3:'Swift boots (+10% speed)',4:'Rose trail',5:'Firework launcher',6:'Mint trail',7:'Racing skates (+20% speed)',8:'Aurora trail',10:'Golden trail',12:'Comet boots (+30% speed)',15:'Rainbow trail'};
 const TRAILS=[[2,'Sparkle',[1,.85,.5]],[4,'Rose',[1,.5,.65]],[6,'Mint',[.5,1,.85]],[8,'Aurora',[.55,.7,1]],[10,'Golden',[1,.75,.25]],[15,'Rainbow','rainbow']];
+// The Christmas gift: a candy-cane trail, kept for good once unwrapped.
+const GIFT_TRAIL=[0,'Candy cane','candy'],PRESENT={x:1.5,z:-1.5};
 const ACH=[
  ['star-run','Downhill debut','Finish a Star Run',p=>p.sleds>=1],
  ['trails','Triple gold','Earn gold on all three sled trails',p=>p.goldRuns===7],
@@ -59,9 +61,9 @@ export function pointAt(s,m={top:150,side:44,bottom:130}){
  return {on:false,x:cx+dx*t,y:cy+dy*t,angle:Math.atan2(dy,dx)};
 }
 
-export function startGame({world,ring,sky,play}){
+export function startGame({world,ring,sky,play,season=()=>null}){
  const $=id=>document.getElementById(id),worldEl=document.querySelector('.world');
-  let p={sleds:0,goldRuns:0,flawless:false,xp:0,sparks:0,stars:0,gifts:0,streak:0,bestStreak:0,races:0,bestLap:0,dist:0,iceDist:0,ach:[],trail:null,tutorial:0,frenzies:0,bestFrenzy:0,daily:null,dailyDays:0,villagerGifts:0,topSled:0,id:'',name:''};
+  let p={sleds:0,goldRuns:0,flawless:false,xp:0,sparks:0,stars:0,gifts:0,streak:0,bestStreak:0,races:0,bestLap:0,dist:0,iceDist:0,ach:[],trail:null,tutorial:0,frenzies:0,bestFrenzy:0,daily:null,dailyDays:0,villagerGifts:0,topSled:0,id:'',name:'',xmasGift:0};
  try{Object.assign(p,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
  if(!p.id)p.id=Math.random().toString(36).slice(2,12)+Date.now().toString(36);if(!p.name)p.name='Wanderer '+p.id.slice(0,4).toUpperCase();
  p.stars=world.stars.count;p.starTotal=world.stars.total;
@@ -99,13 +101,13 @@ export function startGame({world,ring,sky,play}){
  }
  function applyUnlocks(){
   let l=level(p.xp);world.setSpeed(l>=12?1.3:l>=7?1.2:l>=3?1.1:1);
-  let have=TRAILS.filter(t=>l>=t[0]);
+  let have=TRAILS.filter(t=>l>=t[0]).concat(p.xmasGift?[GIFT_TRAIL]:[]);
   if(!p.trail&&have.length)p.trail=have[have.length-1][1];
   let t=have.find(x=>x[1]===p.trail);
-  world.setTrail(t?(t[2]==='rainbow'?null:t[2]):null);rainbow=t&&t[2]==='rainbow';
+  world.setTrail(t&&typeof t[2]!=='string'?t[2]:null);pattern=t&&typeof t[2]==='string'?t[2]:null;
   fwBtn.hidden=l<5;
  }
- let rainbow=false,hue=0;
+ let pattern=null,hue=0;
  function checkAch(){
   for(const [id,name,desc,test] of ACH)if(!p.ach.includes(id)&&test(p)){p.ach.push(id);save();setTimeout(()=>{popText('🏆 '+name+' · '+desc,'ach');ring([784,988,1175,1568])},1600)}
  }
@@ -139,7 +141,7 @@ export function startGame({world,ring,sky,play}){
    let lab=el('label','g-namelab','Your name ');lab.append(nm);dlg.append(h,lab,el('div','g-board'));renderBoard();scores()}
   // Trails.
   let tr=el('div','g-trails');tr.append(el('h3',null,'Trails'));
-  for(const [lv,name,c] of TRAILS){let b=el('button',p.trail===name?'on':'',(l>=lv?'':'🔒 ')+name+(l>=lv?'':' · Lv '+lv));b.disabled=l<lv;b.onclick=()=>{p.trail=p.trail===name?'none':name;save();applyUnlocks();renderProgress()};tr.append(b)}
+  for(const [lv,name,c] of TRAILS.concat(p.xmasGift?[GIFT_TRAIL]:[])){let b=el('button',p.trail===name?'on':'',(l>=lv?'':'🔒 ')+(c==='candy'?'🎁 ':'')+name+(l>=lv?'':' · Lv '+lv));b.disabled=l<lv;b.onclick=()=>{p.trail=p.trail===name?'none':name;save();applyUnlocks();renderProgress()};tr.append(b)}
   dlg.append(tr);
   let ul=el('div','g-next');let nextLv=Object.keys(UNLOCKS).map(Number).find(n=>n>l);if(nextLv)ul.textContent='Next unlock at level '+nextLv+': '+UNLOCKS[nextLv];dlg.append(ul);
   let ach=el('ul','g-ach');for(const [id,name,desc] of ACH){let li=el('li',p.ach.includes(id)?'got':'');li.append(el('b',null,(p.ach.includes(id)?'🏆 ':'○ ')+name),el('span',null,desc));ach.append(li)}
@@ -152,7 +154,9 @@ export function startGame({world,ring,sky,play}){
  // Missions.
  let job=null,race=null,frenzy=null,tutorialHint=0;
  const SNOWMAN={x:7,z:-6.4};
- function setMission(html,timer){mission.innerHTML=html;mission.classList.toggle('timed',!!timer);mission.hidden=!html}
+ // The mission card only touches the DOM when its text changes, and timed cards refresh at most 5 times a second.
+ let shown=null,hudT=0;const due=dt=>(hudT+=dt)>=.2?(hudT=0,true):false;
+ function setMission(html,timer){if(html===shown)return;shown=html;mission.innerHTML=html;mission.classList.toggle('timed',!!timer);mission.hidden=!html}
  const step=()=>p.stars<1?0:p.gifts<1?1:p.races<1?2:3;
  function tutorial(){p.tutorial=step();
   if(p.tutorial===0)setMission('<b>✦ Grab the glowing star</b><span>'+(touch?'Tap the big arrow, or tap the snow to walk':'Click the big arrow, or walk with the arrow keys')+'</span>');
@@ -160,15 +164,27 @@ export function startGame({world,ring,sky,play}){
   else if(p.tutorial===2)setMission('<b>⛸ Try the ice race</b><span>Head east to the Frozen Lake and skate into the gold ring</span>');
   else setMission('');
  }
+ // Beacon objects are reused: frenzy and walking villagers refresh them every frame.
+ const pool=[],lights=[];
+ function beacon(x,y,z,s,r,g,b2,a,ph=0){let o=pool[lights.length]||(pool[lights.length]={});o.x=x;o.y=y;o.z=z;o.s=s;o.r=r;o.g=g;o.b=b2;o.a=a;o.ph=ph;lights.push(o)}
  function beacons(){
-  let b=[];
-  if(job){let d=job.t;for(let y=0;y<6;y++)b.push({x:d.x,y:.6+y*1.1,z:d.z,s:2.4-y*.25,r:1,g:.78,b:.35,a:.75,ph:y})}
-  else b.push({x:SANTA.x,y:3.2,z:SANTA.z,s:1.6,r:1,g:.45,b:.45,a:.6});
-  if(frenzy)for(const w of frenzy.wisps)b.push({x:w.x,y:w.y,z:w.z,s:2.6,r:w.c[0],g:w.c[1],b:w.c[2],a:.95,ph:w.ph});
-  else if(!job&&!race)b.push({x:SNOWMAN.x,y:2.8,z:SNOWMAN.z-1.6,s:1.5,r:.55,g:.9,b:1,a:.6});
-  if(race){let r=RING[race.next%RING.length];b.push({x:r.x,y:1,z:r.z,s:3.4,r:.5,g:1,b:.85,a:.9});let n=RING[(race.next+1)%RING.length];b.push({x:n.x,y:1,z:n.z,s:2,r:.5,g:1,b:.85,a:.35})}
-  else if(!race)b.push({x:RING[0].x,y:1,z:RING[0].z,s:3,r:1,g:.82,b:.4,a:.7});
+  const b=lights;b.length=0;
+  if(job){let d=job.t;for(let y=0;y<6;y++)beacon(d.x,.6+y*1.1,d.z,2.4-y*.25,1,.78,.35,.75,y)}
+  else beacon(SANTA.x,3.2,SANTA.z,1.6,1,.45,.45,.6);
+  if(present)for(let y=0;y<4;y++)beacon(PRESENT.x,1.4+y*1.1,PRESENT.z,2-y*.3,1,.4,.45,.6,y);
+  if(frenzy)for(const w of frenzy.wisps)beacon(w.x,w.y,w.z,2.6,w.c[0],w.c[1],w.c[2],.95,w.ph);
+  else if(!job&&!race)beacon(SNOWMAN.x,2.8,SNOWMAN.z-1.6,1.5,.55,.9,1,.6);
+  if(race){let r=RING[race.next%RING.length];beacon(r.x,1,r.z,3.4,.5,1,.85,.9);let n=RING[(race.next+1)%RING.length];beacon(n.x,1,n.z,2,.5,1,.85,.35)}
+  else if(!race)beacon(RING[0].x,1,RING[0].z,3,1,.82,.4,.7);
   world.setBeacons(b);
+  // The same goals, named for the village map.
+  let g=[];
+  if(job){let d=job.t;g.push({kind:'gift',label:'Deliver to '+d.name,get x(){return d.x},get z(){return d.z}})}
+  else if(!race)g.push({kind:'santa',label:'Santa · pick up a gift',x:SANTA.x,z:SANTA.z});
+  if(race){let r=RING[race.next%RING.length];g.push({kind:'race',label:'Next race ring',x:r.x,z:r.z})}
+  else if(!job)g.push({kind:'race',label:'Ice race start',x:RING[0].x,z:RING[0].z});
+  if(!frenzy&&!job&&!race)g.push({kind:'frenzy',label:'Snowball frenzy',x:SNOWMAN.x,z:SNOWMAN.z});
+  world.setGoals(g);
  }
  function startJob(){
   let from=world.position,i;do{i=Math.floor(Math.random()*DEST.length)}while(job&&i===job.dest);
@@ -230,9 +246,10 @@ const touch=matchMedia('(pointer: coarse)').matches;
  world.onTick(({x,z,speed,ice,sled,dt})=>{
   guide(dt);
   if(sled&&speed>(p.topSled||0)){p.topSled=speed;if(speed>8&&!sledPop){sledPop=true;popText('Wheee! '+speed.toFixed(1)+' m/s')}}if(!sled)sledPop=false;
-  let jumped=false;if(lastPos){let d=Math.hypot(x-lastPos.x,z-lastPos.z);if(d<3){p.dist+=d;if(ice)p.iceDist+=d;if(d>0)bump('walk800',d);if(ice&&d>0)bump('skate300',d)}else jumped=true}lastPos={x,z};
+  let jumped=false;if(lastPos){let d=Math.hypot(x-lastPos.x,z-lastPos.z);if(d<3){p.dist+=d;if(ice)p.iceDist+=d;if(d>0)bump('walk800',d);if(ice&&d>0)bump('skate300',d)}else jumped=true}else lastPos={x:0,z:0};lastPos.x=x;lastPos.z=z;
   if(jumped&&race){race=null;popText('Race cancelled · no shortcuts!','miss');beacons()}
-  if(rainbow&&speed>1.2){hue=(hue+dt*.6)%1;let c=[.5+.5*Math.cos(6.28*hue),.5+.5*Math.cos(6.28*(hue-.33)),.5+.5*Math.cos(6.28*(hue-.67))];world.setTrail(c)}
+  if(pattern&&speed>1.2){hue=(hue+dt*.6)%1;let w=.5+.5*Math.sin(hue*25.1);world.setTrail(pattern==='candy'?[1,.25+.75*w,.3+.7*w]:[.5+.5*Math.cos(6.28*hue),.5+.5*Math.cos(6.28*(hue-.33)),.5+.5*Math.cos(6.28*(hue-.67))])}
+  if(present&&Math.hypot(x-PRESENT.x,z-PRESENT.z)<1.6)unwrap();
   // Deliveries.
   if(!job&&!race&&Math.hypot(x-SANTA.x,z-SANTA.z)<2.4&&!startJob.cool){startJob();startJob.cool=true}
   if(Math.hypot(x-SANTA.x,z-SANTA.z)>4)startJob.cool=false;
@@ -249,7 +266,7 @@ const touch=matchMedia('(pointer: coarse)').matches;
     beacons();
    }else if(job.left<=0){
     job=null;world.setCarry(false);popText(p.streak>2?'Too slow · streak of '+p.streak+' ended':'Too slow · the gift melted into snow','miss');p.streak=0;save();ring([330,262]);beacons();
-   }else{if(d.npc)beacons();if(Math.random()<dt*4)drawJob()}
+   }else{if(d.npc)beacons();if(due(dt))drawJob()}
   }
   // Race.
   let r0=RING[0];
@@ -267,7 +284,7 @@ const touch=matchMedia('(pointer: coarse)').matches;
      race.next++;beacons();
     }
     if(race.t>90){race=null;popText('Race timed out','miss');beacons()}
-    else if(Math.random()<dt*6)setMission('<b>⛸ Lap '+race.lap+'/'+LAPS+' · ring '+((race.next-1)%RING.length+1)+'/'+RING.length+'</b><span>Skate through the bright rings · best '+(p.bestLap?p.bestLap.toFixed(2)+'s':'—')+'</span><em>'+race.t.toFixed(1)+'s</em>',true);
+    else if(due(dt))setMission('<b>⛸ Lap '+race.lap+'/'+LAPS+' · ring '+((race.next-1)%RING.length+1)+'/'+RING.length+'</b><span>Skate through the bright rings · best '+(p.bestLap?p.bestLap.toFixed(2)+'s':'—')+'</span><em>'+race.t.toFixed(1)+'s</em>',true);
    }
   }
   // Snowball frenzy.
@@ -283,7 +300,7 @@ const touch=matchMedia('(pointer: coarse)').matches;
    }
    if(frenzy.wisps.some(w=>w.dead)){frenzy.wisps=frenzy.wisps.filter(w=>!w.dead);}
    while(frenzy.wisps.length<4+Math.min(3,Math.floor(frenzy.hits/8)))spawnWisp();
-   if(Math.random()<dt*6)setMission('<b>☃ Snowball frenzy · '+frenzy.hits+' hits</b><span>'+(touch?'Tap ❄':'Press Space')+' to throw · it aims for you · best '+(p.bestFrenzy||0)+'</span><i style="width:'+Math.max(0,frenzy.left/45*100)+'%"></i><em>'+Math.ceil(frenzy.left)+'s</em>',true);
+   if(due(dt))setMission('<b>☃ Snowball frenzy · '+frenzy.hits+' hits</b><span>'+(touch?'Tap ❄':'Press Space')+' to throw · it aims for you · best '+(p.bestFrenzy||0)+'</span><i style="width:'+Math.max(0,frenzy.left/45*100)+'%"></i><em>'+Math.ceil(frenzy.left)+'s</em>',true);
    beacons();
    if(frenzy.left<=0){let f=frenzy;frenzy=null;p.frenzies++;let best=f.hits>(p.bestFrenzy||0);if(best)p.bestFrenzy=f.hits;save();throwBtn.classList.remove('hot');
     earn(10+f.score*3,'Frenzy over · '+f.hits+' hits');if(best&&f.hits>0){setTimeout(()=>popText('New frenzy best: '+f.hits,'big'),2600);scores('frenzy',f.hits)}beacons()}
@@ -299,7 +316,25 @@ const touch=matchMedia('(pointer: coarse)').matches;
   if(p.tutorial===0){p.tutorial=1;save()}
   earn(e.detail.count>=e.detail.total?100:8,e.detail.count>=e.detail.total?'Every star found!':'Star shard '+e.detail.count+'/'+e.detail.total);
  });
- drawBadge();applyUnlocks();beacons();tutorial();checkAch();
+ // Christmas Eve 5 pm to the end of Christmas Day: one wrapped gift for every player in the village.
+ let present=false;
+ const giftBtn=el('button','g-gift','🎁 Open your gift');giftBtn.hidden=true;worldEl.append(giftBtn);
+ giftBtn.onclick=()=>unwrap();
+ function offerGift(s){
+  let due=!!s?.finale&&p.xmasGift!==s.year;
+  if(due===present)return;
+  present=due;world.setPresent(due?PRESENT:null);giftBtn.hidden=!due;beacons();
+  if(due)setTimeout(()=>popText('🎁 A wrapped gift is waiting for you in the square','big'),2500);
+ }
+ function unwrap(){
+  let s=season();if(!present||!s?.finale)return;
+  p.xmasGift=s.year;p.trail=GIFT_TRAIL[1];save();present=false;
+  world.setPresent(null);giftBtn.hidden=true;world.burst(PRESENT.x,PRESENT.z,[1,.4,.45],50);world.burst(PRESENT.x,PRESENT.z,[1,1,1],30);
+  ring([784,988,1175,1568]);applyUnlocks();beacons();
+  popText('🎁 You unwrapped a Candy cane trail! It’s yours to keep','big');
+ }
+ window.addEventListener('frostlight-season',e=>offerGift(e.detail));
+ drawBadge();applyUnlocks();beacons();tutorial();checkAch();offerGift(season());
  // Title fades away once you start moving.
  setTimeout(()=>worldEl.classList.add('title-gone'),6000);
  window.addEventListener('pagehide',save);

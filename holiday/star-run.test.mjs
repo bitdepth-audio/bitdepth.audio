@@ -20,3 +20,12 @@ test('every achievement has its own id',()=>{
  assert.ok(ids.length>20);
  assert.deepEqual(ids.filter((id,i)=>ids.indexOf(id)!==i),[]);
 });
+
+test('a dialog stops the guest and the game clocks, not the village',()=>{
+ const world=readFileSync(new URL('world.js',import.meta.url),'utf8'),draw=world.slice(world.indexOf(' function draw(t){'),world.indexOf('\n }\n',world.indexOf(' function draw(t){')));
+ assert.match(draw,/if\(covered\)\{keys\.clear\(\)/);
+ assert.match(draw,/if\(!gps&&!covered\)/);
+ assert.match(draw,/if\(tick&&!covered\)/);
+ assert.doesNotMatch(draw,/dialog\[open\]/);
+ assert.match(draw,/guideElves\(/);
+});

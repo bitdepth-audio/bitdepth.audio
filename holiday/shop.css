@@ -1,0 +1,33 @@
+/* Frostlight Market (shop.js). Text on #13262e is at least 4.5:1; controls are at least 44 px. */
+.market{width:min(680px,95vw);max-height:90vh;overflow:auto;border:1px solid #a88d5c;border-radius:22px;background:linear-gradient(165deg,#173a40,#13262e 55%);color:#f1ead6;padding:18px 20px;font:15px/1.45 system-ui,-apple-system,sans-serif}
+.market::backdrop{background:#06121acc}
+.m-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.m-eyebrow{margin:0;color:#9ff0d6;font-size:12px;letter-spacing:.12em;font-weight:700}
+.market h2{margin:2px 0 6px;font:600 26px Georgia,serif;color:#ffe3a5}
+.market h3{margin:16px 0 8px;font:600 17px Georgia,serif;color:#ffe3a5}
+.market h4{margin:0 0 4px;font-size:16px;color:#ffe3a5}
+.market button,.market input,.market label{font:inherit}
+.market button{min-height:44px;cursor:pointer;border-radius:12px}
+.market :focus-visible{outline:3px solid #ffd38a;outline-offset:2px}
+.m-close{width:44px;flex:none;border:1px solid #a88b54;background:#2d4339;color:#ffe0a2;font-size:22px}
+.m-note,.m-fine{color:#d5e3dc}.m-fine{font-size:13px}
+.m-sale{background:#f4b740;color:#120c00;border-radius:12px;padding:8px 12px;font-weight:600}
+.m-stalls{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.m-stall{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:12px;border:1px solid #5b7a66;background:#203c3d;color:#f1ead6}
+.m-stall:hover{border-color:#f4c680;background:#25474a}
+.m-stall strong{color:#fff3d4}.m-gets{font-size:13px;color:#cfdcd6}
+.m-price{color:#ffe3a5;font-weight:700}.m-price s{color:#c9d6d0;font-weight:400}
+.m-big{font-size:22px;margin:4px 0}
+.m-back{border:1px solid #5b7a66;background:transparent;color:#d5f5e6;padding:0 14px}
+.m-facts{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:10px 0}
+.m-facts dt{color:#9ff0d6;font-weight:600}.m-facts dd{margin:0}
+.m-options{border:1px solid #5b7a66;border-radius:12px;display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0}
+.m-options label,.m-check{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.m-options input,.m-check input{width:22px;height:22px;accent-color:#f4b740}
+.m-gift label:not(.m-check){display:block;margin:6px 0}
+.m-gift input{display:block;width:100%;box-sizing:border-box;min-height:44px;margin-top:4px;border-radius:10px;border:1px solid #7d9a8a;background:#0f1f26;color:#f1ead6;padding:0 10px}
+.m-ask{margin-top:14px;border:2px solid #f4c680;border-radius:16px;padding:12px 14px;background:#102029}
+.m-go{border:0;background:#f4b740;color:#120c00;font-weight:700;padding:0 18px}
+.m-go:disabled{background:#4a5a58;color:#dfe7e3;cursor:not-allowed}
+.m-status{color:#9ff0d6;min-height:1.4em;margin:8px 0 0}
+@media (max-width:480px){.market{padding:14px}.m-stalls{grid-template-columns:1fr 1fr}.m-facts{grid-template-columns:1fr}}
