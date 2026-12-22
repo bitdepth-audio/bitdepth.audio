@@ -157,3 +157,8 @@ The Christmas finale (season.js, the sleigh, the second fireworks show and the
 wrapped gift) costs about 2.2 KB more on first load: 71.2 KB all and 53.2 KB
 script, against 67.4 KB and 49.0 KB on 5a8a070. The first-load limits went
 from 69000/51000 to 72000/54000 B with it.
+
+The Frostlight Market (the stall, its marker and the world's map hooks) adds
+about 1.1 KB on top: 72.3 KB all and 54.3 KB script. The map (map.js, map.css)
+loads on the guest's first key or tap and shop.js on the first Market visit, so
+neither counts. The limits went to 73000/55000 B.
