@@ -339,7 +339,10 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);raf=0});
   canvas.addEventListener('webglcontextrestored',()=>{init();schedule()});
   function camU(pr){let u=pr.u;gl.uniform3fv(u.cam,C.cam);gl.uniform3fv(u.R,C.right);gl.uniform3fv(u.U,C.up);gl.uniform3fv(u.F,C.forward);gl.uniform1f(u.S,C.scale);gl.uniform1f(u.W,w);gl.uniform1f(u.H,h);gl.uniform1f(u.CY,C.cy)}
-  function drawMesh(b,off,rot=0){gl.uniform1f(P.u.rot,rot);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.vertexAttribPointer(P.a.p,3,gl.FLOAT,false,28,0);gl.vertexAttribPointer(P.a.c,3,gl.FLOAT,false,28,12);gl.vertexAttribPointer(P.a.e,1,gl.FLOAT,false,28,24);gl.uniform3fv(P.u.off,off);gl.drawArrays(gl.TRIANGLES,0,b.n)}
+  // Glow points (stars, balls, beacons, bursts) go into one reused array: no per-frame allocation.
+  let glowData=new Float32Array(1024),gn=0;
+  function glow(x,y,z,size,r,g,b,a){if(gn+8>glowData.length){let d=new Float32Array(glowData.length*2);d.set(glowData);glowData=d}let o=gn;glowData[o]=x;glowData[o+1]=y;glowData[o+2]=z;glowData[o+3]=size;glowData[o+4]=r;glowData[o+5]=g;glowData[o+6]=b;glowData[o+7]=a;gn+=8}
+  function drawMesh(b,x=0,y=0,z=0,rot=0){gl.uniform1f(P.u.rot,rot);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.vertexAttribPointer(P.a.p,3,gl.FLOAT,false,28,0);gl.vertexAttribPointer(P.a.c,3,gl.FLOAT,false,28,12);gl.vertexAttribPointer(P.a.e,1,gl.FLOAT,false,28,24);gl.uniform3f(P.u.off,x,y,z);gl.drawArrays(gl.TRIANGLES,0,b.n)}
   return {gl:true,draw(){
    if(gl.isContextLost())return;
    if(avatarDirty){bufs.up('avatar',mesh(avatar));avatarDirty=false}
@@ -352,22 +355,22 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    // Scene.
    gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.useProgram(P.p);camU(P);gl.uniform3fv(P.u.fogc,wx.fog);gl.uniform3fv(P.u.tint,wx.tint);gl.uniform1f(P.u.t,clock);gl.uniform1f(P.u.fd,(overview?.0055:.0115)*wx.fd);
    for(const k of ['p','c','e'])gl.enableVertexAttribArray(P.a[k]);
-   drawMesh(bufs.static,[0,0,0]);drawMesh(bufs.lake,[0,0,0]);if(!expanded)drawMesh(bufs.gate,[0,0,0]);if(bufs.evolved)drawMesh(bufs.evolved,[0,0,0]);for(let i=0;i<npcs.length;i++){let n=npcs[i];drawMesh(bufs.shadow,[n.x,0,n.z]);drawMesh(bufs['npc'+i],[n.x,Math.abs(Math.sin(n.walk))*.06+(n.wave>0?Math.abs(Math.sin(n.wave*10))*.25:0),n.z],n.h)}
-   if(!firstPerson||overview){let py=hgt(player.x,player.z),sl=py>.05&&Math.hypot(vel.x,vel.z)>2.2,bob=sl?0:Math.abs(Math.sin(walk))*.07;drawMesh(bufs.shadow,[player.x,py,player.z]);if(sl)drawMesh(bufs.sled,[player.x,py,player.z],heading);drawMesh(bufs.avatar,[player.x,bob+py+(sl?.2:0),player.z],heading);if(carrying)drawMesh(bufs.carry,[player.x,2.55+bob+py+Math.sin(clock*4)*.06,player.z],heading+clock*.8)}
-   for(const st of STARS)if(!gotStars.has(st.i))drawMesh(bufs.star,[st.x,1.25+hgt(st.x,st.z)+Math.sin(clock*2+st.i)*.18,st.z],clock*1.6+st.i);
-   if(expanded){let a=clock*.45;drawMesh(bufs.skaterA,[36+Math.cos(a)*5.6,.06,-10+Math.sin(a)*3.4]);drawMesh(bufs.skaterB,[36+Math.cos(-a*.8+2)*3.2,.06,-10+Math.sin(-a*.8+2)*2.1])}
+   drawMesh(bufs.static);drawMesh(bufs.lake);if(!expanded)drawMesh(bufs.gate);if(bufs.evolved)drawMesh(bufs.evolved);for(let i=0;i<npcs.length;i++){let n=npcs[i];drawMesh(bufs.shadow,n.x,0,n.z);drawMesh(bufs['npc'+i],n.x,Math.abs(Math.sin(n.walk))*.06+(n.wave>0?Math.abs(Math.sin(n.wave*10))*.25:0),n.z,n.h)}
+   if(!firstPerson||overview){let py=hgt(player.x,player.z),sl=py>.05&&Math.hypot(vel.x,vel.z)>2.2,bob=sl?0:Math.abs(Math.sin(walk))*.07;drawMesh(bufs.shadow,player.x,py,player.z);if(sl)drawMesh(bufs.sled,player.x,py,player.z,heading);drawMesh(bufs.avatar,player.x,bob+py+(sl?.2:0),player.z,heading);if(carrying)drawMesh(bufs.carry,player.x,2.55+bob+py+Math.sin(clock*4)*.06,player.z,heading+clock*.8)}
+   for(const st of STARS)if(!gotStars.has(st.i))drawMesh(bufs.star,st.x,1.25+hgt(st.x,st.z)+Math.sin(clock*2+st.i)*.18,st.z,clock*1.6+st.i);
+   if(expanded){let a=clock*.45;drawMesh(bufs.skaterA,36+Math.cos(a)*5.6,.06,-10+Math.sin(a)*3.4);drawMesh(bufs.skaterB,36+Math.cos(-a*.8+2)*3.2,.06,-10+Math.sin(-a*.8+2)*2.1)}
    for(const k of ['p','c','e'])gl.disableVertexAttribArray(P.a[k]);
    // Snow.
    gl.useProgram(snowP.p);camU(snowP);gl.uniform1f(snowP.u.t,clock);gl.uniform1f(snowP.u.D,dpr);gl.uniform1f(snowP.u.sp,(reduced?.35:1)*wx.sp);gl.uniform1f(snowP.u.wind,reduced?wx.wind*.3:wx.wind);gl.uniform1f(snowP.u.am,Math.min(1,wx.snow*1.4));
    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
    let nSnow=Math.round(snowCount*Math.min(1,wx.snow));
    if(nSnow){gl.bindBuffer(gl.ARRAY_BUFFER,snowBuf);gl.enableVertexAttribArray(snowP.a.p);gl.vertexAttribPointer(snowP.a.p,4,gl.FLOAT,false,0,0);gl.drawArrays(gl.POINTS,0,nSnow);gl.disableVertexAttribArray(snowP.a.p)}
-   {let g=[];for(const st of STARS)if(!gotStars.has(st.i)){let tw=.75+.25*Math.sin(clock*3+st.i*1.7);g.push(st.x,1.25+hgt(st.x,st.z)+Math.sin(clock*2+st.i)*.18,st.z,1.6,1,.8,.42,.55*tw)}
-    for(const b of balls)g.push(b.x,b.y,b.z,.7,.95,.98,1,.95);
-    for(const be of beacons){let pul=.7+.3*Math.sin(clock*4+(be.ph||0));g.push(be.x,be.y??1.2,be.z,be.s||2,be.r,be.g,be.b,(be.a??.7)*pul)}
-    for(const b of bursts){let k=b.t/1.1;g.push(b.x,b.y,b.z,b.s*(1-k*.5),b.r,b.g,b.b,Math.max(0,1-k))}
-    if(g.length){gl.useProgram(glowP.p);camU(glowP);gl.uniform1f(glowP.u.D,dpr);gl.blendFunc(gl.ONE,gl.ONE);gl.bindBuffer(gl.ARRAY_BUFFER,glowBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g),gl.DYNAMIC_DRAW);
-     gl.enableVertexAttribArray(glowP.a.a);gl.enableVertexAttribArray(glowP.a.c);gl.vertexAttribPointer(glowP.a.a,4,gl.FLOAT,false,32,0);gl.vertexAttribPointer(glowP.a.c,4,gl.FLOAT,false,32,16);gl.drawArrays(gl.POINTS,0,g.length/8);gl.disableVertexAttribArray(glowP.a.a);gl.disableVertexAttribArray(glowP.a.c)}}
+   {gn=0;for(const st of STARS)if(!gotStars.has(st.i)){let tw=.75+.25*Math.sin(clock*3+st.i*1.7);glow(st.x,1.25+hgt(st.x,st.z)+Math.sin(clock*2+st.i)*.18,st.z,1.6,1,.8,.42,.55*tw)}
+    for(const b of balls)glow(b.x,b.y,b.z,.7,.95,.98,1,.95);
+    for(const be of beacons){let pul=.7+.3*Math.sin(clock*4+(be.ph||0));glow(be.x,be.y??1.2,be.z,be.s||2,be.r,be.g,be.b,(be.a??.7)*pul)}
+    for(const b of bursts){let k=b.t/1.1;glow(b.x,b.y,b.z,b.s*(1-k*.5),b.r,b.g,b.b,Math.max(0,1-k))}
+    if(gn){gl.useProgram(glowP.p);camU(glowP);gl.uniform1f(glowP.u.D,dpr);gl.blendFunc(gl.ONE,gl.ONE);gl.bindBuffer(gl.ARRAY_BUFFER,glowBuf);gl.bufferData(gl.ARRAY_BUFFER,glowData.subarray(0,gn),gl.DYNAMIC_DRAW);
+     gl.enableVertexAttribArray(glowP.a.a);gl.enableVertexAttribArray(glowP.a.c);gl.vertexAttribPointer(glowP.a.a,4,gl.FLOAT,false,32,0);gl.vertexAttribPointer(glowP.a.c,4,gl.FLOAT,false,32,16);gl.drawArrays(gl.POINTS,0,gn/8);gl.disableVertexAttribArray(glowP.a.a);gl.disableVertexAttribArray(glowP.a.c)}}
    if(expanded&&!reduced){gl.useProgram(fw.p);camU(fw);gl.uniform3fv(fw.u.fc,celebrating?[player.x,0,player.z-10]:[36,0,-12]);gl.uniform1f(fw.u.t,clock);gl.uniform1f(fw.u.D,dpr);gl.blendFunc(gl.ONE,gl.ONE);
     gl.bindBuffer(gl.ARRAY_BUFFER,fwBuf);gl.enableVertexAttribArray(fw.a.a);gl.vertexAttribPointer(fw.a.a,4,gl.FLOAT,false,0,0);gl.drawArrays(gl.POINTS,0,420);gl.disableVertexAttribArray(fw.a.a)}
    gl.disable(gl.BLEND);gl.depthMask(true);
@@ -398,7 +401,8 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  }
 
  // Canvas sizing with adaptive resolution: drop pixel density on slow devices.
- let maxDpr=Math.min(devicePixelRatio||1,renderer.gl?2:1.5),slow=0;dpr=maxDpr;
+ // Touch screens start at 1.5x: a 3x phone at 2x fills 1.8 times the pixels for little visible gain.
+ let maxDpr=Math.min(devicePixelRatio||1,renderer.gl?(matchMedia('(pointer: coarse)').matches?1.5:2):1.5),slow=0;dpr=maxDpr;
  function resize(){let r=canvas.getBoundingClientRect();w=r.width;h=r.height;let cw=Math.round(w*dpr),ch=Math.round(h*dpr);if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch}}
  new ResizeObserver(resize).observe(canvas);resize();
  new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)schedule()}).observe(canvas);

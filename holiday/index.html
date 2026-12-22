@@ -87,7 +87,7 @@
   <div id="peaKeys"></div><div id="peaHint" role="status"></div>
  </section>
  <section id="fScene">
-  <video id="fFilm" playsinline muted loop preload="none" poster="festival/cells.jpg" aria-hidden="true"></video>
+  <video id="fFilm" playsinline muted loop preload="none" aria-hidden="true"></video>
   <canvas id="fFlock" aria-hidden="true"></canvas><div class="orb" aria-hidden="true"></div><div class="f-flames" aria-hidden="true"></div>
   <div class="f-label"><small id="fStage"></small><h3 id="fName"></h3><span id="fDesc"></span></div>
  </section>
@@ -133,5 +133,8 @@
  <p id="fNote" role="status"></p>
 </dialog>
 </main>
-<script type="module" src="play.js?v=festival6"></script>
+<!-- Every module play.js needs before the first frame, so they load in one round trip (perf.test.mjs checks the list). -->
+<link rel="modulepreload" href="world.js?v=perf1"><link rel="modulepreload" href="world-rules.js"><link rel="modulepreload" href="game.js?v=6">
+<link rel="modulepreload" href="festival/stages.js?v=6"><link rel="modulepreload" href="festival/arcade.js?v=1"><link rel="modulepreload" href="festival/flock.js"><link rel="modulepreload" href="festival/builders.js"><link rel="modulepreload" href="festival/replay.js?v=3">
+<script type="module" src="play.js?v=perf1"></script>
 </body></html>

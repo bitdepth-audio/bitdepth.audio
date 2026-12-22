@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {checkBudget, kind, PROFILES} from './perf.mjs';
 const budget = JSON.parse(readFileSync(new URL('./perf-budget.json', import.meta.url), 'utf8'));
-const ok = {profile: 'mobile', interactiveMs: 2500, fps: {village: 40, lake: 40, festival: 40}, firstLoad: {all: 80000, js: 30000}, errors: []};
+const ok = {profile: 'mobile', interactiveMs: 2500, fps: {village: 40, lake: 40, festival: 40}, firstLoad: {all: 60000, js: 30000}, errors: []};
 test('the budget has a limit for every profile the script measures', () => {
  for (const name of Object.keys(PROFILES)) {
   const lim = budget[name].limit;
@@ -24,4 +24,21 @@ test('JS and wasm count as script bytes', () => {
  assert.equal(kind('/holiday/bloom-mini.wasm'), 'js');
  assert.equal(kind('/holiday/festival/cells.mp4'), 'media');
  assert.equal(kind('/holiday/festival/cells.jpg'), 'image');
+});
+test('index.html preloads the whole module graph play.js starts with, and nothing else', () => {
+ const root = new URL('./', import.meta.url), html = readFileSync(new URL('index.html', root), 'utf8');
+ const preloads = new Set([...html.matchAll(/<link rel="modulepreload" href="([^"]+)">/g)].map(m => new URL(m[1], root).href));
+ const entry = new URL(html.match(/<script type="module" src="([^"]+)">/)[1], root).href;
+ // Static imports, plus play.js's import of game.js, which starts the HUD.
+ const seen = new Set(), walk = href => {
+  if (seen.has(href)) return;
+  seen.add(href);
+  const src = readFileSync(new URL(href.split('?')[0]), 'utf8');
+  const deps = [...src.matchAll(/^import [^'"]*from '([^']+)';/gm)].map(m => m[1]);
+  if (href === entry) deps.push(src.match(/import\('(\.\/game\.js[^']*)'\)/)[1]);
+  for (const d of deps) walk(new URL(d, href).href);
+ };
+ walk(entry);
+ seen.delete(entry);
+ assert.deepEqual([...preloads].sort(), [...seen].sort());
 });
