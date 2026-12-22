@@ -84,3 +84,12 @@ the shared `FROSTLIGHT_PASS_SECRET` (a Fly secret on both apps).
 Wish lists can include passes, and shared wish lists let friends buy them as gifts. Unused passes can be given
 away with a link, or put in Santa's sack. Dropping a pass in the sack revokes the giver's link and mints a fresh one
 for a stranger to claim, limited to one claim per visitor every 12 hours.
+
+## Holiday calendar
+
+`season.js` reads the player's local clock once a second, so each window starts live without a reload.
+Through December there is a countdown to Christmas on the festival button and in the festival panel. From 5 pm on
+Christmas Eve to the end of Christmas Day: Santa's sleigh flies over at the top of every hour, a second fireworks
+show lights the lake, snow falls heavier, and every player finds one wrapped gift in the square (a Candy cane trail, kept on
+this device). Finale fireworks make a soft low boom only when music is on, scaled by its volume and distance from the lake.
+From Dec 26 the copy is "Winter Festival" with a countdown to New Year. `node --test` fakes Date for each window.

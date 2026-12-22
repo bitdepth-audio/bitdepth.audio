@@ -2,6 +2,7 @@ import {arcade} from './arcade.js?v=1';
 import {starlings} from './flock.js';
 import {startBuilders} from './builders.js';
 import {setupReplay} from './replay.js?v=3';
+import {season} from '../season.js?v=1';
 const $=id=>document.getElementById(id);
 const endpoint='https://frostlight-world.fly.dev/festival';
 const invite='https://bitdepth.audio/holiday/#festival';
@@ -13,6 +14,8 @@ const modes={
 const titles={riddim:'Riddim',ambient:'Ambient',breaks:'Breaks',house:'Holiday house'};
 const set=Array(12).fill('house');
 const tour=['Christmas house','Parang lights','Festival of lights','New Year bells','Posada dance','Hogmanay reel'];
+// From Dec 26 the first stop is the Winter house, so no Christmas copy is left after the day.
+const stop=i=>i===0&&!season().christmas?'Winter house':tour[i];
 export function mountFestival(world,quiet){
  const box=$('fest'),film=$('fFilm'),song=new Audio(),lesson=new Audio();
  const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');
@@ -89,7 +92,7 @@ export function mountFestival(world,quiet){
   text('fNextBuild','Next village build in '+sec+'s');
   if(mode==='party'&&genre==='house'&&!song.paused){
    const i=Math.floor(song.currentTime/30)%6;
-   text('fName',tour[i]);text('fDesc','Next · '+tour[(i+1)%6]+' in '+Math.ceil(30-song.currentTime%30)+'s');
+   text('fName',stop(i));text('fDesc','Next · '+stop((i+1)%6)+' in '+Math.ceil(30-song.currentTime%30)+'s');
   }
   const elapsed=Math.floor((Date.now()-began)/1000);
   if(mode==='meditate')text('fBreathe','Light cycle · '+(10-elapsed%10)+'s');
