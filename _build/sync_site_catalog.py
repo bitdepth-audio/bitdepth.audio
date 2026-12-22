@@ -371,7 +371,7 @@ Key catalog & pricing facts (USD, one-time perpetual licenses at https://shop.bi
   4. [Zero-Latency Mastering & Low-End Chain](https://shop.bitdepth.audio/products/zero-latency-mastering-chain) ($29): Lucid, Contour, Multiband, Ballast, Undertow, Meridian.
   5. [Surreal Instrument Collection](https://shop.bitdepth.audio/products/surreal-instrument-collection) ($29): Fracture, Splinter, Dynamo, Opal, Chime, Alnico, Shiver.
 - **Bitdepth Complete Studio — v1 All-Access ($39.00, regularly $149.00):** Everything Bitdepth makes — Bloom DAW + Halflife + All 31 VST3/CLAP plugins + all 4 upcoming v1 releases — https://shop.bitdepth.audio/products/complete-studio
-- **Open source:** The Stave Rust plugin framework (https://github.com/bitdepth-audio/stave) and Bitdepth plugins (https://github.com/bitdepth-audio/stave-plugins) are MIT-licensed on GitHub; Bloom DAW is being prepared for GPLv3 release.
+- **Open source:** The Stave Rust plugin framework (https://github.com/bitdepth-audio/stave) and Bitdepth plugins (https://github.com/bitdepth-audio/stave-plugins) are MIT-licensed on GitHub; Bloom DAW is open source under GPLv3 (github.com/bitdepth-audio/stave, tools/bitdepth-daw).
 - **Support & creator partnerships:** info@bitdepth.audio
 
 ## Product & Documentation Pages
@@ -456,7 +456,7 @@ Discord: https://discord.com/invite/Pzs5bxfKk
 - **Audio Engine:** Lock-free real-time Rust audio graph benchmarked at a 32-sample buffer recording 100 tracks while playing 100 tracks with zero dropouts. Silent plugins automatically sleep.
 - **Neural Amp Modeler & Capture:** First-class `.nam` and cab IR support via Replica, plus built-in 3-minute hardware amp/pedal capture and training on macOS.
 - **AI / MCP Integration:** `bloom-mcp` exposes 44 tools over Model Context Protocol (`claude mcp add bloom -- /Applications/Bloom.app/Contents/MacOS/bloom-mcp`) plus local HTTP API and headless offline rendering.
-- **Open Source:** `stave` framework (https://github.com/bitdepth-audio/stave) and `stave-plugins` (https://github.com/bitdepth-audio/stave-plugins) are MIT-licensed; Bloom DAW is preparing for GPLv3 release.
+- **Open Source:** `stave` framework (https://github.com/bitdepth-audio/stave) and `stave-plugins` (https://github.com/bitdepth-audio/stave-plugins) are MIT-licensed; Bloom DAW is GPLv3 (https://github.com/bitdepth-audio/stave/tree/main/tools/bitdepth-daw).
 """
     (REPO / "llms-full.txt").write_text(llms_full)
 

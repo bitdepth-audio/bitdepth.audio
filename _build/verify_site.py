@@ -128,6 +128,18 @@ def main():
         if ".gemini" in py.read_text():
             err(f"{py.name}: still contains hardcoded .gemini scratch path")
 
+    # Claims the facts don't support: no build is shown notarized yet (stave
+    # Buyer trust 2/7's audit), and Bloom is already GPLv3 on GitHub.
+    unsupported = re.compile(r"notari[sz]|prepar\w* for GPLv3 release", re.I)
+    public = [p for p in REPO.rglob("*") if p.is_file() and p.suffix in (".html", ".txt", ".md", ".xml", ".json")
+              and not any(part.startswith((".", "_")) for part in p.relative_to(REPO).parts)]
+    for p in public + sorted((REPO / "_build").glob("*.py")):
+        if p.name == "verify_site.py":
+            continue
+        m = unsupported.search(p.read_text(errors="ignore"))
+        if m:
+            err(f"{p.relative_to(REPO)}: unsupported claim {m.group(0)!r}")
+
     if ERRORS:
         print(f"\nVerification FAILED with {len(ERRORS)} error(s).")
         sys.exit(1)

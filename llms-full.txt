@@ -67,7 +67,7 @@ Discord: https://discord.com/invite/Pzs5bxfKk
 - **Audio Engine:** Lock-free real-time Rust audio graph benchmarked at a 32-sample buffer recording 100 tracks while playing 100 tracks with zero dropouts. Silent plugins automatically sleep.
 - **Neural Amp Modeler & Capture:** First-class `.nam` and cab IR support via Replica, plus built-in 3-minute hardware amp/pedal capture and training on macOS.
 - **AI / MCP Integration:** `bloom-mcp` exposes 44 tools over Model Context Protocol (`claude mcp add bloom -- /Applications/Bloom.app/Contents/MacOS/bloom-mcp`) plus local HTTP API and headless offline rendering.
-- **Open Source:** `stave` framework (https://github.com/bitdepth-audio/stave) and `stave-plugins` (https://github.com/bitdepth-audio/stave-plugins) are MIT-licensed; Bloom DAW is preparing for GPLv3 release.
+- **Open Source:** `stave` framework (https://github.com/bitdepth-audio/stave) and `stave-plugins` (https://github.com/bitdepth-audio/stave-plugins) are MIT-licensed; Bloom DAW is GPLv3 (https://github.com/bitdepth-audio/stave/tree/main/tools/bitdepth-daw).
 
 ## Holiday world
 

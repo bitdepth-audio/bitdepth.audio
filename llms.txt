@@ -15,7 +15,7 @@ Key catalog & pricing facts (USD, one-time perpetual licenses at https://shop.bi
   4. [Zero-Latency Mastering & Low-End Chain](https://shop.bitdepth.audio/products/zero-latency-mastering-chain) ($29): Lucid, Contour, Multiband, Ballast, Undertow, Meridian.
   5. [Surreal Instrument Collection](https://shop.bitdepth.audio/products/surreal-instrument-collection) ($29): Fracture, Splinter, Dynamo, Opal, Chime, Alnico, Shiver.
 - **Bitdepth Complete Studio — v1 All-Access ($39.00, regularly $149.00):** Everything Bitdepth makes — Bloom DAW + Halflife + All 31 VST3/CLAP plugins + all 4 upcoming v1 releases — https://shop.bitdepth.audio/products/complete-studio
-- **Open source:** The Stave Rust plugin framework (https://github.com/bitdepth-audio/stave) and Bitdepth plugins (https://github.com/bitdepth-audio/stave-plugins) are MIT-licensed on GitHub; Bloom DAW is being prepared for GPLv3 release.
+- **Open source:** The Stave Rust plugin framework (https://github.com/bitdepth-audio/stave) and Bitdepth plugins (https://github.com/bitdepth-audio/stave-plugins) are MIT-licensed on GitHub; Bloom DAW is open source under GPLv3 (github.com/bitdepth-audio/stave, tools/bitdepth-daw).
 - **Support & creator partnerships:** info@bitdepth.audio
 
 ## Product & Documentation Pages
