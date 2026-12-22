@@ -1,7 +1,9 @@
-import {createWorld} from './world.js?v=perf4';
+import {createWorld} from './world.js?v=market4';
 import {mountFestival} from './festival/stages.js?v=8';
 import {watchSeason,fireworkGain} from './season.js?v=1';
 const $=id=>document.getElementById(id);
+// The Market loads on first use, so it stays out of the first load (perf-budget.json).
+const openMarket=(...a)=>import('./shop.js?v=1').then(m=>m.openMarket(...a)).catch(e=>console.error(e));
 const world=createWorld($('scene'),$('markers'),interact,true);window.frostlightWorld=world;
 const hud=document.querySelector('.hud-actions');
 function action(id,label,run){
@@ -18,6 +20,7 @@ function sky(key){
  weather.setAttribute('aria-label','Change sky · '+skies[key]);
 }
 sky('aurora');
+action('market','🛍  Market',()=>openMarket());
 action('travel','⛸  Frozen Lake',()=>{
  const near=world.position.x>24;
  world.setPosition(near?0:36,near?6:1);
@@ -67,6 +70,7 @@ let celebrate=false;
 window.addEventListener('frostlight-quest',()=>{if(document.querySelectorAll('[data-quest].done').length===3)celebrate=true});
 function interact(kind){
  if(['party','meditate','pray'].includes(kind)){festival.open(kind);return}
+ if(kind==='market'){openMarket();return}
  const scenes={
   gift:['A handful of starlight spills over the rooftops.','starry'],
   snow:['The snowman shakes up a blizzard.','blizzard'],
@@ -199,7 +203,12 @@ world.onBoom(distance=>{
   src.connect(lp).connect(g).connect(ctx.destination);src.start(t);src.stop(t+1);
  }catch{}
 });
-import('./game.js?v=perf4').then(m=>m.startGame({world,ring,sky,play,season:()=>current})).catch(e=>console.error(e));
+import('./game.js?v=market4').then(m=>m.startGame({world,ring,sky,play,season:()=>current})).catch(e=>console.error(e));
+// The map loads on the guest's first key or tap, so it stays out of the first load (perf-budget.json). A first M opens it.
+let mapLoad=null;
+const loadMap=e=>{mapLoad??=import('./map.js?v=3').then(m=>{let map=m.mountMap(world,document.querySelector('.world'));if((e.key==='m'||e.key==='M')&&!document.querySelector('dialog[open]'))map.open();return map}).catch(err=>console.error(err))};
+for(const t of ['keydown','pointerdown'])window.addEventListener(t,loadMap,{once:true,passive:true});
+for(const a of document.querySelectorAll('#fest a.kit'))a.onclick=e=>{e.preventDefault();$('fest').close();openMarket('new-life-frostlight-remix-kit')};
 // Ambient wind: a soft, slowly breathing bed of filtered noise once audio is unlocked.
 const festival=mountFestival(world,()=>{
  first=false;song.pause();muted=true;

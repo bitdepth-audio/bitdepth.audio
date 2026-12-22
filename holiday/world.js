@@ -89,6 +89,13 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   cone(x,2.78,z,.38,.32,wood);ball(x,3.08,z,.09,gold);
  }
  for(let z=-11;z<=-3;z+=4){lantern(-2,z);lantern(3,z)}
+ // Frostlight Market stall on the west side of the square: a counter, a striped awning and a lit sign.
+ {const X=-10,Z=-1;solids.push({box:[X-1.7,X+1.7,Z-.55,Z+.55]});
+  box(X,0,Z,1.6,.95,.5,'#8a5a3c');box(X,.95,Z,1.7,.1,.6,'#d8e9e6');
+  for(let [a,c] of [[-1.55,-.45],[1.55,-.45],[-1.55,.45],[1.55,.45]])box(X+a,0,Z+c,.07,2.45,.07,wood);
+  for(let i=0;i<8;i++)add([[X-1.8+i*.45,2.45,Z-.7],[X-1.35+i*.45,2.45,Z-.7],[X-1.35+i*.45,2.1,Z+.85],[X-1.8+i*.45,2.1,Z+.85]],i%2?'#f1e9d6':red);
+  box(X,2.45,Z-.55,1.1,.5,.06,'#2d4339');box(X,2.6,Z-.48,.9,.2,.04,'#ffd588');
+  for(let [a,col] of [[-1,'#ffc778'],[-.35,'#81efcf'],[.35,'#c44654'],[1,'#526dbd']])box(X+a,1.05,Z,.18,.3,.18,col);}
  for(let [x,z] of [[16,-9.7],[-17,-8.7]]){trim(x,z,2.8);ring(x,2.8,z+.17,.34,.14,'#32796a')}
  for(let i=0;i<24;i++){
   let x=-10+i*.85,y=4.4-Math.sin(i/23*Math.PI)*.75,z=-9.7;
@@ -173,7 +180,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  const spare=[];
  function spark(x,y,z,vx,vy,vz,t,s,r,g,b){let o=spare.pop()||{};o.x=x;o.y=y;o.z=z;o.vx=vx;o.vy=vy;o.vz=vz;o.t=t;o.s=s;o.r=r;o.g=g;o.b=b;bursts.push(o)}
  const tickInfo={x:0,z:0,speed:0,ice:false,sled:false,dt:0};
- let festive=false,heavy=0,boom=null,booms=[],present=null,gotStars=new Set(),bursts=[],beacons=[],carrying=false,speedMul=1,trail=null,tick=null,trailT=0;
+ let festive=false,heavy=0,boom=null,booms=[],present=null,gotStars=new Set(),bursts=[],beacons=[],waypoint=null,goals=[],carrying=false,speedMul=1,trail=null,tick=null,trailT=0;
  const carryMesh=(()=>{let a=faces.length;gift(0,0,'#c44654',false);return faces.splice(a).map(f=>({...f,pts:f.pts.map(p=>[p[0]*.5,p[1]*.5,p[2]*.5])}))})();
  // Three open pavilions on the south path.
  if(free)for(const [x,light,k] of [[6,'#72fbd4',0],[13,'#acd9ff',1],[20,'#ffd58b',2]]){
@@ -257,7 +264,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  updateVillage();setInterval(updateVillage,15000);
 
  // Interactive points: [x,z,label height,label,kind].
- const points=[[0,-7,4.8,'♫ Town bells','bells'],[-8,-7,2.6,'🎧 Listening computer','computer'],[-6,-5,2.8,'🎅 Santa','santa'],[7,-8,2.3,'☃ Snow friend','snow'],[-3,-3,1.5,'🎁 Gift','gift'],[4,-4,1.5,'🎁 Gift','gift'],[0,-15,6.2,'Lodge','lodge'],[16,-13,6.8,'♫ Music hall','hall'],[-17,-12,6.8,'♫ Studio','studio'],[24,-6,2.7,'🔒 Frozen Lake','lake-locked','locked'],[36,-10,2.2,'⛸ Frozen Lake','lake','open'],[44,-1,10.3,'🗼 Lighthouse','lighthouse','open']];
+ const points=[[0,-7,4.8,'♫ Town bells','bells'],[-8,-7,2.6,'🎧 Listening computer','computer'],[-6,-5,2.8,'🎅 Santa','santa'],[7,-8,2.3,'☃ Snow friend','snow'],[-3,-3,1.5,'🎁 Gift','gift'],[4,-4,1.5,'🎁 Gift','gift'],[0,-15,6.2,'Lodge','lodge'],[-10,.2,3.4,'🛍 Market','market'],[16,-13,6.8,'♫ Music hall','hall'],[-17,-12,6.8,'♫ Studio','studio'],[24,-6,2.7,'🔒 Frozen Lake','lake-locked','locked'],[36,-10,2.2,'⛸ Frozen Lake','lake','open'],[44,-1,10.3,'🗼 Lighthouse','lighthouse','open']];
  if(free)points.splice(points.findIndex(p=>p[5]==='locked'),1);
  if(free)points.push([6,10,4.2,'♫ Party','party'],[13,10,4.2,'◯ Meditate','meditate'],[20,10,4.2,'✧ Pray','pray']);
  const marks=points.map(p=>{let el=document.createElement('button');el.className='marker';el.textContent=p[3];el.onclick=()=>{mark(p[4]);interact(p[4])};markerRoot.append(el);return el});
@@ -437,6 +444,8 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    {gn=0;for(const st of STARS)if(!gotStars.has(st.i)){let tw=.75+.25*Math.sin(clock*3+st.i*1.7);glow(st.x,1.25+hgt(st.x,st.z)+Math.sin(clock*2+st.i)*.18,st.z,1.6,1,.8,.42,.55*tw)}
     for(const b of balls)glow(b.x,b.y,b.z,.7,.95,.98,1,.95);
     for(const be of beacons){let pul=.7+.3*Math.sin(clock*4+(be.ph||0));glow(be.x,be.y??1.2,be.z,be.s||2,be.r,be.g,be.b,(be.a??.7)*pul)}
+    // Map waypoint: a mint column of light.
+    if(waypoint)for(let y=0;y<6;y++)glow(waypoint.x,.5+y*1.2+hgt(waypoint.x,waypoint.z),waypoint.z,2.3-y*.22,.45,1,.85,.75*(.75+.25*Math.sin(clock*3-y)));
     {let sl=sleighAt();if(sl){let dx=80/Math.hypot(80,6),dz=6/Math.hypot(80,6),f=5.5*1.6;glow(sl.x+dx*f,sl.y+1.2,sl.z+dz*f,1.1,1,.25,.2,.95);for(let i=1;i<9;i++)glow(sl.x-dx*i*1.4,sl.y+.3+Math.sin(clock*3+i)*.3,sl.z-dz*i*1.4,1.2-i*.1,1,.85,.5,.6-i*.06)}}
     if(present)glow(present.x,1,present.z,2.2,1,.82,.4,.6*(.7+.3*Math.sin(clock*4)));
     for(const b of bursts){let k=b.t/1.1;glow(b.x,b.y,b.z,b.s*(1-k*.5),b.r,b.g,b.b,Math.max(0,1-k))}
@@ -522,7 +531,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  }
  const p0w=i=>{let el=marks[i],off=el.classList.contains('off');if(off)el.classList.remove('off');let v=el.offsetWidth;if(off)el.classList.add('off');return markW[i]=v||p0wGuess(i)};
  const p0wGuess=i=>points[i][3].length*8+26,p5=i=>points[i][5];
- function measureHud(){let b=canvas.getBoundingClientRect();blockers=[...canvas.parentElement.querySelectorAll('.g-badge,.g-mission:not([hidden]),.g-menu,.quest-tracker,.game-controls,.hud-actions,.world-title h1,.world-bottom>*:not(.faded)')].map(e=>{let r=e.getBoundingClientRect();return [r.left-b.left-50,r.top-b.top-6,r.right-b.left+50,r.bottom-b.top+36]}).filter(r=>r[2]-r[0]>100)}
+ function measureHud(){let b=canvas.getBoundingClientRect();blockers=[...canvas.parentElement.querySelectorAll('.g-badge,.g-mission:not([hidden]),.map-mini,.map-arrow:not([hidden]),.g-menu,.quest-tracker,.game-controls,.hud-actions,.world-title h1,.world-bottom>*:not(.faded)')].map(e=>{let r=e.getBoundingClientRect();return [r.left-b.left-50,r.top-b.top-6,r.right-b.left+50,r.bottom-b.top+36]}).filter(r=>r[2]-r[0]>100)}
  function draw(t){
   raf=0;if(!visible||document.hidden)return;
   if(last&&!covered)adapt(t-last,t);
@@ -680,6 +689,12 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   setStars(ids){gotStars=new Set((ids||[]).filter(i=>i>=0&&i<STARS.length))},
   celebrate(on=true){celebrating=on},
   setBeacons(list){beacons=list||[]},setCarry(on){carrying=!!on},setSpeed(m){speedMul=m||1},setTrail(rgb){trail=rgb||null},onTick(cb){tick=cb},
+  // Map support: the waypoint column, mission goals, open quests, remaining stars and the camera's ground direction.
+  setWaypoint(p){waypoint=p?{x:Math.max(-24,Math.min(maxX(),+p.x)),z:Math.max(-30,Math.min(20,+p.z))}:null;return waypoint},get waypoint(){return waypoint},
+  setGoals(list){goals=list||[]},get goals(){return goals},
+  get quests(){return ['santa','hall','gift'].filter(k=>!done.has(k)).map(k=>{let p=points.find(v=>v[4]===k);return {kind:'quest',label:quest.querySelector('[data-quest="'+k+'"]').textContent.slice(2),x:p[0],z:p[1]}})},
+  starsLeft(){return STARS.filter(st=>!gotStars.has(st.i))},
+  get view(){let m=Math.hypot(C.forward[0],C.forward[2])||1;return [C.forward[0]/m,C.forward[2]/m]},
   burst(x,z,rgb=[1,.8,.4],n=30){for(let k=0;k<n;k++){let a=Math.random()*Math.PI*2,u=Math.random()*2-1,r=Math.sqrt(1-u*u),s=2+Math.random()*3;spark(x,1.4,z,r*Math.cos(a)*s,u*s+2,r*Math.sin(a)*s,0,.35+Math.random()*.3,rgb[0],rgb[1],rgb[2])}},
   get velocity(){return Math.hypot(vel.x,vel.z)},
   get facing(){let f=firstPerson||overview?[Math.sin(yaw),-Math.cos(yaw)]:[C.forward[0],C.forward[2]],m=Math.hypot(...f)||1;return [f[0]/m,f[1]/m]},
