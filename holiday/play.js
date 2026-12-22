@@ -206,7 +206,7 @@ world.onBoom(distance=>{
 import('./game.js?v=market4').then(m=>m.startGame({world,ring,sky,play,season:()=>current})).catch(e=>console.error(e));
 // The map loads on the guest's first key or tap, so it stays out of the first load (perf-budget.json). A first M opens it.
 let mapLoad=null;
-const loadMap=e=>{mapLoad??=import('./map.js?v=3').then(m=>{let map=m.mountMap(world,document.querySelector('.world'));if((e.key==='m'||e.key==='M')&&!document.querySelector('dialog[open]'))map.open();return map}).catch(err=>console.error(err))};
+const loadMap=e=>{mapLoad??=import('./map.js?v=4').then(m=>{let map=m.mountMap(world,document.querySelector('.world'));if((e.key==='m'||e.key==='M')&&!document.querySelector('dialog[open]'))map.open();return map}).catch(err=>console.error(err))};
 for(const t of ['keydown','pointerdown'])window.addEventListener(t,loadMap,{once:true,passive:true});
 for(const a of document.querySelectorAll('#fest a.kit'))a.onclick=e=>{e.preventDefault();$('fest').close();openMarket('new-life-frostlight-remix-kit')};
 // Ambient wind: a soft, slowly breathing bed of filtered noise once audio is unlocked.

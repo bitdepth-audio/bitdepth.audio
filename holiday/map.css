@@ -1,5 +1,5 @@
-/* Village map: minimap (top right, under the menu), full map dialog, waypoint arrow. */
-.map-mini{position:absolute;z-index:4;right:16px;top:76px;width:168px;height:121px;padding:0;border:1px solid rgba(244,198,128,.55);border-radius:14px;overflow:hidden;background:#dcecee;cursor:pointer;box-shadow:0 8px 24px rgba(5,14,20,.4)}
+/* Village map: minimap (top right, under the menu and the festival button), full map dialog, waypoint arrow. */
+.map-mini{position:absolute;z-index:4;right:16px;top:104px;width:168px;height:121px;padding:0;border:1px solid rgba(244,198,128,.55);border-radius:14px;overflow:hidden;background:#dcecee;cursor:pointer;box-shadow:0 8px 24px rgba(5,14,20,.4)}
 .map-mini canvas{display:block;width:100%;height:100%}
 .map-mini .map-key{position:absolute;left:6px;bottom:5px;padding:2px 7px;border-radius:8px;background:#0d2630e6;color:#fff1cc;font:700 11px Inter,system-ui,sans-serif}
 .map-mini:hover{border-color:#f4c680}.map-mini:focus-visible,.map-dialog button:focus-visible{outline:3px solid #ffd38a;outline-offset:2px}
@@ -22,8 +22,8 @@
  .map-mini{right:10px;top:122px;width:118px;height:85px;border-radius:12px}
  .map-arrow{bottom:auto;top:122px;left:12px;transform:none;font-size:12px;max-width:calc(100% - 150px);overflow:hidden;text-overflow:ellipsis}
 }
-@media(max-width:400px){.map-mini{top:164px}.map-arrow{top:164px}}
-@media(max-height:510px){.map-mini{top:62px;width:112px;height:81px}}
+@media(max-width:400px){.map-mini{top:192px}.map-arrow{top:192px}}
+@media(max-height:510px){.map-mini{width:112px;height:81px}}
 @media(pointer:coarse){.map-mini .map-key{font-size:0}.map-mini .map-key::after{content:'Map';font-size:11px}}
 .map-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;font-size:12.5px;color:#e7eee9}
 .map-legend .you{color:#ff8a6a}.map-legend .star{color:#ffc13b}.map-legend .goal{color:#ff7d8e}.map-legend .quest{color:#f29ad6}.map-legend .way{color:#5fe0bf}

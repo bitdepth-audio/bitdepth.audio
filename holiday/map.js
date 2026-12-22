@@ -45,7 +45,7 @@ export function mountMap(world,root){
  const mini=el('button','map-mini'),mc=el('canvas');
  mc.setAttribute('aria-hidden','true');mini.setAttribute('aria-haspopup','dialog');mini.setAttribute('aria-keyshortcuts','M');
  // Its styles load with it, and the minimap shows once they have.
- const css=el('link');css.rel='stylesheet';css.href=new URL('map.css?v=1',import.meta.url).href;mini.hidden=true;css.onload=css.onerror=()=>{mini.hidden=false};document.head.append(css);
+ const css=el('link');css.rel='stylesheet';css.href=new URL('map.css?v=2',import.meta.url).href;mini.hidden=true;css.onload=css.onerror=()=>{mini.hidden=false};document.head.append(css);
  mini.append(mc,el('span','map-key','Map · M'));root.append(mini);
  const dlg=el('dialog','g-dialog map-dialog');dlg.setAttribute('aria-labelledby','mapTitle');
  dlg.innerHTML='<div class="g-dhead"><h2 id="mapTitle">Village map</h2><button class="g-close" aria-label="Close map">×</button></div>'+
