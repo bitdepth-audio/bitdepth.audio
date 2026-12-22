@@ -24,5 +24,8 @@ python3 "$ROOT/_build/sync_site_catalog.py"
 echo "==> Building /blog/ articles, RSS feed & sitemap.xml..."
 python3 "$ROOT/_build/blog_pages.py"
 
+echo "==> Writing /go/ pages and routing Shopify links through them..."
+python3 "$ROOT/_build/go_pages.py"
+
 echo "==> Running full site verification..."
 python3 "$ROOT/_build/verify_site.py"

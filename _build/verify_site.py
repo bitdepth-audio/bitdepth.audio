@@ -18,6 +18,53 @@ def err(msg):
     print("FAIL:", msg)
 
 
+def check_funnel(html_files):
+    """The funnel counts: every page loads the beacon, no page calls another counter, and every Shopify link is a /go/ page view."""
+    sys.path.insert(0, str(REPO / "_build"))
+    import go_pages
+
+    no_beacon = {"dashboard/index.html", "holiday/broadcast-overlay.html"}
+    for f in html_files:
+        rel = str(f.relative_to(REPO))
+        if rel in no_beacon or re.fullmatch(r"google[0-9a-f]+\.html", rel):
+            continue
+        if "984f8078410a4974a9859e4779ce409d" not in f.read_text(errors="ignore"):
+            err(f"{rel}: no Cloudflare Web Analytics beacon")
+
+    cat = go_pages.catalog()
+    targets = go_pages.targets(cat)
+    for f in go_pages.site_files():
+        rel = str(f.relative_to(REPO))
+        txt = f.read_text(errors="ignore")
+        if "abacus.jasoncameron.dev" in txt:
+            err(f"{rel}: calls the abacus visit counter (the beacon is the site's only counter)")
+        for m in go_pages.SHOP_HREF.finditer(txt):
+            err(f"{rel}: Shopify link {m.group(2)} not through /go/ (run _build/go_pages.py)")
+        for path in re.findall(r"(?<![\w.])/go/[a-z0-9-][a-z0-9/-]*/(?=[\"'\\`])", txt):
+            if path not in targets:
+                err(f"{rel}: {path} is not a /go/ page for a product in _build/shopify_catalog.json")
+        for tag in re.findall(r"<[^>]*\bdata-handle=[^>]*>", txt):
+            handle = re.search(r'data-handle="([^"]*)"', tag).group(1)
+            variant = re.search(r'data-variant="([^"]*)"', tag)
+            product = go_pages.products(cat).get(handle)
+            if product is None:
+                err(f"{rel}: data-handle {handle} is not in _build/shopify_catalog.json")
+            elif variant and variant.group(1) != product["variant_id"]:
+                err(f"{rel}: data-variant {variant.group(1)} is not {handle}'s variant {product['variant_id']}")
+
+    built = {"/" + str(p.parent.relative_to(REPO)) + "/": p for p in (REPO / "go").rglob("index.html")}
+    for path in sorted(targets.keys() - built.keys()):
+        err(f"missing {path} (run _build/go_pages.py)")
+    for path, page in sorted(built.items()):
+        if path not in targets:
+            err(f"{path} names no product in _build/shopify_catalog.json")
+            continue
+        title, url = targets[path]
+        if page.read_text() != go_pages.page_html(title, url, True):
+            err(f"{path} does not redirect to {url} as go_pages.py writes it")
+    return len(built)
+
+
 def main():
     dm_path = REPO / "_build" / "demo_manifest.json"
     if not dm_path.exists():
@@ -121,6 +168,8 @@ def main():
     if disk_urls != sm_urls:
         err(f"Sitemap mismatch: missing={sorted(disk_urls - sm_urls)}, extra={sorted(sm_urls - disk_urls)}")
 
+    go_count = check_funnel(html_files)
+
     # Ensure zero hardcoded .gemini scratch paths in _build scripts
     for py in sorted((REPO / "_build").glob("*.py")) + sorted((REPO / "_build").glob("*.sh")):
         if py.name == "verify_site.py":
@@ -136,7 +185,7 @@ def main():
         f"{sum(len(v['demos']) for v in dm['plugins'].values())} vetted demos, "
         f"{len(dm.get('signature_pack', []))} signature WAVs, "
         f"{len(dm.get('session_highlights', []))} session highlights, "
-        f"{len(html_files)} HTML files, 0 broken links, 0 leaks."
+        f"{len(html_files)} HTML files, {go_count} /go/ pages, 0 broken links, 0 leaks."
     )
 
 
