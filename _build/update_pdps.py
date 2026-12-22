@@ -265,7 +265,7 @@ def build_pdp_buy(slug: str, name: str, sp: dict, bundle: dict, sb: dict, bloom_
     b_vid = sb["variant_id"]
     return f"""  <section class="pdp-buy" aria-label="Product details and purchase">
     <div class="pdp-buy-info">
-      <span class="pdp-badge">VST3 · CLAP · macOS (Notarized) · Windows · Linux · Zero DRM</span>
+      <span class="pdp-badge">VST3 · CLAP · macOS · Windows · Linux · Zero DRM</span>
       <h2 class="pdp-title">Get {E(name)} — Standalone, Rack, or Full Studio</h2>
       <p class="pdp-sub">Run {E(name)} in Ableton Live, Reaper, Bitwig, Studio One, FL Studio, or Bloom DAW. One-time license, instant download, no iLok.</p>
     </div>
@@ -298,7 +298,7 @@ def build_pdp_buy(slug: str, name: str, sp: dict, bundle: dict, sb: dict, bloom_
         </div>
       </div>
     </div>
-    <div class="trust-strip" style="width:100%"><span>Apple-Notarized DMG + Win &amp; Linux</span><span>VST3 &amp; CLAP</span><span>No iLok / No Subscription</span><span>Shop Pay · Apple Pay · Card</span></div>
+    <div class="trust-strip" style="width:100%"><span>macOS DMG + Win &amp; Linux</span><span>VST3 &amp; CLAP</span><span>No iLok / No Subscription</span><span>Shop Pay · Apple Pay · Card</span></div>
   </section>"""
 
 
@@ -332,7 +332,7 @@ def build_bottom_offers(slug: str, name: str, sp: dict, bundle: dict, bloom_vid:
         <div class="offer-cta"><a class="ghost" href="{SHOP}/cart/{p_vid}:1?payment=shop_pay">Buy {E(name)} · ${price}</a><a class="ghost" href="../../bloom/try/">Try DAW ($0)</a></div>
       </article>
     </div>
-    <div class="trust-strip"><span>Apple-Notarized macOS + Win &amp; Linux</span><span>VST3 &amp; CLAP</span><span>Zero DRM / No iLok</span><span>Instant Digital Delivery</span></div>
+    <div class="trust-strip"><span>Apple Silicon macOS + Win &amp; Linux</span><span>VST3 &amp; CLAP</span><span>Zero DRM / No iLok</span><span>Instant Digital Delivery</span></div>
   </section>"""
 
 

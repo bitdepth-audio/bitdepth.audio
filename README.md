@@ -4,7 +4,7 @@
 
 # bitdepth.audio
 
-The website for **Bitdepth Audio** — **Bloom DAW**, **Halflife**, and **31 VST3 & CLAP studio plugins** for Apple Silicon macOS (notarized), Windows, and Linux. Live at **[bitdepth.audio](https://bitdepth.audio)** and **[shop.bitdepth.audio](https://shop.bitdepth.audio)**.
+The website for **Bitdepth Audio** — **Bloom DAW**, **Halflife**, and **31 VST3 & CLAP studio plugins** for Apple Silicon macOS, Windows, and Linux. Live at **[bitdepth.audio](https://bitdepth.audio)** and **[shop.bitdepth.audio](https://shop.bitdepth.audio)**.
 
 - **Bitdepth Complete Studio ($39):** [Bloom DAW + Halflife + All 31 Plugins](https://shop.bitdepth.audio/products/complete-studio)
 - **Bloom DAW + All 31 Plugins ($19 Founder Tier):** [Early Access on the Bitdepth Shop](https://shop.bitdepth.audio/products/bloom)

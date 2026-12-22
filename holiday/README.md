@@ -148,7 +148,17 @@ resolves from the working directory: `npm i --no-save playwright && npx
 playwright install chromium`. Without a GPU, WebGL goes through SwiftShader, so
 fps numbers measure the machine more than the game, and the fps limits only
 catch a stall. Frame times also swing with the machine's load; browser CPU per
-frame doesn't, so compare changes with it.
+frame swings much less, so compare changes with it. It also prints the WebGL
+context (webgl2, or webgl where there's none) and the WebGL calls and draw calls
+per frame in each area. Those counts are the same on any machine, so the budget
+limits them exactly (`glCalls`, `draws`).
+
+The renderer asks for WebGL2 first. There it uses vertex array objects and
+native instancing. On WebGL1 it uses the OES_vertex_array_object and
+ANGLE_instanced_arrays extensions, and without them it binds each draw's
+attributes as before. Star shards bob, spin and twinkle in the vertex shader
+from a buffer that changes only when one is picked up, and the villagers share
+one buffer and draw in one call.
 
 A guest lands straight in the world: the script also fails when a modal dialog
 or an alert is open from navigation until the page settles (`blocking` in the
@@ -192,3 +202,8 @@ The Frostlight Market (the stall, its marker and the world's map hooks) adds
 about 1.2 KB on top of that: 70.0 KB all and 51.8 KB script, inside the same
 limits. The map (map.js, map.css) loads on the guest's first key or tap and
 shop.js on the first Market visit, so neither counts.
+
+WebGL2 with VAOs and the stars and villagers in shaders (frostlight-perf-gpu)
+adds about 1.4 KB of world.js. On top of the Market and the map it measures
+71.3 KB all and 53.2 KB script, so the limits are now 71800/53600 B. That is
+still under the 83 KB target.

@@ -79,7 +79,7 @@ def page(*, slug, title, desc, h1, h1em, crumb, body, ld=(), root="../", og_titl
       <a class="ghost" style="margin-left:0" href="https://shop.bitdepth.audio/collections/bundles">Bundles · $29</a>
       <a class="ghost" style="margin-left:0" href="https://shop.bitdepth.audio/products/halflife">Halflife · $9.99</a>
     </div>
-    <div class="trust-strip"><span>Apple-Notarized macOS + Win &amp; Linux</span><span>VST3 &amp; CLAP</span><span>No iLok / Zero DRM</span><span>All Updates Through v1</span></div>
+    <div class="trust-strip"><span>Apple Silicon macOS + Win &amp; Linux</span><span>VST3 &amp; CLAP</span><span>No iLok / Zero DRM</span><span>All Updates Through v1</span></div>
   </section>
 </main>
 <footer class="sitefoot">

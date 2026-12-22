@@ -420,7 +420,7 @@ def update_index(dm, pm, shopify, master):
       <span class="offer-tag">Best Value · Founder Tier</span>
       <h3>Bloom DAW + All 31 Plugins</h3>
       <div class="offer-price">$19 <s>$79</s></div>
-      <p>Full DAW + all 31 VST3/CLAP plugins (macOS notarized, Windows &amp; Linux), NAM &amp; hardware capture, 44-tool MCP, and all v1 updates.</p>
+      <p>Full DAW + all 31 VST3/CLAP plugins (macOS, Windows &amp; Linux), NAM &amp; hardware capture, 44-tool MCP, and all v1 updates.</p>
       <div class="offer-cta"><a class="btn" href="{SHOP}/cart/{bloom_vid}:1?payment=shop_pay">1-Click Shop Pay · $19</a><a class="ghost" href="{BUY_BLOOM}">Details</a></div>
     </article>
     <article class="offer-card studio">
@@ -455,7 +455,7 @@ def update_index(dm, pm, shopify, master):
 {chr(10).join(bundle_cards)}
     </div>
   </div>
-  <div class="trust-strip"><span>Apple-Notarized macOS + Windows &amp; Linux</span><span>VST3 &amp; CLAP Hosts (Ableton, Reaper, Bitwig, Studio One)</span><span>Zero DRM / No iLok</span><span>Instant Digital Delivery via Shop Pay</span></div>
+  <div class="trust-strip"><span>Apple Silicon macOS + Windows &amp; Linux</span><span>VST3 &amp; CLAP Hosts (Ableton, Reaper, Bitwig, Studio One)</span><span>Zero DRM / No iLok</span><span>Instant Digital Delivery via Shop Pay</span></div>
 </section>
 {ab_js}"""
 

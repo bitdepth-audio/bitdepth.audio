@@ -167,6 +167,26 @@
 <a class="holiday-bar" href="/holiday/" aria-label="Frostlight Village, a free holiday music world. Play free" style="position:fixed;left:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:linear-gradient(90deg,#123540,#1c4a43 55%,#4a3520);color:#fff1cc;font:600 14px/1.2 Inter,system-ui,-apple-system,sans-serif;text-decoration:none;border:1px solid #f4c68088;box-shadow:0 10px 30px rgba(0,0,0,.45)"><span aria-hidden="true">❄</span><span>Frostlight Village</span><span style="color:#8fe7cf;white-space:nowrap">Play free →</span></a>
   <p class="crumbs"><a href="../../">Bloom</a> / <a href="../../plugins/">Plugins</a> / Splinter</p>
   <h1>Splinter <em>An acoustic percussion instrument built from rimshots, shells, hoops, ride bells and stick shots</em></h1>
+<!-- verify:start -->
+<section class="verify-lead" aria-label="How Splinter is verified">
+<style>
+.trust-why { margin: 2.2rem 0; }
+.trust-why .tw-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.trust-why .tw-grid > li { margin: 0; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; font-size: 14.5px; line-height: 1.5; }
+.trust-why h3 { margin: 0 0 8px; font-size: 16px; }
+.trust-why ul.tw-claims { margin: 0; padding-left: 18px; }
+.tw-src { font: 500 11px/1.4 var(--mono); color: var(--dim); }
+.tw-tag { font: 600 10.5px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; border: 1px solid var(--line); color: var(--dim); white-space: nowrap; }
+.tw-tag.coming { color: #ffb547; border-color: #ffb54766; }
+.tw-tag.gap { color: #ff8a7a; border-color: #ff8a7a66; }
+.verify-lead { margin: 1rem 0 1.4rem; padding: 14px 16px; border: 1px solid var(--line); border-left: 3px solid var(--teal); border-radius: 8px; background: var(--panel); font-size: 14.5px; line-height: 1.5; }
+.verify-lead h2 { margin: 0 0 6px; font-size: 16px; }
+.verify-lead ul { margin: 0; padding-left: 18px; }
+</style>
+  <h2>How Splinter is verified</h2>
+  <ul><li>Before every change lands, it passes stave's plugin suite: host validation through its VST3 entry points, no allocation while every parameter moves, and the host-behaviour checks (<a href="https://github.com/bitdepth-audio/stave-plugins/blob/c0d2e7ee29277d175be0d0d33adb4eb948486243/plugins/splinter/tests/checks.rs">tests/checks.rs</a>, run by <a href="https://github.com/bitdepth-audio/stave/blob/1f65e0aed260b183dc3bb8073707e292f16f8b6a/ci/stave-plugins/land.yaml#L97">the landing gate</a>).</li><li>29 tests of its own (<a href="https://github.com/bitdepth-audio/stave-plugins/tree/83fffc4ecc9781c4b733818e9f5aaf953f859868/plugins/splinter/tests">editor.rs, fingerprint.rs, golden.rs, manifest.rs, properties.rs</a>).</li><li>The dry and wet demos below are loudness-matched: wet -16.3 to -15.8 LUFS, true peak at most -1.2 dBTP.</li></ul>
+</section>
+<!-- verify:end -->
   <div class="live-plug" id="live-plug" data-slug="splinter" data-clip="0" data-synth="1" data-name="Splinter" data-price="14.99" data-handle="splinter" data-variant="72092618162198" data-wasm="../../wasm-splinter/splinter_web" data-worklet="../../wasm-splinter-worklet.js?v=003" data-proc="stave-splinter-processor" data-arp="low" data-vel="68"><div class="live-bar"><button type="button" data-play>▶ Play kit</button><div class="clips"><button type="button" class="clipbtn on">Stick Groove</button></div><span class="grow"></span><select data-preset aria-label="Preset" style="visibility:hidden"></select><button type="button" class="byp" data-bypass>Wet</button></div><div class="live-stage"><div class="live-frame" style="aspect-ratio: 1042 / 552"><canvas></canvas><div class="live-boot" data-boot><span class="spin" aria-hidden="true"></span><span>Loading Splinter…</span></div><img data-fallback hidden src="../../img/plugins/splinter.webp" width="1042" height="552" alt="The Splinter plugin interface"></div></div></div>
 <style>
 .live-plug { margin: 1.2rem 0 1.6rem; border: 1px solid #222b3e; border-radius: 10px; overflow: hidden; background: #0e1320; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
@@ -195,7 +215,7 @@
 <script type="module" src="../../live-plug.js?v=004"></script>
   <section class="pdp-buy" aria-label="Product details and purchase">
     <div class="pdp-buy-info">
-      <span class="pdp-badge">VST3 · CLAP · macOS (Notarized) · Windows · Linux · Zero DRM</span>
+      <span class="pdp-badge">VST3 · CLAP · macOS · Windows · Linux · Zero DRM</span>
       <h2 class="pdp-title">Get Splinter — Standalone, Rack, or Full Studio</h2>
       <p class="pdp-sub">Run Splinter in Ableton Live, Reaper, Bitwig, Studio One, FL Studio, or Bloom DAW. One-time license, instant download, no iLok.</p>
     </div>
@@ -228,7 +248,7 @@
         </div>
       </div>
     </div>
-    <div class="trust-strip" style="width:100%"><span>Apple-Notarized DMG + Win &amp; Linux</span><span>VST3 &amp; CLAP</span><span>No iLok / No Subscription</span><span>Shop Pay · Apple Pay · Card</span></div>
+    <div class="trust-strip" style="width:100%"><span>macOS DMG + Win &amp; Linux</span><span>VST3 &amp; CLAP</span><span>No iLok / No Subscription</span><span>Shop Pay · Apple Pay · Card</span></div>
   </section>
   <p class="answer">Splinter puts 23 acoustic percussion articulations under one roof — everything on a drum kit except the centre of the head: rimshots, cross-sticks, snare shells, tom rims, kick hoops, ride bells, hat stands, buzzes and stick shots, each with multi-velocity layers, round-robins, and independent tuning, decay and pan.</p>
   <ul class="specs"><li>Percussion</li><li>Synths and generators</li><li>VST3 and CLAP</li><li>macOS Apple Silicon (Windows &amp; Linux coming to Splinter)</li><li>$14.99 Standalone · $19 w/ Bloom + 31 Plugins</li></ul>
@@ -358,7 +378,7 @@ document.querySelectorAll('.hear').forEach(function (box) {
         <div class="offer-cta"><a class="ghost" href="/go/splinter/checkout/">Buy Splinter · $14.99</a><a class="ghost" href="../../bloom/try/">Try DAW ($0)</a></div>
       </article>
     </div>
-    <div class="trust-strip"><span>Apple-Notarized macOS + Win &amp; Linux</span><span>VST3 &amp; CLAP</span><span>Zero DRM / No iLok</span><span>Instant Digital Delivery</span></div>
+    <div class="trust-strip"><span>Apple Silicon macOS + Win &amp; Linux</span><span>VST3 &amp; CLAP</span><span>Zero DRM / No iLok</span><span>Instant Digital Delivery</span></div>
   </section>
 </main>
 <footer class="sitefoot">

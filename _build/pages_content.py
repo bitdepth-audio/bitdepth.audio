@@ -42,7 +42,7 @@ feat_body = f"""  <p class="answer">Bloom is what the future of the DAW must loo
   <h2>Can an AI assistant make music in Bloom?</h2>
   <p>Yes. Bloom has a local HTTP API, a headless mode, offline rendering, and an MCP server with 44 tools, so Claude or any MCP client can build, arrange, mix and render tracks. <a href="../mcp/">Using Bloom with Claude</a>.</p>
   <h2>Is Bloom open source?</h2>
-  <p>The Stave framework (github.com/bitdepth-audio/stave) and Bitdepth plugins (github.com/bitdepth-audio/stave-plugins) are public on GitHub under MIT. Bloom DAW is being prepared for GPLv3 release.</p>"""
+  <p>The Stave framework (github.com/bitdepth-audio/stave) and Bitdepth plugins (github.com/bitdepth-audio/stave-plugins) are public on GitHub under MIT. Bloom DAW is open source under GPLv3 (github.com/bitdepth-audio/stave, tools/bitdepth-daw).</p>"""
 write("features", page(
     slug="features", crumb="Features",
     title="Bloom features: the future of the DAW (VST3, CLAP, NAM)",
@@ -251,7 +251,7 @@ faq = [
     ("Does Bloom have an API?",
      "Yes. A local HTTP API, a headless mode and offline rendering."),
     ("Is Bloom open source?",
-     "The Stave framework (github.com/bitdepth-audio/stave) and Bitdepth plugins (github.com/bitdepth-audio/stave-plugins) are public on GitHub under MIT. Bloom DAW is being prepared for GPLv3 release."),
+     "The Stave framework (github.com/bitdepth-audio/stave) and Bitdepth plugins (github.com/bitdepth-audio/stave-plugins) are public on GitHub under MIT. Bloom DAW is open source under GPLv3 (github.com/bitdepth-audio/stave, tools/bitdepth-daw)."),
     ("Does Bloom have ads, upsells or AI slop?",
      "No. There are no ads and no bullshit. AI in Bloom is there only where you want it: assistants that can tune, set up channels and help you create, never generated filler."),
     ("Can I earn money recommending Bloom?",
@@ -280,7 +280,7 @@ write("bloom", page(
   </p>
   <ul class="specs">
     <li>macOS 11+ (Apple Silicon)</li>
-    <li>Early Windows &amp; Linux builds included</li>
+    <li>Early Windows &amp; Linux builds included (Windows: not code-signed yet, so SmartScreen warns on first run)</li>
     <li>VST3 &amp; CLAP host</li>
     <li>Neural Amp Modeler (.nam)</li>
     <li>31 Bitdepth plugins included</li>

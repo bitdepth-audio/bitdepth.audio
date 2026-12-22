@@ -18,7 +18,7 @@ Discord: https://discord.com/invite/Pzs5bxfKk
 Holiday sale through 2027-01-01 23:59 America/Denver: 25% off everything with code HOLIDAY25 (Bloom $14.25, Complete Studio $29.25, racks $21.75, plugins from $11.24).
 
 1. **Bitdepth Complete Studio — $39.00** (compare-at $149.00, SKU `BITDEPTH-COMPLETE`, https://shop.bitdepth.audio/products/complete-studio)
-   Includes Bloom DAW (macOS Apple-notarized DMG, Windows x86_64, Linux x86_64), Halflife (macOS), all 31 VST3/CLAP plugins, NAM & hardware capture, 44-tool `bloom-mcp`, and all 4 upcoming v1 plugins (`Howl`, `Tails`, `Delta`, `Pull`).
+   Includes Bloom DAW (macOS DMG, Windows x86_64, Linux x86_64), Halflife (macOS), all 31 VST3/CLAP plugins, NAM & hardware capture, 44-tool `bloom-mcp`, and all 4 upcoming v1 plugins (`Howl`, `Tails`, `Delta`, `Pull`).
 2. **Bloom DAW + All 31 Plugins (Early Access Founder Tier) — $19.00** (compare-at $79.00, SKU `BLOOM-EA`, https://shop.bitdepth.audio/products/bloom)
    Includes Bloom DAW (macOS, Windows, Linux), all 31 VST3/CLAP plugins, NAM & hardware capture, `bloom-mcp`, and free updates through v1.
 3. **Halflife (macOS Standalone App) — $9.99** (compare-at $19.99, SKU `HALFLIFE-1`, https://shop.bitdepth.audio/products/halflife)
@@ -64,13 +64,40 @@ Holiday sale through 2027-01-01 23:59 America/Denver: 25% off everything with co
 
 ## Platform, Plugin Format & Engine Specifications
 
-- **Platforms:** macOS 11+ on Apple Silicon (Apple-notarized DMG), plus self-contained Windows x86_64 and Linux x86_64 builds included (31 plugins on macOS; 26 on early Windows/Linux builds with remaining ports in progress).
+- **Platforms:** macOS 11+ on Apple Silicon (DMG), plus self-contained Windows x86_64 and Linux x86_64 builds included (the Windows build is not code-signed, so SmartScreen warns on first run) (31 plugins on macOS; 26 on early Windows/Linux builds with remaining ports in progress).
 - **Plugin Formats:** VST3 and CLAP (tested in Ableton Live, Bitwig, Reaper, Studio One, FL Studio, and Bloom DAW). Audio Units (AU) for Logic Pro are in active development.
 - **Audio Engine:** Lock-free real-time Rust audio graph benchmarked at a 32-sample buffer recording 100 tracks while playing 100 tracks with zero dropouts. Silent plugins automatically sleep.
 - **Neural Amp Modeler & Capture:** First-class `.nam` and cab IR support via Replica, plus built-in 3-minute hardware amp/pedal capture and training on macOS.
 - **AI / MCP Integration:** `bloom-mcp` exposes 44 tools over Model Context Protocol (`claude mcp add bloom -- /Applications/Bloom.app/Contents/MacOS/bloom-mcp`) plus local HTTP API and headless offline rendering.
-- **Open Source:** `stave` framework (https://github.com/bitdepth-audio/stave) and `stave-plugins` (https://github.com/bitdepth-audio/stave-plugins) are MIT-licensed; Bloom DAW is preparing for GPLv3 release.
+- **Open Source:** `stave` framework (https://github.com/bitdepth-audio/stave) and `stave-plugins` (https://github.com/bitdepth-audio/stave-plugins) are MIT-licensed; Bloom DAW is GPLv3 (https://github.com/bitdepth-audio/stave/tree/main/tools/bitdepth-daw).
 
 ## Holiday world
 
 - [Frostlight Village](https://bitdepth.audio/holiday/): Guest browser game with 3D exploration, generative art, Bloom Mini music and digital gifting. GPS is optional.
+
+<!-- trust:start -->
+## Why it's safe to buy
+
+Generated from the code and the store's policies; full evidence at https://bitdepth.audio/trust/ (changelog https://bitdepth.audio/changelog/, roadmap https://bitdepth.audio/roadmap/).
+
+- Licence: "A purchase gives you a personal, perpetual, non-transferable license to use the software you bought on computers you own." No DRM, no subscriptions. (https://shop.bitdepth.audio/policies/terms-of-service)
+- Refunds: 30-day refunds. "If a product doesn't work for you, email info@bitdepth.audio within 30 days of purchase with your order number and we'll refund it to your original payment method. No physical return is needed." (https://shop.bitdepth.audio/policies/refund-policy)
+- If Bitdepth stops, you keep everything and the code stays public.
+- Crash recovery journals unsaved work continuously; after a crash, Bloom offers it back. (https://github.com/bitdepth-audio/stave/blob/110d0d89719d65804800c78593b4d386430e5ba1/docs/quick-start.md#L65)
+- Plugin safe mode: a plugin that crashes Bloom while loading is turned off at the next launch; click it in the mixer to try it again. (https://github.com/bitdepth-audio/stave/blob/110d0d89719d65804800c78593b4d386430e5ba1/docs/quick-start.md#L67)
+- Crash reports are opt-in: Bloom asks first, and nothing is sent without your yes. (https://github.com/bitdepth-audio/stave/blob/110d0d89719d65804800c78593b4d386430e5ba1/docs/quick-start.md#L71)
+- No iLok, no activation and no account check: Bloom and the plugins run offline, and their source shows it. (https://github.com/bitdepth-audio/stave/blob/8049428e1b80feb63e7ca2ce7f6f5d63dc8fecbf/tools/bitdepth-daw/Cargo.toml#L5)
+- Bloom is open source under GPLv3, on GitHub. (https://github.com/bitdepth-audio/stave/blob/110d0d89719d65804800c78593b4d386430e5ba1/tools/bitdepth-daw/LICENSE#L1)
+- The stave plugin framework is MIT-licensed, on GitHub. (https://github.com/bitdepth-audio/stave/blob/babd3ff55e0fb24c8e37608b3395261b63d3dfbf/LICENSE#L1)
+- Every Bitdepth plugin is MIT-licensed, on GitHub. (https://github.com/bitdepth-audio/stave-plugins/blob/7bceff4210fe4b04396dbc27957cb80ff997a478/LICENSE#L1)
+- Bloom hosts VST3 and CLAP plugins, and Audio Units on macOS. (https://github.com/bitdepth-audio/stave/blob/e996910f4e98d1c4446078f05fc273b754e76348/tools/bitdepth-daw/README.md#L11)
+- A compatibility table from recorded passes in real DAWs (REAPER and Bloom first). (coming, not shipped yet)
+- Developer ID signing, notarization and stapling for every macOS download, checked by an audit on each release. (coming, not shipped yet)
+- The Windows build isn't code-signed yet, so Windows SmartScreen warns the first time you run it. (known gap) (https://github.com/bitdepth-audio/stave/blob/ed86059a3b967c0c4acd2ed0b7f67296f91bcce5/.github/workflows/bloom-dist.yml#L90)
+- Audio import: WAV, AIFF, FLAC, MP3, M4A: shipped
+- Export the mix and stems as 24-bit or 32-bit float WAV: shipped
+- DAWproject (.dawproject) open and save: coming, not shipped yet
+- Ableton Live set (.als) import: coming, not shipped yet
+- MIDI file export and a portable project folder: coming, not shipped yet
+- Preset and library import from other plugins: coming, not shipped yet
+<!-- trust:end -->

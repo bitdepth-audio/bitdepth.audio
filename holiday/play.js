@@ -1,4 +1,4 @@
-import {createWorld} from './world.js?v=wallet3';
+import {createWorld} from './world.js?v=wallet4';
 import {walletState,transact,rewards,styles} from './snowflakes.js';
 import {mountFestival} from './festival/stages.js?v=8';
 import {watchSeason,fireworkGain} from './season.js?v=1';

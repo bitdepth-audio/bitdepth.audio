@@ -10,6 +10,9 @@
 //                      and JS+wasm only
 //   blocking at start  any modal dialog or alert open from navigation until
 //                      the page settles (a guest lands straight in the world)
+//   gl per frame       WebGL calls and draw calls per frame in each area: the
+//                      CPU work the game hands the GPU driver, the same on any
+//                      machine (and the context, webgl2 or webgl)
 // Exits 1 when a number is past its limit in perf-budget.json; the budget's
 // targets (the goals) are printed beside it but don't fail.
 //
@@ -99,19 +102,33 @@ function probe() {
   requestAnimationFrame(tick);
  };
  requestAnimationFrame(tick);
+ // Every WebGL call is counted (and draw calls on their own), so a frame's GL work reads the same on any machine.
+ t.gl = {calls: 0, draws: 0, api: null};
+ for (const C of [self.WebGLRenderingContext, self.WebGL2RenderingContext, self.ANGLEInstancedArrays, self.OESVertexArrayObject]) {
+  if (!C) continue;
+  for (const k of Object.getOwnPropertyNames(C.prototype)) {
+   const d = Object.getOwnPropertyDescriptor(C.prototype, k);
+   if (typeof d.value !== 'function' || k === 'constructor') continue;
+   const f = d.value, draw = k.startsWith('draw');
+   C.prototype[k] = function (...a) { t.gl.calls++; if (draw) t.gl.draws++; return f.apply(this, a); };
+  }
+ }
+ const getContext = HTMLCanvasElement.prototype.getContext;
+ HTMLCanvasElement.prototype.getContext = function (k, ...a) { const c = getContext.call(this, k, ...a); if (c && this.id === 'scene') t.gl.api = k; return c; };
  // Frames over ms: fps and frame time percentiles from rAF deltas.
  t.frames = ms => new Promise(ok => {
   const gaps = [];
-  let start = 0, prev = 0;
+  let start = 0, prev = 0, calls = 0, draws = 0;
   const frame = now => {
-   if (!start) start = now;
+   if (!start) { start = now; calls = t.gl.calls; draws = t.gl.draws; }
    else gaps.push(now - prev);
    prev = now;
    if (now - start < ms) requestAnimationFrame(frame);
    else {
     gaps.sort((a, b) => a - b);
     const at = q => gaps[Math.min(gaps.length - 1, Math.floor(q * gaps.length))] || 0;
-    ok({fps: gaps.length * 1000 / (now - start), frames: gaps.length, p50: at(.5), p95: at(.95)});
+    ok({fps: gaps.length * 1000 / (now - start), frames: gaps.length, p50: at(.5), p95: at(.95),
+     glCalls: (t.gl.calls - calls) / gaps.length, draws: (t.gl.draws - draws) / gaps.length});
    }
   };
   requestAnimationFrame(frame);
@@ -202,7 +219,7 @@ async function measure(browser, name, {seconds, hot, quality}) {
   const b = await metrics(), cb = await browserCpu(), per = k => (b[k] - a[k]) * 1000 / f.frames;
   fps[key] = f.fps;
   const r = await page.evaluate(() => window.frostlightWorld.render?.dpr);
-  frame[key] = {scale: r, p50: f.p50, p95: f.p95, script: per('ScriptDuration'), layout: per('LayoutDuration') + per('RecalcStyleDuration'),
+  frame[key] = {scale: r, p50: f.p50, p95: f.p95, script: per('ScriptDuration'), layout: per('LayoutDuration') + per('RecalcStyleDuration'), glCalls: f.glCalls, draws: f.draws,
    ...(ca ? {cpu: (cb.all - ca.all) / f.frames, gpu: (cb.gpu - ca.gpu) / f.frames} : {})};
  };
  if (hot) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', {interval: 200}); await cdp.send('Profiler.start'); }
@@ -213,12 +230,13 @@ async function measure(browser, name, {seconds, hot, quality}) {
  await page.waitForFunction(() => document.getElementById('fest').open, null, {timeout: 10000});
  await area('festival');
  const hotList = hot ? hotFunctions((await cdp.send('Profiler.stop')).profile) : null;
+ const api = await page.evaluate(() => window.__perf.gl.api);
 
  await context.close();
  server.close();
  const round = n => Math.round(n * 10) / 10;
  return {
-  profile: name, interactiveMs: Math.round(interactive),
+  profile: name, interactiveMs: Math.round(interactive), api,
   fps: Object.fromEntries(Object.entries(fps).map(([k, v]) => [k, round(v)])),
   frameMs: Object.fromEntries(Object.entries(frame).map(([k, v]) => [k, Object.fromEntries(Object.entries(v).map(([m, x]) => [m, round(x)]))])),
   ...(hotList ? {hot: hotList} : {}),
@@ -227,7 +245,7 @@ async function measure(browser, name, {seconds, hot, quality}) {
 }
 
 // Every limit a result is past, as readable lines. Limits are absolute:
-// interactiveMs, cpuMs.* and firstLoad.* are maxima, fps.* are minima.
+// interactiveMs, cpuMs.*, glCalls.*, draws.* and firstLoad.* are maxima, fps.* are minima.
 export function checkBudget(result, budget) {
  const out = [], lim = budget?.[result.profile]?.limit || {};
  if (lim.interactiveMs != null && result.interactiveMs > lim.interactiveMs)
@@ -239,6 +257,11 @@ export function checkBudget(result, budget) {
   const cpu = result.frameMs?.[k]?.cpu;
   if (cpu != null && cpu > v) out.push(`${result.profile} ${k} browser cpu ${cpu} ms/frame > ${v} ms/frame`);
  }
+ for (const m of ['glCalls', 'draws'])
+  for (const [k, v] of Object.entries(lim[m] || {})) {
+   const n = result.frameMs?.[k]?.[m];
+   if (n != null && n > v) out.push(`${result.profile} ${k} ${m} ${n} per frame > ${v}`);
+  }
  for (const [k, v] of Object.entries(lim.firstLoad || {}))
   if (result.firstLoad[k] > v) out.push(`${result.profile} first-load ${k} ${result.firstLoad[k]} B > ${v} B`);
  if (lim.blocking === 0 && result.blocking?.length) out.push(`${result.profile} blocking at start: ${result.blocking.join('; ')}`);
@@ -253,8 +276,10 @@ export function table(result, budget) {
  return [
   `${result.profile}:`,
   row('first interactive ms', result.interactiveMs, l.interactiveMs, t.interactiveMs),
+  ...(result.api ? [row('context', result.api, '-', '-')] : []),
   ...Object.entries(result.fps).map(([k, v]) => row(`fps ${k}`, v, l.fps?.[k], t.fps?.[k])),
   ...Object.entries(result.frameMs || {}).map(([k, v]) => `  ${('frame ms ' + k).padEnd(22)}${v.scale != null ? `scale ${v.scale}  ` : ''}p50 ${v.p50}  p95 ${v.p95}  script ${v.script}  style+layout ${v.layout}${v.cpu != null ? `  browser cpu ${v.cpu} (gpu ${v.gpu})` : ''} ms/frame${l.cpuMs?.[k] != null ? `  limit ${l.cpuMs[k]}` : ''}`),
+  ...Object.entries(result.frameMs || {}).filter(([, v]) => v.glCalls != null).map(([k, v]) => `  ${('gl per frame ' + k).padEnd(22)}calls ${v.glCalls}${l.glCalls?.[k] != null ? ` (limit ${l.glCalls[k]})` : ''}  draws ${v.draws}${l.draws?.[k] != null ? ` (limit ${l.draws[k]})` : ''}`),
   row('first load (all)', kb(result.firstLoad.all), kb(l.firstLoad?.all), kb(t.firstLoad?.all)),
   row('first load (js+wasm)', kb(result.firstLoad.js), kb(l.firstLoad?.js), kb(t.firstLoad?.js)),
   row('first load (media)', kb(result.firstLoad.media), kb(l.firstLoad?.media), '-'),
