@@ -26,7 +26,8 @@ test('without the feed the snapshot shows, minus the items that wait for the fee
 });
 test('the snapshot agrees with _build/shopify_catalog.json',()=>{
  const shop=json('../_build/shopify_catalog.json'),rows=Object.values(shop).flatMap(Object.values);
- for(const r of rows){const item=find(snapshot,r.handle);assert.ok(item,r.handle);assert.equal(item.id,r.variant_id);assert.deepEqual(item.options,[{id:r.variant_id,price:r.price}],r.handle)}
+ for(const r of rows){const item=find(snapshot,r.handle);assert.ok(item,r.handle);const opt=item.options.find(o=>o.id===r.variant_id);assert.ok(opt,r.handle+' has variant '+r.variant_id);assert.equal(opt.price,r.price,r.handle)
+  if(item.options.length===1)assert.equal(item.id,r.variant_id,r.handle)}
  for(const i of snapshot){assert.ok(i.gets&&i.lasts&&i.seen,i.handle+' says what you get, for how long and who sees it');assert.ok(Number(i.price)>0)}
  for(const i of snapshot.filter(i=>i.kind==='game'))assert.ok(Number(i.price)>=0.99&&Number(i.price)<=4.99,i.handle);
 });

@@ -133,11 +133,16 @@ and loads /holiday/ in headless Chromium, on a mid phone (4x CPU slowdown,
 DevTools 3G network) and on desktop. It prints the first interactive frame, the
 steady fps in the village, on the lake and at the festival, and the first-load
 bytes, and exits 1 when one is past its limit in `perf-budget.json`. The
-budget's targets are printed beside the limits. Install Playwright anywhere it
+budget's targets are printed beside the limits. For each area it also prints
+the render scale the game settled at, frame time p50/p95, the main thread's
+script and style+layout ms per frame, and (on Linux) the browser's CPU ms per
+frame, split out for the GPU process. `--hot` adds the top functions from a CPU
+profile; `--quality low` starts the game on Low. Install Playwright anywhere it
 resolves from the working directory: `npm i --no-save playwright && npx
 playwright install chromium`. Without a GPU, WebGL goes through SwiftShader, so
 fps numbers measure the machine more than the game, and the fps limits only
-catch a stall.
+catch a stall. Frame times also swing with the machine's load; browser CPU per
+frame doesn't, so compare changes with it.
 
 A guest lands straight in the world: the script also fails when a modal dialog
 or an alert is open from navigation until the page settles (`blocking` in the
@@ -146,19 +151,38 @@ star shard, then over Santa, walks the player there when tapped (`pointAt` in
 game.js, tested in `game.test.mjs`).
 
 What keeps the first load small and fast: the festival video's poster
-(`cells.jpg`) loads when the party stage opens, not with the village.
-`index.html` modulepreloads every module that play.js needs before the first
-frame, so the module graph arrives in one round trip instead of four. If you add
-or rename an import, or change its `?v=`, update the list too: `perf.test.mjs`
-fails when the two differ. Touch screens draw the WebGL canvas at no more than
-1.5x, and the frame loop allocates no arrays.
+(`cells.jpg`) loads when the party stage opens, not with the village, and so do
+the arcade and the starlings (`perf.test.mjs` checks they stay out of the
+startup graph). `index.html` modulepreloads every module that play.js needs
+before the first frame, so the module graph arrives in one round trip instead
+of four. If you add or rename an import, or change its `?v=`, update the list
+too: `perf.test.mjs` fails when the two differ.
+
+What keeps frames cheap (world.js): profiles show the main thread is a few ms
+a frame and the rest is pixels, so the work goes there. The menu has a High/Low
+graphics toggle (saved on the device). High draws at up to 2x (1.5x on touch
+screens), Low at up to 1x with half the snow. In both, the render scale steps
+down by 15% while frames run over budget (30 fps on touch, 60 on desktop), to
+0.75x on High and 0.5x on Low, then the snow halves; it steps back up once
+frames fit. Dense touch screens (2x and up) skip MSAA. Static scenery is cut
+into 16 m chunks and only the chunks on screen are drawn; the lake, villagers
+and lake fireworks are skipped off screen; stars and shadows are one instanced
+call each. Behind a modal dialog (festival, closet, progress) the village keeps
+moving but repaints every third frame. The frame loop allocates nothing
+(camera, particles, beacons, the tick report and the GL uploads all reuse
+storage). Labels follow the camera each frame but write a transform only when
+they move, and which labels show is decided at most 10 times a second; the
+mission card changes the DOM at most 5 times a second and only when its text
+changes. Everything stops while the tab is hidden or the game is scrolled out
+of view.
 
 The Christmas finale (season.js, the sleigh, the second fireworks show and the
 wrapped gift) costs about 2.2 KB more on first load: 71.2 KB all and 53.2 KB
 script, against 67.4 KB and 49.0 KB on 5a8a070. The first-load limits went
-from 69000/51000 to 72000/54000 B with it.
+from 69000/51000 to 72000/54000 B with it. Merged with the frame work (frostlight-perf-4) it measures 68.8 KB
+all and 50.7 KB script, and the limits are 70500/52500 B.
 
 The Frostlight Market (the stall, its marker and the world's map hooks) adds
-about 1.1 KB on top: 72.3 KB all and 54.3 KB script. The map (map.js, map.css)
-loads on the guest's first key or tap and shop.js on the first Market visit, so
-neither counts. The limits went to 73000/55000 B.
+about 1.2 KB on top of that: 70.0 KB all and 51.8 KB script, inside the same
+limits. The map (map.js, map.css) loads on the guest's first key or tap and
+shop.js on the first Market visit, so neither counts.

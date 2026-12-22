@@ -151,7 +151,9 @@ export function startGame({world,ring,sky,play,season=()=>null}){
  // Missions.
  let job=null,race=null,frenzy=null,tutorialHint=0;
  const SNOWMAN={x:7,z:-6.4};
- function setMission(html,timer){mission.innerHTML=html;mission.classList.toggle('timed',!!timer);mission.hidden=!html}
+ // The mission card only touches the DOM when its text changes, and timed cards refresh at most 5 times a second.
+ let shown=null,hudT=0;const due=dt=>(hudT+=dt)>=.2?(hudT=0,true):false;
+ function setMission(html,timer){if(html===shown)return;shown=html;mission.innerHTML=html;mission.classList.toggle('timed',!!timer);mission.hidden=!html}
  const step=()=>p.stars<1?0:p.gifts<1?1:p.races<1?2:3;
  function tutorial(){p.tutorial=step();
   if(p.tutorial===0)setMission('<b>✦ Grab the glowing star</b><span>'+(touch?'Tap the big arrow, or tap the snow to walk':'Click the big arrow, or walk with the arrow keys')+'</span>');
@@ -159,15 +161,18 @@ export function startGame({world,ring,sky,play,season=()=>null}){
   else if(p.tutorial===2)setMission('<b>⛸ Try the ice race</b><span>Head east to the Frozen Lake and skate into the gold ring</span>');
   else setMission('');
  }
+ // Beacon objects are reused: frenzy and walking villagers refresh them every frame.
+ const pool=[],lights=[];
+ function beacon(x,y,z,s,r,g,b2,a,ph=0){let o=pool[lights.length]||(pool[lights.length]={});o.x=x;o.y=y;o.z=z;o.s=s;o.r=r;o.g=g;o.b=b2;o.a=a;o.ph=ph;lights.push(o)}
  function beacons(){
-  let b=[];
-  if(job){let d=job.t;for(let y=0;y<6;y++)b.push({x:d.x,y:.6+y*1.1,z:d.z,s:2.4-y*.25,r:1,g:.78,b:.35,a:.75,ph:y})}
-  else b.push({x:SANTA.x,y:3.2,z:SANTA.z,s:1.6,r:1,g:.45,b:.45,a:.6});
-  if(present)for(let y=0;y<4;y++)b.push({x:PRESENT.x,y:1.4+y*1.1,z:PRESENT.z,s:2-y*.3,r:1,g:.4,b:.45,a:.6,ph:y});
-  if(frenzy)for(const w of frenzy.wisps)b.push({x:w.x,y:w.y,z:w.z,s:2.6,r:w.c[0],g:w.c[1],b:w.c[2],a:.95,ph:w.ph});
-  else if(!job&&!race)b.push({x:SNOWMAN.x,y:2.8,z:SNOWMAN.z-1.6,s:1.5,r:.55,g:.9,b:1,a:.6});
-  if(race){let r=RING[race.next%RING.length];b.push({x:r.x,y:1,z:r.z,s:3.4,r:.5,g:1,b:.85,a:.9});let n=RING[(race.next+1)%RING.length];b.push({x:n.x,y:1,z:n.z,s:2,r:.5,g:1,b:.85,a:.35})}
-  else if(!race)b.push({x:RING[0].x,y:1,z:RING[0].z,s:3,r:1,g:.82,b:.4,a:.7});
+  const b=lights;b.length=0;
+  if(job){let d=job.t;for(let y=0;y<6;y++)beacon(d.x,.6+y*1.1,d.z,2.4-y*.25,1,.78,.35,.75,y)}
+  else beacon(SANTA.x,3.2,SANTA.z,1.6,1,.45,.45,.6);
+  if(present)for(let y=0;y<4;y++)beacon(PRESENT.x,1.4+y*1.1,PRESENT.z,2-y*.3,1,.4,.45,.6,y);
+  if(frenzy)for(const w of frenzy.wisps)beacon(w.x,w.y,w.z,2.6,w.c[0],w.c[1],w.c[2],.95,w.ph);
+  else if(!job&&!race)beacon(SNOWMAN.x,2.8,SNOWMAN.z-1.6,1.5,.55,.9,1,.6);
+  if(race){let r=RING[race.next%RING.length];beacon(r.x,1,r.z,3.4,.5,1,.85,.9);let n=RING[(race.next+1)%RING.length];beacon(n.x,1,n.z,2,.5,1,.85,.35)}
+  else if(!race)beacon(RING[0].x,1,RING[0].z,3,1,.82,.4,.7);
   world.setBeacons(b);
   // The same goals, named for the village map.
   let g=[];
@@ -238,7 +243,7 @@ const touch=matchMedia('(pointer: coarse)').matches;
  world.onTick(({x,z,speed,ice,sled,dt})=>{
   guide(dt);
   if(sled&&speed>(p.topSled||0)){p.topSled=speed;if(speed>8&&!sledPop){sledPop=true;popText('Wheee! '+speed.toFixed(1)+' m/s')}}if(!sled)sledPop=false;
-  let jumped=false;if(lastPos){let d=Math.hypot(x-lastPos.x,z-lastPos.z);if(d<3){p.dist+=d;if(ice)p.iceDist+=d;if(d>0)bump('walk800',d);if(ice&&d>0)bump('skate300',d)}else jumped=true}lastPos={x,z};
+  let jumped=false;if(lastPos){let d=Math.hypot(x-lastPos.x,z-lastPos.z);if(d<3){p.dist+=d;if(ice)p.iceDist+=d;if(d>0)bump('walk800',d);if(ice&&d>0)bump('skate300',d)}else jumped=true}else lastPos={x:0,z:0};lastPos.x=x;lastPos.z=z;
   if(jumped&&race){race=null;popText('Race cancelled · no shortcuts!','miss');beacons()}
   if(pattern&&speed>1.2){hue=(hue+dt*.6)%1;let w=.5+.5*Math.sin(hue*25.1);world.setTrail(pattern==='candy'?[1,.25+.75*w,.3+.7*w]:[.5+.5*Math.cos(6.28*hue),.5+.5*Math.cos(6.28*(hue-.33)),.5+.5*Math.cos(6.28*(hue-.67))])}
   if(present&&Math.hypot(x-PRESENT.x,z-PRESENT.z)<1.6)unwrap();
@@ -258,7 +263,7 @@ const touch=matchMedia('(pointer: coarse)').matches;
     beacons();
    }else if(job.left<=0){
     job=null;world.setCarry(false);popText(p.streak>2?'Too slow · streak of '+p.streak+' ended':'Too slow · the gift melted into snow','miss');p.streak=0;save();ring([330,262]);beacons();
-   }else{if(d.npc)beacons();if(Math.random()<dt*4)drawJob()}
+   }else{if(d.npc)beacons();if(due(dt))drawJob()}
   }
   // Race.
   let r0=RING[0];
@@ -276,7 +281,7 @@ const touch=matchMedia('(pointer: coarse)').matches;
      race.next++;beacons();
     }
     if(race.t>90){race=null;popText('Race timed out','miss');beacons()}
-    else if(Math.random()<dt*6)setMission('<b>⛸ Lap '+race.lap+'/'+LAPS+' · ring '+((race.next-1)%RING.length+1)+'/'+RING.length+'</b><span>Skate through the bright rings · best '+(p.bestLap?p.bestLap.toFixed(2)+'s':'—')+'</span><em>'+race.t.toFixed(1)+'s</em>',true);
+    else if(due(dt))setMission('<b>⛸ Lap '+race.lap+'/'+LAPS+' · ring '+((race.next-1)%RING.length+1)+'/'+RING.length+'</b><span>Skate through the bright rings · best '+(p.bestLap?p.bestLap.toFixed(2)+'s':'—')+'</span><em>'+race.t.toFixed(1)+'s</em>',true);
    }
   }
   // Snowball frenzy.
@@ -292,7 +297,7 @@ const touch=matchMedia('(pointer: coarse)').matches;
    }
    if(frenzy.wisps.some(w=>w.dead)){frenzy.wisps=frenzy.wisps.filter(w=>!w.dead);}
    while(frenzy.wisps.length<4+Math.min(3,Math.floor(frenzy.hits/8)))spawnWisp();
-   if(Math.random()<dt*6)setMission('<b>☃ Snowball frenzy · '+frenzy.hits+' hits</b><span>'+(touch?'Tap ❄':'Press Space')+' to throw · it aims for you · best '+(p.bestFrenzy||0)+'</span><i style="width:'+Math.max(0,frenzy.left/45*100)+'%"></i><em>'+Math.ceil(frenzy.left)+'s</em>',true);
+   if(due(dt))setMission('<b>☃ Snowball frenzy · '+frenzy.hits+' hits</b><span>'+(touch?'Tap ❄':'Press Space')+' to throw · it aims for you · best '+(p.bestFrenzy||0)+'</span><i style="width:'+Math.max(0,frenzy.left/45*100)+'%"></i><em>'+Math.ceil(frenzy.left)+'s</em>',true);
    beacons();
    if(frenzy.left<=0){let f=frenzy;frenzy=null;p.frenzies++;let best=f.hits>(p.bestFrenzy||0);if(best)p.bestFrenzy=f.hits;save();throwBtn.classList.remove('hot');
     earn(10+f.score*3,'Frenzy over · '+f.hits+' hits');if(best&&f.hits>0){setTimeout(()=>popText('New frenzy best: '+f.hits,'big'),2600);scores('frenzy',f.hits)}beacons()}

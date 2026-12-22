@@ -50,7 +50,7 @@ function interact(kind){if(kind==='bells'||kind==='computer'){window.dispatchEve
    notify('Santa’s bag has '+stars+' stars');spark();
   }));
   let support=el('a','Optional $0.99 support for Bitdepth Audio ↗','panel-btn');
-  support.href='https://shop.bitdepth.audio/products/frostlight-community-support';
+  support.href='/go/frostlight-community-support/';
   support.target='_blank';support.rel='noopener noreferrer';root.append(support);
   window.dispatchEvent(new CustomEvent('frostlight-santa-panel',{detail:root}));
  }

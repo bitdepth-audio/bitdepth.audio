@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Write holiday/catalog.json, the Frostlight Market's snapshot of the Bitdepth shop.
 
-Prices and variant IDs come from _build/shopify_catalog.json (the software) and the
-EXTRAS table below (gift cards, the remix kit, voluntary support, the Frostlight items).
+Prices and variant IDs come from _build/shopify_catalog.json (the software, and in its
+"holiday" section the remix kit, voluntary support and the $10 gift card) and the EXTRAS
+table below (the other gift card amounts, the Frostlight items).
 The game prefers the live products feed and falls back to this file; items with
 "live": true never show from the snapshot alone (holiday/README.md, Frostlight Market).
 holiday/shop.test.mjs fails when this file and shopify_catalog.json disagree.
@@ -29,7 +30,8 @@ RACKS = {
 }
 KEEP = "Yours to keep"
 ONLY_YOU = "Only you"
-# Products that are not in shopify_catalog.json. Variant IDs are from the live feed (2026-12-22).
+# Copy for the holiday products. Variant IDs not in shopify_catalog.json's "holiday" section
+# (the $25 and $50 gift cards) are from the live feed (2026-12-22).
 EXTRAS = [
     {"id": "bitdepth-audio-gift-card", "handle": "bitdepth-audio-gift-card", "name": "Bitdepth gift card", "type": "gift", "kind": "gift-card",
      "gets": "A gift card for the Bitdepth shop, sent by email, to spend on anything at shop.bitdepth.audio.",
@@ -81,8 +83,10 @@ def build():
         handle = plugin["handle"]
         gets = html.unescape(plugin["subtitle"]).rstrip(".") + ". A VST3/CLAP plugin for Bloom and other music apps."
         items.append(one(handle, shop["plugins"][handle], plugin["name"], "plugin", "plugins", gets))
+    holiday = {e["variant_id"]: e["price"] for e in shop.get("holiday", {}).values()}
     for extra in EXTRAS:
-        items.append({**extra, "price": extra["options"][0]["price"], "description": extra["gets"]})
+        options = [{**o, "price": holiday.get(o["id"], o["price"])} for o in extra["options"]]
+        items.append({**extra, "options": options, "price": options[0]["price"], "description": extra["gets"]})
     with open(REPO / "holiday" / "shopify-frostlight-products.csv", newline="") as f:
         prices = {row["Handle"]: row["Variant Price"] for row in csv.DictReader(f)}
     for handle, (name, gets, lasts, seen, flags) in FROSTLIGHT.items():

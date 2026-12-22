@@ -1,5 +1,5 @@
-import {createWorld} from './world.js?v=market3';
-import {mountFestival} from './festival/stages.js?v=6';
+import {createWorld} from './world.js?v=market4';
+import {mountFestival} from './festival/stages.js?v=8';
 import {watchSeason,fireworkGain} from './season.js?v=1';
 const $=id=>document.getElementById(id);
 // The Market loads on first use, so it stays out of the first load (perf-budget.json).
@@ -203,7 +203,7 @@ world.onBoom(distance=>{
   src.connect(lp).connect(g).connect(ctx.destination);src.start(t);src.stop(t+1);
  }catch{}
 });
-import('./game.js?v=market3').then(m=>m.startGame({world,ring,sky,play,season:()=>current})).catch(e=>console.error(e));
+import('./game.js?v=market4').then(m=>m.startGame({world,ring,sky,play,season:()=>current})).catch(e=>console.error(e));
 // The map loads on the guest's first key or tap, so it stays out of the first load (perf-budget.json). A first M opens it.
 let mapLoad=null;
 const loadMap=e=>{mapLoad??=import('./map.js?v=3').then(m=>{let map=m.mountMap(world,document.querySelector('.world'));if((e.key==='m'||e.key==='M')&&!document.querySelector('dialog[open]'))map.open();return map}).catch(err=>console.error(err))};
