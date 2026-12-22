@@ -1,6 +1,12 @@
 # Frostlight Village
 
-A guest-first browser holiday world. Serve this directory over HTTPS (localhost also works) at /holiday/. Walk with WASD, arrows, touch controls or click the ground. GPS is opt-in and coordinates stay in memory. The scene uses a projected 3D scene graph and Canvas 2D.
+Serve this directory at `/holiday/` over HTTPS or localhost. The village opens immediately; ★ Star Run loads the sled game on its first press. Steer with the arrow keys or A and D, jump with Space and pause with Escape. On touch screens, drag to steer and tap to jump. Follow the stars to build a multiplier. Green gates temporarily boost speed and attract stars.
+
+In the village, walk, skate, deliver gifts and find hidden stars; **Village** in Star Run returns there. Walk with WASD or click the snow. The village menu opens the quests, character creator and snowflake shop. Runs award sparks toward village levels. Village quests award snowflakes for cosmetic trades. Scores, outfits, game progress and the snowflake ledger stay on the device. Playing needs no account, payments or identity verification.
+
+Run the game tests from this directory with `node --test *.test.mjs`.
+
+## Legacy holiday experience
 
 Bloom Mini is an independent, compact Rust synthesizer inspired by Bloom's transport and track model. Its AudioWorklet runs sample-clocked synthesis in WebAssembly. Rebuild the checked-in binary with:
 
@@ -167,8 +173,11 @@ the render scale adapts to that.
 A small script in index.html starts the worker before the first paint, and the
 worker makes its WebGL context at once: a context made after the page's first
 frames waits behind them, most of a second on the 3G phone profile. render.js
-follows through fetch(), which gets high priority where a Worker's own script
-request doesn't, and the worker imports it. Without WebGL on an OffscreenCanvas
+is preloaded with the stylesheets (the script can only run once they are in)
+and reaches the worker through fetch(), which gets high priority where a
+Worker's own script request doesn't; the worker imports it. Shader programs
+all link before any is checked, so init waits on the GPU process five times,
+not fifteen. Without WebGL on an OffscreenCanvas
 (Safari 16, say), the script does nothing and world.js imports render.js on
 the page, then falls back to Canvas 2D without WebGL. If the worker's context
 fails anyway, the page reloads once and draws on the page for the rest of the
@@ -224,7 +233,7 @@ adds about 1.4 KB of world.js. On top of the Market and the map it measures
 still under the 83 KB target.
 
 The render worker (frostlight-perf-worker) adds about 5 KB: render.js is its own
-8.1 KB file, the frame packing and worker start add to world.js and index.html,
-and the two files compress apart. On top of the GPU step and the trust pages it
-measures 76.8 KB all and 57.3 KB script, so the limits are now 77500/58000 B,
-still under the 83 KB target.
+8.4 KB file, the frame packing and the worker start add to world.js and
+index.html, and the two files compress apart. On top of the snowflake wallet it
+measures 82.1 KB all and 62.0 KB script, so the limits are now 82800/62500 B.
+That is 0.9 KB under the 83 KB target.

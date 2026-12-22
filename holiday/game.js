@@ -16,6 +16,9 @@ const TRAILS=[[2,'Sparkle',[1,.85,.5]],[4,'Rose',[1,.5,.65]],[6,'Mint',[.5,1,.85
 // The Christmas gift: a candy-cane trail, kept for good once unwrapped.
 const GIFT_TRAIL=[0,'Candy cane','candy'],PRESENT={x:1.5,z:-1.5};
 const ACH=[
+ ['star-run','Downhill debut','Finish a Star Run',p=>p.sleds>=1],
+ ['trails','Triple gold','Earn gold on all three sled trails',p=>p.goldRuns===7],
+ ['flawless','Fresh powder','Finish a Star Run without a hit',p=>p.flawless],
  ['first-star','First light','Find a star shard',p=>p.stars>=1],
  ['ten-stars','Stargazer','Find 10 star shards',p=>p.stars>=10],
  ['all-stars','Constellation','Find every star shard',p=>p.stars>=(p.starTotal||32)],
@@ -60,7 +63,7 @@ export function pointAt(s,m={top:150,side:44,bottom:130}){
 
 export function startGame({world,ring,sky,play,season=()=>null}){
  const $=id=>document.getElementById(id),worldEl=document.querySelector('.world');
- let p={xp:0,sparks:0,stars:0,gifts:0,streak:0,bestStreak:0,races:0,bestLap:0,dist:0,iceDist:0,ach:[],trail:null,tutorial:0,frenzies:0,bestFrenzy:0,daily:null,dailyDays:0,villagerGifts:0,topSled:0,id:'',name:'',xmasGift:0};
+  let p={sleds:0,goldRuns:0,flawless:false,xp:0,sparks:0,stars:0,gifts:0,streak:0,bestStreak:0,races:0,bestLap:0,dist:0,iceDist:0,ach:[],trail:null,tutorial:0,frenzies:0,bestFrenzy:0,daily:null,dailyDays:0,villagerGifts:0,topSled:0,id:'',name:'',xmasGift:0};
  try{Object.assign(p,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
  if(!p.id)p.id=Math.random().toString(36).slice(2,12)+Date.now().toString(36);if(!p.name)p.name='Wanderer '+p.id.slice(0,4).toUpperCase();
  p.stars=world.stars.count;p.starTotal=world.stars.total;
@@ -129,7 +132,7 @@ export function startGame({world,ring,sky,play,season=()=>null}){
   let head=el('div','g-dhead');head.append(el('h2',null,TITLES[l-1]),el('button','g-close','×'));head.lastChild.onclick=()=>dlg.close();head.lastChild.setAttribute('aria-label','Close');
   dlg.append(head,el('p','g-sub','Level '+l+' · ✦ '+p.sparks+' sparks · '+p.ach.length+'/'+ACH.length+' achievements'));
   let stats=el('div','g-stats');
-  for(const [k,v] of [['Stars',p.stars+'/'+world.stars.total],['Gifts',p.gifts],['Best streak',p.bestStreak],['Best race',p.bestLap?p.bestLap.toFixed(2)+'s':'—'],['Best frenzy',p.bestFrenzy||'—'],['Skated',Math.round(p.iceDist)+' m']]){let s=el('div');s.append(el('b',null,String(v)),el('span',null,k));stats.append(s)}
+  for(const [k,v] of [['Stars',p.stars+'/'+world.stars.total],['Gifts',p.gifts],['Star Runs',p.sleds],['Gold trails',[1,2,4].filter(i=>p.goldRuns&i).length+'/3'],['Best star streak',p.sledStreak||0],['Best streak',p.bestStreak],['Best race',p.bestLap?p.bestLap.toFixed(2)+'s':'—'],['Best frenzy',p.bestFrenzy||'—'],['Skated',Math.round(p.iceDist)+' m']]){let s=el('div');s.append(el('b',null,String(v)),el('span',null,k));stats.append(s)}
   dlg.append(stats);
   {let d=daily(),box=el('div','g-daily');box.append(el('h3',null,'Today’s challenges'));
    for(const [id,name,goal] of dailyFor(d.date)){let row=el('div',d.done.includes(id)?'done':''),v=Math.min(goal,d.prog[id]||0),bar=el('span','g-bar'),fill=el('i');fill.style.width=(v/goal*100)+'%';bar.append(fill);row.append(el('b',null,(d.done.includes(id)?'✓ ':'')+name),el('small',null,Math.floor(v)+' / '+goal+' · +50 ✦'),bar);box.append(row)}
@@ -335,4 +338,16 @@ const touch=matchMedia('(pointer: coarse)').matches;
  // Title fades away once you start moving.
  setTimeout(()=>worldEl.classList.add('title-gone'),6000);
  window.addEventListener('pagehide',save);
+ return {
+  trail(){return TRAILS.find(t=>t[1]===p.trail&&t[0]<=level(p.xp))?.[2]},
+  finish(r){
+   const gold=r.stars>=r.course.goal,bonus=20+r.level*10+(gold?20:0);
+   p.sleds++;p.sledStreak=Math.max(p.sledStreak||0,r.peak);
+   if(gold)p.goldRuns|=1<<r.level;
+   if(!r.hits)p.flawless=true;
+   const before=level(p.xp);
+   earn(bonus,'Star Run');
+   return '+'+bonus+' sparks'+(before!==level(p.xp)?' · Level '+level(p.xp)+' · '+TITLES[level(p.xp)-1]:'');
+  }
+ };
 }

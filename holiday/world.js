@@ -1,9 +1,11 @@
+import {elfTeam,guideElves} from './elves.js';
 import {makeWorldRules} from './world-rules.js';
 import {sleighProgress} from './season.js?v=1';
 // Frostlight Village: a compact scene graph rendered with WebGL (Canvas 2D fallback).
 export function createWorld(canvas, markerRoot, interact, free = false) {
+ const elves=free?elfTeam():[];
  const keys=new Set(), player={x:0,z:6}, faces=[];
- let seed=71,w=1,h=1,dpr=1,clock=0,last=0,gps=null,target=null,yaw=0,pitch=-.03,overview=false,firstPerson=false,heading=Math.PI,vel={x:0,z:0},camFresh=true,celebrating=false,stepPhase=0,autoInteract=null,dragging=false,px=0,py=0,walk=0,visible=true,raf=0,updates=0;
+ let suspended=false,seed=71,w=1,h=1,dpr=1,clock=0,last=0,gps=null,target=null,yaw=0,pitch=-.03,overview=false,firstPerson=false,heading=Math.PI,vel={x:0,z:0},camFresh=true,celebrating=false,stepPhase=0,autoInteract=null,dragging=false,px=0,py=0,walk=0,visible=true,raf=0,updates=0;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,coarse=matchMedia('(pointer: coarse)').matches;
  const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
  const add=(pts,color)=>faces.push({pts,color});
@@ -48,6 +50,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   let x=(rand()-.5)*90,z=(rand()-.68)*80;
   if(Math.abs(x)<10&&z>-23&&z<8)continue;
   if(Math.hypot(x+15,z-13)<9.5)continue;
+  if(free&&x>-22&&x<45&&z>-10&&z<7)continue;
   if(Math.hypot(x-36,z+10)<11||Math.hypot(x-44,z+1)<4)continue;
   const treeSize=.55+rand()*.85;
   if(x>2&&x<24&&z>6&&z<18)continue;
@@ -115,6 +118,21 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    cone(x,.55,z,.54,.85,coat);ball(x,1.55,z,.35,look.skin||'#f1bb91');
    cone(x,1.78,z,.42,.53,look.hat||coat);ball(x,2.28,z,.12,'#f0ebd9');
    if(kind==='player'){
+    if(look.accessory==='crown'){
+     box(x,2.06,z,.39,.15,.36,gold);
+     for(const dx of [-.31,0,.31])box(x+dx,2.18,z+.30,.07,.22,.06,'#ffda7f');
+    }else if(look.accessory==='fox'){
+     for(const dir of [-1,1]){
+      cone(x+dir*.32,2.03,z,.16,.46,'#d97336');
+      box(x+dir*.32,2.09,z+.15,.085,.18,.025,'#ffdeb3');
+     }
+    }else if(look.accessory==='phones'){
+     box(x,2.17,z,.50,.09,.1,'#222f46');
+     for(const dir of [-1,1]){
+      box(x+dir*.45,1.6,z,.06,.6,.10,'#222f46');
+      box(x+dir*.46,1.42,z,.14,.36,.23,'#5ce2cd');
+     }
+    }
     box(x,1.17,z,.42,.15,.4,look.scarf||gold);
     box(x+.24, .84,z+.42,.085,.44,.05,look.scarf||gold);
     for(const dir of [-1,1]){
@@ -244,6 +262,27 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   box(24.2,1.2,-6,.06,1,.9,'#e6b86c');box(24.28,1.45,-6,.03,.5,.6,'#694333');
  }
  const gate=faces.splice(0);
+ // Hats, striped mittens and two parcel states share the same few meshes.
+ function elfModel(i,parcel){
+  const start=faces.length,coat=['#ba333d','#318965','#5683c4','#cb692b'][i],trim=['#37b687','#e24d48','#ffca72','#87dbc9'][i],skin=['#efb185','#a96543','#ffcd99','#865136'][i];
+  for(const dir of [-1,1]){
+   box(.13*dir,.03,0,.085,.3,.09,'#313b48');
+   box(.13*dir,.02,.04,.109,.12,.155,'#613e31');
+   box(.285*dir,.34,.03,.07,.25,.1,coat);
+   box(.285*dir,.32,.11,.08,.11,.1,trim);
+  }
+  box(0,.24,0,.224,.39,.17,coat);box(0,.26,0,.229,.07,.175,'#432e25');
+  box(0,.55,0,.25,.11,.21,trim);box(0,.66,0,.236,.32,.216,skin);
+  for(const dir of [-1,1]){
+   box(.255*dir,.76,0,.055,.12,.07,skin);
+   box(.096*dir,.76,.216,.027,.065,.014,'#222539');
+  }
+  box(0,.9,0,.275,.09,.25,'#fff5d0');cone(0,.99,0,.24,.39,coat);ball(0,1.38,0,.066,'#ffd588');
+  if(parcel){box(0,.32,-.245,.195,.34,.12,trim);box(0,.32,-.37,.034,.35,.014,gold);box(0,.46,-.25,.2,.055,.134,gold)}
+  return faces.splice(start);
+ }
+ const models=Array.from({length:8},(_,i)=>elfModel(i%4,i>3));
+ const elfHeight=a=>.04+(a.skate?.10:a.delay>0||reduced?0:Math.abs(Math.sin(a.step))*.065);
  let evolved=[],evolutionEpoch=-1,evolvedDirty=true;
  const plots=new Map();
  function buildPlot(author,plan){
@@ -338,7 +377,8 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   px:34,py:35,pz:36,bob:37,head:38,sl:39,pr:42,gn:44,lite:45,overview:46,first:47,expanded:48,festive:49,celebrating:50,carrying:51,sled:52,npc:56};
  // The fireworks shows: clock offset, x, -, z. The Christmas finale adds the second, over the lake.
  const fwShows=[[0,0,0,0],[1.4,40,0,-8]],fwCyc=[];
- const G0=F.npc+Math.max(1,npcs.length)*4,starData=new Float32Array(STARS.length*8);
+ // After the villagers (4 floats each) come the couriers (6: model, x, height, z, turn, stride), then the glow points.
+ const E0=F.npc+Math.max(1,npcs.length)*4,G0=E0+elves.length*6,starData=new Float32Array(STARS.length*8);
  const early=window.frostlightRender||null;window.frostlightRender=null;
  let renderer=null,worker=null,frame=new Float32Array(G0+1024),cap=frame.length,frames=[],out=0,pk=frame,gn=0,cw=0,ch=0,presented=0,glCount=null,api=null,starSet=null,starSize=-1;
  const evolvedMesh=()=>mesh(evolved.concat(...plots.values()));
@@ -346,8 +386,9 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   let parts=npcs.map(n=>mesh(n.mesh)),all=new Float32Array(parts.reduce((a,m)=>a+m.length,0)),ks=new Float32Array(all.length/7),o=0;
   parts.forEach((m,i)=>{all.set(m,o);ks.fill(i,o/7,(o+m.length)/7);o+=m.length});
   avatarDirty=evolvedDirty=false;starSet=null;
-  return {F,shows:fwShows,aa:!(coarse&&(devicePixelRatio||1)>=2),reduced,npcs:npcs.length,stars:STARS.length,npcK:ks,chunks:staticChunks.chunks,
-   meshes:{static:staticChunks.data,avatar:mesh(avatar),lake:mesh(lake),gate:mesh(gate),skaterA:mesh(skaterA),skaterB:mesh(skaterB),star:mesh(starMesh),carry:mesh(carryMesh),sled:mesh(sledMesh),sleigh:mesh(sleighMesh),shadow:mesh(shadowMesh),npcs:all,evolved:evolvedMesh()}};
+  const meshes={static:staticChunks.data,avatar:mesh(avatar),lake:mesh(lake),gate:mesh(gate),skaterA:mesh(skaterA),skaterB:mesh(skaterB),star:mesh(starMesh),carry:mesh(carryMesh),sled:mesh(sledMesh),sleigh:mesh(sleighMesh),shadow:mesh(shadowMesh),npcs:all,evolved:evolvedMesh()};
+  models.forEach((m,i)=>meshes['elf'+i]=mesh(m));
+  return {F,shows:fwShows,aa:!(coarse&&(devicePixelRatio||1)>=2),reduced,npcs:npcs.length,elves:elves.length,models:models.length,stars:STARS.length,npcK:ks,chunks:staticChunks.chunks,meshes};
  }
  // On the page: render.js on this thread, else Canvas 2D.
  async function local(){
@@ -390,6 +431,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   {let s=sleighAt();f[F.sl]=s?s.x:NaN;f[F.sl+1]=s?s.y:0;f[F.sl+2]=s?s.z:0}
   f[F.pr]=present?present.x:NaN;f[F.pr+1]=present?present.z:0;
   for(let i=0;i<npcs.length;i++){let n=npcs[i],o=F.npc+i*4;f[o]=n.x;f[o+1]=Math.abs(Math.sin(n.walk))*.06+(n.wave>0?Math.abs(Math.sin(n.wave*10))*.25:0);f[o+2]=n.z;f[o+3]=n.h}
+  for(let i=0;i<elves.length;i++){let a=elves[i],o=E0+i*6;f[o]=a.i%4+4*a.cargo;f[o+1]=a.x;f[o+2]=elfHeight(a);f[o+3]=a.z;f[o+4]=a.yaw;f[o+5]=a.skate||a.delay>0||reduced?0:.104*Math.sin(a.step)}
   gn=0;
    for(const b of balls)addGlow(b.x,b.y,b.z,.7,.95,.98,1,.95);
    for(const be of beacons){let pul=.7+.3*Math.sin(clock*4+(be.ph||0));addGlow(be.x,be.y??1.2,be.z,be.s||2,be.r,be.g,be.b,(be.a??.7)*pul)}
@@ -433,6 +475,17 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    let sk=ctx.createLinearGradient(0,0,0,h);sk.addColorStop(0,'#102b3b');sk.addColorStop(.42,'#39777e');sk.addColorStop(.7,'#91b8bc');sk.addColorStop(1,'#bddbda');ctx.fillStyle=sk;ctx.fillRect(0,0,w,h);
    ctx.fillStyle='#ddf6e9';for(let s of stars){ctx.globalAlpha=.35+s[2]*.3;ctx.fillRect(s[0]*w,s[1]*h,s[2],s[2])}ctx.globalAlpha=1;
    let list=[...statics,...lake,...(expanded?[]:gate),...evolved,...Array.from(plots.values()).flat(),...((overview||!firstPerson)?avatar.map(f=>({...f,pts:f.pts.map(p=>[p[0]+player.x,p[1],p[2]+player.z])})):[])],out=[];
+   if(carrying)for(const f of carryMesh)list.push({color:f.color,pts:f.pts.map(([x,y,z])=>[player.x+x,2.55+y,player.z+z])});
+   for(const st of STARS)if(!gotStars.has(st.i)){
+    list.push(...starMesh.map(f=>({color:f.color,pts:f.pts.map(([x,y,z])=>[st.x+x,1.25+hgt(st.x,st.z)+y+.18*Math.sin(clock*2+st.i),st.z+z])})));
+   }
+   for(const a of elves){
+    const q=project([a.x,.7,a.z]);
+    if(q[2]<.3||q[0]<-70||q[0]>w+70)continue;
+    const c=Math.cos(a.yaw),s=Math.sin(a.yaw);
+    for(const f of models[a.i%4+4*a.cargo])
+     list.push({color:f.color,pts:f.pts.map(([x,y,z])=>[a.x+c*x+s*z,elfHeight(a)+y,a.z+c*z-s*x])});
+   }
    for(let f of list){
     let cl=[],near=.15;
     for(let j=0;j<f.pts.length;j++){let a=f.pts[j],b=f.pts[(j+1)%f.pts.length],da=dot(sub(a,C.cam),C.forward),db=dot(sub(b,C.cam),C.forward);if(da>=near)cl.push(a);if((da>=near)!==(db>=near)){let t=(near-da)/(db-da);cl.push(a.map((v,k)=>v+(b[k]-v)*t))}}
@@ -443,6 +496,13 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    }
    out.sort((a,b)=>b.z-a.z);
    for(let f of out){ctx.beginPath();ctx.moveTo(f.ps[0][0],f.ps[0][1]);for(let i=1;i<f.ps.length;i++)ctx.lineTo(f.ps[i][0],f.ps[i][1]);ctx.closePath();ctx.fillStyle=ctx.strokeStyle=f.col;ctx.fill();ctx.lineWidth=.6;ctx.stroke()}
+   for(const b of beacons){
+    const [x,y,d]=project([b.x,b.y??1.2,b.z]);
+    if(d<.3)continue;
+    const s=(b.s||2)*C.scale/d;
+    ctx.globalAlpha=b.a??.7;ctx.strokeStyle='rgb('+[b.r,b.g,b.b].map(a=>Math.round(255*a)).join(',')+')';
+    ctx.beginPath();ctx.arc(x,y,s*.35,0,Math.PI*2);ctx.lineWidth=Math.max(2,s*.06);ctx.stroke();
+   }
    ctx.fillStyle='#fff';for(let n=Math.round(85*(1+heavy)),i=0;i<n;i++){let f=flakes[i];let x=(f[0]*w+Math.sin(clock*.5+f[1]*15)*20+w)%w,y=(f[1]*h+clock*(12+f[2]*12))%h;ctx.globalAlpha=.35+f[2]*.2;ctx.beginPath();ctx.arc(x,y,f[2],0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
   }};
  }
@@ -471,8 +531,8 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  let covered=false,peaGame=null;
  new MutationObserver(()=>{covered=!!document.querySelector('dialog[open]')}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
  // schedule() starts the loop after a pause (dt restarts); next() continues it, keeping the frame clock.
- function schedule(){if(!raf&&visible&&!document.hidden){last=0;raf=requestAnimationFrame(draw)}}
- function next(){if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(draw)}
+ function schedule(){if(!suspended&&!raf&&visible&&!document.hidden){last=0;raf=requestAnimationFrame(draw)}}
+ function next(){if(!suspended&&!raf&&visible&&!document.hidden)raf=requestAnimationFrame(draw)}
 
  let markerHidden=points.map(()=>null),blockers=[],markW=[];
  const tags=points.map((p,i)=>({i,x:0,y:0,d:0,s:1,tx:NaN,ty:NaN,ts:NaN})),near=tags.slice(),placed=new Float64Array(points.length*4),byDepth=(a,b)=>a.d-b.d;
@@ -494,10 +554,12 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  }
  const p0w=i=>{let el=marks[i],off=el.classList.contains('off');if(off)el.classList.remove('off');let v=el.offsetWidth;if(off)el.classList.add('off');return markW[i]=v||p0wGuess(i)};
  const p0wGuess=i=>points[i][3].length*8+26,p5=i=>points[i][5];
- function measureHud(){let b=canvas.getBoundingClientRect();blockers=[...canvas.parentElement.querySelectorAll('.g-badge,.g-mission:not([hidden]),.map-mini,.map-arrow:not([hidden]),.g-menu,.quest-tracker,.game-controls,.hud-actions,.world-title h1,.world-bottom>*:not(.faded)')].map(e=>{let r=e.getBoundingClientRect();return [r.left-b.left-50,r.top-b.top-6,r.right-b.left+50,r.bottom-b.top+36]}).filter(r=>r[2]-r[0]>100)}
+ function measureHud(){let b=canvas.getBoundingClientRect();blockers=[...canvas.parentElement.querySelectorAll('.g-badge,.g-mission:not([hidden]),.map-mini,.map-arrow:not([hidden]),.g-menu,#toSlope,.quest-tracker,.game-controls,.hud-actions,.world-title h1,.world-bottom>*:not(.faded)')].map(e=>{let r=e.getBoundingClientRect();return [r.left-b.left-50,r.top-b.top-6,r.right-b.left+50,r.bottom-b.top+36]}).filter(r=>r[2]-r[0]>100)}
  function draw(t){
-  raf=0;if(!visible||document.hidden)return;
-  if(last&&!covered)adapt(t-last,t);
+  raf=0;if(suspended||!visible||document.hidden)return;
+  if(last&&!covered&&!worker)adapt(t-last,t);
+  // Behind a dialog the guest stands still and the game's clocks (deliveries, laps) stop; the village keeps moving.
+  if(covered){keys.clear();vel.x=vel.z=0}
   let dt=last?Math.min(.05,(t-last)/1000):0.016;last=t;clock+=dt;easeWeather(dt);
   if(updates%30===0)measureHud();
   let dx=(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0);
@@ -506,7 +568,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   if(!overview){let a=dx,b=dz;dx=a*Math.cos(yaw)-b*Math.sin(yaw);dz=a*Math.sin(yaw)+b*Math.cos(yaw)}
   if(target&&!dx&&!dz){dx=target.x-player.x;dz=target.z-player.z;if(Math.hypot(dx,dz)<.2){target=null;dx=dz=0;if(autoInteract){let kind=autoInteract;autoInteract=null;mark(kind);interact(kind)}}}
   let mag=Math.hypot(dx,dz),ice=((player.x-36)/9)**2+((player.z+10)/6.5)**2<1,py0=hgt(player.x,player.z),sled=py0>.05;
-  if(!gps){
+  if(!gps&&!covered){
    let ux=mag?dx/mag:0,uz=mag?dz/mag:0;
    if(sled){let e=.05,gx=(hgt(player.x+e,player.z)-hgt(player.x-e,player.z))/(2*e),gz=(hgt(player.x,player.z+e)-hgt(player.x,player.z-e))/(2*e);
     let up=mag&&(ux*gx+uz*gz)>0?.25:1;vel.x+=(-gx*11*up+ux*6*speedMul)*dt;vel.z+=(-gz*11*up+uz*6*speedMul)*dt;let f=Math.exp(-dt*(mag?.6:.45));vel.x*=f;vel.z*=f;let sp=Math.hypot(vel.x,vel.z);if(sp<5.5*speedMul&&mag){vel.x+=(ux*5.2*speedMul-vel.x)*Math.min(1,dt*3);vel.z+=(uz*5.2*speedMul-vel.z)*Math.min(1,dt*3)}if(sp>13){vel.x*=13/sp;vel.z*=13/sp}}
@@ -541,10 +603,11 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   {let j=0;for(let i=0;i<balls.length;i++)if(!balls[i].dead)balls[j++]=balls[i];balls.length=j}
   {let sp=Math.hypot(vel.x,vel.z);
    if(trail&&sp>1.2&&!reduced){trailT+=dt;while(trailT>.035){trailT-=.035;spark(player.x-vel.x*.05+(Math.random()-.5)*.3,.35+Math.random()*.5,player.z-vel.z*.05+(Math.random()-.5)*.3,(Math.random()-.5)*.6,.8+Math.random(),(Math.random()-.5)*.6,.35,.28,trail[0],trail[1],trail[2])}}
-   if(tick)try{tickInfo.x=player.x;tickInfo.z=player.z;tickInfo.speed=sp;tickInfo.ice=ice;tickInfo.sled=hgt(player.x,player.z)>.05;tickInfo.dt=dt;tick(tickInfo)}catch(e){console.error(e)}}
+   if(tick&&!covered)try{tickInfo.x=player.x;tickInfo.z=player.z;tickInfo.speed=sp;tickInfo.ice=ice;tickInfo.sled=hgt(player.x,player.z)>.05;tickInfo.dt=dt;tick(tickInfo)}catch(e){console.error(e)}}
   camK=dt*6;
   if(updates++%30===0)window.dispatchEvent(new CustomEvent('holiday-position',{detail:{x:player.x,z:player.z}}));
   if(w&&h){
+   guideElves(elves,reduced?dt*.45:dt,player);
    // Behind a dialog the village keeps moving but repaints every third frame, behind the arcade one frame in 45.
    if(covered&&updates%((peaGame??=document.getElementById('peaGame'))&&!peaGame.hidden?45:3)!==1){next();return}
    camera();paint();
@@ -608,7 +671,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   const action=document.createElement('button');action.textContent='Character';action.id='wardrobe';
   controls.prepend(action);
  }
- const typing=e=>/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||document.querySelector('dialog[open]');
+ const typing=e=>suspended||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||document.querySelector('dialog[open]');
  const inView=()=>{let r=worldEl.getBoundingClientRect();return r.top<innerHeight*.5&&r.bottom>innerHeight*.5};
  function key(e,on){let k=e.key.toLowerCase();if(!['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k))return;if(!on){keys.delete(k);return}if(typing(e)||e.metaKey||e.ctrlKey||e.altKey||!inView())return;e.preventDefault();keys.add(k)}
  window.addEventListener('keydown',e=>{key(e,true);if(e.key.toLowerCase()==='e'&&!typing(e)&&!e.repeat&&!e.metaKey&&!e.ctrlKey&&!e.altKey)useNearby()});window.addEventListener('keyup',e=>key(e,false));window.addEventListener('blur',()=>keys.clear());
@@ -648,8 +711,9 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  window.addEventListener('blur',stop);
  schedule();
  return {position:player,say,setOverview,buildPlot,
+  suspend(on){suspended=on;keys.clear();last=0;if(!on)schedule()},
   stars:{total:STARS.length,get count(){return gotStars.size}},
-  setStars(ids){gotStars=new Set((ids||[]).filter(i=>i>=0&&i<STARS.length))},
+  setStars(ids){gotStars=new Set((Array.isArray(ids)?ids:[]).filter(i=>i>=0&&i<STARS.length))},
   celebrate(on=true){celebrating=on},
   setBeacons(list){beacons=list||[]},setCarry(on){carrying=!!on},setSpeed(m){speedMul=m||1},setTrail(rgb){trail=rgb||null},onTick(cb){tick=cb},
   // Map support: the waypoint column, mission goals, open quests, remaining stars and the camera's ground direction.

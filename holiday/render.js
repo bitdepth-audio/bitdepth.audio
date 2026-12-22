@@ -2,8 +2,8 @@
 // can (the page's thread then only simulates and lays out labels); else world.js imports it on the page.
 // Either way it draws from one Float32Array per frame that world.js packs; scene.F names its fields.
 
-// scene: {F, shows (the fireworks), aa, reduced, npcs (count), stars (count), meshes: name -> Float32Array of 7-float
-// vertices (static, avatar, lake, gate, skaterA, skaterB, star, carry, sled, sleigh, shadow, npcs, evolved),
+// scene: {F, shows (the fireworks), aa, reduced, npcs, elves, models, stars (counts), meshes: name -> Float32Array of
+// 7-float vertices (static, avatar, lake, gate, skaterA, skaterB, star, carry, sled, sleigh, shadow, npcs, evolved, elf0..),
 // npcK (each npcs vertex's villager), chunks (runs of meshes.static, each with a bounding sphere)}.
 export function makeGL(canvas,scene){
  // WebGL2 where there is one (native VAOs and instancing), WebGL1 with their extensions, then without them.
@@ -22,6 +22,7 @@ export function makeGL(canvas,scene){
  let P,sky,snowP,fw,fwBuf,glowP,glowBuf,glowCap=0,bufs={},snowBuf,snowCount=reduced?300:1000,inst,vx,instBuf,starBuf,nStars=0,lay={};
  const instData=new Float32Array(64*4),copy=(i,x,y,z,rot)=>{i*=4;instData[i]=x;instData[i+1]=y;instData[i+2]=z;instData[i+3]=rot};
  const starData=new Float32Array(Math.max(1,scene.stars)*8);
+ const ELVES=Math.max(1,scene.elves),MODELS=scene.models,elfData=new Float32Array(MODELS*ELVES*5),elfN=new Int32Array(MODELS);let elfBuf;
  // GL2 natively, else the WebGL1 extensions; without them each draw binds its attributes as before.
  const vao=()=>gl2?gl.createVertexArray():vx?vx.createVertexArrayOES():null;
  const bindVao=v=>gl2?gl.bindVertexArray(v):vx&&vx.bindVertexArrayOES(v);
@@ -35,7 +36,7 @@ export function makeGL(canvas,scene){
  const meshAttrs=(l,b)=>{attr(l,P.a.p,b,3,28,0);attr(l,P.a.c,b,3,28,12);attr(l,P.a.e,b,1,28,24)};
  const meshL=b=>lay[b.name]||(lay[b.name]=layout(l=>meshAttrs(l,b)));
  function init(){
-  P=prog(CAM+'attribute vec3 p;attribute vec3 c;attribute float e;attribute vec4 o;attribute float k;uniform vec4 npc['+NPCS+'];uniform float fd,ia,ta;varying vec3 vc;varying float ve,vf,vh;void main(){vec4 m=k<-.5?o:npc[int(k+.5)];if(ia>.5){m.y+=sin(ta*2.+m.w)*.18;m.w=ta*1.6+m.w;}float cr=cos(m.w),sr=sin(m.w);vec3 q=vec3(p.x*cr+p.z*sr,p.y,-p.x*sr+p.z*cr)+m.xyz;gl_Position=proj(q);vc=c;ve=e;float d=length(q-cam);vf=1.-exp(-pow(d*fd,1.55));vh=q.x*1.7+q.z*2.3+q.y*3.1;}',
+  P=prog(CAM+'attribute vec3 p;attribute vec3 c;attribute float e;attribute vec4 o;attribute float k,s;uniform vec4 npc['+NPCS+'];uniform float fd,ia,ta;varying vec3 vc;varying float ve,vf,vh;void main(){vec4 m=k<-.5?o:npc[int(k+.5)];if(ia>.5){m.y+=sin(ta*2.+m.w)*.18;m.w=ta*1.6+m.w;}float cr=cos(m.w),sr=sin(m.w);float z=p.z+(p.y<.24?sign(p.x)*s:0.);vec3 q=vec3(p.x*cr+z*sr,p.y,-p.x*sr+z*cr)+m.xyz;gl_Position=proj(q);vc=c;ve=e;float d=length(q-cam);vf=1.-exp(-pow(d*fd,1.55));vh=q.x*1.7+q.z*2.3+q.y*3.1;}',
    'precision mediump float;uniform vec3 fogc,tint;uniform float t;varying vec3 vc;varying float ve,vf,vh;void main(){vec3 c=vc;float f=vf;if(ve>1.5){c*=.8+.5*(.5+.5*sin(t*2.4+vh));f*=.45;}else if(ve>.5){c*=1.12;f*=.55;}else c*=tint;gl_FragColor=vec4(mix(c,fogc,f),1.);}');
   sky=prog('attribute vec2 p;void main(){gl_Position=vec4(p,.9999,1.);}',
    'precision highp float;uniform vec3 R,U,F,fogc;uniform float S,W,H,CY,D,t,aur,star,warm;\n'+
@@ -72,6 +73,9 @@ export function makeGL(canvas,scene){
    lay.npcs=layout(l=>{meshAttrs(l,bufs.npcs);attr(l,P.a.k,kb,1,0,0)})}
   // Shadows copy offsets from instBuf; stars from starBuf, which holds each star's rest position and index and changes only when one is picked up.
   if(inst){lay.shadow=layout(l=>{meshAttrs(l,bufs.shadow);attr(l,P.a.o,instBuf,4,0,0,true)});lay.star=layout(l=>{meshAttrs(l,bufs.star);attr(l,P.a.o,starBuf,4,32,0,true)})}
+  // The couriers: eight models (four coats, with and without a parcel), one instanced call each. Per copy: offset and turn (o), leg stride (s).
+  elfBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,elfBuf);gl.bufferData(gl.ARRAY_BUFFER,elfData.byteLength,gl.DYNAMIC_DRAW);
+  if(inst)for(let m=0;m<MODELS;m++)lay['elf'+m]=layout(l=>{meshAttrs(l,bufs['elf'+m]);attr(l,P.a.o,elfBuf,4,20,m*ELVES*20,true);attr(l,P.a.s,elfBuf,1,20,m*ELVES*20+16,true)});
   lay.starGlow=layout(l=>{attr(l,glowP.a.a,starBuf,4,32,0);attr(l,glowP.a.c,starBuf,4,32,16)});bufs.up=up;
   gl.bindBuffer(gl.ARRAY_BUFFER,starBuf);gl.bufferSubData(gl.ARRAY_BUFFER,0,starData);
   bufs.quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bufs.quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
@@ -85,8 +89,8 @@ export function makeGL(canvas,scene){
  canvas.addEventListener('webglcontextlost',e=>e.preventDefault());
  canvas.addEventListener('webglcontextrestored',init);
  // This frame's state, copied out of the packed frame (which can then go straight back) and read through views.
- let S=null,cam,R,U,Fw,fogc,tint,npcO,glowV,g0=0,w=1,h=1,dpr=1,clock=0,scale=1,cy=.5;
- function views(n){S=new Float32Array(n);const v=(o,k)=>S.subarray(o,o+k);cam=v(F.cam,3);R=v(F.R,3);U=v(F.U,3);Fw=v(F.F,3);fogc=v(F.fog,3);tint=v(F.tint,3);npcO=v(F.npc,NPCS*4);g0=F.npc+NPCS*4;glowV=S.subarray(g0)}
+ let S=null,cam,R,U,Fw,fogc,tint,npcO,glowV,e0=0,g0=0,w=1,h=1,dpr=1,clock=0,scale=1,cy=.5;
+ function views(n){S=new Float32Array(n);const v=(o,k)=>S.subarray(o,o+k);cam=v(F.cam,3);R=v(F.R,3);U=v(F.U,3);Fw=v(F.F,3);fogc=v(F.fog,3);tint=v(F.tint,3);npcO=v(F.npc,NPCS*4);e0=F.npc+NPCS*4;g0=e0+scene.elves*6;glowV=S.subarray(g0)}
  function camU(pr){let u=pr.u;gl.uniform3fv(u.cam,cam);gl.uniform3fv(u.R,R);gl.uniform3fv(u.U,U);gl.uniform3fv(u.F,Fw);gl.uniform1f(u.S,scale);gl.uniform1f(u.W,w);gl.uniform1f(u.H,h);gl.uniform1f(u.CY,cy)}
  // Is a sphere at least partly on screen? Distance to each side plane of the same pinhole view.
  function onScreen(x,y,z,r){
@@ -126,7 +130,7 @@ export function makeGL(canvas,scene){
   if(canvas.width!==S[F.CW]||canvas.height!==S[F.CH]){canvas.width=S[F.CW];canvas.height=S[F.CH]}
   gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.DEPTH_BUFFER_BIT);
   // Scene.
-  gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.useProgram(P.p);camU(P);gl.uniform3fv(P.u.fogc,fogc);gl.uniform3fv(P.u.tint,tint);gl.uniform1f(P.u.t,clock);gl.uniform1f(P.u.ta,clock);gl.uniform1f(P.u.ia,0);gl.uniform1f(P.u.fd,(overview?.0055:.0115)*S[F.fd]);gl.vertexAttrib1f(P.a.k,-1);
+  gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.useProgram(P.p);camU(P);gl.uniform3fv(P.u.fogc,fogc);gl.uniform3fv(P.u.tint,tint);gl.uniform1f(P.u.t,clock);gl.uniform1f(P.u.ta,clock);gl.uniform1f(P.u.ia,0);gl.uniform1f(P.u.fd,(overview?.0055:.0115)*S[F.fd]);gl.vertexAttrib1f(P.a.k,-1);gl.vertexAttrib1f(P.a.s,0);
   drawStatic();if(onScreen(35,4,-9,16))drawMesh(bufs.lake);if(!expanded)drawMesh(bufs.gate);if(bufs.evolved)drawMesh(bufs.evolved);
   let ns=0;for(let i=0;i<scene.npcs;i++){let o=i*4;if(onScreen(npcO[o],1.2,npcO[o+2],1.6))copy(ns++,npcO[o],0,npcO[o+2],0)}
   if(ns){gl.uniform4fv(P.u['npc[0]'],npcO);use(lay.npcs);gl.drawArrays(gl.TRIANGLES,0,bufs.npcs.n);done(lay.npcs)}
@@ -135,6 +139,11 @@ export function makeGL(canvas,scene){
   // Stars bob and spin in the vertex shader (ia), from their rest positions.
   gl.uniform1f(P.u.ia,1);drawCopies('star',nStars,starData,8);gl.uniform1f(P.u.ia,0);
   if(expanded){let a=clock*.45;drawMesh(bufs.skaterA,36+Math.cos(a)*5.6,.06,-10+Math.sin(a)*3.4);drawMesh(bufs.skaterB,36+Math.cos(-a*.8+2)*3.2,.06,-10+Math.sin(-a*.8+2)*2.1)}
+  if(scene.elves){elfN.fill(0);
+   for(let i=0;i<scene.elves;i++){let e=e0+i*6;if(!onScreen(S[e+1],.7,S[e+3],1.2))continue;let m=S[e],o=(m*ELVES+elfN[m]++)*5;elfData[o]=S[e+1];elfData[o+1]=S[e+2];elfData[o+2]=S[e+3];elfData[o+3]=S[e+4];elfData[o+4]=S[e+5]}
+   if(inst){gl.bindBuffer(gl.ARRAY_BUFFER,elfBuf);gl.bufferSubData(gl.ARRAY_BUFFER,0,elfData);for(let m=0;m<MODELS;m++)if(elfN[m]){let l=lay['elf'+m];use(l);drawInst(bufs['elf'+m].n,elfN[m]);done(l)}}
+   else{for(let m=0;m<MODELS;m++)for(let j=0;j<elfN[m];j++){let o=(m*ELVES+j)*5;gl.vertexAttrib1f(P.a.s,elfData[o+4]);drawMesh(bufs['elf'+m],elfData[o],elfData[o+1],elfData[o+2],elfData[o+3])}gl.vertexAttrib1f(P.a.s,0)}
+  }
   if(!Number.isNaN(S[F.sl]))drawMesh(bufs.sleigh,S[F.sl],S[F.sl+1],S[F.sl+2],Math.atan2(80,6));
   if(!Number.isNaN(S[F.pr]))drawMesh(bufs.carry,S[F.pr],.15+Math.abs(Math.sin(clock*2))*.15,S[F.pr+1],clock*.8);
   // Sky, after the scene: with the depth test a GPU skips every pixel the scene covers.
