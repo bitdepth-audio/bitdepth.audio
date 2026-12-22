@@ -183,6 +183,8 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  function sleighAt(){if(!festive)return null;if(clock!==sleighT){sleighT=clock;sleighK=sleighProgress(new Date())}let k=sleighK;if(k===null)return null;let o=sleighPos;o.x=-35+k*80;o.y=6.4+Math.sin(k*Math.PI)*1.2;o.z=-30+k*6;o.k=k;return o}
  // Collectible star shards: a spinning octahedron with a halo, bobbing above the snow.
  const starMesh=(()=>{let a=faces.length,t=[0,.42,0],b=[0,-.42,0],r=.3,ring=[[r,0,0],[0,0,r],[-r,0,0],[0,0,-r]];for(let i=0;i<4;i++){let p=ring[i],q=ring[(i+1)%4];add([t,p,q],i%2?'#ffd588':'#ffc778');add([b,q,p],i%2?'#ffc778':'#ffd588')}return faces.splice(a)})();
+ // A footprint pressed into the snow, glowing gold (the guide's trail toward a goal).
+ const printMesh=(()=>{let a=faces.length,pts=[];for(let j=0;j<10;j++){let an=j*2*Math.PI/10;pts.push([Math.cos(an)*.17,.05,Math.sin(an)*.3])}add(pts,'#ffb02e');return faces.splice(a)})();
  const shadowMesh=(()=>{let a=faces.length,pts=[];for(let j=0;j<14;j++){let an=j*2*Math.PI/14;pts.push([Math.cos(an)*.62,.05,Math.sin(an)*.5])}add(pts,'#8fb1b6');return faces.splice(a)})();
  const STARS=[[0,2],[-15,13],[-11,17],[-4,4],[6,1],[-9,-2],[10,-4],[-13,-6],[12,-18],[-12,-19],[0,-21],[5,-26],[-6,-27],[-21,-3],[-22,-24],[21,-25],[20,-2],[14,8],[-14,9],[0,15],[-20,16],[19,17],[8,-11],[-3,-11],[30,-8],[36,-14],[42,-9],[34,-4],[39,-17],[44,-12],[46,4],[28,2]].map(([x,z],i)=>({x,z,i}));
  solids.push({x:-6,z:-5,r:.6},{x:7,z:-8,r:.75},{x:44,z:-1,r:1.8},{x:-.95,z:-7.95,r:.28},{x:.95,z:-7.95,r:.28},{x:-.95,z:-6.05,r:.28},{x:.95,z:-6.05,r:.28},
@@ -378,6 +380,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   return {data,chunks};
  }
  const staticChunks=chunked(statics);
+ const printData=new Float32Array(16*4);let nPrints=0,printsDirty=false;
  const instData=new Float32Array(64*4),copy=(i,x,y,z,rot)=>{i*=4;instData[i]=x;instData[i+1]=y;instData[i+2]=z;instData[i+3]=rot};
  const renderer=makeGL()||make2D();
 
@@ -392,7 +395,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    for(let i=gl.getProgramParameter(p,gl.ACTIVE_ATTRIBUTES);i--;){let n=gl.getActiveAttrib(p,i).name;a[n]=gl.getAttribLocation(p,n)}return {p,u,a}};
   const CAM='uniform vec3 cam,R,U,F;uniform float S,W,H,CY;\nvec4 proj(vec3 q){vec3 v=q-cam;float d=dot(v,F);return vec4(2.*S/W*dot(v,R),2.*S/H*dot(v,U)+(1.-2.*CY)*d,1.0012*d-.3,d);}\n';
   const NPCS=Math.max(1,npcs.length);
-  let P,sky,snowP,fw,fwBuf,glowP,glowBuf,glowCap=0,bufs={},snowBuf,snowCount=reduced?300:1000,inst,vx,instBuf,starBuf,starSet=null,starSize=-1,nStars=0,chunks=[],lay={};
+  let P,sky,snowP,fw,fwBuf,glowP,glowBuf,glowCap=0,bufs={},snowBuf,snowCount=reduced?300:1000,inst,vx,instBuf,printBuf,starBuf,starSet=null,starSize=-1,nStars=0,chunks=[],lay={};
   const npcO=new Float32Array(NPCS*4),starData=new Float32Array(STARS.length*8);
   const ELVES=Math.max(1,elves.length),elfData=new Float32Array(models.length*ELVES*5),elfN=new Int32Array(models.length);let elfBuf;
   // GL2 natively, else the WebGL1 extensions; without them each draw binds its attributes as before.
@@ -434,18 +437,19 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    // Stars and shadows draw as instances: one call each, an offset and turn per copy.
    inst=gl2||gl.getExtension('ANGLE_instanced_arrays');vx=gl2?null:gl.getExtension('OES_vertex_array_object');lay={};starSet=null;
    instBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,instBuf);gl.bufferData(gl.ARRAY_BUFFER,instData.byteLength,gl.DYNAMIC_DRAW);
+   printBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,printBuf);gl.bufferData(gl.ARRAY_BUFFER,printData.byteLength,gl.DYNAMIC_DRAW);printsDirty=true;
    starBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,starBuf);gl.bufferData(gl.ARRAY_BUFFER,starData.byteLength,gl.DYNAMIC_DRAW);
    let fwd=[];for(let b=0;b<6;b++)for(let i=0;i<70;i++){let u=Math.random()*2-1,th=Math.random()*Math.PI*2,r=Math.sqrt(1-u*u);fwd.push(r*Math.cos(th),u,r*Math.sin(th),b)}
    fwBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,fwBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(fwd),gl.STATIC_DRAW);
    bufs={};
    const up=(name,data)=>{let b=bufs[name]||gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);bufs[name]=b;b.name=name;b.n=data.length/7};
-   up('static',staticChunks.data);chunks=staticChunks.chunks;up('avatar',mesh(avatar));up('lake',mesh(lake));up('gate',mesh(gate));up('skaterA',mesh(skaterA));up('skaterB',mesh(skaterB));up('star',mesh(starMesh));up('carry',mesh(carryMesh));up('sled',mesh(sledMesh));up('sleigh',mesh(sleighMesh));up('shadow',mesh(shadowMesh));
+   up('static',staticChunks.data);chunks=staticChunks.chunks;up('avatar',mesh(avatar));up('lake',mesh(lake));up('gate',mesh(gate));up('skaterA',mesh(skaterA));up('skaterB',mesh(skaterB));up('star',mesh(starMesh));up('carry',mesh(carryMesh));up('sled',mesh(sledMesh));up('sleigh',mesh(sleighMesh));up('shadow',mesh(shadowMesh));up('print',mesh(printMesh));
    // The villagers share one buffer; k picks each vertex's offset and turn from the npc uniforms, so they draw in one call.
    {let parts=npcs.map(n=>mesh(n.mesh)),all=new Float32Array(parts.reduce((a,m)=>a+m.length,0)),ks=new Float32Array(all.length/7),o=0;
     parts.forEach((m,i)=>{all.set(m,o);ks.fill(i,o/7,(o+m.length)/7);o+=m.length});up('npcs',all);let kb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,kb);gl.bufferData(gl.ARRAY_BUFFER,ks,gl.STATIC_DRAW);
     lay.npcs=layout(l=>{meshAttrs(l,bufs.npcs);attr(l,P.a.k,kb,1,0,0)})}
    // Shadows copy offsets from instBuf; stars from starBuf, which holds each star's rest position and index and changes only when one is picked up.
-   if(inst){lay.shadow=layout(l=>{meshAttrs(l,bufs.shadow);attr(l,P.a.o,instBuf,4,0,0,true)});lay.star=layout(l=>{meshAttrs(l,bufs.star);attr(l,P.a.o,starBuf,4,32,0,true)})}
+   if(inst){lay.print=layout(l=>{meshAttrs(l,bufs.print);attr(l,P.a.o,printBuf,4,0,0,true)});lay.shadow=layout(l=>{meshAttrs(l,bufs.shadow);attr(l,P.a.o,instBuf,4,0,0,true)});lay.star=layout(l=>{meshAttrs(l,bufs.star);attr(l,P.a.o,starBuf,4,32,0,true)})}
    // The couriers: eight models (four coats, with and without a parcel), one instanced call each. Per copy: offset and turn (o), leg stride (s).
    models.forEach((m,i)=>up('elf'+i,mesh(m)));
    elfBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,elfBuf);gl.bufferData(gl.ARRAY_BUFFER,elfData.byteLength,gl.DYNAMIC_DRAW);
@@ -501,6 +505,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    if(ns){gl.uniform4fv(P.u['npc[0]'],npcO);use(lay.npcs);gl.drawArrays(gl.TRIANGLES,0,bufs.npcs.n);done(lay.npcs)}
    if(!firstPerson||overview){let py=hgt(player.x,player.z),sl=py>.05&&Math.hypot(vel.x,vel.z)>2.2,bob=sl?0:Math.abs(Math.sin(walk))*.07;copy(ns++,player.x,py,player.z,0);if(sl)drawMesh(bufs.sled,player.x,py,player.z,heading);drawMesh(bufs.avatar,player.x,bob+py+(sl?.2:0),player.z,heading);if(carrying)drawMesh(bufs.carry,player.x,2.55+bob+py+Math.sin(clock*4)*.06,player.z,heading+clock*.8)}
    if(ns){gl.bindBuffer(gl.ARRAY_BUFFER,instBuf);gl.bufferSubData(gl.ARRAY_BUFFER,0,instData,0,ns*4)}drawCopies('shadow',ns,instData);
+   if(nPrints){if(printsDirty&&inst){gl.bindBuffer(gl.ARRAY_BUFFER,printBuf);gl.bufferSubData(gl.ARRAY_BUFFER,0,printData,0,nPrints*4);printsDirty=false}drawCopies('print',nPrints,printData)}
    // Stars bob and spin in the vertex shader (ia), from their rest positions.
    gl.uniform1f(P.u.ia,1);drawCopies('star',nStars,starData,8);gl.uniform1f(P.u.ia,0);
    if(expanded){let a=clock*.45;drawMesh(bufs.skaterA,36+Math.cos(a)*5.6,.06,-10+Math.sin(a)*3.4);drawMesh(bufs.skaterB,36+Math.cos(-a*.8+2)*3.2,.06,-10+Math.sin(-a*.8+2)*2.1)}
@@ -631,7 +636,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  }
  const p0w=i=>{let el=marks[i],off=el.classList.contains('off');if(off)el.classList.remove('off');let v=el.offsetWidth;if(off)el.classList.add('off');return markW[i]=v||p0wGuess(i)};
  const p0wGuess=i=>points[i][3].length*8+26,p5=i=>points[i][5];
- function measureHud(){let b=canvas.getBoundingClientRect();blockers=[...canvas.parentElement.querySelectorAll('.g-badge,.g-mission:not([hidden]),.map-mini,.map-arrow:not([hidden]),.g-menu,#toSlope,.quest-tracker,.game-controls,.hud-actions,.world-title h1,.world-bottom>*:not(.faded)')].map(e=>{let r=e.getBoundingClientRect();return [r.left-b.left-50,r.top-b.top-6,r.right-b.left+50,r.bottom-b.top+36]}).filter(r=>r[2]-r[0]>100)}
+ function measureHud(){let b=canvas.getBoundingClientRect();blockers=[...canvas.parentElement.querySelectorAll('.g-badge,.g-quest:not([hidden]),.map-mini,.map-arrow:not([hidden]),.g-menu,#toSlope,.quest-tracker,.game-controls,.hud-actions,.world-title h1,.world-bottom>*:not(.faded)')].map(e=>{let r=e.getBoundingClientRect();return [r.left-b.left-50,r.top-b.top-6,r.right-b.left+50,r.bottom-b.top+36]}).filter(r=>r[2]-r[0]>100)}
  function draw(t){
   raf=0;if(suspended||!visible||document.hidden)return;
   if(last&&!covered)adapt(t-last,t);
@@ -774,7 +779,12 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  canvas.addEventListener('pointerup',e=>{
   if(e.pointerId!==origin?.id)return;
   if(!dragging){
-   const r=canvas.getBoundingClientRect(),u=(e.clientX-r.left-w/2)/C.scale,v=(h*C.cy-e.clientY+r.top)/C.scale;
+   const r=canvas.getBoundingClientRect();
+   // A tap on a villager says hi: they wave back instead of the player walking off.
+   let hi=null,best=Infinity;
+   for(const n of npcs){let q=project([n.x,1+hgt(n.x,n.z),n.z]),dd=Math.hypot(q[0]-e.clientX+r.left,q[1]-e.clientY+r.top);if(q[2]>.5&&dd<Math.max(28,C.scale*.6/q[2])&&dd<best){best=dd;hi=n}}
+   if(hi){hi.wave=1.2;say(hi.name+': “Hi there!” 👋');window.dispatchEvent(new CustomEvent('frostlight-hi',{detail:hi.name}));stop();return}
+   const u=(e.clientX-r.left-w/2)/C.scale,v=(h*C.cy-e.clientY+r.top)/C.scale;
    const ray=C.forward.map((f,i)=>f+u*C.right[i]+v*C.up[i]);
    if(ray[1]<-.01){
     const dist=Math.min(95,-C.cam[1]/ray[1]);
@@ -792,7 +802,9 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   stars:{total:STARS.length,get count(){return gotStars.size}},
   setStars(ids){gotStars=new Set((Array.isArray(ids)?ids:[]).filter(i=>i>=0&&i<STARS.length))},
   celebrate(on=true){celebrating=on},
-  setBeacons(list){beacons=list||[]},setCarry(on){carrying=!!on},setSpeed(m){speedMul=m||1},setTrail(rgb){trail=rgb||null},onTick(cb){tick=cb},
+  setBeacons(list){beacons=list||[]},
+  // Footprints: up to 16 spots {x,z,r} (r: the turn of the print), drawn as one instanced call.
+  setPrints(list){nPrints=0;for(const p of list||[]){if(nPrints>=16)break;let o=nPrints++*4;printData[o]=p.x;printData[o+1]=hgt(p.x,p.z);printData[o+2]=p.z;printData[o+3]=p.r||0}printsDirty=true},setCarry(on){carrying=!!on},setSpeed(m){speedMul=m||1},setTrail(rgb){trail=rgb||null},onTick(cb){tick=cb},
   // Map support: the waypoint column, mission goals, open quests, remaining stars and the camera's ground direction.
   setWaypoint(p){waypoint=p?{x:Math.max(-24,Math.min(maxX(),+p.x)),z:Math.max(-30,Math.min(20,+p.z))}:null;return waypoint},get waypoint(){return waypoint},
   setGoals(list){goals=list||[]},get goals(){return goals},

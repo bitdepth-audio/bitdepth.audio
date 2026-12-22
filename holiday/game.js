@@ -1,5 +1,6 @@
 // Frostlight game layer: a guided start, gift deliveries, ice races, sparks, levels, unlocks and achievements.
 // Everything is free and saved on this device.
+import {footprints,stillness,speaker,tip} from './guide.js';
 const KEY='frostlight-progress-v1';
 const DEST=[
  {name:'the Lodge',x:0,z:-11},{name:'the Music Hall',x:16,z:-9.2},{name:'the Studio',x:-17,z:-8.2},{name:'the Snow friend',x:7,z:-6.2},
@@ -72,10 +73,15 @@ export function startGame({world,ring,sky,play,season=()=>null}){
 
  // HUD: level badge (top left), mission card (top centre), menu (top right).
  const badge=el('button','g-badge');badge.setAttribute('aria-label','Progress and achievements');
- const mission=el('div','g-mission');mission.setAttribute('role','status');
+ // The quest: a big icon and one line, a speaker for spoken hints (off until pressed).
+ const quest=el('div','g-quest'),mission=el('div','g-mission');mission.setAttribute('role','status');
+ const voice=speaker(),speak=el('button','g-speak');speak.type='button';speak.setAttribute('aria-label','Read the quest aloud');speak.hidden=!voice.supported;
+ const drawSpeak=()=>{speak.textContent=voice.on?'🔊':'🔈';speak.setAttribute('aria-pressed',String(voice.on))};drawSpeak();
+ speak.onclick=()=>{voice.set(!voice.on);drawSpeak();if(voice.on)voice.say(goalSpeech)};
+ quest.append(mission,speak);
  const pop=el('div','g-pop');pop.setAttribute('aria-live','polite');
  const menuBtn=el('button','g-menu','☰');menuBtn.setAttribute('aria-label','Menu');menuBtn.setAttribute('aria-expanded','false');
- worldEl.append(badge,mission,pop,menuBtn);
+ worldEl.append(badge,quest,pop,menuBtn);
  worldEl.classList.add('game-mode');
  menuBtn.onclick=()=>{let open=!worldEl.classList.contains('menu-open');worldEl.classList.toggle('menu-open',open);menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'×':'☰'};
  // Progress dialog.
@@ -156,21 +162,26 @@ export function startGame({world,ring,sky,play,season=()=>null}){
  const SNOWMAN={x:7,z:-6.4};
  // The mission card only touches the DOM when its text changes, and timed cards refresh at most 5 times a second.
  let shown=null,hudT=0;const due=dt=>(hudT+=dt)>=.2?(hudT=0,true):false;
- function setMission(html,timer){if(html===shown)return;shown=html;mission.innerHTML=html;mission.classList.toggle('timed',!!timer);mission.hidden=!html}
+ function setMission(html,timer,icon){if(html&&icon)html='<span class="g-qicon" aria-hidden="true">'+icon+'</span>'+html;if(html===shown)return;shown=html;mission.innerHTML=html;mission.classList.toggle('timed',!!timer);mission.classList.toggle('iconic',!!icon);quest.hidden=!html}
+ // A new goal rings a soft chime and, with the speaker on, says what to do.
+ let goalKey='',goalSpeech='';
+ function newGoal(key,words){if(key===goalKey)return;goalKey=key;goalSpeech=words;ring([1175,1568]);voice.say(words)}
  const step=()=>p.stars<1?0:p.gifts<1?1:p.races<1?2:3;
  function tutorial(){p.tutorial=step();
-  if(p.tutorial===0)setMission('<b>✦ Grab the glowing star</b><span>'+(touch?'Tap the big arrow, or tap the snow to walk':'Click the big arrow, or walk with the arrow keys')+'</span>');
-  else if(p.tutorial===1)setMission('<b>🎅 Santa needs a helper</b><span>'+(touch?'Tap the big arrow':'Click the big arrow')+' to walk over to Santa</span>');
-  else if(p.tutorial===2)setMission('<b>⛸ Try the ice race</b><span>Head east to the Frozen Lake and skate into the gold ring</span>');
+  if(p.tutorial===0){setMission('<b>Grab the glowing star</b><span>'+(touch?'Tap the big arrow, or tap the snow to walk':'Click the big arrow, or walk with the arrow keys')+'</span>',false,'⭐');newGoal('star','Find the glowing star. '+(touch?'Tap':'Click')+' the big arrow, or follow the shining footprints.')}
+  else if(p.tutorial===1){setMission('<b>Santa needs a helper</b><span>'+(touch?'Tap the big arrow':'Click the big arrow')+' to walk over to Santa</span>',false,'🎅');newGoal('santa','Santa needs a helper. '+(touch?'Tap':'Click')+' the big arrow to walk to Santa.')}
+  else if(p.tutorial===2){setMission('<b>Try the ice race</b><span>Head east to the Frozen Lake and skate into the gold ring</span>',false,'⛸️');newGoal('race','Go to the frozen lake and skate into the gold ring.')}
   else setMission('');
  }
  // Beacon objects are reused: frenzy and walking villagers refresh them every frame.
- const pool=[],lights=[];
+ const pool=[],lights=[],prints=[];
  function beacon(x,y,z,s,r,g,b2,a,ph=0){let o=pool[lights.length]||(pool[lights.length]={});o.x=x;o.y=y;o.z=z;o.s=s;o.r=r;o.g=g;o.b=b2;o.a=a;o.ph=ph;lights.push(o)}
  function beacons(){
   const b=lights;b.length=0;
   if(job){let d=job.t;for(let y=0;y<6;y++)beacon(d.x,.6+y*1.1,d.z,2.4-y*.25,1,.78,.35,.75,y)}
   else beacon(SANTA.x,3.2,SANTA.z,1.6,1,.45,.45,.6);
+  // Glowing footprints toward the goal, rippling toward it.
+  for(const f of prints)beacon(f.x,.2,f.z,.9,1,.8,.4,.8,-f.k*.8);
   if(present)for(let y=0;y<4;y++)beacon(PRESENT.x,1.4+y*1.1,PRESENT.z,2-y*.3,1,.4,.45,.6,y);
   if(frenzy)for(const w of frenzy.wisps)beacon(w.x,w.y,w.z,2.6,w.c[0],w.c[1],w.c[2],.95,w.ph);
   else if(!job&&!race)beacon(SNOWMAN.x,2.8,SNOWMAN.z-1.6,1.5,.55,.9,1,.6);
@@ -190,14 +201,14 @@ export function startGame({world,ring,sky,play,season=()=>null}){
   let from=world.position,i;do{i=Math.floor(Math.random()*DEST.length)}while(job&&i===job.dest);
   let t;if(Math.random()<.4){let n=world.npcs[Math.floor(Math.random()*world.npcs.length)];t={name:n.name,npc:n,get x(){return n.x},get z(){return n.z}}}else{let d=DEST[i];t={name:d.name,x:d.x,z:d.z}}
   let dist=Math.hypot(t.x-from.x,t.z-from.z);
-  job={dest:i,t,left:Math.round(11+dist/3)+(t.npc?4:0),total:0};job.total=job.left;
+  job={dest:i,t,left:Math.round(11+dist/3)+(t.npc?4:0),total:0};job.total=job.left;newGoal('gift'+p.gifts+t.name,'Take the gift to '+t.name+'. Follow the shining footprints.');
   world.setCarry(true);ring([659,880]);
   if(p.tutorial===1){p.tutorial=2;save()}
   beacons();
  }
  function drawJob(){
   let d=job.t,dist=Math.round(Math.hypot(d.x-world.position.x,d.z-world.position.z));
-  setMission('<b>🎁 Deliver to '+d.name+(d.npc?' (walking around!)':'')+'</b><span>'+dist+' m · follow the golden light'+(p.streak?' · streak ×'+p.streak:'')+'</span><i style="width:'+Math.max(0,job.left/job.total*100)+'%"></i><em>'+Math.ceil(job.left)+'s</em>',true);
+  setMission('<b>Deliver to '+d.name+(d.npc?' (walking around!)':'')+'</b><span>'+dist+' m · follow the golden light'+(p.streak?' · streak ×'+p.streak:'')+'</span><i style="width:'+Math.max(0,job.left/job.total*100)+'%"></i><em>'+Math.ceil(job.left)+'s</em>',true,'🎁');
  }
  function finishRace(time){
   let medal=MEDALS.find(m=>time<m[1]);p.races++;bump('race1');if(medal&&medal[0]!=='Bronze')bump('medal');let best=!p.bestLap||time<p.bestLap;if(best)p.bestLap=time;save();
@@ -212,7 +223,7 @@ const touch=matchMedia('(pointer: coarse)').matches;
  function spawnWisp(){let a=Math.random()*Math.PI*2,r=7+Math.random()*9,x=world.position.x,z=world.position.z;
   let bx=Math.max(-22,Math.min(22,x+Math.cos(a)*r)),bz=Math.max(-28,Math.min(18,z+Math.sin(a)*r));
   frenzy.wisps.push({bx,bz,x:bx,z:bz,y:2,h:Math.random()*1.4,ph:Math.random()*6,sp:.6+Math.random()*.9,amp:1+Math.random()*2,c:COLS[Math.floor(Math.random()*COLS.length)]})}
- function startFrenzy(){frenzy={left:45,wisps:[],hits:0,score:0,combo:0,last:0};for(let i=0;i<4;i++)spawnWisp();ring([523,659,784]);popText('☃ Snowball frenzy!','big');throwBtn.classList.add('hot');beacons()}
+ function startFrenzy(){frenzy={left:45,wisps:[],hits:0,score:0,combo:0,last:0};for(let i=0;i<4;i++)spawnWisp();ring([523,659,784]);popText('☃ Snowball frenzy!','big');throwBtn.classList.add('hot');beacons();newGoal('frenzy'+p.frenzies,'Snowball time! '+(touch?'Tap the snowflake button':'Press space')+' to throw at the sparkly lights.');tip('throw',touch?'❄ Tap ❄ to throw':'❄ Press Space to throw')}
  function aimThrow(){
   let [fx,fz]=world.facing,px=world.position.x,pz=world.position.z,best=null;
   for(const w of frenzy?frenzy.wisps:[]){let dx=w.x-px,dz=w.z-pz,d=Math.hypot(dx,dz);if(d>26||d<.5)continue;let c=(dx*fx+dz*fz)/d;if(c<.55)continue;let sc=d*(1.6-c);if(!best||sc<best.sc)best={w,dx,dz,d,sc}}
@@ -227,15 +238,25 @@ const touch=matchMedia('(pointer: coarse)').matches;
  const point=el('button','g-point');point.hidden=true;
  const arrow=el('span','g-arrow','➜'),pointLabel=el('span','g-plabel');arrow.setAttribute('aria-hidden','true');point.append(arrow,pointLabel);worldEl.append(point);
  let pointT=1,pointFor=null,pointKey='';
+ const still=stillness(8,3),GIFTS=[{x:-3,z:-3},{x:4,z:-4}],near=(a,b,r)=>Math.hypot(a.x-b.x,a.z-b.z)<r;
  point.onclick=()=>{if(!pointFor)return;world.goTo(pointFor.x,pointFor.z);world.say(pointFor.say)};
  function guide(dt){
   if((pointT+=dt)<.1)return;pointT=0;
-  let st=job||race||frenzy?3:step(),n=st===0?world.nearestStar():null;
+  let st=job||race||frenzy?3:step(),n=st===0?world.nearestStar():null,me=world.position;
   pointFor=n?{x:n.x,z:n.z,y:1.9,label:'Star',aria:'Walk to the nearest star',say:'✦ Off to the star!'}
    :st===1?{x:SANTA.x+1.2,z:SANTA.z+1.2,y:3.4,label:'Santa',aria:'Walk to Santa',say:'🎅 Off to see Santa!'}:null;
+  // Footprints lead to the first goals and to each gift's door.
+  let goal=pointFor||job?.t,before=prints.length;footprints(me,goal||me,undefined,prints);
+  if(prints.length||before){world.setPrints(prints);if(!frenzy)beacons()}
+  // Standing still for 8 s with a goal: the arrow pulses, the chime rings and the hint is said again.
+  if(still(me,.1)&&goal&&!document.querySelector('dialog[open]')){point.classList.remove('nudge');void point.offsetWidth;point.classList.add('nudge');ring([1175,1568]);voice.say(goalSpeech)}
+  // First-time tips.
+  if(GIFTS.some(g=>near(me,g,4)))tip('gift',touch?'🎁 Tap the gift to pick it up':'🎁 Click the gift to pick it up');
+  if(world.npcs.some(v=>near(me,v,3.5)))tip('hi',touch?'👋 Tap a villager to say hi':'👋 Click a villager to say hi');
   let s=pointFor&&!worldEl.classList.contains('menu-open')&&!document.querySelector('dialog[open]')&&world.screen(pointFor.x,pointFor.y,pointFor.z);
   if(!s||!s.w){if(!point.hidden)point.hidden=true;return}
-  let at=pointAt(s);
+  // The pointer stays below the quest card (its box rises about 90 px above the point it marks).
+  let at=pointAt(s,{top:Math.max(150,quest.hidden?0:quest.offsetTop+quest.offsetHeight+92),side:44,bottom:130});
   if(point.hidden)point.hidden=false;
   if(pointKey!==pointFor.label){pointKey=pointFor.label;pointLabel.textContent=pointFor.label;point.setAttribute('aria-label',pointFor.aria)}
   point.classList.toggle('edge',!at.on);
@@ -284,7 +305,7 @@ const touch=matchMedia('(pointer: coarse)').matches;
      race.next++;beacons();
     }
     if(race.t>90){race=null;popText('Race timed out','miss');beacons()}
-    else if(due(dt))setMission('<b>⛸ Lap '+race.lap+'/'+LAPS+' · ring '+((race.next-1)%RING.length+1)+'/'+RING.length+'</b><span>Skate through the bright rings · best '+(p.bestLap?p.bestLap.toFixed(2)+'s':'—')+'</span><em>'+race.t.toFixed(1)+'s</em>',true);
+    else if(due(dt))setMission('<b>Lap '+race.lap+'/'+LAPS+' · ring '+((race.next-1)%RING.length+1)+'/'+RING.length+'</b><span>Skate through the bright rings · best '+(p.bestLap?p.bestLap.toFixed(2)+'s':'—')+'</span><em>'+race.t.toFixed(1)+'s</em>',true,'⛸️');
    }
   }
   // Snowball frenzy.
@@ -300,7 +321,7 @@ const touch=matchMedia('(pointer: coarse)').matches;
    }
    if(frenzy.wisps.some(w=>w.dead)){frenzy.wisps=frenzy.wisps.filter(w=>!w.dead);}
    while(frenzy.wisps.length<4+Math.min(3,Math.floor(frenzy.hits/8)))spawnWisp();
-   if(due(dt))setMission('<b>☃ Snowball frenzy · '+frenzy.hits+' hits</b><span>'+(touch?'Tap ❄':'Press Space')+' to throw · it aims for you · best '+(p.bestFrenzy||0)+'</span><i style="width:'+Math.max(0,frenzy.left/45*100)+'%"></i><em>'+Math.ceil(frenzy.left)+'s</em>',true);
+   if(due(dt))setMission('<b>Snowball frenzy · '+frenzy.hits+' hits</b><span>'+(touch?'Tap ❄':'Press Space')+' to throw · it aims for you · best '+(p.bestFrenzy||0)+'</span><i style="width:'+Math.max(0,frenzy.left/45*100)+'%"></i><em>'+Math.ceil(frenzy.left)+'s</em>',true,'☃️');
    beacons();
    if(frenzy.left<=0){let f=frenzy;frenzy=null;p.frenzies++;let best=f.hits>(p.bestFrenzy||0);if(best)p.bestFrenzy=f.hits;save();throwBtn.classList.remove('hot');
     earn(10+f.score*3,'Frenzy over · '+f.hits+' hits');if(best&&f.hits>0){setTimeout(()=>popText('New frenzy best: '+f.hits,'big'),2600);scores('frenzy',f.hits)}beacons()}

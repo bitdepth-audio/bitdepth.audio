@@ -123,6 +123,8 @@ function detail(item,mode='self'){
  // Ask a grown-up: a plain confirmation before anything opens.
  let ask=el('div',null,'m-ask');ask.setAttribute('role','group');ask.setAttribute('aria-label','Ask a grown-up');
  ask.append(el('h4','Ask a grown-up'),el('p','This costs real money. A grown-up checks the price and pays at the Bitdepth shop, in a new tab.'));
+ // The HOLIDAY25 sale lives here, not in a banner over the game: the code is for the grown-up at checkout.
+ if(onSale(item))ask.append(el('p','Holiday sale: code '+SALE.code+' takes '+SALE.off+'% off until '+SALE.until+'. Checkout applies it for you.','m-sale'));
  let okBox=el('label',null,'m-check'),ok=el('input');ok.type='checkbox';okBox.append(ok,' I am a grown-up and I want to buy this');
  let go=btn('Continue to checkout ↗',()=>{
   let url=purchase(item,option,{grownUp:ok.checked,gift:giftOn.checked?{who:who.value.trim(),note:note.value.trim()}:null,open:u=>window.open(u,'_blank','noopener')});

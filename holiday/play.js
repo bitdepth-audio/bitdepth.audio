@@ -1,10 +1,10 @@
-import {createWorld} from './world.js?v=wallet4';
+import {createWorld} from './world.js?v=guide1';
 import {walletState,transact,rewards,styles} from './snowflakes.js';
 import {mountFestival} from './festival/stages.js?v=8';
 import {watchSeason,fireworkGain} from './season.js?v=1';
 const $=id=>document.getElementById(id);
 // The Market loads on first use, so it stays out of the first load (perf-budget.json).
-const openMarket=(...a)=>import('./shop.js?v=1').then(m=>m.openMarket(...a)).catch(e=>console.error(e));
+const openMarket=(...a)=>import('./shop.js?v=2').then(m=>m.openMarket(...a)).catch(e=>console.error(e));
 const world=createWorld($('scene'),$('markers'),interact,true);window.frostlightWorld=world;
 const hud=document.querySelector('.hud-actions');
 function action(id,label,run){
@@ -259,7 +259,7 @@ world.onBoom(distance=>{
   src.connect(lp).connect(g).connect(ctx.destination);src.start(t);src.stop(t+1);
  }catch{}
 });
-import('./game.js?v=wallet3').then(m=>{
+import('./game.js?v=guide1').then(m=>{
  const village=m.startGame({world,ring,sky,play,season:()=>current});
  // Star Run's code and styles load on the first press, keeping them out of the first load.
  let openRun=null,loading=false;
@@ -285,7 +285,7 @@ import('./game.js?v=wallet3').then(m=>{
 }).catch(e=>console.error(e));
 // The map loads on the guest's first key or tap, so it stays out of the first load (perf-budget.json). A first M opens it.
 let mapLoad=null;
-const loadMap=e=>{mapLoad??=import('./map.js?v=4').then(m=>{let map=m.mountMap(world,document.querySelector('.world'));if((e.key==='m'||e.key==='M')&&!document.querySelector('dialog[open]'))map.open();return map}).catch(err=>console.error(err))};
+const loadMap=e=>{mapLoad??=import('./map.js?v=5').then(m=>{let map=m.mountMap(world,document.querySelector('.world'));if((e.key==='m'||e.key==='M')&&!document.querySelector('dialog[open]'))map.open();return map}).catch(err=>console.error(err))};
 for(const t of ['keydown','pointerdown'])window.addEventListener(t,loadMap,{once:true,passive:true});
 for(const a of document.querySelectorAll('#fest a.kit'))a.onclick=e=>{e.preventDefault();$('fest').close();openMarket('new-life-frostlight-remix-kit')};
 // Ambient wind: a soft, slowly breathing bed of filtered noise once audio is unlocked.

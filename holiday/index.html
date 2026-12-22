@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101e27">
 <title>Frostlight Winter Festival | Bitdepth Audio</title>
 <meta name="description" content="A free winter music festival in a snowy village. Choose the next song, find a quiet place to breathe or light a candle. Everyone has a place here.">
@@ -23,16 +23,12 @@
 <meta name="twitter:image:alt" content="Illustrated snowy Frostlight Village beneath a teal aurora">
 <meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="holiday.css">
-<link rel="stylesheet" href="village.css?v=8">
+<link rel="stylesheet" href="village.css?v=9">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Frostlight Village","url":"https://bitdepth.audio/holiday/","gamePlatform":"Web browser","isAccessibleForFree":true}</script>
 <script>if (new URLSearchParams(location.hash.slice(1)).get('pass')) location.replace('pass.html'+location.hash)</script>
 <link rel="stylesheet" href="festival/style.css?v=6">
 </head>
 <body>
-<!-- sale-banner:start -->
-<div id="sale-banner" hidden style="background:#f4b740;color:#120c00;text-align:center;font:600 14px/1.4 Inter,system-ui,-apple-system,sans-serif;padding:9px max(14px, env(safe-area-inset-left, 0px))"><a href="https://shop.bitdepth.audio/discount/HOLIDAY25?redirect=%2Fcollections%2Fall&amp;utm_source=bitdepth.audio&amp;utm_medium=banner&amp;utm_campaign=holiday25" style="color:inherit;text-decoration:none">Holiday sale: 25% off everything. Code <strong>HOLIDAY25</strong>, ends Jan 1. <span style="text-decoration:underline;white-space:nowrap">Shop the sale →</span></a></div>
-<script>if(Date.now()<Date.parse("2027-01-02T06:59:00Z"))document.getElementById("sale-banner").hidden=false;</script>
-<!-- sale-banner:end -->
 <main class="world" aria-label="Frostlight Village">
 <canvas id="scene" aria-label="Walk with WASD, the arrow keys or a tap on the ground. Drag to look around."></canvas>
 <div class="world-title"><div class="eyebrow"><span class="pulse"></span> BITDEPTH AUDIO</div><h1>Frostlight Village</h1></div>
@@ -152,8 +148,8 @@
 </dialog>
 </main>
 <!-- Every module play.js needs before the first frame, so they load in one round trip (perf.test.mjs checks the list). -->
-<link rel="modulepreload" href="world.js?v=wallet4"><link rel="modulepreload" href="world-rules.js"><link rel="modulepreload" href="elves.js"><link rel="modulepreload" href="snowflakes.js"><link rel="modulepreload" href="season.js?v=1"><link rel="modulepreload" href="game.js?v=wallet3">
+<link rel="modulepreload" href="world.js?v=guide1"><link rel="modulepreload" href="world-rules.js"><link rel="modulepreload" href="elves.js"><link rel="modulepreload" href="snowflakes.js"><link rel="modulepreload" href="season.js?v=1"><link rel="modulepreload" href="game.js?v=guide1"><link rel="modulepreload" href="guide.js">
 <link rel="modulepreload" href="festival/stages.js?v=8"><link rel="modulepreload" href="festival/builders.js"><link rel="modulepreload" href="festival/replay.js?v=3">
-<script type="module" src="play.js?v=wallet4"></script>
+<script type="module" src="play.js?v=guide1"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "984f8078410a4974a9859e4779ce409d"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>

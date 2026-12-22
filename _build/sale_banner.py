@@ -29,21 +29,22 @@ SNIPPET = f"""{START}
 {STOP}
 """
 BLOCK = re.compile(re.escape(START) + r".*?" + re.escape(STOP) + r"\n?", re.S)
-# Pages that don't get the banner: the account page, the festival room, and anything
-# that isn't a page people read (redirects, the OBS overlay, search-console proofs).
-EXCLUDE_DIRS = ("dashboard", "holiday/festival")
+# Pages that don't get the banner: the account page, the Frostlight game and its sub-pages
+# (players there are often children; the sale shows in the game's Market, behind its
+# grown-up step), and anything that isn't a page people read (redirects, the OBS overlay,
+# search-console proofs).
+EXCLUDE_DIRS = ("dashboard", "holiday")
 EXCLUDE_FILES = ("holiday/broadcast-overlay.html", "googlef6eaf3604c16050c.html")
 
 
-def public_pages():
+def pages():
+    """Every page, and whether it gets the banner."""
     for p in sorted(REPO.rglob("*.html")):
         rel = p.relative_to(REPO)
         if any(part.startswith((".", "_")) for part in rel.parts):
             continue
         r = rel.as_posix()
-        if r in EXCLUDE_FILES or any(r.startswith(d + "/") for d in EXCLUDE_DIRS):
-            continue
-        yield p
+        yield p, not (r in EXCLUDE_FILES or any(r.startswith(d + "/") for d in EXCLUDE_DIRS))
 
 
 def is_redirect(txt: str) -> bool:
@@ -53,10 +54,10 @@ def is_redirect(txt: str) -> bool:
 def main():
     remove = "--remove" in sys.argv[1:]
     changed = 0
-    for p in public_pages():
+    for p, public in pages():
         txt = p.read_text()
         new = BLOCK.sub("", txt)
-        if not remove and not is_redirect(new):
+        if public and not remove and not is_redirect(new):
             new, n = re.subn(r"(<body\b[^>]*>\n?)", lambda m: m.group(1) + SNIPPET, new, count=1)
             if n != 1:
                 sys.exit(f"{p.relative_to(REPO)}: no <body> to put the sale banner after")
