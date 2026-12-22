@@ -1,0 +1,27 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {checkBudget, kind, PROFILES} from './perf.mjs';
+const budget = JSON.parse(readFileSync(new URL('./perf-budget.json', import.meta.url), 'utf8'));
+const ok = {profile: 'mobile', interactiveMs: 2500, fps: {village: 40, lake: 40, festival: 40}, firstLoad: {all: 80000, js: 30000}, errors: []};
+test('the budget has a limit for every profile the script measures', () => {
+ for (const name of Object.keys(PROFILES)) {
+  const lim = budget[name].limit;
+  assert.ok(lim.interactiveMs > 0 && lim.firstLoad.all > 0 && lim.firstLoad.js > 0);
+  assert.deepEqual(Object.keys(lim.fps).sort(), ['festival', 'lake', 'village']);
+ }
+});
+test('a result within its limits passes and one past any limit fails', () => {
+ assert.deepEqual(checkBudget(ok, budget), []);
+ assert.equal(checkBudget({...ok, interactiveMs: 99999}, budget).length, 1);
+ assert.match(checkBudget({...ok, fps: {...ok.fps, lake: 1}}, budget)[0], /lake 1 fps/);
+ assert.match(checkBudget({...ok, fps: {village: 40, festival: 40}}, budget)[0], /lake undefined fps/);
+ assert.match(checkBudget({...ok, firstLoad: {all: 999999, js: 1}}, budget)[0], /first-load all/);
+ assert.match(checkBudget({...ok, errors: ['TypeError']}, budget)[0], /page errors/);
+});
+test('JS and wasm count as script bytes', () => {
+ assert.equal(kind('/holiday/world.js'), 'js');
+ assert.equal(kind('/holiday/bloom-mini.wasm'), 'js');
+ assert.equal(kind('/holiday/festival/cells.mp4'), 'media');
+ assert.equal(kind('/holiday/festival/cells.jpg'), 'image');
+});
