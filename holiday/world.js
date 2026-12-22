@@ -158,7 +158,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  const NPC_LOOKS=[['Mira',{coat:'#526dbd',hat:'#e4eee6',scarf:'#ff889a',skin:'#9d6043'}],['Otto',{coat:'#d28a30',hat:'#287663',scarf:'#f7efd9',skin:'#f0bc91'}],['Juno',{coat:'#9c537e',hat:'#ffc25e',scarf:'#89e4cf',skin:'#673f31'}],['Pip',{coat:'#c44654',hat:'#383956',scarf:'#83bfea',skin:'#cd8f60'}],['Sven',{coat:'#338c80',hat:'#d24150',scarf:'#ffc25e',skin:'#ffe0bf'}]];
  const WAY=[[-3,0],[5,-2],[9,-4],[3,-10.5],[-6,-9.5],[-11,-4],[-14,3],[-4,9],[6,8],[13,2],[19,-6],[26,-6],[30,-12],[33,-2],[40,-3],[22,6],[12,-20],[-10,-20],[0,-24]];
  const npcs=NPC_LOOKS.map(([name,look],i)=>{let w=WAY[(i*4)%WAY.length];return {name,look,mesh:person(0,0,'player',look),x:w[0],z:w[1],to:(i*4+1)%WAY.length,h:0,walk:Math.random()*6,pause:0,wave:0}});
- let gotStars=new Set(),bursts=[],beacons=[],carrying=false,speedMul=1,trail=null,tick=null,trailT=0;
+ let gotStars=new Set(),bursts=[],beacons=[],waypoint=null,goals=[],carrying=false,speedMul=1,trail=null,tick=null,trailT=0;
  const carryMesh=(()=>{let a=faces.length;gift(0,0,'#c44654',false);return faces.splice(a).map(f=>({...f,pts:f.pts.map(p=>[p[0]*.5,p[1]*.5,p[2]*.5])}))})();
  // Three open pavilions on the south path.
  if(free)for(const [x,light,k] of [[6,'#72fbd4',0],[13,'#acd9ff',1],[20,'#ffd58b',2]]){
@@ -365,6 +365,8 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
    {let g=[];for(const st of STARS)if(!gotStars.has(st.i)){let tw=.75+.25*Math.sin(clock*3+st.i*1.7);g.push(st.x,1.25+hgt(st.x,st.z)+Math.sin(clock*2+st.i)*.18,st.z,1.6,1,.8,.42,.55*tw)}
     for(const b of balls)g.push(b.x,b.y,b.z,.7,.95,.98,1,.95);
     for(const be of beacons){let pul=.7+.3*Math.sin(clock*4+(be.ph||0));g.push(be.x,be.y??1.2,be.z,be.s||2,be.r,be.g,be.b,(be.a??.7)*pul)}
+    // Map waypoint: a mint column of light.
+    if(waypoint)for(let y=0;y<6;y++)g.push(waypoint.x,.5+y*1.2+hgt(waypoint.x,waypoint.z),waypoint.z,2.3-y*.22,.45,1,.85,.75*(.75+.25*Math.sin(clock*3-y)));
     for(const b of bursts){let k=b.t/1.1;g.push(b.x,b.y,b.z,b.s*(1-k*.5),b.r,b.g,b.b,Math.max(0,1-k))}
     if(g.length){gl.useProgram(glowP.p);camU(glowP);gl.uniform1f(glowP.u.D,dpr);gl.blendFunc(gl.ONE,gl.ONE);gl.bindBuffer(gl.ARRAY_BUFFER,glowBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g),gl.DYNAMIC_DRAW);
      gl.enableVertexAttribArray(glowP.a.a);gl.enableVertexAttribArray(glowP.a.c);gl.vertexAttribPointer(glowP.a.a,4,gl.FLOAT,false,32,0);gl.vertexAttribPointer(glowP.a.c,4,gl.FLOAT,false,32,16);gl.drawArrays(gl.POINTS,0,g.length/8);gl.disableVertexAttribArray(glowP.a.a);gl.disableVertexAttribArray(glowP.a.c)}}
@@ -408,7 +410,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  let markerHidden=points.map(()=>null),blockers=[],markW=[];
  const p0w=i=>{let el=marks[i],off=el.classList.contains('off');if(off)el.classList.remove('off');let v=el.offsetWidth;if(off)el.classList.add('off');return markW[i]=v||p0wGuess(i)};
  const p0wGuess=i=>points[i][3].length*8+26,p5=i=>points[i][5];
- function measureHud(){let b=canvas.getBoundingClientRect();blockers=[...canvas.parentElement.querySelectorAll('.g-badge,.g-mission:not([hidden]),.g-menu,.quest-tracker,.game-controls,.hud-actions,.world-title h1,.world-bottom>*:not(.faded)')].map(e=>{let r=e.getBoundingClientRect();return [r.left-b.left-50,r.top-b.top-6,r.right-b.left+50,r.bottom-b.top+36]}).filter(r=>r[2]-r[0]>100)}
+ function measureHud(){let b=canvas.getBoundingClientRect();blockers=[...canvas.parentElement.querySelectorAll('.g-badge,.g-mission:not([hidden]),.map-mini,.map-arrow:not([hidden]),.g-menu,.quest-tracker,.game-controls,.hud-actions,.world-title h1,.world-bottom>*:not(.faded)')].map(e=>{let r=e.getBoundingClientRect();return [r.left-b.left-50,r.top-b.top-6,r.right-b.left+50,r.bottom-b.top+36]}).filter(r=>r[2]-r[0]>100)}
  function draw(t){
   raf=0;if(!visible||document.hidden)return;
   let dt=last?Math.min(.05,(t-last)/1000):0.016;last=t;clock+=dt;easeWeather(dt);
@@ -567,7 +569,14 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   stars:{total:STARS.length,get count(){return gotStars.size}},
   setStars(ids){gotStars=new Set((ids||[]).filter(i=>i>=0&&i<STARS.length))},
   celebrate(on=true){celebrating=on},
-  setBeacons(list){beacons=list||[]},setCarry(on){carrying=!!on},setSpeed(m){speedMul=m||1},setTrail(rgb){trail=rgb||null},onTick(cb){tick=cb},
+  setBeacons(list){beacons=list||[]},
+  // Map support: the waypoint column, mission goals, open quests, remaining stars and the camera's ground direction.
+  setWaypoint(p){waypoint=p?{x:Math.max(-24,Math.min(maxX(),+p.x)),z:Math.max(-30,Math.min(20,+p.z))}:null;return waypoint},get waypoint(){return waypoint},
+  setGoals(list){goals=list||[]},get goals(){return goals},
+  get quests(){return ['santa','hall','gift'].filter(k=>!done.has(k)).map(k=>{let p=points.find(v=>v[4]===k);return {kind:'quest',label:quest.querySelector('[data-quest="'+k+'"]').textContent.slice(2),x:p[0],z:p[1]}})},
+  starsLeft(){return STARS.filter(st=>!gotStars.has(st.i))},
+  get view(){let m=Math.hypot(C.forward[0],C.forward[2])||1;return [C.forward[0]/m,C.forward[2]/m]},
+  setCarry(on){carrying=!!on},setSpeed(m){speedMul=m||1},setTrail(rgb){trail=rgb||null},onTick(cb){tick=cb},
   burst(x,z,rgb=[1,.8,.4],n=30){for(let k=0;k<n;k++){let a=Math.random()*Math.PI*2,u=Math.random()*2-1,r=Math.sqrt(1-u*u),s=2+Math.random()*3;bursts.push({x,y:1.4,z,vx:r*Math.cos(a)*s,vy:u*s+2,vz:r*Math.sin(a)*s,t:0,s:.35+Math.random()*.3,r:rgb[0],g:rgb[1],b:rgb[2]})}},
   get velocity(){return Math.hypot(vel.x,vel.z)},
   get facing(){let f=firstPerson||overview?[Math.sin(yaw),-Math.cos(yaw)]:[C.forward[0],C.forward[2]],m=Math.hypot(...f)||1;return [f[0]/m,f[1]/m]},

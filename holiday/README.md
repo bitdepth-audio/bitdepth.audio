@@ -60,6 +60,16 @@ Before opening uploads to the public, add authenticated access, rate limits,
 content scanning and a retention policy. The included endpoint is disabled by
 default. A Box token and folder have not been configured.
 
+## Village map
+
+`map.js` adds a minimap in the top right corner and a full map that opens with M or a tap on the minimap.
+It shows landmarks, the player, villagers, the star shards still to find, mission goals (`world.setGoals`
+from game.js) and open village quests. A tap on the map or a place in the list sets a waypoint: a mint
+column of light in the world plus an arrow chip that points from the camera's view. Reaching it clears it.
+Esc, M or a tap outside closes the map. The canvas has a spoken description and every place is also a
+button. The minimap repaints four times a second from a cached base layer; `node --test` covers the
+coordinate, direction and description helpers.
+
 ## Rendering
 
 `world.js` renders the village with WebGL: one static vertex buffer with baked per-face lighting, a depth
