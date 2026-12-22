@@ -106,3 +106,17 @@ resolves from the working directory: `npm i --no-save playwright && npx
 playwright install chromium`. Without a GPU, WebGL goes through SwiftShader, so
 fps numbers measure the machine more than the game, and the fps limits only
 catch a stall.
+
+A guest lands straight in the world: the script also fails when a modal dialog
+or an alert is open from navigation until the page settles (`blocking` in the
+budget). The first thing to do is shown, not asked: a big arrow over the nearest
+star shard, then over Santa, walks the player there when tapped (`pointAt` in
+game.js, tested in `game.test.mjs`).
+
+What keeps the first load small and fast: the festival video's poster
+(`cells.jpg`) loads when the party stage opens, not with the village.
+`index.html` modulepreloads every module that play.js needs before the first
+frame, so the module graph arrives in one round trip instead of four. If you add
+or rename an import, or change its `?v=`, update the list too: `perf.test.mjs`
+fails when the two differ. Touch screens draw the WebGL canvas at no more than
+1.5x, and the frame loop allocates no arrays.

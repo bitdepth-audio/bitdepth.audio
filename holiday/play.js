@@ -1,4 +1,4 @@
-import {createWorld} from './world.js?v=festival6';
+import {createWorld} from './world.js?v=xmas1';
 import {mountFestival} from './festival/stages.js?v=6';
 import {watchSeason,fireworkGain} from './season.js?v=1';
 const $=id=>document.getElementById(id);
@@ -199,7 +199,7 @@ world.onBoom(distance=>{
   src.connect(lp).connect(g).connect(ctx.destination);src.start(t);src.stop(t+1);
  }catch{}
 });
-import('./game.js?v=7').then(m=>m.startGame({world,ring,sky,play,season:()=>current})).catch(e=>console.error(e));
+import('./game.js?v=xmas1').then(m=>m.startGame({world,ring,sky,play,season:()=>current})).catch(e=>console.error(e));
 // Ambient wind: a soft, slowly breathing bed of filtered noise once audio is unlocked.
 const festival=mountFestival(world,()=>{
  first=false;song.pause();muted=true;
