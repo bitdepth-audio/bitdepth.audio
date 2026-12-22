@@ -1,5 +1,6 @@
 // Frostlight game layer: a guided start, gift deliveries, ice races, sparks, levels, unlocks and achievements.
 // Everything is free and saved on this device.
+import {store} from './store.js';
 const KEY='frostlight-progress-v1';
 const DEST=[
  {name:'the Lodge',x:0,z:-11},{name:'the Music Hall',x:16,z:-9.2},{name:'the Studio',x:-17,z:-8.2},{name:'the Snow friend',x:7,z:-6.2},
@@ -61,13 +62,28 @@ export function pointAt(s,m={top:150,side:44,bottom:130}){
  return {on:false,x:cx+dx*t,y:cy+dy*t,angle:Math.atan2(dy,dx)};
 }
 
+// Two tabs playing at once: counts and bests never go backwards, achievements and gold trails add up, the rest
+// is the newest write's, and the save keeps the first id it stored.
+const GROW=['sleds','xp','sparks','gifts','bestStreak','races','dist','iceDist','frenzies','bestFrenzy','dailyDays','villagerGifts','topSled','xmasGift','tutorial'];
+export function mergeProgress(stored,mine){
+ if(!stored||typeof stored!=='object')return {...mine};
+ const m={...stored,...mine};
+ for(const k of GROW)if(typeof stored[k]==='number'&&typeof mine[k]==='number')m[k]=Math.max(stored[k],mine[k]);
+ m.goldRuns=(stored.goldRuns|0)|(mine.goldRuns|0);m.flawless=!!(stored.flawless||mine.flawless);
+ m.ach=[...new Set([...(Array.isArray(stored.ach)?stored.ach:[]),...(Array.isArray(mine.ach)?mine.ach:[])])];
+ if(stored.bestLap>0&&!(mine.bestLap>0&&mine.bestLap<stored.bestLap))m.bestLap=stored.bestLap;
+ if(stored.id)m.id=stored.id;
+ return m;
+}
+
 export function startGame({world,ring,sky,play,season=()=>null}){
  const $=id=>document.getElementById(id),worldEl=document.querySelector('.world');
   let p={sleds:0,goldRuns:0,flawless:false,xp:0,sparks:0,stars:0,gifts:0,streak:0,bestStreak:0,races:0,bestLap:0,dist:0,iceDist:0,ach:[],trail:null,tutorial:0,frenzies:0,bestFrenzy:0,daily:null,dailyDays:0,villagerGifts:0,topSled:0,id:'',name:'',xmasGift:0};
- try{Object.assign(p,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
+ Object.assign(p,store.get(KEY,{}));
  if(!p.id)p.id=Math.random().toString(36).slice(2,12)+Date.now().toString(36);if(!p.name)p.name='Wanderer '+p.id.slice(0,4).toUpperCase();
  p.stars=world.stars.count;p.starTotal=world.stars.total;
- let saveT=0;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(p))}catch{}};
+ let saveT=0;const save=()=>{store.update(KEY,s=>mergeProgress(s,p))};
+ store.on(KEY,v=>{Object.assign(p,mergeProgress(v,p),{stars:world.stars.count,starTotal:world.stars.total});drawBadge()});
  const el=(t,c,txt)=>{let e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
 
  // HUD: level badge (top left), mission card (top centre), menu (top right).

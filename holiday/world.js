@@ -1,6 +1,7 @@
 import {elfTeam,guideElves} from './elves.js';
 import {makeWorldRules} from './world-rules.js';
 import {sleighProgress} from './season.js?v=1';
+import {store} from './store.js';
 // Frostlight Village: a compact scene graph rendered with WebGL (Canvas 2D fallback).
 export function createWorld(canvas, markerRoot, interact, free = false) {
  const elves=free?elfTeam():[];
@@ -511,7 +512,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  // little visible gain); Low draws at up to 1x with half the snow. Either way the render scale steps down while
  // frames run over budget (30 fps on touch screens, 60 on desktop) and back up once they fit; at the bottom of
  // its range, the snow halves too.
- let quality='high';try{if(localStorage.getItem('frostlight-quality')==='low')quality='low'}catch{}
+ let quality=store.get('frostlight-quality')==='low'?'low':'high';
  const budget=coarse?1000/30:1000/60;
  let topDpr=1,floorDpr=1,lite=false,over=0,under=0,upWait=3000,lastUp=-1e9;
  function scaleRange(){let d=devicePixelRatio||1;topDpr=!renderer||renderer.gl?Math.min(d,quality==='low'?1:coarse?1.5:2):Math.min(d,1.5);floorDpr=Math.min(topDpr,quality==='low'?.5:.75);dpr=topDpr;lite=quality==='low';over=under=0}
@@ -521,7 +522,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   else if(ms<budget*1.1){over=Math.max(0,over-ms);if((under+=ms)>upWait){under=0;if(lite&&quality!=='low')lite=false;else if(dpr<topDpr-.01){dpr=Math.min(topDpr,dpr/.85);lastUp=now;resize()}}}
   else under=0;
  }
- function setQuality(q){quality=q==='low'?'low':'high';try{localStorage.setItem('frostlight-quality',quality)}catch{}scaleRange();resize();syncQuality()}
+ function setQuality(q){quality=q==='low'?'low':'high';store.set('frostlight-quality',quality);scaleRange();resize();syncQuality()}
  // In a worker the canvas is the worker's: the frame carries its size.
  function resize(){let r=canvas.getBoundingClientRect();w=r.width;h=r.height;cw=Math.round(w*dpr);ch=Math.round(h*dpr);if(!early&&(canvas.width!==cw||canvas.height!==ch)){canvas.width=cw;canvas.height=ch}}
  new ResizeObserver(resize).observe(canvas);resize();start();

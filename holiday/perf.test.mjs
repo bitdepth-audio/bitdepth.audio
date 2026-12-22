@@ -56,7 +56,7 @@ test('index.html preloads the whole module graph play.js starts with, and nothin
 });
 test('the festival dialog, its replay, the arcade and the starlings load with the festival, not with the village', () => {
  const names = [...startGraph().seen].map(h => new URL(h).pathname.replace(/^.*\/holiday\//, ''));
- assert.ok(names.includes('festival/stages.js'));
+ assert.ok(names.includes('festival/stages.js') && names.includes('store.js'));
  for (const lazy of ['festival/room.js', 'festival/replay.js', 'festival/arcade.js', 'festival/flock.js']) assert.ok(!names.includes(lazy), lazy);
 });
 test('hotFunctions ranks self time and leaves out idle', () => {

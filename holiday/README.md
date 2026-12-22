@@ -132,6 +132,26 @@ show lights the lake, snow falls heavier, and every player finds one wrapped gif
 this device). Finale fireworks make a soft low boom only when music is on, scaled by its volume and distance from the lake.
 From Dec 26 the copy is "Winter Festival" with a countdown to New Year. `node --test` fakes Date for each window.
 
+## Saves
+
+The game keeps everything it saves on the device in one IndexedDB store
+(`store.js`, database `frostlight`): progress and achievements, star shards,
+the snowflake wallet, the outfit, Star Run and arcade bests, the High/Low
+setting and the map waypoint. It opens before the game starts, takes one
+transaction, and the game then reads from memory. On the first visit after this
+change it moves the old localStorage saves in and removes them. Writes batch
+(400 ms, or at once for a star or a trade). When a page is hidden or closed,
+its unsaved values are also written to localStorage as a journal, because a
+browser may drop the transaction of a page that is going away; the next visit
+takes the journal in. Every write is a function of the stored value that runs
+again inside the transaction, so two tabs open at once add to each other's
+saves rather than overwriting them (stars and achievements merge, counts and
+bests never go backwards, a snowflake can't be spent twice). Other tabs pick
+the change up over a BroadcastChannel. Without IndexedDB, or if it takes more
+than 1.5 s to open, the same keys stay in localStorage; failing that, they last
+for the page. `store.test.mjs` covers the migration, the batching, two tabs,
+the journal and the fallbacks.
+
 ## Performance budget
 
 `node holiday/perf.mjs` serves the site locally (gzip as GitHub Pages serves it)
@@ -244,3 +264,7 @@ That is 0.9 KB under the 83 KB target.
 Splitting the festival (festival/room.js loads on first open, with its replay
 player) takes 6.9 KB off the first load: 75.2 KB all and 55.1 KB script, against
 82.1 KB and 62.0 KB, one request fewer. The limits are now 75900/55700 B.
+
+The IndexedDB store (store.js, see Saves) adds 2.8 KB back: 78.0 KB all and
+57.9 KB script, so the limits are now 78700/58500 B, 34% under the 118.7 KB
+first load this budget started from.

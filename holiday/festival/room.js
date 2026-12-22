@@ -41,7 +41,7 @@ export function festivalRoom(world,quiet){
  $('fPlay').onclick=()=>playing?pause():play();
  // The arcade and the starlings load when the festival first opens, not with the village.
  let games=null,extras=null;
- const loadExtras=()=>extras??=Promise.all([import('./arcade.js?v=1'),import('./flock.js')]).then(([a,f])=>{
+ const loadExtras=()=>extras??=Promise.all([import('./arcade.js?v=2'),import('./flock.js')]).then(([a,f])=>{
   games=a.arcade({world,music:song,startSong:play});f.starlings($('fFlock'));return games;
  });
  $('peaPlay').onclick=e=>loadExtras().then(g=>g.open(e));

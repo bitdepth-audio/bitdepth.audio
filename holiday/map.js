@@ -2,6 +2,7 @@
 // star shards, goals and a waypoint that the world marks with a column of light and the HUD with an arrow.
 // North is -z. The minimap repaints four times a second from a cached base layer; nothing here runs per frame
 // except the waypoint arrow, which only writes when its angle or distance changes.
+import {store} from './store.js';
 export const AREA={x0:-26,x1:49,z0:-32,z1:22};
 const WALK={x0:-24,x1:47,z0:-30,z1:20};
 // x,z is a spot the player can stand on (a door, a stage front); box is a building footprint.
@@ -119,6 +120,7 @@ export function mountMap(world,root){
   $('.map-way').hidden=!way;lastA=lastD=null;arrow.hidden=!way;if(way&&!was)steer();
   let msg=way?'Waypoint set: '+way.name+', '+away(world.position,way)+'. Follow the arrow and the mint light.':'Waypoint cleared.';
   $('#mapNote').textContent=msg;if(dlg.open)lists();
+  store.set('frostlight-waypoint',way&&{x:way.x,z:way.z,name:way.name});
  }
  function row(list,label,detail,fn,extra){let li=el('li'),b=el('button',null,label);b.append(el('small',null,detail));b.onclick=fn;li.append(b);if(extra)li.append(extra);list.append(li)}
  function lists(){
@@ -143,6 +145,8 @@ export function mountMap(world,root){
   if(e.key!=='m'&&e.key!=='M'||e.repeat||e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable)return;
   if(dlg.open){e.preventDefault();dlg.close()}else if(!document.querySelector('dialog[open]')){e.preventDefault();open()}
  });
+ // The waypoint stays set across visits.
+ {let w=store.get('frostlight-waypoint');if(w&&isFinite(w.x)&&isFinite(w.z))setWay({x:+w.x,z:+w.z,name:String(w.name||'your waypoint')})}
  update();
  return {open,setWaypoint:setWay,get waypoint(){return way}};
 }
