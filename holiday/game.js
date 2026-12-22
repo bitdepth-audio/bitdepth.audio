@@ -13,6 +13,8 @@ const LEVELS=[0,40,110,210,340,500,700,940,1220,1540,1900,2300,2750,3250,3800,44
 const TITLES=['Snow Wanderer','Lantern Lighter','Gift Runner','Ice Glider','Bell Ringer','Star Seeker','Frost Courier','Aurora Chaser','Lake Legend','Village Hero','Northern Light','Midwinter Master','Snow Sovereign','Starlight Sage','Frostlight Legend','Polar Phenomenon','Winter Wizard','Eternal Snowfall','Cosmic Skater','Keeper of Frostlight'];
 const UNLOCKS={2:'Sparkle trail',3:'Swift boots (+10% speed)',4:'Rose trail',5:'Firework launcher',6:'Mint trail',7:'Racing skates (+20% speed)',8:'Aurora trail',10:'Golden trail',12:'Comet boots (+30% speed)',15:'Rainbow trail'};
 const TRAILS=[[2,'Sparkle',[1,.85,.5]],[4,'Rose',[1,.5,.65]],[6,'Mint',[.5,1,.85]],[8,'Aurora',[.55,.7,1]],[10,'Golden',[1,.75,.25]],[15,'Rainbow','rainbow']];
+// The Christmas gift: a candy-cane trail, kept for good once unwrapped.
+const GIFT_TRAIL=[0,'Candy cane','candy'],PRESENT={x:1.5,z:-1.5};
 const ACH=[
  ['first-star','First light','Find a star shard',p=>p.stars>=1],
  ['ten-stars','Stargazer','Find 10 star shards',p=>p.stars>=10],
@@ -43,9 +45,22 @@ function today(){let d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-
 function dailyFor(date){let h=0;for(const c of date)h=(h*31+c.charCodeAt(0))>>>0;let pool=DAILY.slice(),out=[];while(out.length<3){h=(h*1664525+1013904223)>>>0;out.push(pool.splice(h%pool.length,1)[0])}return out}
 function level(xp){let l=1;for(let i=1;i<LEVELS.length;i++)if(xp>=LEVELS[i])l=i+1;return l}
 
-export function startGame({world,ring,sky,play}){
+// Where the "go here" pointer sits for a target at screen point s (world.screen): over the target
+// when it is on screen, else on the screen edge toward it. m: margins kept clear of the HUD.
+export function pointAt(s,m={top:150,side:44,bottom:130}){
+ let {x,y,d,w,h}=s;
+ if(d>1&&x>=m.side&&x<=w-m.side&&y>=m.top&&y<=h-m.bottom)return {on:true,x,y,angle:Math.PI/2};
+ let cx=w/2,cy=(m.top+h-m.bottom)/2,dx=x-cx,dy=y-cy;
+ // Behind the camera the projection flips: point the other way, and down toward the player.
+ if(d<=0){dx=-dx;dy=Math.abs(dy)+h}
+ let t=Math.min(dx?(w/2-m.side)/Math.abs(dx):Infinity,dy?(dy>0?h-m.bottom-cy:cy-m.top)/Math.abs(dy):Infinity);
+ if(!isFinite(t))t=0;
+ return {on:false,x:cx+dx*t,y:cy+dy*t,angle:Math.atan2(dy,dx)};
+}
+
+export function startGame({world,ring,sky,play,season=()=>null}){
  const $=id=>document.getElementById(id),worldEl=document.querySelector('.world');
- let p={xp:0,sparks:0,stars:0,gifts:0,streak:0,bestStreak:0,races:0,bestLap:0,dist:0,iceDist:0,ach:[],trail:null,tutorial:0,frenzies:0,bestFrenzy:0,daily:null,dailyDays:0,villagerGifts:0,topSled:0,id:'',name:''};
+ let p={xp:0,sparks:0,stars:0,gifts:0,streak:0,bestStreak:0,races:0,bestLap:0,dist:0,iceDist:0,ach:[],trail:null,tutorial:0,frenzies:0,bestFrenzy:0,daily:null,dailyDays:0,villagerGifts:0,topSled:0,id:'',name:'',xmasGift:0};
  try{Object.assign(p,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
  if(!p.id)p.id=Math.random().toString(36).slice(2,12)+Date.now().toString(36);if(!p.name)p.name='Wanderer '+p.id.slice(0,4).toUpperCase();
  p.stars=world.stars.count;p.starTotal=world.stars.total;
@@ -83,13 +98,13 @@ export function startGame({world,ring,sky,play}){
  }
  function applyUnlocks(){
   let l=level(p.xp);world.setSpeed(l>=12?1.3:l>=7?1.2:l>=3?1.1:1);
-  let have=TRAILS.filter(t=>l>=t[0]);
+  let have=TRAILS.filter(t=>l>=t[0]).concat(p.xmasGift?[GIFT_TRAIL]:[]);
   if(!p.trail&&have.length)p.trail=have[have.length-1][1];
   let t=have.find(x=>x[1]===p.trail);
-  world.setTrail(t?(t[2]==='rainbow'?null:t[2]):null);rainbow=t&&t[2]==='rainbow';
+  world.setTrail(t&&typeof t[2]!=='string'?t[2]:null);pattern=t&&typeof t[2]==='string'?t[2]:null;
   fwBtn.hidden=l<5;
  }
- let rainbow=false,hue=0;
+ let pattern=null,hue=0;
  function checkAch(){
   for(const [id,name,desc,test] of ACH)if(!p.ach.includes(id)&&test(p)){p.ach.push(id);save();setTimeout(()=>{popText('🏆 '+name+' · '+desc,'ach');ring([784,988,1175,1568])},1600)}
  }
@@ -123,7 +138,7 @@ export function startGame({world,ring,sky,play}){
    let lab=el('label','g-namelab','Your name ');lab.append(nm);dlg.append(h,lab,el('div','g-board'));renderBoard();scores()}
   // Trails.
   let tr=el('div','g-trails');tr.append(el('h3',null,'Trails'));
-  for(const [lv,name,c] of TRAILS){let b=el('button',p.trail===name?'on':'',(l>=lv?'':'🔒 ')+name+(l>=lv?'':' · Lv '+lv));b.disabled=l<lv;b.onclick=()=>{p.trail=p.trail===name?'none':name;save();applyUnlocks();renderProgress()};tr.append(b)}
+  for(const [lv,name,c] of TRAILS.concat(p.xmasGift?[GIFT_TRAIL]:[])){let b=el('button',p.trail===name?'on':'',(l>=lv?'':'🔒 ')+(c==='candy'?'🎁 ':'')+name+(l>=lv?'':' · Lv '+lv));b.disabled=l<lv;b.onclick=()=>{p.trail=p.trail===name?'none':name;save();applyUnlocks();renderProgress()};tr.append(b)}
   dlg.append(tr);
   let ul=el('div','g-next');let nextLv=Object.keys(UNLOCKS).map(Number).find(n=>n>l);if(nextLv)ul.textContent='Next unlock at level '+nextLv+': '+UNLOCKS[nextLv];dlg.append(ul);
   let ach=el('ul','g-ach');for(const [id,name,desc] of ACH){let li=el('li',p.ach.includes(id)?'got':'');li.append(el('b',null,(p.ach.includes(id)?'🏆 ':'○ ')+name),el('span',null,desc));ach.append(li)}
@@ -139,8 +154,8 @@ export function startGame({world,ring,sky,play}){
  function setMission(html,timer){mission.innerHTML=html;mission.classList.toggle('timed',!!timer);mission.hidden=!html}
  const step=()=>p.stars<1?0:p.gifts<1?1:p.races<1?2:3;
  function tutorial(){p.tutorial=step();
-  if(p.tutorial===0)setMission('<b>✦ Grab the glowing star</b><span>Click the snow or use WASD to walk</span>');
-  else if(p.tutorial===1)setMission('<b>🎅 Santa needs a helper</b><span>Walk over to Santa for your first delivery</span>');
+  if(p.tutorial===0)setMission('<b>✦ Grab the glowing star</b><span>'+(touch?'Tap the big arrow, or tap the snow to walk':'Click the big arrow, or walk with the arrow keys')+'</span>');
+  else if(p.tutorial===1)setMission('<b>🎅 Santa needs a helper</b><span>'+(touch?'Tap the big arrow':'Click the big arrow')+' to walk over to Santa</span>');
   else if(p.tutorial===2)setMission('<b>⛸ Try the ice race</b><span>Head east to the Frozen Lake and skate into the gold ring</span>');
   else setMission('');
  }
@@ -148,6 +163,7 @@ export function startGame({world,ring,sky,play}){
   let b=[];
   if(job){let d=job.t;for(let y=0;y<6;y++)b.push({x:d.x,y:.6+y*1.1,z:d.z,s:2.4-y*.25,r:1,g:.78,b:.35,a:.75,ph:y})}
   else b.push({x:SANTA.x,y:3.2,z:SANTA.z,s:1.6,r:1,g:.45,b:.45,a:.6});
+  if(present)for(let y=0;y<4;y++)b.push({x:PRESENT.x,y:1.4+y*1.1,z:PRESENT.z,s:2-y*.3,r:1,g:.4,b:.45,a:.6,ph:y});
   if(frenzy)for(const w of frenzy.wisps)b.push({x:w.x,y:w.y,z:w.z,s:2.6,r:w.c[0],g:w.c[1],b:w.c[2],a:.95,ph:w.ph});
   else if(!job&&!race)b.push({x:SNOWMAN.x,y:2.8,z:SNOWMAN.z-1.6,s:1.5,r:.55,g:.9,b:1,a:.6});
   if(race){let r=RING[race.next%RING.length];b.push({x:r.x,y:1,z:r.z,s:3.4,r:.5,g:1,b:.85,a:.9});let n=RING[(race.next+1)%RING.length];b.push({x:n.x,y:1,z:n.z,s:2,r:.5,g:1,b:.85,a:.35})}
@@ -199,12 +215,33 @@ const touch=matchMedia('(pointer: coarse)').matches;
  const throwBtn=el('button','g-throw','❄');throwBtn.setAttribute('aria-label','Throw a snowball');worldEl.append(throwBtn);
  throwBtn.onpointerdown=e=>{e.preventDefault();aimThrow()};
  window.addEventListener('keydown',e=>{if((e.code==='Space'||e.key==='f'||e.key==='F')&&!e.repeat&&!document.querySelector('dialog[open]')&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();aimThrow()}});
+ // The first things to do: a big arrow over the nearest star, then over Santa. Tap it to walk there.
+ const point=el('button','g-point');point.hidden=true;
+ const arrow=el('span','g-arrow','➜'),pointLabel=el('span','g-plabel');arrow.setAttribute('aria-hidden','true');point.append(arrow,pointLabel);worldEl.append(point);
+ let pointT=1,pointFor=null,pointKey='';
+ point.onclick=()=>{if(!pointFor)return;world.goTo(pointFor.x,pointFor.z);world.say(pointFor.say)};
+ function guide(dt){
+  if((pointT+=dt)<.1)return;pointT=0;
+  let st=job||race||frenzy?3:step(),n=st===0?world.nearestStar():null;
+  pointFor=n?{x:n.x,z:n.z,y:1.9,label:'Star',aria:'Walk to the nearest star',say:'✦ Off to the star!'}
+   :st===1?{x:SANTA.x+1.2,z:SANTA.z+1.2,y:3.4,label:'Santa',aria:'Walk to Santa',say:'🎅 Off to see Santa!'}:null;
+  let s=pointFor&&!worldEl.classList.contains('menu-open')&&!document.querySelector('dialog[open]')&&world.screen(pointFor.x,pointFor.y,pointFor.z);
+  if(!s||!s.w){if(!point.hidden)point.hidden=true;return}
+  let at=pointAt(s);
+  if(point.hidden)point.hidden=false;
+  if(pointKey!==pointFor.label){pointKey=pointFor.label;pointLabel.textContent=pointFor.label;point.setAttribute('aria-label',pointFor.aria)}
+  point.classList.toggle('edge',!at.on);
+  point.style.transform='translate3d('+at.x.toFixed(0)+'px,'+at.y.toFixed(0)+'px,0) translate(-50%,'+(at.on?'-100%':'-50%')+')';
+  arrow.style.transform='rotate('+at.angle.toFixed(2)+'rad)';
+ }
  let lastPos=null,sledPop=false;
  world.onTick(({x,z,speed,ice,sled,dt})=>{
+  guide(dt);
   if(sled&&speed>(p.topSled||0)){p.topSled=speed;if(speed>8&&!sledPop){sledPop=true;popText('Wheee! '+speed.toFixed(1)+' m/s')}}if(!sled)sledPop=false;
   let jumped=false;if(lastPos){let d=Math.hypot(x-lastPos.x,z-lastPos.z);if(d<3){p.dist+=d;if(ice)p.iceDist+=d;if(d>0)bump('walk800',d);if(ice&&d>0)bump('skate300',d)}else jumped=true}lastPos={x,z};
   if(jumped&&race){race=null;popText('Race cancelled · no shortcuts!','miss');beacons()}
-  if(rainbow&&speed>1.2){hue=(hue+dt*.6)%1;let c=[.5+.5*Math.cos(6.28*hue),.5+.5*Math.cos(6.28*(hue-.33)),.5+.5*Math.cos(6.28*(hue-.67))];world.setTrail(c)}
+  if(pattern&&speed>1.2){hue=(hue+dt*.6)%1;let w=.5+.5*Math.sin(hue*25.1);world.setTrail(pattern==='candy'?[1,.25+.75*w,.3+.7*w]:[.5+.5*Math.cos(6.28*hue),.5+.5*Math.cos(6.28*(hue-.33)),.5+.5*Math.cos(6.28*(hue-.67))])}
+  if(present&&Math.hypot(x-PRESENT.x,z-PRESENT.z)<1.6)unwrap();
   // Deliveries.
   if(!job&&!race&&Math.hypot(x-SANTA.x,z-SANTA.z)<2.4&&!startJob.cool){startJob();startJob.cool=true}
   if(Math.hypot(x-SANTA.x,z-SANTA.z)>4)startJob.cool=false;
@@ -271,7 +308,25 @@ const touch=matchMedia('(pointer: coarse)').matches;
   if(p.tutorial===0){p.tutorial=1;save()}
   earn(e.detail.count>=e.detail.total?100:8,e.detail.count>=e.detail.total?'Every star found!':'Star shard '+e.detail.count+'/'+e.detail.total);
  });
- drawBadge();applyUnlocks();beacons();tutorial();checkAch();
+ // Christmas Eve 5 pm to the end of Christmas Day: one wrapped gift for every player in the village.
+ let present=false;
+ const giftBtn=el('button','g-gift','🎁 Open your gift');giftBtn.hidden=true;worldEl.append(giftBtn);
+ giftBtn.onclick=()=>unwrap();
+ function offerGift(s){
+  let due=!!s?.finale&&p.xmasGift!==s.year;
+  if(due===present)return;
+  present=due;world.setPresent(due?PRESENT:null);giftBtn.hidden=!due;beacons();
+  if(due)setTimeout(()=>popText('🎁 A wrapped gift is waiting for you in the square','big'),2500);
+ }
+ function unwrap(){
+  let s=season();if(!present||!s?.finale)return;
+  p.xmasGift=s.year;p.trail=GIFT_TRAIL[1];save();present=false;
+  world.setPresent(null);giftBtn.hidden=true;world.burst(PRESENT.x,PRESENT.z,[1,.4,.45],50);world.burst(PRESENT.x,PRESENT.z,[1,1,1],30);
+  ring([784,988,1175,1568]);applyUnlocks();beacons();
+  popText('🎁 You unwrapped a Candy cane trail! It’s yours to keep','big');
+ }
+ window.addEventListener('frostlight-season',e=>offerGift(e.detail));
+ drawBadge();applyUnlocks();beacons();tutorial();checkAch();offerGift(season());
  // Title fades away once you start moving.
  setTimeout(()=>worldEl.classList.add('title-gone'),6000);
  window.addEventListener('pagehide',save);

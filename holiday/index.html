@@ -23,10 +23,10 @@
 <meta name="twitter:image:alt" content="Illustrated snowy Frostlight Village beneath a teal aurora">
 <meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="holiday.css">
-<link rel="stylesheet" href="village.css?v=8">
+<link rel="stylesheet" href="village.css?v=9">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Frostlight Village","url":"https://bitdepth.audio/holiday/","gamePlatform":"Web browser","isAccessibleForFree":true}</script>
 <script>if (new URLSearchParams(location.hash.slice(1)).get('pass')) location.replace('pass.html'+location.hash)</script>
-<link rel="stylesheet" href="festival/style.css?v=5">
+<link rel="stylesheet" href="festival/style.css?v=6">
 </head>
 <body>
 <main class="world" aria-label="Frostlight Village">
@@ -69,6 +69,7 @@
  <div class="f-top"><div><b>FROSTLIGHT  /  WINTER FESTIVAL</b>
  <h2 id="festTitle">A place by the fire</h2></div><button id="fLeave" aria-label="Return to the village">×</button></div>
  <p class="welcome">Feeling lost or left out? There’s a spot for you here. Come alone or bring a friend. No ticket or account needed.</p>
+ <p id="fSeason" hidden></p>
  <nav aria-label="Festival stages"><button data-stage="party">♫ Party</button><button data-stage="meditate">◯ Meditate</button><button data-stage="pray">✧ Pray</button></nav>
  <div id="peaLaunch">
   <svg viewBox="0 0 126 100" width="94" aria-hidden="true">
@@ -87,7 +88,7 @@
   <div id="peaKeys"></div><div id="peaHint" role="status"></div>
  </section>
  <section id="fScene">
-  <video id="fFilm" playsinline muted loop preload="none" poster="festival/cells.jpg" aria-hidden="true"></video>
+  <video id="fFilm" playsinline muted loop preload="none" aria-hidden="true"></video>
   <canvas id="fFlock" aria-hidden="true"></canvas><div class="orb" aria-hidden="true"></div><div class="f-flames" aria-hidden="true"></div>
   <div class="f-label"><small id="fStage"></small><h3 id="fName"></h3><span id="fDesc"></span></div>
  </section>
@@ -133,5 +134,8 @@
  <p id="fNote" role="status"></p>
 </dialog>
 </main>
-<script type="module" src="play.js?v=map1"></script>
+<!-- Every module play.js needs before the first frame, so they load in one round trip (perf.test.mjs checks the list). -->
+<link rel="modulepreload" href="world.js?v=map2"><link rel="modulepreload" href="world-rules.js"><link rel="modulepreload" href="season.js?v=1"><link rel="modulepreload" href="game.js?v=map2"><link rel="modulepreload" href="map.js?v=1">
+<link rel="modulepreload" href="festival/stages.js?v=6"><link rel="modulepreload" href="festival/arcade.js?v=1"><link rel="modulepreload" href="festival/flock.js"><link rel="modulepreload" href="festival/builders.js"><link rel="modulepreload" href="festival/replay.js?v=3">
+<script type="module" src="play.js?v=map2"></script>
 </body></html>

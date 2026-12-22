@@ -106,8 +106,8 @@ main.world{height:100vh;height:100dvh;width:100%;border:0}
 .g-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.g-tabs button{padding:6px 11px;border-radius:99px;border:1px solid #4e6c66;background:#16302f;color:#dff3ea;font-size:13px}.g-tabs.small button{font-size:11.5px;padding:4px 10px}.g-tabs button.on{background:#f4c680;color:#2a1a08;border-color:#ffe2a8}
 .g-lb{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}.g-lb li{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;background:#0c1d25;font-size:13.5px}.g-lb li.me{border:1px solid #f4c680;background:#2a2615}
 .g-rank{width:22px;text-align:center;font-weight:800;color:#ffd38a}.g-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.g-lb b{font-variant-numeric:tabular-nums;color:#c8fff0}
-/* Village map: minimap (top right, under the menu), full map dialog, waypoint arrow. */
-.map-mini{position:absolute;z-index:4;right:16px;top:76px;width:168px;height:121px;padding:0;border:1px solid rgba(244,198,128,.55);border-radius:14px;overflow:hidden;background:#dcecee;cursor:pointer;box-shadow:0 8px 24px rgba(5,14,20,.4)}
+/* Village map: minimap (top right, under the menu and the festival button), full map dialog, waypoint arrow. */
+.map-mini{position:absolute;z-index:4;right:16px;top:104px;width:168px;height:121px;padding:0;border:1px solid rgba(244,198,128,.55);border-radius:14px;overflow:hidden;background:#dcecee;cursor:pointer;box-shadow:0 8px 24px rgba(5,14,20,.4)}
 .map-mini canvas{display:block;width:100%;height:100%}
 .map-mini .map-key{position:absolute;left:6px;bottom:5px;padding:2px 7px;border-radius:8px;background:#0d2630e6;color:#fff1cc;font:700 11px Inter,system-ui,sans-serif}
 .map-mini:hover{border-color:#f4c680}.map-mini:focus-visible,.map-dialog button:focus-visible{outline:3px solid #ffd38a;outline-offset:2px}
@@ -130,8 +130,25 @@ main.world{height:100vh;height:100dvh;width:100%;border:0}
  .map-mini{right:10px;top:122px;width:118px;height:85px;border-radius:12px}
  .map-arrow{bottom:auto;top:122px;left:12px;transform:none;font-size:12px;max-width:calc(100% - 150px);overflow:hidden;text-overflow:ellipsis}
 }
-@media(max-width:400px){.map-mini{top:164px}.map-arrow{top:164px}}
-@media(max-height:510px){.map-mini{top:62px;width:112px;height:81px}}
+@media(max-width:400px){.map-mini{top:192px}.map-arrow{top:192px}}
+@media(max-height:510px){.map-mini{width:112px;height:81px}}
 @media(pointer:coarse){.map-mini .map-key{font-size:0}.map-mini .map-key::after{content:'Map';font-size:11px}}
 .map-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;font-size:12.5px;color:#e7eee9}
 .map-legend .you{color:#ff8a6a}.map-legend .star{color:#ffc13b}.map-legend .goal{color:#ff7d8e}.map-legend .quest{color:#f29ad6}.map-legend .way{color:#5fe0bf}
+.g-gift{position:absolute;z-index:5;left:50%;top:96px;transform:translateX(-50%);padding:12px 20px;border-radius:999px;font:700 15px system-ui,sans-serif;background:#b83f42;color:#fff;border:2px solid #ffd58b;box-shadow:0 0 0 4px #ffd58b33,0 10px 28px rgba(5,14,20,.45);cursor:pointer}
+.g-gift[hidden]{display:none}.g-gift:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:760px){.g-gift{top:auto;bottom:200px}}
+/* The first-move pointer: a big tap target over the nearest star (then Santa), or on the screen edge toward it. */
+.g-point{position:absolute;left:0;top:0;z-index:4;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:72px;min-height:72px;padding:6px 12px;border-radius:22px;border:2px solid #ffe2a8;background:rgba(40,30,10,.72);color:#fff1cc;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 0 0 4px #f4c68055,0 0 28px #f4c680aa;will-change:transform}
+.g-point[hidden]{display:none}
+.g-arrow{display:block;font-size:30px;line-height:1;color:#ffd36a;animation:g-bob 1.1s ease-in-out infinite}
+.g-point.edge .g-arrow{animation:none}
+@keyframes g-bob{50%{translate:0 6px}}
+.g-point:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* On touch, the walk pad and the throw button say what they are. */
+@media(pointer:coarse){
+ .world .touch{grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,56px)}.world .touch button{width:56px;height:56px;font-size:22px}
+ .world .touch::after{content:'Walk';grid-column:1;grid-row:1;align-self:end;justify-self:center;font:700 12px Inter,system-ui,sans-serif;color:#fff1cc;text-shadow:0 1px 3px #000}
+ .world .game-guide{bottom:128px}
+ .g-throw::after{content:'Throw';position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;font:700 12px Inter,system-ui,sans-serif;color:#fff1cc;text-shadow:0 1px 3px #000}
+}
