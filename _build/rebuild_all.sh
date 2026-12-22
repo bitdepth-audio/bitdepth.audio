@@ -24,6 +24,9 @@ python3 "$ROOT/_build/sync_site_catalog.py"
 echo "==> Building /blog/ articles, RSS feed & sitemap.xml..."
 python3 "$ROOT/_build/blog_pages.py"
 
+echo "==> Writing /go/ pages and routing Shopify links through them..."
+python3 "$ROOT/_build/go_pages.py"
+
 echo "==> Holiday sale banner (python3 _build/sale_banner.py --remove after the sale)..."
 python3 "$ROOT/_build/sale_banner.py"
 

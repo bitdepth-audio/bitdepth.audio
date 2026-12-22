@@ -1,0 +1,158 @@
+{
+ "products": [
+  {
+   "id": 16370243895318,
+   "handle": "new-life-frostlight-remix-kit",
+   "title": "New Life \u2022 Frostlight Remix Kit",
+   "variants": [
+    {
+     "id": 72094693097494,
+     "title": "Default Title",
+     "price": "0.99",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "id": 16370065571862,
+   "handle": "frostlight-community-support",
+   "title": "Frostlight Village Community Support",
+   "variants": [
+    {
+     "id": 72094248435734,
+     "title": "Default Title",
+     "price": "0.99",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "id": 16370032967702,
+   "handle": "bitdepth-audio-gift-card",
+   "title": "Bitdepth Audio Gift Card",
+   "variants": [
+    {
+     "id": 72094164353046,
+     "title": "10 USD",
+     "price": "10.00",
+     "compare_at_price": null,
+     "available": true
+    },
+    {
+     "id": 72094164385814,
+     "title": "25 USD",
+     "price": "25.00",
+     "compare_at_price": null,
+     "available": true
+    },
+    {
+     "id": 72094164418582,
+     "title": "50 USD",
+     "price": "50.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "id": 16369349066774,
+   "handle": "vault",
+   "title": "Vault \u2014 Physical Space Reverb Plugin (VST3/CLAP) | Bitdepth Audio",
+   "variants": [
+    {
+     "id": 72092618948630,
+     "title": "Default Title",
+     "price": "14.99",
+     "compare_at_price": "29.00",
+     "available": false
+    }
+   ]
+  },
+  {
+   "id": 16369346674710,
+   "handle": "aeolian",
+   "title": "Aeolian \u2014 Sympathetic String Reverb Plugin (VST3/CLAP) | Bitdepth Audio",
+   "variants": [
+    {
+     "id": 72092615737366,
+     "title": "Default Title",
+     "price": "14.99",
+     "compare_at_price": "29.00",
+     "available": true
+    }
+   ]
+  },
+  {
+   "id": 16369346248726,
+   "handle": "heavy-physical-rig",
+   "title": "Heavy & Physical Guitar Rig (6 Plugins) \u2014 Bitdepth Audio",
+   "variants": [
+    {
+     "id": 72092615082006,
+     "title": "Default Title",
+     "price": "29.00",
+     "compare_at_price": "114.94",
+     "available": true
+    }
+   ]
+  },
+  {
+   "id": 16368960208918,
+   "handle": "complete-studio",
+   "title": "Bitdepth Complete Studio \u2014 Bloom DAW + Halflife + All 31 Plugins",
+   "variants": [
+    {
+     "id": 72091844411414,
+     "title": "Default Title",
+     "price": "39.00",
+     "compare_at_price": "149.00",
+     "available": true
+    }
+   ]
+  },
+  {
+   "id": 16362864705558,
+   "handle": "halflife",
+   "title": "Halflife \u2014 100\u00d7 Paulstretch & Tape Decay App (macOS) | Bitdepth Audio",
+   "variants": [
+    {
+     "id": 72079522496534,
+     "title": "Default Title",
+     "price": "9.99",
+     "compare_at_price": "19.99",
+     "available": true
+    }
+   ]
+  },
+  {
+   "id": 16362851008534,
+   "handle": "bloom",
+   "title": "Bloom DAW + All 31 Plugins \u2014 Bitdepth Audio (Early Access)",
+   "variants": [
+    {
+     "id": 72079486320662,
+     "title": "Default Title",
+     "price": "17.00",
+     "compare_at_price": "79.00",
+     "available": true
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "handle": "frostlight-weather",
+   "title": "Frostlight Weather Change",
+   "variants": [
+    {
+     "id": 99000000000001,
+     "title": "Default Title",
+     "price": "0.99",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  }
+ ]
+}

@@ -59,12 +59,12 @@
     u.className = "live-unlock";
     u.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:9px 12px;background:#11192a;border-top:1px solid #222b3e;font:500 11.5px/1.35 'JetBrains Mono',monospace;color:#c9d0de";
     const soloHref = plugVariant
-      ? `https://shop.bitdepth.audio/cart/${encodeURIComponent(plugVariant)}:1?payment=shop_pay`
-      : `https://shop.bitdepth.audio/products/${encodeURIComponent(plugHandle)}`;
+      ? `/go/${encodeURIComponent(plugHandle)}/checkout/`
+      : `/go/${encodeURIComponent(plugHandle)}/`;
     u.innerHTML = `<span>Unlock <b>${escHtml(plugName)}</b> as VST3 &amp; CLAP (macOS, Win, Linux · no iLok)</span>` +
       `<span style="display:flex;flex-wrap:wrap;gap:6px">` +
       `<a href="${soloHref}" style="text-decoration:none;padding:6px 10px;border-radius:6px;border:1px solid #2a3448;color:#e3e8f2">Standalone · $${escHtml(plugPrice)}</a>` +
-      `<a href="https://shop.bitdepth.audio/cart/72079486320662:1?payment=shop_pay" style="text-decoration:none;padding:6px 10px;border-radius:6px;background:#37e3cf;color:#04110f;font-weight:700">All 31 Plugins + Bloom · $19 →</a>` +
+      `<a href="/go/bloom/checkout/" style="text-decoration:none;padding:6px 10px;border-radius:6px;background:#37e3cf;color:#04110f;font-weight:700">All 31 Plugins + Bloom · $19 →</a>` +
       `</span>`;
     host.appendChild(u);
   }
