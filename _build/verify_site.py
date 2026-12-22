@@ -19,7 +19,7 @@ def err(msg):
 
 
 def check_funnel(html_files):
-    """The funnel counts: every page loads the beacon, and every Shopify link is a /go/ page view."""
+    """The funnel counts: every page loads the beacon, no page calls another counter, and every Shopify link is a /go/ page view."""
     sys.path.insert(0, str(REPO / "_build"))
     import go_pages
 
@@ -36,6 +36,8 @@ def check_funnel(html_files):
     for f in go_pages.site_files():
         rel = str(f.relative_to(REPO))
         txt = f.read_text(errors="ignore")
+        if "abacus.jasoncameron.dev" in txt:
+            err(f"{rel}: calls the abacus visit counter (the beacon is the site's only counter)")
         for m in go_pages.SHOP_HREF.finditer(txt):
             err(f"{rel}: Shopify link {m.group(2)} not through /go/ (run _build/go_pages.py)")
         for path in re.findall(r"(?<![\w.])/go/[a-z0-9-][a-z0-9/-]*/(?=[\"'\\`])", txt):
