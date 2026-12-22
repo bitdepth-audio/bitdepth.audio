@@ -1,5 +1,6 @@
-import {createWorld} from './world.js?v=first10';
+import {createWorld} from './world.js?v=xmas1';
 import {mountFestival} from './festival/stages.js?v=6';
+import {watchSeason,fireworkGain} from './season.js?v=1';
 const $=id=>document.getElementById(id);
 const world=createWorld($('scene'),$('markers'),interact,true);window.frostlightWorld=world;
 const hud=document.querySelector('.hud-actions');
@@ -173,7 +174,32 @@ window.addEventListener('frostlight-step',e=>{
 // Unlock the audio context on the first gesture so footsteps can play.
 window.addEventListener('pointerdown',()=>{if(!ctx&&window.AudioContext){try{ctx=new AudioContext()}catch{}}else if(!$('fest').open)ctx?.resume?.().catch(()=>{})},{once:false,passive:true});
 window.addEventListener('keydown',()=>{if(!ctx&&window.AudioContext){try{ctx=new AudioContext()}catch{}}},{passive:true});
-import('./game.js?v=first10').then(m=>m.startGame({world,ring,sky,play})).catch(e=>console.error(e));
+// Holiday calendar on the player's own clock: a live countdown, then the Christmas finale, then the Winter Festival.
+const seasonLabel=document.createElement('small');seasonLabel.id='seasonClock';$('festOpen').append(seasonLabel);
+let current=null,sleighOn=false,lastBoom=0,boomNoise;
+watchSeason(s=>{
+ current=s;
+ if(seasonLabel.textContent!==s.hud)seasonLabel.textContent=s.hud;seasonLabel.hidden=!s.hud;
+ if($('fSeason').textContent!==s.note)$('fSeason').textContent=s.note;$('fSeason').hidden=!s.note;
+ if(s.changed){world.setFestive(s.finale);window.dispatchEvent(new CustomEvent('frostlight-season',{detail:s}))}
+ const flying=s.sleigh!==null;
+ if(flying&&!sleighOn){world.say('🎅 Santa’s sleigh is flying over Frostlight. Look up!');ring([1319,1568,1760,2093])}
+ sleighOn=flying;
+});
+// Finale fireworks: a soft, low boom per burst, only with sound on and quieter the further you are from the lake.
+world.onBoom(distance=>{
+ const now=performance.now(),gain=fireworkGain({muted:muted||$('fest').open,volume:song.volume/.65,distance});
+ if(!gain||!ctx||ctx.state!=='running'||now-lastBoom<400)return;
+ lastBoom=now;
+ try{
+  if(!boomNoise){boomNoise=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);const d=boomNoise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  const t=ctx.currentTime,src=ctx.createBufferSource(),lp=ctx.createBiquadFilter(),g=ctx.createGain();
+  src.buffer=boomNoise;lp.type='lowpass';lp.frequency.value=180+Math.random()*80;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(gain,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.9);
+  src.connect(lp).connect(g).connect(ctx.destination);src.start(t);src.stop(t+1);
+ }catch{}
+});
+import('./game.js?v=xmas1').then(m=>m.startGame({world,ring,sky,play,season:()=>current})).catch(e=>console.error(e));
 // Ambient wind: a soft, slowly breathing bed of filtered noise once audio is unlocked.
 const festival=mountFestival(world,()=>{
  first=false;song.pause();muted=true;
