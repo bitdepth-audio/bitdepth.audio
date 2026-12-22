@@ -93,3 +93,16 @@ Christmas Eve to the end of Christmas Day: Santa's sleigh flies over at the top 
 show lights the lake, snow falls heavier, and every player finds one wrapped gift in the square (a Candy cane trail, kept on
 this device). Finale fireworks make a soft low boom only when music is on, scaled by its volume and distance from the lake.
 From Dec 26 the copy is "Winter Festival" with a countdown to New Year. `node --test` fakes Date for each window.
+
+## Performance budget
+
+`node holiday/perf.mjs` serves the site locally (gzip as GitHub Pages serves it)
+and loads /holiday/ in headless Chromium, on a mid phone (4x CPU slowdown,
+DevTools 3G network) and on desktop. It prints the first interactive frame, the
+steady fps in the village, on the lake and at the festival, and the first-load
+bytes, and exits 1 when one is past its limit in `perf-budget.json`. The
+budget's targets are printed beside the limits. Install Playwright anywhere it
+resolves from the working directory: `npm i --no-save playwright && npx
+playwright install chromium`. Without a GPU, WebGL goes through SwiftShader, so
+fps numbers measure the machine more than the game, and the fps limits only
+catch a stall.
