@@ -7,6 +7,8 @@
 //                      and at the festival
 //   first-load bytes   bytes sent by the server until the page settles, all
 //                      and JS+wasm only
+//   blocking at start  any modal dialog or alert open from navigation until
+//                      the page settles (a guest lands straight in the world)
 // Exits 1 when a number is past its limit in perf-budget.json; the budget's
 // targets (the goals) are printed beside it but don't fail.
 //
@@ -75,9 +77,16 @@ function serve() {
 
 // Runs in the page before any of its scripts.
 function probe() {
- const t = {interactive: null};
+ const t = {interactive: null, modals: []};
  window.__perf = t;
+ t.checkModals = () => {
+  for (const e of document.querySelectorAll('dialog[open],[aria-modal="true"]')) {
+   const name = e.id ? '#' + e.id : e.tagName.toLowerCase() + (e.className ? '.' + e.className : '');
+   if (e.matches('dialog:modal,[aria-modal="true"]') && !t.modals.includes(name)) t.modals.push(name);
+  }
+ };
  const tick = () => {
+  t.checkModals();
   if (window.frostlightWorld && document.querySelector('.g-badge') && document.getElementById('scene').width > 0) {
    t.interactive = performance.now();
    return;
@@ -111,8 +120,9 @@ async function measure(browser, name, {seconds}) {
  });
  await context.addInitScript(probe);
  const page = await context.newPage();
- const errors = [];
+ const errors = [], blocking = [];
  page.on('pageerror', e => errors.push(String(e)));
+ page.on('dialog', d => { blocking.push(`${d.type()}: ${d.message()}`); d.dismiss().catch(() => {}); });
  const cdp = await context.newCDPSession(page);
  await cdp.send('Network.enable');
  await cdp.send('Network.setCacheDisabled', {cacheDisabled: true});
@@ -124,6 +134,7 @@ async function measure(browser, name, {seconds}) {
  const interactive = await page.evaluate(() => window.__perf.interactive);
  // First load: everything the page fetches until the network is quiet.
  await page.waitForLoadState('networkidle', {timeout: 60000}).catch(() => {});
+ blocking.push(...await page.evaluate(() => { window.__perf.checkModals(); return window.__perf.modals; }));
  const firstLoad = {all: 0, js: 0, media: 0, image: 0, other: 0, requests: log.length};
  for (const r of log) { firstLoad.all += r.bytes; firstLoad[r.kind] += r.bytes; }
  const files = [...log].sort((a, b) => b.bytes - a.bytes).slice(0, 8).map(r => `${r.path} ${r.bytes}`);
@@ -147,7 +158,7 @@ async function measure(browser, name, {seconds}) {
  return {
   profile: name, interactiveMs: Math.round(interactive),
   fps: Object.fromEntries(Object.entries(fps).map(([k, v]) => [k, round(v)])),
-  firstLoad, largest: files, blockedHosts: [...external].sort(), errors,
+  firstLoad, blocking, largest: files, blockedHosts: [...external].sort(), errors,
  };
 }
 
@@ -161,6 +172,7 @@ export function checkBudget(result, budget) {
   if (!(result.fps[k] >= v)) out.push(`${result.profile} ${k} ${result.fps[k]} fps < ${v} fps`);
  for (const [k, v] of Object.entries(lim.firstLoad || {}))
   if (result.firstLoad[k] > v) out.push(`${result.profile} first-load ${k} ${result.firstLoad[k]} B > ${v} B`);
+ if (lim.blocking === 0 && result.blocking?.length) out.push(`${result.profile} blocking at start: ${result.blocking.join('; ')}`);
  if (lim.errors === 0 && result.errors.length) out.push(`${result.profile} page errors: ${result.errors.join('; ')}`);
  return out;
 }
@@ -177,6 +189,7 @@ export function table(result, budget) {
   row('first load (js+wasm)', kb(result.firstLoad.js), kb(l.firstLoad?.js), kb(t.firstLoad?.js)),
   row('first load (media)', kb(result.firstLoad.media), kb(l.firstLoad?.media), '-'),
   row('first load requests', result.firstLoad.requests, '-', '-'),
+  row('blocking at start', result.blocking.length ? result.blocking.join(', ') : 'none', l.blocking, 'none'),
   `  largest: ${result.largest.join(', ')}`,
   ...(result.blockedHosts.length ? [`  blocked external hosts: ${result.blockedHosts.join(', ')}`] : []),
   ...(result.errors.length ? [`  page errors: ${result.errors.join('; ')}`] : []),

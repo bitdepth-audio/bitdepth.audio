@@ -98,6 +98,12 @@ playwright install chromium`. Without a GPU, WebGL goes through SwiftShader, so
 fps numbers measure the machine more than the game, and the fps limits only
 catch a stall.
 
+A guest lands straight in the world: the script also fails when a modal dialog
+or an alert is open from navigation until the page settles (`blocking` in the
+budget). The first thing to do is shown, not asked: a big arrow over the nearest
+star shard, then over Santa, walks the player there when tapped (`pointAt` in
+game.js, tested in `game.test.mjs`).
+
 What keeps the first load small and fast: the festival video's poster
 (`cells.jpg`) loads when the party stage opens, not with the village.
 `index.html` modulepreloads every module that play.js needs before the first
