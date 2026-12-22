@@ -14,6 +14,28 @@ Wish lists are stored locally; share links contain the display name and selected
 
 Run `node voice-server.mjs` for the local preview. The browser connects to port 8767 when the page is served from localhost. For a public deployment, run the service behind HTTPS and set `window.BITDEPTH_VOICE_URL` before loading voice.js. Configure `VOICE_ORIGINS` with the exact allowed site origins and set `HOST` and `PORT` for the host. The service holds signaling state in memory and supports up to 24 choir participants. Production hosting needs a single signaling instance or shared state. WebRTC audio travels between peers, with a Google STUN server for discovery. A TURN service is needed for networks that block direct connections. The current preview uses STUN and has no TURN relay. Private rooms use an unguessable shared code. Microphones start muted. The service does not record audio.
 
+## Frostlight Market
+
+`shop.js` is the one shop module, and every Frostlight purchase goes through it: the Market stall on the west
+side of the square, the 🛍 Market menu entry, the festival's remix kit, and the pass page's shop and wish list.
+It reads the public products feed (`shop.bitdepth.audio/products.json`, CORS `*`) once per page and shows
+only what the feed lists as available, at the feed's price. When the feed fails, the prices come from
+`catalog.json`, the snapshot that `python3 _build/frostlight_catalog.py` writes from
+`_build/shopify_catalog.json`. Items marked `live` (the Frostlight passes) never show from the snapshot.
+Rerun the script when the catalog changes; `shop.test.mjs` fails if the two disagree.
+
+Each stall shows the price in US dollars, what you get, for how long, and who sees it. Until
+2027-01-02T06:59Z, the software (Bloom, Complete Studio, Halflife, racks and plugins) also shows the
+HOLIDAY25 price, and its link goes through `/discount/HOLIDAY25`. Gift cards, the remix kit and support
+always show their full price. Buy links are cart permalinks for one unit with
+`utm_source=frostlight&utm_medium=game&utm_campaign=holiday25`. A gift adds the name and note to the
+order note. Nothing opens until "I am a grown-up and I want to buy this" is ticked, and checkout opens in a
+new tab. Adults-only items never show on the stalls.
+
+Weather Change and Frozen Lake stay off the stalls (`market: false`) even once they are in Shopify. In the
+festival game the lake is already open to everyone, and shared weather only shows on pass.html, so the
+copy would promise more than the purchase gives.
+
 ## Commerce
 
 Art, music, artwork downloads and gift links are free. Optional $0.99 contributions support Bitdepth Audio and do not purchase a commission or qualify as charitable donations. The old commission product is archived as a draft to preserve existing orders. Shopify gift cards remain optional at USD 10, 25 and 50.

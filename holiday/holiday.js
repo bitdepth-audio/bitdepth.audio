@@ -1,4 +1,5 @@
 import {createWorld} from './world.js';
+import {openMarket} from './shop.js';
 const $=id=>document.getElementById(id);
 let audioCtx,node,gain,products=[],wish=[],shared=null,watch=null,origin=null,world,toastTimer;
 const notify=msg=>{let e=$('toast');e.textContent=msg;e.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.style.display='none',2600)};
@@ -33,18 +34,8 @@ function wishes(){listing(products.filter(p=>wish.includes(p.id)),'Your wish lis
  let label=el('label','Name on shared list','field');label.append(name);root.append(label);
  let share=button('Share wish list ↗',async()=>{save('holiday-name',name.value);let u=new URL(location.href);u.search='';u.hash=new URLSearchParams({name:name.value||'A wanderer',w:wish.join(',')}).toString();try{await navigator.clipboard.writeText(u.href);notify('Wish list link copied')}catch{let a=el('a','Open share link');a.href=u.href;root.append(a)}});share.disabled=!wish.length;root.append(share);
  })}
-function checkout(p){if(p.type==='frostlight'){$('panel').close();window.frostlightBuy?.(p);return}let root=panel('Send a gift','SHOPIFY CHECKOUT');root.append(el('p',p.name+' · $'+p.price,'subtle'));
- let mode=el('select');for(let [v,t] of [['self','For myself'],['gift','For someone else']]){let o=el('option',t);o.value=v;mode.append(o)}
- let l=el('label','Purchase for','field');l.append(mode);root.append(l);
- let fields=el('div');root.append(fields);
- let email=el('input');email.type='email';email.placeholder='recipient@example.com';let note=el('textarea');note.placeholder='A holiday message';note.maxLength=300;
- for(let [t,e] of [['Recipient email',email],['Gift message (optional)',note]]){let l=el('label',t,'field');l.append(e);fields.append(l)}
- fields.hidden=true;mode.onchange=()=>fields.hidden=mode.value!=='gift';
- root.append(el('p','Checkout opens at Bitdepth Shop. Gift details are included in the order note for the shop to fulfill.','subtle'));
- root.append(button('Continue to Shopify ↗',()=>{if(mode.value==='gift'&&(!email.value||!email.reportValidity()))return;
- let u=new URL('https://shop.bitdepth.audio/cart/'+p.id+':1');if(mode.value==='gift'){u.searchParams.set('note','Holiday gift for '+email.value+(note.value?' — '+note.value:''))}
- location.href=u.href}));
-}
+// Checkout goes through the Frostlight Market's grown-up step (shop.js).
+function checkout(p){$('panel').close();if(p.type==='frostlight'&&window.frostlightBuy){window.frostlightBuy(p);return}openMarket(p.handle)}
 $('market').onclick=$('marketNav').onclick=market;$('wishNav').onclick=wishes;count();
 window.frostlightWish={has:id=>wish.includes(id),toggle};
 function interact(kind){if(kind==='bells'||kind==='computer'){window.dispatchEvent(new CustomEvent('open-sound-station',{detail:kind}));return}spark();if(kind==='hall'||kind==='studio'){let root=panel(kind==='hall'?'Christmas Music Hall':'Holiday Recording Studio','MUSIC WORLD');root.append(el('p',kind==='hall'?'Gather for a holiday carol. Start the music and sing along together.':'Play a live Bloom instrument or start the holiday soundtrack.','subtle'));root.append(el('p',kind==='hall'?'Dashing through the snow, in a one horse open sleigh…':'Create a melody with a MIDI keyboard.','subtle'),button('♫ Sing a carol',()=>window.dispatchEvent(new Event('open-carol'))),button('▶ Play music',()=>$('audio').click()),button('MIDI controls',()=>{ $('panel').close();let m=document.querySelector('.midi-panel');if(m)m.open=true }));return}if(kind==='santa'||kind==='snow'||kind==='gift'){

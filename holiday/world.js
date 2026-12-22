@@ -88,6 +88,13 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   cone(x,2.78,z,.38,.32,wood);ball(x,3.08,z,.09,gold);
  }
  for(let z=-11;z<=-3;z+=4){lantern(-2,z);lantern(3,z)}
+ // Frostlight Market stall on the west side of the square: a counter, a striped awning and a lit sign.
+ {const X=-10,Z=-1;solids.push({box:[X-1.7,X+1.7,Z-.55,Z+.55]});
+  box(X,0,Z,1.6,.95,.5,'#8a5a3c');box(X,.95,Z,1.7,.1,.6,'#d8e9e6');
+  for(let [a,c] of [[-1.55,-.45],[1.55,-.45],[-1.55,.45],[1.55,.45]])box(X+a,0,Z+c,.07,2.45,.07,wood);
+  for(let i=0;i<8;i++)add([[X-1.8+i*.45,2.45,Z-.7],[X-1.35+i*.45,2.45,Z-.7],[X-1.35+i*.45,2.1,Z+.85],[X-1.8+i*.45,2.1,Z+.85]],i%2?'#f1e9d6':red);
+  box(X,2.45,Z-.55,1.1,.5,.06,'#2d4339');box(X,2.6,Z-.48,.9,.2,.04,'#ffd588');
+  for(let [a,col] of [[-1,'#ffc778'],[-.35,'#81efcf'],[.35,'#c44654'],[1,'#526dbd']])box(X+a,1.05,Z,.18,.3,.18,col);}
  for(let [x,z] of [[16,-9.7],[-17,-8.7]]){trim(x,z,2.8);ring(x,2.8,z+.17,.34,.14,'#32796a')}
  for(let i=0;i<24;i++){
   let x=-10+i*.85,y=4.4-Math.sin(i/23*Math.PI)*.75,z=-9.7;
@@ -242,7 +249,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  updateVillage();setInterval(updateVillage,15000);
 
  // Interactive points: [x,z,label height,label,kind].
- const points=[[0,-7,4.8,'♫ Town bells','bells'],[-8,-7,2.6,'🎧 Listening computer','computer'],[-6,-5,2.8,'🎅 Santa','santa'],[7,-8,2.3,'☃ Snow friend','snow'],[-3,-3,1.5,'🎁 Gift','gift'],[4,-4,1.5,'🎁 Gift','gift'],[0,-15,6.2,'Lodge','lodge'],[16,-13,6.8,'♫ Music hall','hall'],[-17,-12,6.8,'♫ Studio','studio'],[24,-6,2.7,'🔒 Frozen Lake','lake-locked','locked'],[36,-10,2.2,'⛸ Frozen Lake','lake','open'],[44,-1,10.3,'🗼 Lighthouse','lighthouse','open']];
+ const points=[[0,-7,4.8,'♫ Town bells','bells'],[-8,-7,2.6,'🎧 Listening computer','computer'],[-6,-5,2.8,'🎅 Santa','santa'],[7,-8,2.3,'☃ Snow friend','snow'],[-3,-3,1.5,'🎁 Gift','gift'],[4,-4,1.5,'🎁 Gift','gift'],[0,-15,6.2,'Lodge','lodge'],[-10,.2,3.4,'🛍 Market','market'],[16,-13,6.8,'♫ Music hall','hall'],[-17,-12,6.8,'♫ Studio','studio'],[24,-6,2.7,'🔒 Frozen Lake','lake-locked','locked'],[36,-10,2.2,'⛸ Frozen Lake','lake','open'],[44,-1,10.3,'🗼 Lighthouse','lighthouse','open']];
  if(free)points.splice(points.findIndex(p=>p[5]==='locked'),1);
  if(free)points.push([6,10,4.2,'♫ Party','party'],[13,10,4.2,'◯ Meditate','meditate'],[20,10,4.2,'✧ Pray','pray']);
  const marks=points.map(p=>{let el=document.createElement('button');el.className='marker';el.textContent=p[3];el.onclick=()=>{mark(p[4]);interact(p[4])};markerRoot.append(el);return el});

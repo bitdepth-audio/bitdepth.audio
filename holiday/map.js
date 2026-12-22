@@ -8,6 +8,7 @@ const WALK={x0:-24,x1:47,z0:-30,z1:20};
 // short and tiny are the labels on the full map and on a narrow one (an empty tiny label is left off).
 export const LANDMARKS=[
  {id:'square',name:'Town square',tiny:'Square',x:0,z:-4.6,icon:'♫'},
+ {id:'market',name:'Frostlight Market',short:'Market',tiny:'',x:-10,z:.6,icon:'◆',box:[-11.7,-8.3,-1.55,-.45]},
  {id:'lodge',name:'Santa’s lodge',tiny:'Lodge',x:0,z:-10.6,icon:'⌂',box:[-4,4,-18,-12]},
  {id:'hall',name:'Music hall',tiny:'Hall',x:16,z:-8.8,icon:'♫',box:[11,21,-16,-10]},
  {id:'studio',name:'Studio',x:-17,z:-7.8,icon:'♫',box:[-20,-14,-15,-9]},

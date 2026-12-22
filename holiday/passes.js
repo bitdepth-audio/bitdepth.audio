@@ -1,3 +1,4 @@
+import {openMarket} from './shop.js';
 // Frostlight passes: village shop, paid weather, the Frozen Lake expansion, Voice Pass, gifting and Santa's sack.
 // Passes are signed links issued on the Shopify thank-you page (bitdepth.audio/holiday/#pass=...).
 const world=document.querySelector('.world');
@@ -69,13 +70,8 @@ shop.addEventListener('click',e=>{if(e.target===shop)shop.close()});
 const open=el('button','✦ Village shop','shop-open');open.setAttribute('aria-haspopup','dialog');open.onclick=()=>openShop();
 ($q('.hud-actions',world)||world).prepend(open);
 
-function variantFor(handle){return (window.__shopFeed||Promise.reject()).then(f=>{let p=f.products.find(p=>p.handle===handle);let v=p?.variants?.find(v=>v.available!==false);return v?String(v.id):null}).catch(()=>null)}
-async function buy(product,mode,who,note){
- let v=await variantFor(product),u;
- if(v){u=new URL(SHOP+'/cart/'+v+':1');if(mode==='gift')u.searchParams.set('note',('Frostlight gift for '+(who||'a friend')+(note?' — '+note:'')).slice(0,300))}
- else u=new URL(SHOP+'/products/'+product);
- window.open(u.href,'_blank','noopener');
-}
+// Buying goes through the Frostlight Market's grown-up step (shop.js), with the gift note there.
+const buy=(product,mode)=>openMarket(product,mode);
 window.frostlightBuy=(p,mode='self')=>openShop(p.id||p.handle,mode);
 function itemCard(key,focusMode){
  let it=ITEMS[key],card=el('article',null,'shop-item'+(focus===key?' focus':''));card.id='shop-'+key;
@@ -89,13 +85,7 @@ function itemCard(key,focusMode){
  if(focusMode==='gift'&&focus===key)setTimeout(()=>giftForm(card,key));
  return card;
 }
-function giftForm(card,key){
- if($q('.gift-form',card))return;
- let f=el('form',null,'gift-form'),who=el('input'),msg=el('input');who.placeholder='Their name';who.maxLength=40;msg.placeholder='A short message (optional)';msg.maxLength=160;
- let l1=el('label','Gift for','field'),l2=el('label','Message','field');l1.append(who);l2.append(msg);
- f.append(l1,l2,el('p','After checkout, your thank-you page shows their pass link. Send it to them any way you like.','subtle'),btn('Continue to checkout ↗',()=>buy(key,'gift',who.value.trim(),msg.value.trim()),'panel-btn primary'));
- f.onsubmit=e=>e.preventDefault();card.append(f);who.focus();
-}
+function giftForm(card,key){buy(key,'gift')}
 let focus=null;
 function renderMeter(){
  let m=$q('.meter',shop);if(!m)return;let c=worldData?.community;

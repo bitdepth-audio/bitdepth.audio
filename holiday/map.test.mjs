@@ -11,7 +11,7 @@ test('every landmark is on the map, reachable, and outside its own building',()=
   assert.ok(l.x>=-24&&l.x<=47&&l.z>=-30&&l.z<=20,l.name);
   if(l.box)assert.ok(!(l.x>l.box[0]&&l.x<l.box[1]&&l.z>l.box[2]&&l.z<l.box[3]),l.name+' stands inside its box');
  }
- for(const id of ['lake','hill','party','meditate','pray','arcade','lodge','hall','studio','hut','lighthouse'])assert.ok(LANDMARKS.some(l=>l.id===id),id);
+ for(const id of ['lake','hill','party','meditate','pray','arcade','market','lodge','hall','studio','hut','lighthouse'])assert.ok(LANDMARKS.some(l=>l.id===id),id);
 });
 test('directions: north is -z and the arrow turns clockwise from the view',()=>{
  assert.equal(compass(0,-5),'north');assert.equal(compass(5,0),'east');assert.equal(compass(-3,3),'south-west');
@@ -22,7 +22,7 @@ test('directions: north is -z and the arrow turns clockwise from the view',()=>{
 test('taps near a landmark snap to it and descriptions read naturally',()=>{
  assert.equal(nearest(35,-9).id,'lake');
  assert.deepEqual(pick(1,-11),{x:0,z:-10.6,name:'Santa’s lodge'});
- assert.equal(pick(-10,0).name,'your waypoint');
+ assert.equal(pick(-6,4).name,'your waypoint');assert.equal(pick(-10,0).name,'Frostlight Market');
  assert.equal(away({x:0,z:0},{x:0,z:-1}),'here');assert.equal(away({x:0,z:0},{x:10,z:-10}),'14 m north-east');
  const d=describe({player:{x:0,z:-4},found:3,total:32,goals:[{label:'Deliver to Mira',x:0,z:-14}],waypoint:{name:'Frozen Lake',x:36,z:-10}});
  assert.equal(d,'You are near Town square. 3 of 32 star shards found, 29 to go. Deliver to Mira: 10 m north. Waypoint, Frozen Lake: 36 m east.');

@@ -1,6 +1,7 @@
-import {createWorld} from './world.js?v=map1';
-import {mountMap} from './map.js?v=1';
+import {createWorld} from './world.js?v=market1';
+import {mountMap} from './map.js?v=2';
 import {mountFestival} from './festival/stages.js?v=5';
+import {openMarket} from './shop.js?v=1';
 const $=id=>document.getElementById(id);
 const world=createWorld($('scene'),$('markers'),interact,true);window.frostlightWorld=world;
 const hud=document.querySelector('.hud-actions');
@@ -18,6 +19,7 @@ function sky(key){
  weather.setAttribute('aria-label','Change sky · '+skies[key]);
 }
 sky('aurora');
+action('market','🛍  Market',()=>openMarket());
 action('travel','⛸  Frozen Lake',()=>{
  const near=world.position.x>24;
  world.setPosition(near?0:36,near?6:1);
@@ -67,6 +69,7 @@ let celebrate=false;
 window.addEventListener('frostlight-quest',()=>{if(document.querySelectorAll('[data-quest].done').length===3)celebrate=true});
 function interact(kind){
  if(['party','meditate','pray'].includes(kind)){festival.open(kind);return}
+ if(kind==='market'){openMarket();return}
  const scenes={
   gift:['A handful of starlight spills over the rooftops.','starry'],
   snow:['The snowman shakes up a blizzard.','blizzard'],
@@ -176,6 +179,7 @@ window.addEventListener('pointerdown',()=>{if(!ctx&&window.AudioContext){try{ctx
 window.addEventListener('keydown',()=>{if(!ctx&&window.AudioContext){try{ctx=new AudioContext()}catch{}}},{passive:true});
 import('./game.js?v=7').then(m=>m.startGame({world,ring,sky,play})).catch(e=>console.error(e));
 mountMap(world,document.querySelector('.world'));
+for(const a of document.querySelectorAll('#fest a.kit'))a.onclick=e=>{e.preventDefault();$('fest').close();openMarket('new-life-frostlight-remix-kit')};
 // Ambient wind: a soft, slowly breathing bed of filtered noise once audio is unlocked.
 const festival=mountFestival(world,()=>{
  first=false;song.pause();muted=true;
