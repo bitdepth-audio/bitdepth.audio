@@ -120,3 +120,8 @@ frame, so the module graph arrives in one round trip instead of four. If you add
 or rename an import, or change its `?v=`, update the list too: `perf.test.mjs`
 fails when the two differ. Touch screens draw the WebGL canvas at no more than
 1.5x, and the frame loop allocates no arrays.
+
+The Christmas finale (season.js, the sleigh, the second fireworks show and the
+wrapped gift) costs about 2.2 KB more on first load: 71.2 KB all and 53.2 KB
+script, against 67.4 KB and 49.0 KB on 5a8a070. The first-load limits went
+from 69000/51000 to 72000/54000 B with it.
