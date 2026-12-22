@@ -353,7 +353,7 @@ injection = sum_i(weights[i] * read_grain(bank_audio[i]));</code></pre>
   <p>Want free raw material right now? Download all 12 public-domain archival renders in <a href="../../halflife/#destroyed"><strong>Halflife – Destroyed</strong> (free 124 MB 24-bit WAV pack)</a>, or grab Halflife standalone below.</p>
   <div class="pdp-buy" style="margin-top:28px">
     <div class="pdp-buy-info">
-      <span class="pdp-badge">Apple-Notarized macOS App · Or Complete Studio Suite</span>
+      <span class="pdp-badge">macOS App · Or Complete Studio Suite</span>
       <h3 class="pdp-title">Get Halflife ($9.99) or Complete Studio ($39)</h3>
       <p class="pdp-sub">Buy Halflife standalone ($9.99), bundle it with 6 physical tape/delay VST3/CLAP plugins in Time, Tape &amp; Decay Suite ($29), or get Bitdepth Complete Studio ($39).</p>
     </div>

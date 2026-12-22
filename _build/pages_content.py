@@ -280,7 +280,7 @@ write("bloom", page(
   </p>
   <ul class="specs">
     <li>macOS 11+ (Apple Silicon)</li>
-    <li>Early Windows &amp; Linux builds included</li>
+    <li>Early Windows &amp; Linux builds included (Windows: not code-signed yet, so SmartScreen warns on first run)</li>
     <li>VST3 &amp; CLAP host</li>
     <li>Neural Amp Modeler (.nam)</li>
     <li>31 Bitdepth plugins included</li>

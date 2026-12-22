@@ -23,7 +23,7 @@ lesson("install", "start", "Install Bloom and open it for the first time",
     "Download Bloom, move it to Applications and open it.", 2,
     [("Download", "After buying on the Bitdepth shop, download the Bloom .dmg file directly from your thank-you page or order status page."),
      ("Install", "Open the .dmg and drag Bloom into the Applications folder."),
-     ("Open it", "Open Bloom from Applications. The macOS build is signed and notarized by Apple."),
+     ("Open it", "Open Bloom from Applications. If macOS says it cannot check Bloom, open System Settings, then Privacy and Security, and choose Open Anyway."),
      ("Allow the microphone", "When macOS asks, allow microphone access. Bloom needs it to record from your audio interface."),
      ("Plugins are installed for you", "On launch, Bloom installs the 31 Bitdepth plugins into your Plug-Ins folder, so they also show up in your other DAWs.")])
 

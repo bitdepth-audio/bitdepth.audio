@@ -16,7 +16,7 @@ Discord: https://discord.com/invite/Pzs5bxfKk
 ## Pricing & Product Tiers (One-Time Perpetual Licenses)
 
 1. **Bitdepth Complete Studio — $39.00** (compare-at $149.00, SKU `BITDEPTH-COMPLETE`, https://shop.bitdepth.audio/products/complete-studio)
-   Includes Bloom DAW (macOS Apple-notarized DMG, Windows x86_64, Linux x86_64), Halflife (macOS), all 31 VST3/CLAP plugins, NAM & hardware capture, 44-tool `bloom-mcp`, and all 4 upcoming v1 plugins (`Howl`, `Tails`, `Delta`, `Pull`).
+   Includes Bloom DAW (macOS DMG, Windows x86_64, Linux x86_64), Halflife (macOS), all 31 VST3/CLAP plugins, NAM & hardware capture, 44-tool `bloom-mcp`, and all 4 upcoming v1 plugins (`Howl`, `Tails`, `Delta`, `Pull`).
 2. **Bloom DAW + All 31 Plugins (Early Access Founder Tier) — $19.00** (compare-at $79.00, SKU `BLOOM-EA`, https://shop.bitdepth.audio/products/bloom)
    Includes Bloom DAW (macOS, Windows, Linux), all 31 VST3/CLAP plugins, NAM & hardware capture, `bloom-mcp`, and free updates through v1.
 3. **Halflife (macOS Standalone App) — $9.99** (compare-at $19.99, SKU `HALFLIFE-1`, https://shop.bitdepth.audio/products/halflife)
@@ -62,7 +62,7 @@ Discord: https://discord.com/invite/Pzs5bxfKk
 
 ## Platform, Plugin Format & Engine Specifications
 
-- **Platforms:** macOS 11+ on Apple Silicon (Apple-notarized DMG), plus self-contained Windows x86_64 and Linux x86_64 builds included (31 plugins on macOS; 26 on early Windows/Linux builds with remaining ports in progress).
+- **Platforms:** macOS 11+ on Apple Silicon (DMG), plus self-contained Windows x86_64 and Linux x86_64 builds included (the Windows build is not code-signed, so SmartScreen warns on first run) (31 plugins on macOS; 26 on early Windows/Linux builds with remaining ports in progress).
 - **Plugin Formats:** VST3 and CLAP (tested in Ableton Live, Bitwig, Reaper, Studio One, FL Studio, and Bloom DAW). Audio Units (AU) for Logic Pro are in active development.
 - **Audio Engine:** Lock-free real-time Rust audio graph benchmarked at a 32-sample buffer recording 100 tracks while playing 100 tracks with zero dropouts. Silent plugins automatically sleep.
 - **Neural Amp Modeler & Capture:** First-class `.nam` and cab IR support via Replica, plus built-in 3-minute hardware amp/pedal capture and training on macOS.

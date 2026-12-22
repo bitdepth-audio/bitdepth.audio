@@ -37,7 +37,7 @@ def buy_section_html(bloom_vid: str, comp_vid: str) -> str:
       <a class="ghost" style="margin-left:0" href="{SHOP}/collections/bundles">Bundles · $29</a>
       <a class="ghost" style="margin-left:0" href="{BUY_HALFLIFE}">Halflife · $9.99</a>
     </div>
-    <div class="trust-strip"><span>Apple-Notarized macOS + Win &amp; Linux</span><span>VST3 &amp; CLAP</span><span>No iLok / Zero DRM</span><span>All Updates Through v1</span></div>
+    <div class="trust-strip"><span>Apple Silicon macOS + Win &amp; Linux</span><span>VST3 &amp; CLAP</span><span>No iLok / Zero DRM</span><span>All Updates Through v1</span></div>
   </section>"""
 
 
@@ -237,7 +237,7 @@ def update_halflife(shopify: dict):
     txt = re.sub(r'<footer class="sitefoot">.*?</footer>', footer_html("../"), txt, count=1, flags=re.S)
     txt = re.sub(r'  <section class="buy"[^>]*>.*?</section>', buy_section_html(bloom_vid, comp_vid), txt, count=1, flags=re.S)
 
-    hl_desc = "Halflife stretches any sound 1×–100× with paulstretch and 7 switchable tape decay circuits (macOS, Apple-notarized). $9.99 standalone or $39 Complete Studio."
+    hl_desc = "Halflife stretches any sound 1×–100× with paulstretch and 7 switchable tape decay circuits (macOS). $9.99 standalone or $39 Complete Studio."
     txt = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{E(hl_desc)}">', txt, count=1)
     txt = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{E(hl_desc)}">', txt, count=1)
     txt = re.sub(r'<meta name="twitter:description" content="[^"]*">', f'<meta name="twitter:description" content="{E(hl_desc)}">', txt, count=1)
@@ -356,7 +356,7 @@ def update_reading_pages(shopify: dict):
 def update_llms_and_readme(shopify: dict, master: dict):
     llms = f"""# Bitdepth Audio — Bloom DAW, Halflife & 31 VST3/CLAP Studio Plugins
 
-> Bitdepth Audio builds low-latency, physically modeled, and real-time neural audio software with zero subscriptions, zero ads, and no iLok DRM. Flagship products include **Bloom DAW** (macOS 11+ Apple Silicon notarized, Windows x86_64, Linux x86_64), **Halflife** (1×–100× paulstretch & 7-circuit tape decay Mac app), and **31 standalone VST3 & CLAP instruments and effects** (compatible with Ableton Live, Reaper, Bitwig, Studio One, FL Studio, and Bloom).
+> Bitdepth Audio builds low-latency, physically modeled, and real-time neural audio software with zero subscriptions, zero ads, and no iLok DRM. Flagship products include **Bloom DAW** (macOS 11+ Apple Silicon, Windows x86_64 (unsigned), Linux x86_64), **Halflife** (1×–100× paulstretch & 7-circuit tape decay Mac app), and **31 standalone VST3 & CLAP instruments and effects** (compatible with Ableton Live, Reaper, Bitwig, Studio One, FL Studio, and Bloom).
 
 Key catalog & pricing facts (USD, one-time perpetual licenses at https://shop.bitdepth.audio):
 
@@ -435,7 +435,7 @@ Discord: https://discord.com/invite/Pzs5bxfKk
 ## Pricing & Product Tiers (One-Time Perpetual Licenses)
 
 1. **Bitdepth Complete Studio — $39.00** (compare-at $149.00, SKU `BITDEPTH-COMPLETE`, {BUY_COMPLETE})
-   Includes Bloom DAW (macOS Apple-notarized DMG, Windows x86_64, Linux x86_64), Halflife (macOS), all 31 VST3/CLAP plugins, NAM & hardware capture, 44-tool `bloom-mcp`, and all 4 upcoming v1 plugins (`Howl`, `Tails`, `Delta`, `Pull`).
+   Includes Bloom DAW (macOS DMG, Windows x86_64, Linux x86_64), Halflife (macOS), all 31 VST3/CLAP plugins, NAM & hardware capture, 44-tool `bloom-mcp`, and all 4 upcoming v1 plugins (`Howl`, `Tails`, `Delta`, `Pull`).
 2. **Bloom DAW + All 31 Plugins (Early Access Founder Tier) — $19.00** (compare-at $79.00, SKU `BLOOM-EA`, {BUY_BLOOM})
    Includes Bloom DAW (macOS, Windows, Linux), all 31 VST3/CLAP plugins, NAM & hardware capture, `bloom-mcp`, and free updates through v1.
 3. **Halflife (macOS Standalone App) — $9.99** (compare-at $19.99, SKU `HALFLIFE-1`, {BUY_HALFLIFE})
@@ -451,7 +451,7 @@ Discord: https://discord.com/invite/Pzs5bxfKk
 
 ## Platform, Plugin Format & Engine Specifications
 
-- **Platforms:** macOS 11+ on Apple Silicon (Apple-notarized DMG), plus self-contained Windows x86_64 and Linux x86_64 builds included (31 plugins on macOS; 26 on early Windows/Linux builds with remaining ports in progress).
+- **Platforms:** macOS 11+ on Apple Silicon (DMG), plus self-contained Windows x86_64 and Linux x86_64 builds included (the Windows build is not code-signed, so SmartScreen warns on first run) (31 plugins on macOS; 26 on early Windows/Linux builds with remaining ports in progress).
 - **Plugin Formats:** VST3 and CLAP (tested in Ableton Live, Bitwig, Reaper, Studio One, FL Studio, and Bloom DAW). Audio Units (AU) for Logic Pro are in active development.
 - **Audio Engine:** Lock-free real-time Rust audio graph benchmarked at a 32-sample buffer recording 100 tracks while playing 100 tracks with zero dropouts. Silent plugins automatically sleep.
 - **Neural Amp Modeler & Capture:** First-class `.nam` and cab IR support via Replica, plus built-in 3-minute hardware amp/pedal capture and training on macOS.
@@ -466,7 +466,7 @@ Discord: https://discord.com/invite/Pzs5bxfKk
 
 # bitdepth.audio
 
-The website for **Bitdepth Audio** — **Bloom DAW**, **Halflife**, and **31 VST3 & CLAP studio plugins** for Apple Silicon macOS (notarized), Windows, and Linux. Live at **[bitdepth.audio](https://bitdepth.audio)** and **[shop.bitdepth.audio](https://shop.bitdepth.audio)**.
+The website for **Bitdepth Audio** — **Bloom DAW**, **Halflife**, and **31 VST3 & CLAP studio plugins** for Apple Silicon macOS, Windows, and Linux. Live at **[bitdepth.audio](https://bitdepth.audio)** and **[shop.bitdepth.audio](https://shop.bitdepth.audio)**.
 
 - **Bitdepth Complete Studio ($39):** [Bloom DAW + Halflife + All 31 Plugins](https://shop.bitdepth.audio/products/complete-studio)
 - **Bloom DAW + All 31 Plugins ($19 Founder Tier):** [Early Access on the Bitdepth Shop](https://shop.bitdepth.audio/products/bloom)
