@@ -75,6 +75,10 @@ Holiday sale through 2027-01-01 23:59 America/Denver: 25% off everything with co
 - **AI / MCP Integration:** `bloom-mcp` exposes 44 tools over Model Context Protocol (`claude mcp add bloom -- /Applications/Bloom.app/Contents/MacOS/bloom-mcp`) plus local HTTP API and headless offline rendering.
 - **Open Source:** `stave` framework (https://github.com/bitdepth-audio/stave) and `stave-plugins` (https://github.com/bitdepth-audio/stave-plugins) are MIT-licensed; Bloom DAW is GPLv3 (https://github.com/bitdepth-audio/stave/tree/main/tools/bitdepth-daw).
 
+## Holiday world
+
+- [Frostlight Village](https://bitdepth.audio/holiday/): Free guest browser game by Bitdepth Audio. Explore a snowy 3D village, make generative art, hear music from Bloom Mini, and visit the online Winter Festival. Use W/A/S/D, arrow keys or touch controls to walk; tap the ground on a phone and drag to look around. GPS is optional and is never needed. No account or purchase is required.
+
 <!-- trust:start -->
 ## Why it's safe to buy
 

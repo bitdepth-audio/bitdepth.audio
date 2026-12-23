@@ -42,6 +42,10 @@ Key catalog & pricing facts (USD, one-time perpetual licenses at https://shop.bi
 - [Standalone VST3/CLAP Plugins ($14.99–$19.99)](https://shop.bitdepth.audio/collections/plugins)
 - [Halflife ($9.99)](https://shop.bitdepth.audio/products/halflife)
 
+## Holiday world
+
+- [Frostlight Village](https://bitdepth.audio/holiday/): Free guest browser game by Bitdepth Audio. Explore a snowy 3D village, make generative art, hear music from Bloom Mini, and visit the online Winter Festival. Use keyboard or touch controls; GPS is optional.
+
 <!-- trust:start -->
 ## Why it's safe to buy
 
