@@ -24,10 +24,10 @@ function startupGraph() {
 test('service worker precache stays in sync with the startup graph and shell styles', () => {
   const core = worker.match(/const CORE = \[([\s\S]*?)\n\];/)[1];
   const paths = [...core.matchAll(/'([^']+)'/g)].map(m => m[1]);
-  assert.deepEqual(paths.filter(p => /\.(?:m?js)(?:\?|$)/.test(p) && p !== './render.js?v=w1').sort(), startupGraph());
+  assert.deepEqual(paths.filter(p => /\.(?:m?js)(?:\?|$)/.test(p) && p !== './render.js?v=w2').sort(), startupGraph());
   assert.ok(paths.includes('./') && paths.includes('./holiday.css'));
-  assert.ok(paths.includes('./village.css?v=8') && paths.includes('./festival/style.css?v=6'));
-  assert.ok(paths.includes('./render.js?v=w1'));
+  assert.ok(paths.includes('./village.css?v=9') && paths.includes('./festival/style.css?v=6'));
+  assert.ok(paths.includes('./render.js?v=w2'));
 });
 
 test('registration waits for load, and the worker excludes media and the shop feed', () => {
