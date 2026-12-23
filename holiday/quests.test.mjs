@@ -15,7 +15,7 @@ test('the catalog is well formed: unique ids, known predecessors, every step on 
    assert.ok(!st.use||st.use.length,q.id);
   }
  }
- assert.equal(count(fresh(),'carols').total,9,'Juno plus eight pages');
+ assert.equal(count(fresh(),'carols').total,10,'Juno, eight pages and the finale');
  assert.equal(QUESTS.filter(q=>q.verse).length,8);
 });
 
@@ -47,9 +47,17 @@ test('a player walks the whole quest state machine, reloading after every step',
   assert.deepEqual(act({x:HALL.x+2,z:HALL.z}).map(n=>[n.quest.id,n.done]),[[q.id,true]]);
   assert.equal(verses(s).length,n+1);
  }
+ assert.equal(count(s,'carols').done,9);
+ assert.equal(verses(s)[7],quest('carol-studio').verse);
+ // The six side quests follow the carol chain in order; their steps use portable place events.
+ for(const id of ['mitten','lanterns','snowman','reindeer','cocoa','tree']){
+  const q=quest(id);assert.equal(open(s)[0].id,id);
+  for(const st of q.steps)assert.equal(act(st).at(-1).quest.id,id);
+ }
+ assert.equal(open(s)[0].id,'choir-finale');
+ assert.equal(act(HALL).at(-1).quest.event,'choir-finale');
  assert.equal(count(s).done,QUESTS.length);
  assert.deepEqual(open(s),[]);assert.equal(tracked(s),null);assert.deepEqual(goals(s),[]);
- assert.equal(verses(s)[7],quest('carol-studio').verse);
  assert.equal(log.filter(n=>n.done).length,QUESTS.length,'every quest finished exactly once');
 });
 

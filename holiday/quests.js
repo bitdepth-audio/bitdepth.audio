@@ -23,7 +23,14 @@ export const QUESTS=[
  page(5,'hut','The warming hut','Peek behind the warming hut',27,-14.4,'Cocoa steaming by the window, mittens drying by the fire.'),
  page(6,'lake','The frozen lake','Skate out to the middle of the frozen lake',36,-10,'Skaters draw their silver circles under ribbons of the north.'),
  page(7,'market','The market','Look between the market stalls',-10,.6,'Lanterns glow on every doorway, every stall a gift to share.'),
- page(8,'studio','The studio','Find the last page at the studio door',-17,-8.2,'Sing it loud and sing it gently: Frostlight, light the longest night.')];
+ page(8,'studio','The studio','Find the last page at the studio door',-17,-8.2,'Sing it loud and sing it gently: Frostlight, light the longest night.'),
+ {id:'mitten',line:'village',after:'carol-studio',title:'A mitten in the snow',story:'You found a mitten on the footbridge. Its owner is waiting by the warming hut.',steps:[{text:'Look for the lost mitten by the footbridge',x:22,z:-10},{text:'Return the mitten at the warming hut',x:27,z:-14.4}]},
+ {id:'lanterns',line:'village',after:'mitten',title:'Lake lanterns',story:'The lake lanterns glow across the ice.',steps:[{text:'Light the lanterns along the frozen lake',x:36,z:-10}]},
+ {id:'snowman',line:'village',after:'lanterns',title:'Build a snow friend',story:'A new snow friend waves to everyone in the square.',steps:[{text:'Help build a snowman in the square',x:3,z:-2}]},
+ {id:'reindeer',line:'village',after:'snowman',title:'Guide the reindeer home',story:'The reindeer is safely back beside Santa.',steps:[{text:'Meet the lost reindeer in the sledding woods',x:-21,z:12},{text:'Guide it home to Santa in the square',x:-4.6,z:-3.6}]},
+ {id:'cocoa',line:'village',after:'reindeer',title:'Cocoa dash',story:'Warm cocoa delivered just in time!',steps:[{text:'Pick up cocoa at the warming hut',x:27,z:-14.4},{text:'Bring cocoa to the music hall',...HALL}]},
+ {id:'tree',line:'village',after:'cocoa',title:'Dress the village tree',story:'The tree shines with everyone’s decorations.',steps:[{text:'Decorate the village tree in the square',x:1,z:-5}]},
+ {id:'choir-finale',line:'carols',after:'tree',title:'Sing it together',story:'The choir sings the complete village carol beneath the northern lights.',steps:[{text:'Bring the complete songbook to Juno',...HALL}],event:'choir-finale'}];
 const BY=Object.fromEntries(QUESTS.map(q=>[q.id,q]));
 export const LINES={village:'Village quests',carols:'The Lost Carols'};
 export const quest=id=>BY[id]||null;

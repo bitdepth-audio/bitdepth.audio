@@ -17,7 +17,7 @@ const TITLES=['Snow Wanderer','Lantern Lighter','Gift Runner','Ice Glider','Bell
 const UNLOCKS={2:'Sparkle trail',3:'Swift boots (+10% speed)',4:'Rose trail',5:'Firework launcher',6:'Mint trail',7:'Racing skates (+20% speed)',8:'Aurora trail',10:'Golden trail',12:'Comet boots (+30% speed)',15:'Rainbow trail'};
 const TRAILS=[[2,'Sparkle',[1,.85,.5]],[4,'Rose',[1,.5,.65]],[6,'Mint',[.5,1,.85]],[8,'Aurora',[.55,.7,1]],[10,'Golden',[1,.75,.25]],[15,'Rainbow','rainbow']];
 // The Christmas gift: a candy-cane trail, kept for good once unwrapped.
-const GIFT_TRAIL=[0,'Candy cane','candy'],PRESENT={x:1.5,z:-1.5};
+const GIFT_TRAIL=[0,'Candy cane','candy'],CAROL_TRAIL=[0,'Village carol',[.85,.72,1]],PRESENT={x:1.5,z:-1.5};
 const ACH=[
  ['star-run','Downhill debut','Finish a Star Run',p=>p.sleds>=1],
  ['trails','Triple gold','Earn gold on all three sled trails',p=>p.goldRuns===7],
@@ -74,6 +74,7 @@ export function mergeProgress(stored,mine){
  const m={...stored,...mine};
  for(const k of GROW)if(typeof stored[k]==='number'&&typeof mine[k]==='number')m[k]=Math.max(stored[k],mine[k]);
  m.goldRuns=(stored.goldRuns|0)|(mine.goldRuns|0);m.flawless=!!(stored.flawless||mine.flawless);
+ m.carolReward=!!(stored.carolReward||mine.carolReward);
  m.ach=[...new Set([...(Array.isArray(stored.ach)?stored.ach:[]),...(Array.isArray(mine.ach)?mine.ach:[])])];
  if(stored.bestLap>0&&!(mine.bestLap>0&&mine.bestLap<stored.bestLap))m.bestLap=stored.bestLap;
  m.quests=Q.merge(stored.quests,mine.quests);
@@ -83,7 +84,7 @@ export function mergeProgress(stored,mine){
 
 export function startGame({world,ring,sky,play,season=()=>null}){
  const $=id=>document.getElementById(id),worldEl=document.querySelector('.world');
-  let p={sleds:0,goldRuns:0,flawless:false,xp:0,sparks:0,stars:0,gifts:0,streak:0,bestStreak:0,races:0,bestLap:0,dist:0,iceDist:0,ach:[],trail:null,tutorial:0,frenzies:0,bestFrenzy:0,daily:null,dailyDays:0,villagerGifts:0,topSled:0,id:'',name:'',xmasGift:0,quests:null};
+  let p={sleds:0,goldRuns:0,flawless:false,xp:0,sparks:0,stars:0,gifts:0,streak:0,bestStreak:0,races:0,bestLap:0,dist:0,iceDist:0,ach:[],trail:null,tutorial:0,frenzies:0,bestFrenzy:0,daily:null,dailyDays:0,villagerGifts:0,topSled:0,id:'',name:'',xmasGift:0,carolReward:false,quests:null};
  Object.assign(p,store.get(KEY,{}));p.quests=Q.load(p.quests);
  if(!p.id)p.id=Math.random().toString(36).slice(2,12)+Date.now().toString(36);if(!p.name)p.name='Wanderer '+p.id.slice(0,4).toUpperCase();
  p.stars=world.stars.count;p.starTotal=world.stars.total;
@@ -122,7 +123,7 @@ export function startGame({world,ring,sky,play,season=()=>null}){
  }
  function applyUnlocks(){
   let l=level(p.xp);world.setSpeed(l>=12?1.3:l>=7?1.2:l>=3?1.1:1);
-  let have=TRAILS.filter(t=>l>=t[0]).concat(p.xmasGift?[GIFT_TRAIL]:[]);
+  let have=TRAILS.filter(t=>l>=t[0]).concat(p.xmasGift?[GIFT_TRAIL]:[],p.carolReward?[CAROL_TRAIL]:[]);
   if(!p.trail&&have.length)p.trail=have[have.length-1][1];
   let t=have.find(x=>x[1]===p.trail);
   world.setTrail(t&&typeof t[2]!=='string'?t[2]:null);pattern=t&&typeof t[2]==='string'?t[2]:null;
@@ -162,7 +163,7 @@ export function startGame({world,ring,sky,play,season=()=>null}){
    let lab=el('label','g-namelab','Your name ');lab.append(nm);dlg.append(h,lab,el('div','g-board'));renderBoard();scores()}
   // Trails.
   let tr=el('div','g-trails');tr.append(el('h3',null,'Trails'));
-  for(const [lv,name,c] of TRAILS.concat(p.xmasGift?[GIFT_TRAIL]:[])){let b=el('button',p.trail===name?'on':'',(l>=lv?'':'🔒 ')+(c==='candy'?'🎁 ':'')+name+(l>=lv?'':' · Lv '+lv));b.disabled=l<lv;b.onclick=()=>{p.trail=p.trail===name?'none':name;save();applyUnlocks();renderProgress()};tr.append(b)}
+  for(const [lv,name,c] of TRAILS.concat(p.xmasGift?[GIFT_TRAIL]:[],p.carolReward?[CAROL_TRAIL]:[])){let b=el('button',p.trail===name?'on':'',(l>=lv?'':'🔒 ')+(c==='candy'?'🎁 ':'')+name+(l>=lv?'':' · Lv '+lv));b.disabled=l<lv;b.onclick=()=>{p.trail=p.trail===name?'none':name;save();applyUnlocks();renderProgress()};tr.append(b)}
   dlg.append(tr);
   let ul=el('div','g-next');let nextLv=Object.keys(UNLOCKS).map(Number).find(n=>n>l);if(nextLv)ul.textContent='Next unlock at level '+nextLv+': '+UNLOCKS[nextLv];dlg.append(ul);
   let ach=el('ul','g-ach');for(const [id,name,desc] of ACH){let li=el('li',p.ach.includes(id)?'got':'');li.append(el('b',null,(p.ach.includes(id)?'🏆 ':'○ ')+name),el('span',null,desc));ach.append(li)}
@@ -379,6 +380,7 @@ const touch=matchMedia('(pointer: coarse)').matches;
    if(!done){let next=q.steps[i+1].text;popText('📜 Found it!');world.say('📜 '+q.title+' · '+next);ring([659,784,988]);continue}
    earn(q.line==='carols'?40:20,q.title);
    if(q.event)window.dispatchEvent(new CustomEvent('frostlight-quest',{detail:q.event}));
+   if(q.event==='choir-finale'){p.carolReward=true;save();applyUnlocks();sky('aurora');ring([523,659,784,880,988,1175,1319,1760]);setTimeout(()=>world.say('🎶 The whole village sings the carol together! · Village carol trail unlocked'),2400)}
    if(q.verse)setTimeout(()=>{world.say('🎶 “'+q.verse+'”');ring([523,659,784,659,880,784])},1200);
    else if(q.story)world.say('📜 '+q.giver+': “'+q.story+'”');
    if(q.line==='village'&&Q.count(p.quests,'village').done===Q.count(p.quests,'village').total){sky('aurora');ring([587,740,880,1109,1319,1760]);setTimeout(()=>world.say('✦ All three village quests complete · The northern lights are dancing!'),2400)}
