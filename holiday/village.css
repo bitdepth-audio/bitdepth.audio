@@ -5,8 +5,6 @@ main.world{height:100vh;height:100dvh;width:100%;border:0}
 #wardrobe:before{content:'✦';margin-right:6px}
 #wardrobe:hover,#tune:hover{filter:brightness(1.18)}
 .world.overview #scene{cursor:crosshair}
-.quest-tracker strong{font-weight:500}
-.quest-tracker button{padding-block:7px}
 .game-controls button,.hud-actions button{min-height:39px}
 #closet{width:min(440px,calc(100% - 26px));max-height:91dvh;padding:25px;color:#e5eee9;line-height:1.48;background:linear-gradient(160deg,#163b41,#10202b 55%);border-color:#56827d}
 #closet .eyebrow{color:var(--mint);font-size:10px;letter-spacing:2px}
@@ -42,7 +40,7 @@ main.world{height:100vh;height:100dvh;width:100%;border:0}
  #palette fieldset{gap:5px}
 }
 @media(max-width:370px){.world .game-controls{grid-template-columns:repeat(3,36px)}.world .game-controls button{padding:6px;min-width:0}.hud-actions>button{padding:8px 6px}.world-title{left:8px}.world-title h1{font-size:19px}}
-@media(max-height:510px){.world-title .eyebrow,.game-guide.faded{display:none}.world-title h1{font-size:24px}.quest-tracker{top:55px}.game-guide{max-width:280px}.quest-tracker button{padding:3px 0}.world-title{top:8px}}
+@media(max-height:510px){.world-title .eyebrow,.game-guide.faded{display:none}.world-title h1{font-size:24px}.game-guide{max-width:280px}.world-title{top:8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #extras path{display:none}
 #extras[data-style=crown] .crown,#extras[data-style=fox] .fox,#extras[data-style=phones] .phones{display:block}
@@ -67,7 +65,7 @@ main.world{height:100vh;height:100dvh;width:100%;border:0}
 @keyframes toast{0%{opacity:0;transform:translate(-50%,14px) scale(.9)}15%{opacity:1;transform:translate(-50%,0) scale(1.04)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-18px)}}
 
 /* Game mode: the world first, everything else behind the menu */
-.world.game-mode .quest-tracker,.world.game-mode .game-controls,.world.game-mode .hud-actions,.world.game-mode .star-toast{display:none}
+.world.game-mode .game-controls,.world.game-mode .hud-actions,.world.game-mode .star-toast{display:none}
 .world.game-mode.menu-open .game-controls{display:flex;flex-direction:column;align-items:flex-end;top:70px;right:16px;max-width:none}
 .world.game-mode.menu-open .hud-actions{display:flex;bottom:16px;right:16px}
 .world.game-mode .world-title{top:84px;transition:opacity 1.2s,transform 1.2s;pointer-events:none}
@@ -136,11 +134,9 @@ main.world{height:100vh;height:100dvh;width:100%;border:0}
  .g-throw::after{content:'Throw';position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;font:700 12px Inter,system-ui,sans-serif;color:#fff1cc;text-shadow:0 1px 3px #000}
 }
 .world #toSlope{position:absolute;z-index:5;top:16px;right:236px;min-height:46px;padding:0 18px;border-radius:15px;background:#ffdc94;color:#162341;border:1px solid #fff4c9;font-size:14px;font-weight:750;box-shadow:0 5px 14px #08142342}
-.world.game-mode.menu-open .quest-tracker{display:block;top:90px;left:16px}
 .world.game-mode.menu-open .world-title{visibility:hidden}
 @media(max-width:760px){
  .world #toSlope{top:auto;right:auto;bottom:16px;left:50%;transform:translateX(-50%);min-height:44px;padding:0 14px;font-size:13px;white-space:nowrap}
- .world.game-mode.menu-open .quest-tracker{top:126px;left:10px}
  .world.game-mode.menu-open .game-controls{top:126px;max-width:44vw}
  .world.game-mode.menu-open .hud-actions{max-height:calc(100% - 248px);overflow:auto}
 }
@@ -149,3 +145,16 @@ main.world{height:100vh;height:100dvh;width:100%;border:0}
  .world .g-info small{font-size:9px}
  .world #toSlope{padding:0 6px;font-size:12px}
 }
+/* Quest log (game.js + quests.js): a button under the level badge and a dialog with the open quests and the carol so far. */
+.g-quests{position:absolute;z-index:4;left:16px;top:80px;min-height:40px;padding:0 14px;border-radius:14px;background:rgba(12,26,33,.76);border:1px solid rgba(198,181,255,.55);color:#fff1cc;font:700 13.5px Inter,system-ui,sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(5,14,20,.4)}
+.g-quests:hover{border-color:#c6b5ff}.g-quests:focus-visible,.g-qs button:focus-visible{outline:3px solid #ffd38a;outline-offset:2px}
+.menu-open .g-quests{display:none}
+.g-qs{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.g-qs li{display:grid;gap:3px;padding:9px 11px;border-radius:12px;background:#0c1d25;border:1px solid #2c4a4e;font-size:13px}
+.g-qs li b{font-size:13.5px;color:#fff1cc}.g-qs li span{color:#c4d6d2}
+.g-qs li.on{border-color:#c6b5ff;background:#1b1f38}.g-qs li.done{border-color:#5fbf9f;background:#11302a}.g-qs li.done b{color:#c8fff0}
+.g-qs li.locked{color:#b3c6c3;font-style:italic}
+.g-qs button{justify-self:start;margin-top:3px;min-height:36px;padding:0 14px;border-radius:99px;border:1px solid #c6b5ff;background:#2b2a55;color:#fff;font:700 13px Inter,system-ui,sans-serif;cursor:pointer}
+.g-verses{margin:0;padding-left:22px;display:grid;gap:4px;font:italic 15px var(--serif);color:#ffe7b6}
+@media(max-width:760px){.g-quests{left:10px;top:124px;min-height:38px;padding:0 12px;font-size:12.5px}}
+.world.game-mode:not(.title-gone) .g-quests{visibility:hidden}

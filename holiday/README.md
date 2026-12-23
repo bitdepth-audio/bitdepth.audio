@@ -312,3 +312,10 @@ play panel with its styles, and the game and festival entries in the page's
 structured data add 1.4 KB: 79.6 KB all and 58.3 KB script on 6ebcd64, against
 78.2 KB with the service worker (7fe7de0), which is past the old limits. They went in
 through land-web, which doesn't run perf.mjs. The earlier limits were 80300/58900 B, 33% under the 118.7 KB first load.
+The current-main baseline (`e69b3a0`, including the village quests) measures
+84527 B all and 63330 B script in the Linux Chromium worker, already above the
+84000/62800 B limits. The items entry adds 321 B all and 297 B script. Limits
+are now 85500/64500 B for both profiles; the measured merged branch is 84848 B
+all and 63627 B script. The 83 KB target is exceeded, so this records the actual
+budget required by current main plus the item entry instead of claiming the
+older target still holds.

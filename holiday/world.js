@@ -255,6 +255,9 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   add([[24.4,2.4,-15],[29.6,2.4,-15],[29.6,3.9,-17],[24.4,3.9,-17]],'#d5e9e5');add([[24.4,3.9,-17],[29.6,3.9,-17],[29.6,2.4,-19],[24.4,2.4,-19]],'#c3ddd9');
   for(let s of [2.2,-2.2])add([[27+s,2.4,-18.8],[27+s,2.4,-15.2],[27+s,3.9,-17]],'#745047');
   box(27,.9,-15.15,.5,.8,.08,'#ffd18a');
+  // A footbridge over a frozen brook on the lake path: the first Lost Carols page hides under it (quests.js).
+  add([[22.3,.025,-15],[23.7,.025,-15],[23.7,.025,-3.5],[22.3,.025,-3.5]],'#b9dfe8');
+  for(let i=-2;i<=2;i++){let y=.08+(2-Math.abs(i))*.09;box(23+i*.6,y,-9.2,.31,.1,.8,'#8a5a3e');for(const s of [-.78,.78])box(23+i*.6,y+.1,-9.2+s,.3,.42,.04,wood)}
  }
  const lake=faces.splice(0);
  // Locked gate on the village edge.
@@ -308,7 +311,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  const points=[[0,-7,4.8,'♫ Town bells','bells'],[-8,-7,2.6,'🎧 Listening computer','computer'],[-6,-5,2.8,'🎅 Santa','santa'],[7,-8,2.3,'☃ Snow friend','snow'],[-3,-3,1.5,'🎁 Gift','gift'],[4,-4,1.5,'🎁 Gift','gift'],[0,-15,6.2,'Lodge','lodge'],[-10,.2,3.4,'🛍 Market','market'],[16,-13,6.8,'♫ Music hall','hall'],[-17,-12,6.8,'♫ Studio','studio'],[24,-6,2.7,'🔒 Frozen Lake','lake-locked','locked'],[36,-10,2.2,'⛸ Frozen Lake','lake','open'],[44,-1,10.3,'🗼 Lighthouse','lighthouse','open']];
  if(free)points.splice(points.findIndex(p=>p[5]==='locked'),1);
  if(free)points.push([6,10,4.2,'♫ Party','party'],[13,10,4.2,'◯ Meditate','meditate'],[20,10,4.2,'✧ Pray','pray']);
- const marker=p=>{let el=document.createElement('button');el.className='marker';el.textContent=p[3];el.onclick=()=>{if(p.use)p.use();else{mark(p[4]);interact(p[4])}};markerRoot.append(el);return el},marks=points.map(marker);
+ const marker=p=>{let el=document.createElement('button');el.className='marker';el.textContent=p[3];el.onclick=()=>{if(p.use)p.use();else use(p[4])};markerRoot.append(el);return el},marks=points.map(marker);
 
  // Weather presets, eased toward the active target every frame.
  const WX={clear:{fog:[.69,.82,.83],tint:[1,1,1],fd:1,snow:1,sp:1.1,wind:0,aur:1,star:1,warm:0},
@@ -557,7 +560,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  }
  const p0w=i=>{let el=marks[i],off=el.classList.contains('off');if(off)el.classList.remove('off');let v=el.offsetWidth;if(off)el.classList.add('off');return markW[i]=v||p0wGuess(i)};
  const p0wGuess=i=>points[i][3].length*8+26,p5=i=>points[i][5];
- function measureHud(){let b=canvas.getBoundingClientRect();blockers=[...canvas.parentElement.querySelectorAll('.g-badge,.g-mission:not([hidden]),.map-mini,.map-arrow:not([hidden]),.g-menu,#toSlope,.quest-tracker,.game-controls,.hud-actions,.world-title h1,.world-bottom>*:not(.faded)')].map(e=>{let r=e.getBoundingClientRect();return [r.left-b.left-50,r.top-b.top-6,r.right-b.left+50,r.bottom-b.top+36]}).filter(r=>r[2]-r[0]>100)}
+ function measureHud(){let b=canvas.getBoundingClientRect();blockers=[...canvas.parentElement.querySelectorAll('.g-badge,.g-mission:not([hidden]),.map-mini,.map-arrow:not([hidden]),.g-menu,#toSlope,.g-quests,.game-controls,.hud-actions,.world-title h1,.world-bottom>*:not(.faded)')].map(e=>{let r=e.getBoundingClientRect();return [r.left-b.left-50,r.top-b.top-6,r.right-b.left+50,r.bottom-b.top+36]}).filter(r=>r[2]-r[0]>100)}
  function draw(t){
   raf=0;if(suspended||!visible||document.hidden)return;
   if(last&&!covered&&!worker)adapt(t-last,t);
@@ -569,7 +572,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   let dz=(keys.has('s')||keys.has('arrowdown')?1:0)-(keys.has('w')||keys.has('arrowup')?1:0);
   if(dx||dz){target=null;autoInteract=null}
   if(!overview){let a=dx,b=dz;dx=a*Math.cos(yaw)-b*Math.sin(yaw);dz=a*Math.sin(yaw)+b*Math.cos(yaw)}
-  if(target&&!dx&&!dz){dx=target.x-player.x;dz=target.z-player.z;if(Math.hypot(dx,dz)<.2){target=null;dx=dz=0;if(autoInteract){let kind=autoInteract;autoInteract=null;mark(kind);interact(kind)}}}
+  if(target&&!dx&&!dz){dx=target.x-player.x;dz=target.z-player.z;if(Math.hypot(dx,dz)<.2){target=null;dx=dz=0;if(autoInteract){let kind=autoInteract;autoInteract=null;use(kind)}}}
   let mag=Math.hypot(dx,dz),ice=((player.x-36)/9)**2+((player.z+10)/6.5)**2<1,py0=hgt(player.x,player.z),sled=py0>.05;
   if(!gps&&!covered){
    let ux=mag?dx/mag:0,uz=mag?dz/mag:0;
@@ -622,15 +625,9 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   next();
  }
 
- // HUD: title + quests (top left), view tools (top right), guide + walk pad (bottom left), actions (bottom right).
+ // HUD: title (top left), view tools (top right), guide + walk pad (bottom left), actions (bottom right).
  const worldEl=canvas.parentElement;
  const crosshair=document.createElement('div');crosshair.className='crosshair';crosshair.setAttribute('aria-hidden','true');worldEl.append(crosshair);
- const quest=document.createElement('div');quest.className='quest-tracker';
- quest.innerHTML='<strong role="button" tabindex="0" aria-label="Toggle village quests">✦ Village quests <span class="quest-count">0/3</span></strong><button data-quest="santa">○ Meet Santa</button><button data-quest="hall">○ Visit the music hall</button><button data-quest="gift">○ Discover a gift</button>';
- worldEl.append(quest);
- quest.querySelector('strong').onclick=()=>{quest.classList.toggle('collapsed');measureHud()};
- quest.querySelector('strong').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();quest.querySelector('strong').click()}};
- if(innerWidth<760||innerHeight<520)quest.classList.add('collapsed');
  const controls=document.createElement('div');controls.className='game-controls';
  controls.innerHTML='<button id="viewToggle" aria-pressed="false" aria-label="Map view"><span aria-hidden="true">◱</span><span class="lbl"> Map view</span></button><button id="useWorld" aria-label="Interact"><span aria-hidden="true">✦</span><span class="lbl"> Interact</span><kbd>E</kbd></button><button id="quality" aria-pressed="true"><span aria-hidden="true"></span><span class="lbl"> graphics</span></button><button id="fullGame" aria-label="Fullscreen">⛶</button>';
  worldEl.append(controls);
@@ -639,18 +636,8 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  const say=(msg,sticky)=>{guide.textContent=msg;guide.classList.remove('faded');clearTimeout(say.t);if(!sticky)say.t=setTimeout(()=>guide.classList.add('faded'),6000)};
  worldEl.querySelector('.world-bottom')?.prepend(guide);
  say(matchMedia('(pointer: coarse)').matches?'Tap the snow to walk · Drag to look':'Click the snow or use WASD to walk · Drag to look');
- const done=new Set();
- function mark(kind){if(kind==='studio')kind='hall';if(!['santa','hall','gift'].includes(kind))return;done.add(kind);
-  let row=quest.querySelector('[data-quest="'+kind+'"]');if(row&&!row.classList.contains('done')){row.classList.add('done');row.textContent='✓ '+row.textContent.slice(2);window.dispatchEvent(new CustomEvent('frostlight-quest',{detail:kind}))}
-  quest.querySelector('.quest-count').textContent=done.size+'/3';
-  if(done.size===3){quest.classList.add('complete');say('All three quests complete ✦ The sky fills with light.')}
- }
- quest.querySelectorAll('[data-quest]').forEach(b=>b.onclick=()=>{
-  let kind=b.dataset.quest,p=points.find(v=>v[4]===kind);if(!p)return;
-  let dx=p[0]-player.x,dz=p[1]-player.z,d=Math.hypot(dx,dz)||1;
-  yaw=Math.atan2(dx,-dz);pitch=0;setOverview(false);
-  target={x:p[0]-dx/d*2,z:p[1]-dz/d*2};autoInteract=kind;say('Walking to '+p[3].replace(/^\S+ /,'')+'…');
- });
+ // Using a place tells the quests (game.js) before the scene plays.
+ function use(kind){window.dispatchEvent(new CustomEvent('frostlight-interact',{detail:kind}));interact(kind)}
  const qualityBtn=controls.querySelector('#quality');
  function syncQuality(){let hi=quality==='high';qualityBtn.firstChild.textContent=hi?'◐ High':'◑ Low';qualityBtn.setAttribute('aria-pressed',String(hi));qualityBtn.setAttribute('aria-label','High graphics');qualityBtn.title=hi?'High graphics · select for Low, for slower devices':'Low graphics · select for High'}
  qualityBtn.onclick=()=>{setQuality(quality==='high'?'low':'high');say(quality==='high'?'High graphics':'Low graphics · lighter on slower devices')};
@@ -668,7 +655,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  function useNearby(){
   if(useHook&&useHook())return;
   let ranked=points.filter((p,i)=>!p.off&&!(p[5]==='locked'&&expanded)&&!(p[5]==='open'&&!expanded)).map(p=>({p,d:Math.hypot(p[0]-player.x,p[1]-player.z)})).sort((a,b)=>a.d-b.d);
-  if(ranked[0].d<12){let p=ranked[0].p;if(p.use)p.use();else{mark(p[4]);interact(p[4])}if(document.pointerLockElement)document.exitPointerLock()}
+  if(ranked[0].d<12){let p=ranked[0].p;if(p.use)p.use();else use(p[4]);if(document.pointerLockElement)document.exitPointerLock()}
   else say('Walk toward a glowing label, then select Interact.');
  }
  controls.querySelector('#useWorld').onclick=useNearby;
@@ -722,10 +709,9 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   setStars(ids){gotStars=new Set((Array.isArray(ids)?ids:[]).filter(i=>i>=0&&i<STARS.length))},
   celebrate(on=true){celebrating=on},
   setBeacons(list){beacons=list||[]},setCarry(on){carrying=!!on},setSpeed(m){speedMul=m||1},setTrail(rgb){trail=rgb||null},onTick(cb){tick=cb},
-  // Map support: the waypoint column, mission goals, open quests, remaining stars and the camera's ground direction.
+  // Map support: the waypoint column, mission and quest goals, remaining stars and the camera's ground direction.
   setWaypoint(p){waypoint=p?{x:Math.max(-24,Math.min(maxX(),+p.x)),z:Math.max(-30,Math.min(20,+p.z))}:null;return waypoint},get waypoint(){return waypoint},
   setGoals(list){goals=list||[]},get goals(){return goals},
-  get quests(){return ['santa','hall','gift'].filter(k=>!done.has(k)).map(k=>{let p=points.find(v=>v[4]===k);return {kind:'quest',label:quest.querySelector('[data-quest="'+k+'"]').textContent.slice(2),x:p[0],z:p[1]}})},
   starsLeft(){return STARS.filter(st=>!gotStars.has(st.i))},
   get view(){let m=Math.hypot(C.forward[0],C.forward[2])||1;return [C.forward[0]/m,C.forward[2]/m]},
   burst(x,z,rgb=[1,.8,.4],n=30){for(let k=0;k<n;k++){let a=Math.random()*Math.PI*2,u=Math.random()*2-1,r=Math.sqrt(1-u*u),s=2+Math.random()*3;spark(x,1.4,z,r*Math.cos(a)*s,u*s+2,r*Math.sin(a)*s,0,.35+Math.random()*.3,rgb[0],rgb[1],rgb[2])}},
@@ -750,5 +736,6 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   setFestive(on){festive=!!on},onBoom(cb){boom=cb},setPresent(at){present=at||null},
   setWeather(kind){wxTarget=WX[kind]||WX.clear;worldEl.dataset.weather=WX[kind]?kind:'clear'},
   setExpanded(on){if(free||expanded===!!on)return;expanded=!!on;worldEl.classList.toggle('expanded',expanded);if(expanded)say('The Frozen Lake is open! Head east past the music hall.')},
-  walkTo(kind){let p=points.find(v=>v[4]===kind);if(!p)return;let dx=p[0]-player.x,dz=p[1]-player.z,d=Math.hypot(dx,dz)||1;yaw=Math.atan2(dx,-dz);pitch=0;setOverview(false);autoInteract=kind;target={x:Math.min(maxX(),p[0]-dx/d*2.5),z:p[1]-dz/d*2.5};say('Walking to '+p[3].replace(/^\S+ /,'')+'…')}};
+  // Walk up to a place and use it on arrival. at: a spot to stand on, for places whose label sits inside a building.
+  walkTo(kind,at){let p=points.find(v=>v[4]===kind);if(!p)return;let dx=p[0]-player.x,dz=p[1]-player.z,d=Math.hypot(dx,dz)||1;yaw=Math.atan2(dx,-dz);pitch=0;setOverview(false);autoInteract=kind;target=at?{x:Math.min(maxX(),at.x),z:at.z}:{x:Math.min(maxX(),p[0]-dx/d*2.5),z:p[1]-dz/d*2.5};say('Walking to '+p[3].replace(/^\S+ /,'')+'…')}};
 }
