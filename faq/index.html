@@ -67,7 +67,7 @@
      "name": "What is Bloom?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Bloom is a DAW (digital audio workstation) made by Bitdepth Audio for Apple Silicon Macs, with early Windows and Linux builds included. It hosts VST3 and CLAP plugins, includes 31 Bitdepth plugins on macOS (26 on Windows and Linux), plays Neural Amp Modeler files and has an MCP server for AI assistants."
+      "text": "Bloom is a DAW (digital audio workstation) made by Bitdepth Audio. Mac is the first platform; Windows and Linux are coming. It hosts VST3 and CLAP plugins, includes 31 Bitdepth plugins, plays Neural Amp Modeler files and has an MCP server for AI assistants."
      }
     },
     {
@@ -75,7 +75,7 @@
      "name": "What does Bloom run on?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Apple Silicon Macs running macOS 11 or later (DMG), plus early x86_64 builds for Windows and Linux."
+      "text": "Today, Apple Silicon Macs running macOS 11 or later. Mac is the first target, not the only one: early Windows and Linux builds are included."
      }
     },
     {
@@ -83,7 +83,7 @@
      "name": "Is Bloom available on Windows or Linux?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. Early access includes a self-contained Windows x86_64 zip and Linux x86_64 tarball alongside the Mac DMG (with 26 Bitdepth plugins on Windows/Linux and 31 on macOS). The Windows build is not code-signed yet, so SmartScreen warns the first time you run it: choose More info, then Run anyway."
+      "text": "Not yet. Mac is the first target, and Early x86_64 builds for Windows and Linux are included."
      }
     },
     {
@@ -91,7 +91,7 @@
      "name": "How much does Bloom cost?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Bloom DAW + All 31 Plugins is $19 during Early Access Founder Tier (regularly $79), and Bitdepth Complete Studio (with Halflife) is $39 (regularly $149). Standalone VST3/CLAP plugins are $14.99–$19.99 and curated studio racks are $29. Every update through v1 is included with zero DRM and no iLok."
+      "text": "Bloom is in early access with Early Access Founder Tier pricing at $19 on the Bitdepth shop ($39 Complete Studio with Halflife). Every update through v1 is included."
      }
     },
     {
@@ -155,7 +155,23 @@
      "name": "Can I export stems?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. Bloom exports a mixdown and stems with LUFS loudness, and can bounce and freeze tracks."
+      "text": "Yes. Bloom exports a mixdown and stems as 24-bit or 32-bit float WAV. Stems share a start and length and are pre-master; the Master option affects only the mixdown. A JSON sidecar records tempo, meter, format, frames and routing."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I export MIDI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Export MIDI writes a type-1 Standard MIDI File with every MIDI track, the tempo, time signature and clip controller events. Per-note tuning and expression are omitted and reported."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I move a Bloom project to another machine?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. File → Collect and Save As… copies the project's referenced audio, Replica NAM models and impulse responses into a portable project folder. Any missing external files are listed."
      }
     },
     {
@@ -228,19 +244,19 @@
 <a class="holiday-bar" href="/holiday/" aria-label="Frostlight Village, a free holiday music world. Play free" style="position:fixed;left:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:linear-gradient(90deg,#123540,#1c4a43 55%,#4a3520);color:#fff1cc;font:600 14px/1.2 Inter,system-ui,-apple-system,sans-serif;text-decoration:none;border:1px solid #f4c68088;box-shadow:0 10px 30px rgba(0,0,0,.45)"><span aria-hidden="true">❄</span><span>Frostlight Village</span><span style="color:#8fe7cf;white-space:nowrap">Play free →</span></a>
   <p class="crumbs"><a href="../">Bloom</a> / FAQ</p>
   <h1>FAQ <em>short answers about Bloom</em></h1>
-  <p class="answer">Bloom is the future of the DAW: a low-latency DAW with AI where you want it, surreal instruments and no ads, made by Bitdepth Audio and in early access $19 Early Access ($39 Complete Studio). Here are short answers to the common questions.</p>
+  <p class="answer">Bloom is the future of the DAW: a low-latency DAW with AI where you want it, surreal instruments and no ads, made by Bitdepth Audio and in early access from $19. Here are short answers to the common questions.</p>
   <h2>What is Bloom?</h2>
-  <p>Bloom is a DAW (digital audio workstation) made by Bitdepth Audio for Apple Silicon Macs, with early Windows and Linux builds included. It hosts VST3 and CLAP plugins, includes 31 Bitdepth plugins on macOS (26 on Windows and Linux), plays Neural Amp Modeler files and has an MCP server for AI assistants.</p>
+  <p>Bloom is a DAW (digital audio workstation) made by Bitdepth Audio. Mac is the first platform; Windows and Linux are coming. It hosts VST3 and CLAP plugins, includes 31 Bitdepth plugins, plays Neural Amp Modeler files and has an MCP server for AI assistants.</p>
   <h2>What does Bloom run on?</h2>
-  <p>Apple Silicon Macs running macOS 11 or later (DMG), plus early x86_64 builds for Windows and Linux.</p>
+  <p>Today, Apple Silicon Macs running macOS 11 or later. Mac is the first target, not the only one: early Windows and Linux builds are included.</p>
   <h2>Is Bloom available on Windows or Linux?</h2>
-  <p>Yes. Early access includes a self-contained Windows x86_64 zip and Linux x86_64 tarball alongside the Mac DMG (with 26 Bitdepth plugins on Windows/Linux and 31 on macOS). The Windows build is not code-signed yet, so SmartScreen warns the first time you run it: choose More info, then Run anyway.</p>
+  <p>Not yet. Mac is the first target, and Early x86_64 builds for Windows and Linux are included.</p>
   <h2>How much does Bloom cost?</h2>
-  <p>Bloom DAW + All 31 Plugins is $19 during Early Access Founder Tier (regularly $79), and Bitdepth Complete Studio (with Halflife) is $39 (regularly $149). Standalone VST3/CLAP plugins are $14.99–$19.99 and curated studio racks are $29. Every update through v1 is included with zero DRM and no iLok.</p>
+  <p>Bloom is in early access with Early Access Founder Tier pricing at $19 on the Bitdepth shop ($39 Complete Studio with Halflife). Every update through v1 is included.</p>
   <h2>Where do I buy Bloom?</h2>
-  <p>On the Bitdepth shop, at <a href="/go/bloom/">shop.bitdepth.audio/products/bloom</a>.</p>
+  <p>On the Bitdepth shop, at shop.bitdepth.audio/products/bloom.</p>
   <h2>Can I support development without buying?</h2>
-  <p>Reach out at <a href="mailto:info@bitdepth.audio">info@bitdepth.audio</a> or join the Bitdepth Audio Discord.</p>
+  <p>Reach out at info@bitdepth.audio or join the Bitdepth Audio Discord.</p>
   <h2>Does Bloom support VST3, CLAP and AU plugins?</h2>
   <p>Bloom hosts VST3 and CLAP plugins, with their editors docked in the window. AU is not available yet.</p>
   <h2>Does Bloom play Neural Amp Modeler (.nam) files?</h2>
@@ -252,17 +268,21 @@
   <h2>How low is the latency?</h2>
   <p>Bloom was benchmarked at a 32-sample buffer recording 100 tracks while playing 100 more, with no dropouts.</p>
   <h2>Can I export stems?</h2>
-  <p>Yes. Bloom exports a mixdown and stems with LUFS loudness, and can bounce and freeze tracks.</p>
+  <p>Yes. Bloom exports a mixdown and stems as 24-bit or 32-bit float WAV. Stems share a start and length and are pre-master; the Master option affects only the mixdown. A JSON sidecar records tempo, meter, format, frames and routing.</p>
+  <h2>Can I export MIDI?</h2>
+  <p>Yes. Export MIDI writes a type-1 Standard MIDI File with every MIDI track, the tempo, time signature and clip controller events. Per-note tuning and expression are omitted and reported.</p>
+  <h2>Can I move a Bloom project to another machine?</h2>
+  <p>Yes. File → Collect and Save As… copies the project&#x27;s referenced audio, Replica NAM models and impulse responses into a portable project folder. Any missing external files are listed.</p>
   <h2>Can Claude make music in Bloom?</h2>
   <p>Yes. Bloom ships an MCP server, bloom-mcp, with 44 tools. Connect it with: claude mcp add bloom -- /Applications/Bloom.app/Contents/MacOS/bloom-mcp</p>
   <h2>Does Bloom have an API?</h2>
   <p>Yes. A local HTTP API, a headless mode and offline rendering.</p>
   <h2>Is Bloom open source?</h2>
-  <p>The <a href="https://github.com/bitdepth-audio/stave">Stave framework</a> and <a href="https://github.com/bitdepth-audio/stave-plugins">Bitdepth plugins</a> are public on GitHub under MIT. Bloom DAW is open source under GPLv3 (github.com/bitdepth-audio/stave, tools/bitdepth-daw).</p>
+  <p>The Stave framework (github.com/bitdepth-audio/stave) and Bitdepth plugins (github.com/bitdepth-audio/stave-plugins) are public on GitHub under MIT. Bloom DAW is open source under GPLv3 (github.com/bitdepth-audio/stave, tools/bitdepth-daw).</p>
   <h2>Does Bloom have ads, upsells or AI slop?</h2>
   <p>No. There are no ads and no bullshit. AI in Bloom is there only where you want it: assistants that can tune, set up channels and help you create, never generated filler.</p>
   <h2>Can I earn money recommending Bloom?</h2>
-  <p>For creator partnerships and affiliate inquiries, email <a href="mailto:info@bitdepth.audio">info@bitdepth.audio</a>.</p>
+  <p>For creator partnerships and affiliate inquiries, email info@bitdepth.audio.</p>
   <h2>Who makes Bloom?</h2>
   <p>One musician-engineer, under the name Bitdepth Audio.</p>
   <p>More detail: <a href="../features/">features</a>, <a href="../nam/">Neural Amp Modeler</a>, <a href="../capture/">capture</a>, <a href="../plugins/">plugins</a> and <a href="../mcp/">MCP</a>.</p>
