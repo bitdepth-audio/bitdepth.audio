@@ -134,8 +134,10 @@ coordinate, direction and description helpers.
 
 `world.js` renders the village with WebGL: one static vertex buffer with baked per-face lighting, a depth
 buffer, distance fog, a procedural sky (aurora, stars, moon), GPU snow and fireworks. Labels are HTML,
-decluttered nearest-first and hidden under HUD panels. Pixel density drops automatically on slow devices,
-and rendering pauses when the world is off screen or the tab is hidden. Canvas 2D is the fallback.
+decluttered nearest-first and hidden under HUD panels. Pixel density drops automatically on slow devices.
+The frame loop and render worker pause when the world is off screen, the tab is hidden, or the page freezes;
+they restart together when it resumes. Cancellable background tasks use `scheduler.postTask`, then
+`requestIdleCallback`, then a timer. Canvas 2D is the fallback.
 
 ## Paid passes: weather, Frozen Lake, Voice Pass
 

@@ -178,14 +178,16 @@ export function makeGL(canvas,scene){
 // before this module (in self.boot). Each frame is drawn on the worker's next animation frame (the newest one, if
 // several came) and goes back with the time since the frame before it, for world.js's render scale.
 if(typeof WorkerGlobalScope!=='undefined'&&self instanceof WorkerGlobalScope&&self.boot){
- let r=null,next=null,pending=false,prev=0,calls=0,draws=0;
+ let r=null,next=null,pending=false,paused=false,prev=0,calls=0,draws=0;
  // holiday/perf.mjs counts every WebGL call; on the page it wraps the prototypes, here this does.
  const count=()=>{for(const C of [self.WebGLRenderingContext,self.WebGL2RenderingContext,self.ANGLEInstancedArrays,self.OESVertexArrayObject]){if(!C)continue;
   for(const k of Object.getOwnPropertyNames(C.prototype)){const d=Object.getOwnPropertyDescriptor(C.prototype,k);if(typeof d.value!=='function'||k==='constructor')continue;const f=d.value,dr=k.startsWith('draw');C.prototype[k]=function(...a){calls++;if(dr)draws++;return f.apply(this,a)}}}};
  const raf=self.requestAnimationFrame?.bind(self);
- const show=now=>{pending=false;if(!next)return;let f=next;next=null;r.draw(f);let t=now??performance.now(),dt=prev&&t-prev<250?t-prev:0;prev=t;postMessage({type:'shown',f,dt,calls,draws},[f.buffer])};
+ const show=now=>{pending=false;if(!next)return;if(paused){postMessage({type:'skipped',f:next},[next.buffer]);next=null;return}let f=next;next=null;r.draw(f);let t=now??performance.now(),dt=prev&&t-prev<250?t-prev:0;prev=t;postMessage({type:'shown',f,dt,calls,draws},[f.buffer])};
  const on=m=>{
-  if(m.type==='frame'){if(!r){postMessage({type:'skipped',f:m.f},[m.f.buffer]);return}
+  if(m.type==='pause'){paused=true;prev=0;if(next){postMessage({type:'skipped',f:next},[next.buffer]);next=null}return}
+  if(m.type==='resume'){paused=false;prev=0;return}
+  if(m.type==='frame'){if(paused||!r){postMessage({type:'skipped',f:m.f},[m.f.buffer]);return}
    if(next)postMessage({type:'skipped',f:next},[next.buffer]);next=m.f;
    if(!raf)show();else if(!pending){pending=true;raf(show)}}
   else if(m.type==='init'){if(m.count)count();try{r=makeGL(self.boot.canvas,m.scene)}catch(e){console.error(e)}if(!r)postMessage({type:'error'})}
