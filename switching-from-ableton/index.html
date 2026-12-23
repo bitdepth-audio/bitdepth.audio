@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switching from Ableton Live to Bloom | Bitdepth Audio</title>
+<meta name="description" content="What Bloom can carry over from an Ableton Live set, what needs checking, and how the Live set importer handles unsupported devices and timing.">
+<link rel="canonical" href="https://bitdepth.audio/switching-from-ableton/">
+<link rel="stylesheet" href="../site.css?v=5">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../">BITDEPTH AUDIO</a>
+  <nav class="cta" aria-label="Primary"><a class="ghost" href="../bloom/">Bloom</a><a class="ghost" href="../roadmap/">Roadmap</a><a class="btn" href="/go/bloom/">Get Bloom</a></nav>
+</header>
+<main class="wrap" id="main-content" tabindex="-1">
+  <p class="crumbs"><a href="../">Bloom</a> / Switching from Ableton Live</p>
+  <h1>Switching from Ableton Live <em>what moves with you</em></h1>
+  <p class="answer">Bloom is building an importer for Ableton Live 10, 11, and 12 set files (.als). The importer is in progress; this page describes the planned mapping and current limitations so you can decide what to expect.</p>
+
+  <h2>What the importer is designed to carry over</h2>
+  <p>The first import slice covers arrangement audio and MIDI tracks, groups and returns, clips and notes, tempo and meter, track mixer settings, sends, and colour. Audio is copied into the new Bloom project so it does not depend on the original file location. MIDI notes and audio clip timing, fades, transpose, and detune are mapped where the source set contains them.</p>
+
+  <h2>What needs attention after import</h2>
+  <ul>
+    <li>Warped audio is placed at its original timing without time-stretching, and is listed in the import report.</li>
+    <li>Live tempo changes cannot be represented by Bloom's single tempo setting and are reported.</li>
+    <li>Session View clips are reported; they are not added to the arrangement.</li>
+    <li>Missing audio, unsupported devices, and parameter values without a direct unit match are listed in the import report. A device without a matching Bloom plugin remains identifiable as an unavailable insert.</li>
+    <li>Native Live devices use documented nearest-match mappings where Bloom has a compatible device. Other devices remain placeholders; their sound and settings may need rebuilding.</li>
+  </ul>
+
+  <h2>Keep the original set</h2>
+  <p>Import creates a separate Bloom project and does not overwrite your Live set. Keep the .als file and its media folder as a backup, then compare the imported project with the original before relying on it in a session.</p>
+
+  <p><a href="../roadmap/#buyer-trust-4">See the importer status on the roadmap</a>.</p>
+</main>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "984f8078410a4974a9859e4779ce409d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
