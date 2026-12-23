@@ -38,6 +38,13 @@ always show their full price. Buy links are cart permalinks for one unit with
 order note. Nothing opens until "I am a grown-up and I want to buy this" is ticked, and checkout opens in a
 new tab. Adults-only items never show on the stalls.
 
+`gift-guide.js` is the category browser used by the village's free-gifts panel. It reads the same
+catalog and opens product details in the Market, so category cards use the live or fallback prices,
+merchant facts and grown-up checkout already described above. Kids, baby, family, music, books and
+cozy are browse categories; when the Bitdepth catalog has no fitting item (currently books), the
+guide says so instead of inventing a listing. Third-party Shopify Catalog API items need a read-only
+credential and product source; the public shop feed and saved catalog remain usable without it.
+
 Weather Change and Frozen Lake stay off the stalls (`market: false`) even once they are in Shopify. In the
 festival game the lake is already open to everyone, and shared weather only shows on pass.html, so the
 copy would promise more than the purchase gives.
