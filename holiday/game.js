@@ -269,7 +269,7 @@ const touch=matchMedia('(pointer: coarse)').matches;
   arrow.style.transform='rotate('+at.angle.toFixed(2)+'rad)';
  }
  let lastPos=null,sledPop=false,questT=0;
- world.onTick(({x,z,speed,ice,sled,dt})=>{
+ world.onTick(({x,z,speed,ice,sled,ride,dt})=>{
   guide(dt);
   if(sled&&speed>(p.topSled||0)){p.topSled=speed;if(speed>8&&!sledPop){sledPop=true;popText('Wheee! '+speed.toFixed(1)+' m/s')}}if(!sled)sledPop=false;
   let jumped=false;if(lastPos){let d=Math.hypot(x-lastPos.x,z-lastPos.z);if(d<3){p.dist+=d;if(ice)p.iceDist+=d;if(d>0)bump('walk800',d);if(ice&&d>0)bump('skate300',d)}else jumped=true}else lastPos={x:0,z:0};lastPos.x=x;lastPos.z=z;
@@ -297,7 +297,9 @@ const touch=matchMedia('(pointer: coarse)').matches;
   }
   // Race.
   let r0=RING[0];
-  if(!race&&!job&&Math.hypot(x-r0.x,z-r0.z)<2&&!finishRace.cool){race={next:1,lap:1,t:-3,count:3};finishRace.cool=true;popText('3','big');ring([440]);beacons()}
+  // The ice race is a skating race: no vehicles.
+  if(!race&&!job&&Math.hypot(x-r0.x,z-r0.z)<2&&!finishRace.cool){finishRace.cool=true;if(ride)popText('Hop off to race on skates');else{race={next:1,lap:1,t:-3,count:3};popText('3','big');ring([440]);beacons()}}
+  if(ride&&race){race=null;popText('Race cancelled · skates only','miss');beacons()}
   if(Math.hypot(x-r0.x,z-r0.z)>4)finishRace.cool=false;
   if(race){
    race.t+=dt;

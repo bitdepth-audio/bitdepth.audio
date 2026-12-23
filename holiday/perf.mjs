@@ -21,11 +21,14 @@
 // targets (the goals) are printed beside it but don't fail.
 //
 //   npm i --no-save playwright && npx playwright install chromium
-//   node holiday/perf.mjs [--json] [--profile mobile|desktop] [--quality high|low] [--no-fail] [--hot]
+//   node holiday/perf.mjs [--json] [--profile mobile|desktop] [--quality high|low] [--no-fail] [--hot] [--ride]
 //
 // --hot records a CPU profile over the three areas and prints the top
 // functions by self time. --quality starts the game at that setting (default:
 // the game's own, High); the render scale each area settled at is printed.
+// --ride mounts the vehicles once the page settles and rides a snow bike from
+// the guest's feet through every area (vehicles.js): its frame cost is the
+// difference from a run without it.
 //
 // Playwright is resolved from this file's directory, then from the working
 // directory, so it can live outside the repository.
@@ -182,7 +185,7 @@ export function hotFunctions(profile, n = 8) {
  return [...self].sort((a, b) => b[1] - a[1]).slice(0, n).map(([fn, ms]) => ({fn, ms: Math.round(ms), share: Math.round(ms / total * 1000) / 10}));
 }
 
-async function measure(browser, name, {seconds, hot, quality}) {
+async function measure(browser, name, {seconds, hot, quality, ride}) {
  const p = PROFILES[name];
  const {server, log, port} = await serve();
  const context = await browser.newContext({
@@ -233,6 +236,7 @@ async function measure(browser, name, {seconds, hot, quality}) {
   frame[key] = {scale: r, drawnFps: f.drawnFps, p50: f.p50, p95: f.p95, script: per('ScriptDuration'), layout: per('LayoutDuration') + per('RecalcStyleDuration'), glCalls: f.glCalls, draws: f.draws,
    ...(ca ? {cpu: (cb.all - ca.all) / f.frames, gpu: (cb.gpu - ca.gpu) / f.frames} : {})};
  };
+ if (ride) await page.evaluate(async () => { const m = await import('./vehicles.js?v=1'); m.mountVehicles(window.frostlightWorld).spawnNear(); });
  if (hot) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', {interval: 200}); await cdp.send('Profiler.start'); }
  await area('village');
  await page.evaluate(() => { window.frostlightWorld.setPosition(36, 1); window.frostlightWorld.setOverview(true); });
@@ -322,7 +326,7 @@ async function main(argv) {
  const results = [], fails = [];
  try {
   for (const name of names) {
-   const r = await measure(browser, name, {seconds, hot: flag('--hot'), quality: flag('--quality') ? opt('--quality') : null});
+   const r = await measure(browser, name, {seconds, hot: flag('--hot'), ride: flag('--ride'), quality: flag('--quality') ? opt('--quality') : null});
    results.push(r);
    fails.push(...checkBudget(r, budget));
   }
