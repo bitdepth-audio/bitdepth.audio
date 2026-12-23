@@ -11,7 +11,7 @@ const dialog=document.createElement('dialog');dialog.className='world-stats-dial
 dialog.innerHTML='<div class="dialog-head"><h2>Village live</h2><button class="stats-close" aria-label="Close village live">×</button></div><p class="live-number" aria-live="polite">Live count unavailable</p><p class="stats-note" id="liveTotals">Connect to see village activity.</p><hr><p class="eyebrow">YOUR HOLIDAY WRAPPED</p><canvas width="1080" height="1350" aria-label="Your holiday recap card"></canvas><div class="wrapped-actions"><button class="share-card">Share recap</button><button class="save-card">Save image</button><button class="copy-world">Copy game link</button></div><p class="social-links"><a class="share-x" target="_blank" rel="noopener noreferrer">Share game on X ↗</a> <a class="share-facebook" target="_blank" rel="noopener noreferrer">Share on Facebook ↗</a></p><p class="stats-note card-status" role="status"></p>';
 world.append(dialog);
 const q=s=>dialog.querySelector(s),canvas=q('canvas'),ctx=canvas.getContext('2d');
-const gameUrl='https://bitdepth.audio/holiday/';
+const gameUrl='https://bitdepth.audio/holiday/?utm_source=holiday_wrapped&utm_medium=share&utm_campaign=frostlight_wrapped';
 q('.share-x').href='https://twitter.com/intent/tweet?'+new URLSearchParams({url:gameUrl,text:'Explore Frostlight Village 🎄'});
 q('.share-facebook').href='https://www.facebook.com/sharer/sharer.php?'+new URLSearchParams({u:gameUrl});
 function draw(){

@@ -209,3 +209,7 @@ dialog::backdrop{background:#07131acc;-webkit-backdrop-filter:blur(6px);backdrop
 .call-toasts .call-request{margin:0;background:rgba(30,44,34,.95);box-shadow:0 10px 30px #0008;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);animation:pop .3s}
 .call-toasts button{padding:7px 12px;margin:4px 4px 0 0;border:1px solid #9d8154;border-radius:8px;background:#314039;color:#ffe0a2}
 .call-toasts button:first-of-type{background:var(--gold);color:#2a1d0c;border-color:#ffe2a8}
+.discoverability{position:fixed;z-index:20;left:12px;bottom:max(12px,env(safe-area-inset-bottom));width:min(390px,calc(100vw - 24px));color:#e7eee9;font:14px/1.5 system-ui,sans-serif}
+.discoverability summary{display:inline-block;cursor:pointer;border:1px solid #8fe7cf88;border-radius:999px;background:#102731eF;color:#e7eee9;padding:9px 14px;box-shadow:0 3px 18px #06121a88}
+.discoverability>div{max-height:min(55vh,420px);overflow:auto;margin-top:8px;padding:14px 18px;border:1px solid #8fe7cf66;border-radius:14px;background:#102731f5;box-shadow:0 8px 28px #06121aaa}
+.discoverability h2{margin:0 0 8px;font-size:19px}.discoverability h3{margin:12px 0 4px;font-size:15px}.discoverability p{margin:6px 0 10px}.discoverability a{color:#a7f5de}
