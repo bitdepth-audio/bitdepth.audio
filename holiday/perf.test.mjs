@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {checkBudget, hotFunctions, kind, PROFILES} from './perf.mjs';
+import {checkBudget, checkDeterministicBudget, hotFunctions, kind, PROFILES} from './perf.mjs';
 const budget = JSON.parse(readFileSync(new URL('./perf-budget.json', import.meta.url), 'utf8'));
 const ok = {profile: 'mobile', interactiveMs: 2500, fps: {village: 40, lake: 40, festival: 40}, firstLoad: {all: 60000, js: 30000}, blocking: [], errors: []};
 test('the budget has a limit for every profile the script measures', () => {
@@ -25,6 +25,13 @@ test('a result within its limits passes and one past any limit fails', () => {
  assert.match(checkBudget({...ok, frameMs: {festival: {glCalls: 1, draws: 99999}}}, budget)[0], /festival draws 99999 per frame/);
  assert.match(checkBudget({...ok, blocking: ['#closet']}, budget)[0], /blocking at start: #closet/);
  assert.match(checkBudget({...ok, blocking: ['alert: hi']}, budget)[0], /alert: hi/);
+});
+test('the deterministic audit checks first-load bytes and GL budgets only', () => {
+ const result = {profile: 'mobile', firstLoad: {all: 60000, js: 30000}, frameMs: {village: {glCalls: 100, draws: 10}}};
+ assert.deepEqual(checkDeterministicBudget(result, budget), []);
+ assert.match(checkDeterministicBudget({...result, firstLoad: {all: 999999, js: 1}}, budget)[0], /first-load all/);
+ assert.match(checkDeterministicBudget({...result, frameMs: {village: {glCalls: 999, draws: 10}}}, budget)[0], /village glCalls/);
+ assert.match(checkDeterministicBudget({...result, firstLoad: {all: 1, js: 999999}}, budget)[0], /first-load js/);
 });
 test('JS and wasm count as script bytes', () => {
  assert.equal(kind('/holiday/world.js'), 'js');
