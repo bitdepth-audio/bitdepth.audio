@@ -1,11 +1,11 @@
 {
  "_note": "limit fails holiday/perf.mjs; target is the goal, printed only. Bytes are exact (gzip as GitHub Pages serves). cpuMs is the browser's CPU ms per frame (Linux, SwiftShader WebGL, 16 CPUs): it holds steady under machine load where fps swings 4x, so it is the frame-cost regression check; the fps limits only catch a stall. glCalls and draws are WebGL calls and draw calls per frame, the same on any machine.",
  "mobile": {
-  "limit": {"interactiveMs": 4000, "fps": {"village": 2, "lake": 2, "festival": 2}, "cpuMs": {"village": 330, "lake": 260, "festival": 560}, "glCalls": {"village": 150, "lake": 160, "festival": 56}, "draws": {"village": 30, "lake": 34, "festival": 12}, "firstLoad": {"all": 78700, "js": 58500}, "errors": 0, "blocking": 0},
+  "limit": {"interactiveMs": 4000, "fps": {"village": 2, "lake": 2, "festival": 2}, "cpuMs": {"village": 330, "lake": 260, "festival": 560}, "glCalls": {"village": 150, "lake": 160, "festival": 56}, "draws": {"village": 30, "lake": 34, "festival": 12}, "firstLoad": {"all": 80300, "js": 58900}, "errors": 0, "blocking": 0},
   "target": {"interactiveMs": 3000, "fps": {"village": 30, "lake": 30, "festival": 30}, "firstLoad": {"all": 83000}}
  },
  "desktop": {
-  "limit": {"interactiveMs": 2000, "fps": {"village": 2, "lake": 2, "festival": 2}, "cpuMs": {"village": 530, "lake": 530, "festival": 1050}, "glCalls": {"village": 155, "lake": 160, "festival": 56}, "draws": {"village": 30, "lake": 34, "festival": 12}, "firstLoad": {"all": 78700, "js": 58500}, "errors": 0, "blocking": 0},
+  "limit": {"interactiveMs": 2000, "fps": {"village": 2, "lake": 2, "festival": 2}, "cpuMs": {"village": 530, "lake": 530, "festival": 1050}, "glCalls": {"village": 155, "lake": 160, "festival": 56}, "draws": {"village": 30, "lake": 34, "festival": 12}, "firstLoad": {"all": 80300, "js": 58900}, "errors": 0, "blocking": 0},
   "target": {"fps": {"village": 60, "lake": 60, "festival": 60}, "firstLoad": {"all": 83000}}
  }
 }

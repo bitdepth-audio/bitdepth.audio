@@ -275,3 +275,10 @@ player) takes 6.9 KB off the first load: 75.2 KB all and 55.1 KB script, against
 The IndexedDB store (store.js, see Saves) adds 2.8 KB back: 78.0 KB all and
 57.9 KB script, so the limits are now 78700/58500 B, 34% under the 118.7 KB
 first load this budget started from.
+
+The daily date boundary (daily.mjs, modulepreloaded), the About and How to
+play panel with its styles, and the game and festival entries in the page's
+structured data add 1.4 KB: 79.6 KB all and 58.3 KB script on 6ebcd64, against
+78.2 KB with the service worker (7fe7de0), which is past the old limits. They went in
+through land-web, which doesn't run perf.mjs. The limits are now 80300/58900 B,
+33% under the 118.7 KB first load and inside the 83 KB target.
