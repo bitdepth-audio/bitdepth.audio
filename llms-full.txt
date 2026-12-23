@@ -73,7 +73,7 @@ Holiday sale through 2027-01-01 23:59 America/Denver: 25% off everything with co
 
 ## Holiday world
 
-- [Frostlight Village](https://bitdepth.audio/holiday/): Guest browser game with 3D exploration, generative art, Bloom Mini music and digital gifting. GPS is optional.
+- [Frostlight Village](https://bitdepth.audio/holiday/): Free guest browser game by Bitdepth Audio. Explore a snowy 3D village, make generative art, hear music from Bloom Mini, and visit the online Winter Festival. Use W/A/S/D, arrow keys or touch controls to walk; tap the ground on a phone and drag to look around. GPS is optional and is never needed. No account or purchase is required.
 
 <!-- trust:start -->
 ## Why it's safe to buy

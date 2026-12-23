@@ -7,6 +7,7 @@ import {handleBox} from './box-submissions.mjs';
 import {randomBytes} from 'node:crypto';
 import {verifyPass, signPass, PRODUCTS} from './passes.mjs';
 import {createStore} from './state-store.mjs';
+import {dayKey} from './daily.mjs';
 
 const port=Number(process.env.PORT||8767);
 const allowed=new Set((process.env.VOICE_ORIGINS||'https://bitdepth.audio,http://127.0.0.1:8766,http://localhost:8766,http://127.0.0.1:8811').split(','));
@@ -70,8 +71,8 @@ export const server=http.createServer(async(req,res)=>{
 
  // Leaderboards: all-time and today, top 20 each. Values are sanity-bounded; lower is better for race.
  if(path==='/scores'){
-  const BOARDS={race:{min:8,max:300,low:true},frenzy:{min:1,max:120},streak:{min:1,max:500},level:{min:1,max:20}};
-  const day=new Date().toISOString().slice(0,10),sc=store.data.scores||(store.data.scores={});
+  const BOARDS={race:{min:8,max:300,low:true},frenzy:{min:1,max:120},streak:{min:1,max:500},level:{min:1,max:20},'minigame-carol':{min:1,max:5000},'minigame-wrap':{min:1,max:5000},'minigame-fishing':{min:1,max:5000}};
+  const day=dayKey(),sc=store.data.scores||(store.data.scores={});
   const top=(b,k)=>(sc[b+':'+k]||[]).slice(0,20);
   if(data.board&&BOARDS[data.board]&&data.value!=null){
    if(limited(30)){reply(429,{error:'Please wait a moment'});return}
@@ -79,7 +80,7 @@ export const server=http.createServer(async(req,res)=>{
    if(!Number.isFinite(v)||v<B.min||v>B.max||!id){reply(400,{error:'Invalid score'});return}
    for(const k of ['all',day]){let key=data.board+':'+k,list=(sc[key]||[]).filter(e=>e.id!==id),mine=(sc[key]||[]).find(e=>e.id===id);
     let best=mine&&(B.low?mine.v<=v:mine.v>=v)?mine.v:v;list.push({id,name,v:Math.round(best*100)/100});list.sort((a,b)=>B.low?a.v-b.v:b.v-a.v);sc[key]=list.slice(0,50)}
-   for(const k of Object.keys(sc)){let d=k.split(':')[1];if(d!=='all'&&d<new Date(Date.now()-3*864e5).toISOString().slice(0,10))delete sc[k]}
+   for(const k of Object.keys(sc)){let d=k.split(':')[1];if(d!=='all'&&d<dayKey(Date.now()-3*864e5))delete sc[k]}
    store.save();
   }
   const out={};for(const b of Object.keys(BOARDS))out[b]={all:top(b,'all'),today:top(b,day)};
