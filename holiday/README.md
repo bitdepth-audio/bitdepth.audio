@@ -38,9 +38,41 @@ always show their full price. Buy links are cart permalinks for one unit with
 order note. Nothing opens until "I am a grown-up and I want to buy this" is ticked, and checkout opens in a
 new tab. Adults-only items never show on the stalls.
 
+`gift-guide.js` is the category browser used by the village's free-gifts panel. It reads the same
+catalog and opens product details in the Market, so category cards use the live or fallback prices,
+merchant facts and grown-up checkout already described above. Kids, baby, family, music, books and
+cozy are browse categories; when the Bitdepth catalog has no fitting item (currently books), the
+guide says so instead of inventing a listing. Third-party Shopify Catalog API items need a read-only
+credential and product source; the public shop feed and saved catalog remain usable without it.
+
 Weather Change and Frozen Lake stay off the stalls (`market: false`) even once they are in Shopify. In the
 festival game the lake is already open to everyone, and shared weather only shows on pass.html, so the
 copy would promise more than the purchase gives.
+
+## Village items
+
+
+Five small items, each a row in `shopify-frostlight-products.csv` and a stall in the Market once the live
+feed lists it. Each has one fixed effect, stated with its price and duration in the copy:
+
+- Name a Star ($0.99): a star with the buyer's chosen name in the sky for 30 days, shown to everyone.
+- Song Request ($0.99): one of the festival's four sounds plays on the Party stage for the next free
+  30-second round, with "requested by" and the name on the stage board. Requests play in order and beat the vote.
+- Gifts for Everyone ($1.99): every village that checks in within 2 minutes gets the Gift Wrap sweater for
+  24 hours and a note naming the sender ("a kind visitor" without a name).
+- Sweater & Sled Patterns ($1.99): three sweater patterns and three sled colours, kept on the device. Cosmetic only.
+- Lantern on the Lake ($1.99): a named lantern on the Frozen Lake until January 6, 2027.
+
+Fulfilment is the pass flow above: bloom-delivery signs a `#pass=` link for the item's handle on the thank-you
+page. index.html sends every pass to pass.html, and pass.html sends these back to the festival game as `#item=`
+(so the first load carries none of this). There `items.js` loads at once, keeps them, opens 🎁 Village items, and spends them on the world service's `/item` route
+(`items.mjs`). Shared state (stars, lanterns, gifts, song requests) lives in the service's durable store and
+reaches every village through `/world-stats`. Nothing shows, polls or applies until `shop.js` has the item
+from the live feed, so the items stay hidden until the products are imported. Otherwise `items.js` (and
+`shop.js`) load on the guest's first key or tap, like the map. Names pass `cleanName` (no
+links). `items.test.mjs` covers each effect, the feed gating and the copy. A change to the service needs
+`./deploy-voice.sh`.
+
 
 ## Commerce
 
@@ -132,6 +164,26 @@ show lights the lake, snow falls heavier, and every player finds one wrapped gif
 this device). Finale fireworks make a soft low boom only when music is on, scaled by its volume and distance from the lake.
 From Dec 26 the copy is "Winter Festival" with a countdown to New Year. `node --test` fakes Date for each window.
 
+## Saves
+
+The game keeps everything it saves on the device in one IndexedDB store
+(`store.js`, database `frostlight`): progress and achievements, star shards,
+the snowflake wallet, the outfit, Star Run and arcade bests, the High/Low
+setting and the map waypoint. It opens before the game starts, takes one
+transaction, and the game then reads from memory. On the first visit after this
+change it moves the old localStorage saves in and removes them. Writes batch
+(400 ms, or at once for a star or a trade). When a page is hidden or closed,
+its unsaved values are also written to localStorage as a journal, because a
+browser may drop the transaction of a page that is going away; the next visit
+takes the journal in. Every write is a function of the stored value that runs
+again inside the transaction, so two tabs open at once add to each other's
+saves rather than overwriting them (stars and achievements merge, counts and
+bests never go backwards, a snowflake can't be spent twice). Other tabs pick
+the change up over a BroadcastChannel. Without IndexedDB, or if it takes more
+than 1.5 s to open, the same keys stay in localStorage; failing that, they last
+for the page. `store.test.mjs` covers the migration, the batching, two tabs,
+the journal and the fallbacks.
+
 ## Performance budget
 
 `node holiday/perf.mjs` serves the site locally (gzip as GitHub Pages serves it)
@@ -160,6 +212,30 @@ attributes as before. Star shards bob, spin and twinkle in the vertex shader
 from a buffer that changes only when one is picked up, and the villagers share
 one buffer and draw in one call.
 
+The renderer is render.js. Where the browser has WebGL on an OffscreenCanvas, it
+runs in a Worker and the page's thread only simulates, moves the labels and runs
+the HUD. world.js packs each frame into one Float32Array: camera, weather,
+avatar, villagers and glow points. The frame goes to the worker as a
+transferable and comes back to be reused, with at most two out at a time.
+Meshes go over once, plus again when the avatar's clothes or the village
+change. Stars go over when one is picked up. The worker draws the newest frame
+on its own animation frame and reports how long the frame before it took, and
+the render scale adapts to that.
+
+A small script in index.html starts the worker before the first paint, and the
+worker makes its WebGL context at once: a context made after the page's first
+frames waits behind them, most of a second on the 3G phone profile. render.js
+is preloaded with the stylesheets (the script can only run once they are in)
+and reaches the worker through fetch(), which gets high priority where a
+Worker's own script request doesn't; the worker imports it. Shader programs
+all link before any is checked, so init waits on the GPU process five times,
+not fifteen. Without WebGL on an OffscreenCanvas
+(Safari 16, say), the script does nothing and world.js imports render.js on
+the page, then falls back to Canvas 2D without WebGL. If the worker's context
+fails anyway, the page reloads once and draws on the page for the rest of the
+session. `#render=page` draws on the page too, to compare the two on a device.
+pass.html draws on the page.
+
 A guest lands straight in the world: the script also fails when a modal dialog
 or an alert is open from navigation until the page settles (`blocking` in the
 budget). The first thing to do is shown, not asked: a big arrow over the nearest
@@ -168,8 +244,11 @@ game.js, tested in `game.test.mjs`).
 
 What keeps the first load small and fast: the festival video's poster
 (`cells.jpg`) loads when the party stage opens, not with the village, and so do
-the arcade and the starlings (`perf.test.mjs` checks they stay out of the
-startup graph). `index.html` modulepreloads every module that play.js needs
+the arcade and the starlings. The festival dialog itself (`festival/room.js`,
+with its replay player) loads when the festival first opens, or as its button
+is pressed or hovered; `festival/stages.js`, which the village starts with,
+keeps only the builders, the build clock and the ways in (`perf.test.mjs`
+checks all of these stay out of the startup graph). `index.html` modulepreloads every module that play.js needs
 before the first frame, so the module graph arrives in one round trip instead
 of four. If you add or rename an import, or change its `?v=`, update the list
 too: `perf.test.mjs` fails when the two differ.
@@ -207,3 +286,36 @@ WebGL2 with VAOs and the stars and villagers in shaders (frostlight-perf-gpu)
 adds about 1.4 KB of world.js. On top of the Market and the map it measures
 71.3 KB all and 53.2 KB script, so the limits are now 71800/53600 B. That is
 still under the 83 KB target.
+
+The render worker (frostlight-perf-worker) adds about 5 KB: render.js is its own
+8.4 KB file, the frame packing and the worker start add to world.js and
+index.html, and the two files compress apart. On top of the snowflake wallet it
+measures 82.1 KB all and 62.0 KB script, so the limits are now 82800/62500 B.
+That is 0.9 KB under the 83 KB target.
+
+Splitting the festival (festival/room.js loads on first open, with its replay
+player) takes 6.9 KB off the first load: 75.2 KB all and 55.1 KB script, against
+82.1 KB and 62.0 KB, one request fewer. The limits are now 75900/55700 B.
+
+The IndexedDB store (store.js, see Saves) adds 2.8 KB back: 78.0 KB all and
+57.9 KB script, so the limits are now 78700/58500 B, 34% under the 118.7 KB
+first load this budget started from.
+
+Village items keep their code out of the first load: `items.js`, `items.css`,
+`shop.js` and the item meshes load on the first key or tap (at once for an
+`#item=` link). After merging current main, `node holiday/perf.mjs` measured
+80550 B all and 59291 B script. The limits are now 81000/60000 B, inside the
+83 KB target.
+
+The daily date boundary (daily.mjs, modulepreloaded), the About and How to
+play panel with its styles, and the game and festival entries in the page's
+structured data add 1.4 KB: 79.6 KB all and 58.3 KB script on 6ebcd64, against
+78.2 KB with the service worker (7fe7de0), which is past the old limits. They went in
+through land-web, which doesn't run perf.mjs. The earlier limits were 80300/58900 B, 33% under the 118.7 KB first load.
+The current-main baseline (`e69b3a0`, including the village quests) measures
+84527 B all and 63330 B script in the Linux Chromium worker, already above the
+84000/62800 B limits. The items entry adds 321 B all and 297 B script. Limits
+are now 85500/64500 B for both profiles; the measured merged branch is 84848 B
+all and 63627 B script. The 83 KB target is exceeded, so this records the actual
+budget required by current main plus the item entry instead of claiming the
+older target still holds.

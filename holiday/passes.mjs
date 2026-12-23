@@ -1,7 +1,8 @@
 // Frostlight pass tokens: base64url(JSON payload) + "." + base64url(HMAC-SHA256(secret, payload)).
 // Issued by bloom-delivery on the Shopify thank-you page; verified here. Payload: {v,o,p,q,iat}.
 import {createHmac, timingSafeEqual} from 'node:crypto';
-export const PRODUCTS=['frostlight-weather','frostlight-expansion','frostlight-voice'];
+import {PRODUCTS as ITEMS} from './items.mjs';
+export const PRODUCTS=['frostlight-weather','frostlight-expansion','frostlight-voice',...ITEMS];
 export function signPass(payload,secret){const body=Buffer.from(JSON.stringify(payload)).toString('base64url');return body+'.'+createHmac('sha256',secret).update(body).digest('base64url')}
 export function verifyPass(tok,secret){
  if(typeof tok!=='string'||tok.length>600)return null;

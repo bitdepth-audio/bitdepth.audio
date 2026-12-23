@@ -1,5 +1,6 @@
 import {newRide,startRide,pauseRide,jump,advanceRide,pistes} from './sled.js';
 import {makeView} from './run-view.js';
+import {store} from './store.js';
 
 const icons={
  village:'<path d="M3 21V10l9-7 9 7v11H3Zm5 0v-7h6v7M1 11l11-9 11 9M17 5V2h3v6"/>',
@@ -58,7 +59,7 @@ export function downhill({world,outfit,sound,startAudio,mute,muted,finish,trail}
  const sparks=[],down=new Set(),control={steer:0,aim:null};
  let r=newRide(),active=false,raf=0,prev=0,time=0,finger=null,message='',until=0,record=false;
  const bests=pistes.map((_,i)=>{
-  try{return Math.max(0,Number(localStorage.getItem('frostlight-run-'+i))||0)}catch{return 0}
+  return Math.max(0,Number(store.get('frostlight-run-'+i))||0)
  });
  function note(text,seconds=1){message=text;until=time+seconds}
  function updateMute(){
@@ -95,7 +96,7 @@ export function downhill({world,outfit,sound,startAudio,mute,muted,finish,trail}
    record=won&&r.score>bests[r.level];
    if(record){
     bests[r.level]=r.score;
-    try{localStorage.setItem('frostlight-run-'+r.level,String(r.score))}catch{}
+    store.update('frostlight-run-'+r.level,s=>Math.max(Number(s)||0,r.score));
    }
    clearInput();refresh();sound(won?[523,659,784,1047,1319]:[392,329,262]);return;
   }

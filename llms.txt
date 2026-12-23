@@ -22,6 +22,7 @@ Key catalog & pricing facts (USD, one-time perpetual licenses at https://shop.bi
 ## Product & Documentation Pages
 
 - [Bitdepth Audio Home](https://bitdepth.audio/): Interactive dry/wet demos, 31 plugins, bundles, and pricing.
+- [Frostlight Village](https://bitdepth.audio/holiday/): A free holiday game with generative art, live Bloom music and digital gifts.
 - [Bloom DAW](https://bitdepth.audio/bloom/): Cross-platform overview, specs, and v1 roadmap.
 - [Try Bloom Live in Browser](https://bitdepth.audio/bloom/try/): Real WebAssembly DAW & multi-track session.
 - [All 31 Plugins & Studio Bundles](https://bitdepth.audio/plugins/): Every VST3/CLAP plugin with interactive WASM UIs and loudness-matched Dry/Wet renders (`https://bitdepth.audio/plugins/<slug>/`).
@@ -41,10 +42,6 @@ Key catalog & pricing facts (USD, one-time perpetual licenses at https://shop.bi
 - [Standalone VST3/CLAP Plugins ($14.99–$19.99)](https://shop.bitdepth.audio/collections/plugins)
 - [Halflife ($9.99)](https://shop.bitdepth.audio/products/halflife)
 
-## Holiday world
-
-- [Frostlight Village](https://bitdepth.audio/holiday/): Guest browser game with 3D exploration, generative art, Bloom Mini music and digital gifting. GPS is optional.
-
 <!-- trust:start -->
 ## Why it's safe to buy
 
@@ -53,21 +50,21 @@ Generated from the code and the store's policies; full evidence at https://bitde
 - Licence: "A purchase gives you a personal, perpetual, non-transferable license to use the software you bought on computers you own." No DRM, no subscriptions. (https://shop.bitdepth.audio/policies/terms-of-service)
 - Refunds: 30-day refunds. "If a product doesn't work for you, email info@bitdepth.audio within 30 days of purchase with your order number and we'll refund it to your original payment method. No physical return is needed." (https://shop.bitdepth.audio/policies/refund-policy)
 - If Bitdepth stops, you keep everything and the code stays public.
-- Crash recovery journals unsaved work continuously; after a crash, Bloom offers it back. (https://github.com/bitdepth-audio/stave/blob/110d0d89719d65804800c78593b4d386430e5ba1/docs/quick-start.md#L65)
-- Plugin safe mode: a plugin that crashes Bloom while loading is turned off at the next launch; click it in the mixer to try it again. (https://github.com/bitdepth-audio/stave/blob/110d0d89719d65804800c78593b4d386430e5ba1/docs/quick-start.md#L67)
-- Crash reports are opt-in: Bloom asks first, and nothing is sent without your yes. (https://github.com/bitdepth-audio/stave/blob/110d0d89719d65804800c78593b4d386430e5ba1/docs/quick-start.md#L71)
+- Crash recovery journals unsaved work continuously; after a crash, Bloom offers it back. (https://github.com/bitdepth-audio/stave/blob/23a60349d03d678ce116a4eca883329c5297d24a/docs/quick-start.md#L68)
+- Plugin safe mode: a plugin that crashes Bloom while loading is turned off at the next launch; click it in the mixer to try it again. (https://github.com/bitdepth-audio/stave/blob/23a60349d03d678ce116a4eca883329c5297d24a/docs/quick-start.md#L70)
+- Crash reports are opt-in: Bloom asks first, and nothing is sent without your yes. (https://github.com/bitdepth-audio/stave/blob/23a60349d03d678ce116a4eca883329c5297d24a/docs/quick-start.md#L74)
 - No iLok, no activation and no account check: Bloom and the plugins run offline, and their source shows it. (https://github.com/bitdepth-audio/stave/blob/8049428e1b80feb63e7ca2ce7f6f5d63dc8fecbf/tools/bitdepth-daw/Cargo.toml#L5)
 - Bloom is open source under GPLv3, on GitHub. (https://github.com/bitdepth-audio/stave/blob/110d0d89719d65804800c78593b4d386430e5ba1/tools/bitdepth-daw/LICENSE#L1)
 - The stave plugin framework is MIT-licensed, on GitHub. (https://github.com/bitdepth-audio/stave/blob/babd3ff55e0fb24c8e37608b3395261b63d3dfbf/LICENSE#L1)
 - Every Bitdepth plugin is MIT-licensed, on GitHub. (https://github.com/bitdepth-audio/stave-plugins/blob/7bceff4210fe4b04396dbc27957cb80ff997a478/LICENSE#L1)
-- Bloom hosts VST3 and CLAP plugins, and Audio Units on macOS. (https://github.com/bitdepth-audio/stave/blob/e996910f4e98d1c4446078f05fc273b754e76348/tools/bitdepth-daw/README.md#L11)
-- A compatibility table from recorded passes in real DAWs (REAPER and Bloom first). (coming, not shipped yet)
+- Bloom hosts VST3 and CLAP plugins, and Audio Units on macOS. (https://github.com/bitdepth-audio/stave/blob/37c225fcd6f1dc2f1a897784e57c7aa3f7e6ca93/tools/bitdepth-daw/README.md#L11)
+- Every plugin's recorded passes in real DAWs, host by host. (https://github.com/bitdepth-audio/stave/tree/c386a0121cc4b599427df15bdf9c90e3134918b4/compat)
 - Developer ID signing, notarization and stapling for every macOS download, checked by an audit on each release. (coming, not shipped yet)
 - The Windows build isn't code-signed yet, so Windows SmartScreen warns the first time you run it. (known gap) (https://github.com/bitdepth-audio/stave/blob/ed86059a3b967c0c4acd2ed0b7f67296f91bcce5/.github/workflows/bloom-dist.yml#L90)
 - Audio import: WAV, AIFF, FLAC, MP3, M4A: shipped
 - Export the mix and stems as 24-bit or 32-bit float WAV: shipped
 - DAWproject (.dawproject) open and save: coming, not shipped yet
 - Ableton Live set (.als) import: coming, not shipped yet
-- MIDI file export and a portable project folder: coming, not shipped yet
+- MIDI file export and a portable project folder: shipped
 - Preset and library import from other plugins: coming, not shipped yet
 <!-- trust:end -->

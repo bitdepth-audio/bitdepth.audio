@@ -1,7 +1,8 @@
-import {createWorld} from './world.js?v=guide1';
+import {createWorld} from './world.js?v=rq1';
 import {walletState,transact,rewards,styles} from './snowflakes.js';
-import {mountFestival} from './festival/stages.js?v=8';
+import {mountFestival} from './festival/stages.js?v=10';
 import {watchSeason,fireworkGain} from './season.js?v=1';
+import {store} from './store.js';
 const $=id=>document.getElementById(id);
 // The Market loads on first use, so it stays out of the first load (perf-budget.json).
 const openMarket=(...a)=>import('./shop.js?v=2').then(m=>m.openMarket(...a)).catch(e=>console.error(e));
@@ -67,8 +68,6 @@ function ring(notes){
   });
  }catch{}
 }
-let celebrate=false;
-window.addEventListener('frostlight-quest',()=>{if(document.querySelectorAll('[data-quest].done').length===3)celebrate=true});
 function interact(kind){
  if(['party','meditate','pray'].includes(kind)){festival.open(kind);return}
  if(kind==='market'){openMarket();return}
@@ -87,42 +86,21 @@ function interact(kind){
  const [msg,preset]=scenes[kind]||['Frostlight Village'];
  if(['studio','hall','computer'].includes(kind)){first=false;play()}
  else if(first){first=false;play()}
- if(celebrate){
-  sky('aurora');ring([587,740,880,1109,1319,1760]);
-  world.say('✦ All three quests complete · The northern lights are dancing!');
-  celebrate=false;
- }else{
-  if(preset)sky(preset);
-  if(kind==='bells'||preset)ring(kind==='bells'?[587,740,880,1175]:[880,1175]);
-  world.say(msg);
- }
+ if(preset)sky(preset);
+ if(kind==='bells'||preset)ring(kind==='bells'?[587,740,880,1175]:[880,1175]);
+ world.say(msg);
 }
 
-const saveKey='frostlight-snowflakes-v1';
-let wallet=walletState(null),temporary=false;
-function readWallet(){
- if(!temporary){
-  try{wallet=walletState(JSON.parse(localStorage.getItem(saveKey)||'null'))}
-  catch{temporary=true}
- }
-}
-readWallet();
+// A trade runs again on the stored ledger inside the store's write, so two tabs can't spend one snowflake twice.
+const saveKey='frostlight-snowflakes-v1',temporary=store.mode==='memory';
+let wallet=walletState(store.get(saveKey,null));
 function trade(op,id){
- function run(){
-  readWallet();
-  const previous=wallet;
-  wallet=transact(previous,op,id);
-  if(!temporary){
-   try{localStorage.setItem(saveKey,JSON.stringify({ledger:wallet.ledger,wearing:wallet.wearing}))}
-   catch{temporary=true}
-  }
-  if(op==='reward'&&wallet.balance>previous.balance)world.say((wallet.earned.length===3?'All three quests complete ✦':rewards[id])+' · +1 ❄');
-  if(op==='trade'&&wallet.balance<previous.balance)$('receipt').textContent=styles[id]+' equipped · −1 ❄';
-  if(op==='wear')$('receipt').textContent=id?styles[id]+' equipped':'Accessory removed';
-  showWallet();dress();
- }
- if(navigator.locks?.request)navigator.locks.request(saveKey,run).catch(run);
- else run();
+ const previous=wallet;
+ wallet=walletState(store.update(saveKey,s=>{const w=transact(s,op,id);return {ledger:w.ledger,wearing:w.wearing}},{now:true}));
+ if(op==='reward'&&wallet.balance>previous.balance)world.say((wallet.earned.length===3?'All three quests complete ✦':rewards[id])+' · +1 ❄');
+ if(op==='trade'&&wallet.balance<previous.balance)$('receipt').textContent=styles[id]+' equipped · −1 ❄';
+ if(op==='wear')$('receipt').textContent=id?styles[id]+' equipped':'Accessory removed';
+ showWallet();dress();
 }
 function showWallet(){
  $('balance').textContent=wallet.balance+' ❄';
@@ -147,9 +125,7 @@ function showWallet(){
  }
  if(temporary)$('receipt').textContent='Wallet available for this session only.';
 }
-window.addEventListener('storage',e=>{
- if(e.key===saveKey||!e.key){readWallet();showWallet();dress()}
-});
+store.on(saveKey,v=>{wallet=walletState(v);showWallet();dress()});
 window.addEventListener('frostlight-quest',e=>trade('reward',e.detail));
 showWallet();
 const wardrobe={
@@ -158,14 +134,13 @@ const wardrobe={
  scarf:['Scarf',['Amber','#ffc25e'],['Mint','#89e4cf'],['Sky','#83bfea'],['Rose','#ff889a'],['Cream','#f7efd9']],
  skin:['Skin',['Sand','#f0bc91'],['Umber','#673f31'],['Bronze','#9d6043'],['Caramel','#cd8f60'],['Peach','#ffe0bf']]
 };
-let look={};
-try{look=JSON.parse(localStorage.getItem('frostlight-look')||'{}')||{}}catch{}
+let look=store.get('frostlight-look',{}),items=null;
 function dress(){
  for(const key of Object.keys(wardrobe))$('portrait').style.setProperty('--'+key,look[key]);
  for(const b of $('palette').querySelectorAll('button'))b.setAttribute('aria-pressed',String(look[b.dataset.part]===b.value));
  $('extras').setAttribute('data-style',wallet.wearing);
- world.dress({...look,accessory:wallet.wearing});
- try{localStorage.setItem('frostlight-look',JSON.stringify(look))}catch{$('saveNote').textContent='Your outfit stays until you leave this page.'}
+ world.dress(items?.look({...look,accessory:wallet.wearing})||{...look,accessory:wallet.wearing});
+ store.set('frostlight-look',{...look});if(store.mode==='memory')$('saveNote').textContent='Your outfit stays until you leave this page.';
 }
 for(const [key,[label,...colors]] of Object.entries(wardrobe)){
  if(!colors.some(([,c])=>look[key]===c))look[key]=colors[0][1];
@@ -179,6 +154,7 @@ for(const [key,[label,...colors]] of Object.entries(wardrobe)){
  $('palette').append(row);
 }
 dress();
+store.on('frostlight-look',v=>{look=v;dress()});
 $('wardrobe').onclick=()=>$('closet').showModal();
 $('back').onclick=()=>$('closet').close();
 $('wear').onclick=()=>{$('closet').close();if(document.querySelector('.riding'))return;world.setOverview(true);world.say('Your character · Tap a patch of snow to walk there.')};
@@ -197,15 +173,16 @@ const starBtn=action('stars','',()=>{
  world.goTo(n.x,n.z);world.say('✦ Heading to the nearest star · '+Math.round(n.d)+' m');
 });
 const toast=document.createElement('div');toast.className='star-toast';toast.setAttribute('aria-live','polite');document.querySelector('.world').append(toast);
-let saved=[];try{saved=JSON.parse(localStorage.getItem('frostlight-stars')||'[]')}catch{}
-world.setStars(saved);
+world.setStars(store.get('frostlight-stars',[]));
 function starLabel(n,t){starBtn.textContent=(n>=t?'★  ':'✦  ')+n+' / '+t+' stars';starBtn.classList.toggle('done',n>=t);starBtn.setAttribute('aria-label',n+' of '+t+' stars found. Walk to the nearest star.')}
 starLabel(world.stars.count,world.stars.total);
+// A star found in another tab disappears here too.
+store.on('frostlight-stars',v=>{world.setStars(v);starLabel(world.stars.count,world.stars.total)});
 if(world.stars.count>=world.stars.total)world.celebrate(true);
 const scale=[523,587,659,784,880,1047,1175,1319,1568,1760];
 window.addEventListener('frostlight-star',e=>{
  const {count,total,ids}=e.detail;
- try{localStorage.setItem('frostlight-stars',JSON.stringify(ids))}catch{}
+ store.update('frostlight-stars',s=>[...new Set([...(Array.isArray(s)?s:[]),...ids])],{now:true});
  starLabel(count,total);starBtn.classList.remove('pop');void starBtn.offsetWidth;starBtn.classList.add('pop');
  const i=Math.min(scale.length-3,Math.floor(count/total*(scale.length-3)));
  ring([scale[i],scale[i+1],scale[i+2]]);
@@ -223,10 +200,11 @@ window.addEventListener('frostlight-step',e=>{
  if(muted||!ctx||ctx.state!=='running')return;
  try{
   if(!noise){noise=ctx.createBuffer(1,ctx.sampleRate*.4,ctx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
-  const src=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain(),t=ctx.currentTime,ice=e.detail.ice;
+  const src=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain(),t=ctx.currentTime,ice=e.detail.ice,ride=e.detail.ride;
   src.buffer=noise;src.playbackRate.value=.8+Math.random()*.4;
-  f.type=ice?'highpass':'bandpass';f.frequency.value=ice?3800:900+Math.random()*500;f.Q.value=ice?.7:1.4;
-  const len=ice?.32:.09,vol=ice?.03:.05;
+  // On a vehicle, a soft tyre or runner hiss.
+  f.type=ice||ride==='sled'?'highpass':'bandpass';f.frequency.value=ride==='bike'?450:ice?3800:ride?2400:900+Math.random()*500;f.Q.value=ice?.7:1.4;
+  const len=ride?.22:ice?.32:.09,vol=ice?.03:.05;
   g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+(ice?.08:.008));g.gain.exponentialRampToValueAtTime(.0001,t+len);
   src.connect(f).connect(g).connect(ctx.destination);src.start(t,Math.random()*.2);src.stop(t+len+.02);
  }catch{}
@@ -259,7 +237,7 @@ world.onBoom(distance=>{
   src.connect(lp).connect(g).connect(ctx.destination);src.start(t);src.stop(t+1);
  }catch{}
 });
-import('./game.js?v=guide1').then(m=>{
+import('./game.js?v=rq1').then(m=>{
  const village=m.startGame({world,ring,sky,play,season:()=>current});
  // Star Run's code and styles load on the first press, keeping them out of the first load.
  let openRun=null,loading=false;
@@ -269,7 +247,7 @@ import('./game.js?v=guide1').then(m=>{
    try{
     const css=document.createElement('link');css.rel='stylesheet';css.href='run.css?v=wallet1';
     const styled=new Promise(r=>{css.onload=css.onerror=r});document.head.append(css);
-    const [{downhill}]=await Promise.all([import('./downhill.js?v=wallet1'),styled]);
+    const [{downhill}]=await Promise.all([import('./downhill.js?v=store1'),styled]);
     openRun=downhill({
      finish:village.finish,trail:village.trail,
      world,outfit:()=>({...look,accessory:wallet.wearing}),sound:ring,
@@ -284,9 +262,16 @@ import('./game.js?v=guide1').then(m=>{
  }));
 }).catch(e=>console.error(e));
 // The map loads on the guest's first key or tap, so it stays out of the first load (perf-budget.json). A first M opens it.
-let mapLoad=null;
-const loadMap=e=>{mapLoad??=import('./map.js?v=5').then(m=>{let map=m.mountMap(world,document.querySelector('.world'));if((e.key==='m'||e.key==='M')&&!document.querySelector('dialog[open]'))map.open();return map}).catch(err=>console.error(err))};
+let itemsLoad=null,mapLoad=null;
+const loadItems=()=>itemsLoad??=import('./items.js?v=1').then(m=>m.mountItems({world,look:()=>look,setLook:p=>{Object.assign(look,p);dress()},openCloset:()=>$('closet').showModal()})).then(m=>{if(items=m)dress()},e=>console.error(e));
+if(location.hash.includes('item='))loadItems();
+const loadMap=e=>{loadItems();mapLoad??=import('./map.js?v=7').then(m=>{let map=m.mountMap(world,document.querySelector('.world'));if((e.key==='m'||e.key==='M')&&!document.querySelector('dialog[open]'))map.open();return map}).catch(err=>console.error(err))};
 for(const t of ['keydown','pointerdown'])window.addEventListener(t,loadMap,{once:true,passive:true});
+// Vehicles load with the first key or tap too.
+let rides;
+for(const t of ['keydown','pointerdown'])window.addEventListener(t,()=>{rides??=import('./vehicles.js?v=1').then(m=>window.frostlightRides=m.mountVehicles(world,{ring})).catch(e=>console.error(e))},{once:true,passive:true});
+// A saved waypoint shows its light at once; the map, with its arrow, loads once the page is idle.
+{let w=store.get('frostlight-waypoint');if(w&&isFinite(w.x)&&isFinite(w.z)){world.setWaypoint(w);if(window.requestIdleCallback)requestIdleCallback(()=>loadMap({}),{timeout:3000});else setTimeout(()=>loadMap({}),1000)}}
 for(const a of document.querySelectorAll('#fest a.kit'))a.onclick=e=>{e.preventDefault();$('fest').close();openMarket('new-life-frostlight-remix-kit')};
 // Ambient wind: a soft, slowly breathing bed of filtered noise once audio is unlocked.
 const festival=mountFestival(world,()=>{

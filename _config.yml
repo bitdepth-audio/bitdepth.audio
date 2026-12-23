@@ -1,6 +1,7 @@
 exclude:
   - _build
   - _notes
+  - _listings
   - _wasm
   - README.md
   - bloom-wasm/README.md

@@ -26,14 +26,4 @@
 @media(max-height:510px){.map-mini{width:112px;height:81px}}
 @media(pointer:coarse){.map-mini .map-key{font-size:0}.map-mini .map-key::after{content:'Map';font-size:11px}}
 .map-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;font-size:12.5px;color:#e7eee9}
-.map-legend .you{color:#ff8a6a}.map-legend .star{color:#ffc13b}.map-legend .goal{color:#ff7d8e}.map-legend .quest{color:#f29ad6}.map-legend .way{color:#5fe0bf}
-/* Phones: the minimap starts as a small Map chip under the safe area; a tap unfolds it (map.js). */
-@media(max-width:760px),(max-height:510px){
- .world .map-mini{top:calc(122px + var(--st,0px));right:calc(10px + var(--sr,0px))}
- .world .map-arrow{top:calc(122px + var(--st,0px));left:calc(12px + var(--sl,0px))}
- .world .map-mini.folded{top:calc(10px + var(--st,0px));right:calc(122px + var(--sr,0px));width:48px;height:48px;border-radius:14px;background:#0d2630e6}
- .map-mini.folded canvas{display:none}
- .world .map-mini.folded .map-key{inset:0;display:grid;place-items:center;padding:0;background:none;font-size:0}
- .world .map-mini.folded .map-key::after{content:'🗺';font-size:22px}
-}
-@media(max-height:510px){.world .map-mini,.world .map-arrow{top:calc(66px + var(--st,0px))}}
+.map-legend .you{color:#ff8a6a}.map-legend .star{color:#ffc13b}.map-legend .goal{color:#ff7d8e}.map-legend .quest{color:#f29ad6}.map-legend .way{color:#5fe0bf}.map-legend .ride{color:#9fe8d8}
