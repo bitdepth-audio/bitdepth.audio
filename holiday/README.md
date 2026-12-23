@@ -38,6 +38,13 @@ always show their full price. Buy links are cart permalinks for one unit with
 order note. Nothing opens until "I am a grown-up and I want to buy this" is ticked, and checkout opens in a
 new tab. Adults-only items never show on the stalls.
 
+`gift-guide.js` is the category browser used by the village's free-gifts panel. It reads the same
+catalog and opens product details in the Market, so category cards use the live or fallback prices,
+merchant facts and grown-up checkout already described above. Kids, baby, family, music, books and
+cozy are browse categories; when the Bitdepth catalog has no fitting item (currently books), the
+guide says so instead of inventing a listing. Third-party Shopify Catalog API items need a read-only
+credential and product source; the public shop feed and saved catalog remain usable without it.
+
 Weather Change and Frozen Lake stay off the stalls (`market: false`) even once they are in Shopify. In the
 festival game the lake is already open to everyone, and shared weather only shows on pass.html, so the
 copy would promise more than the purchase gives.
@@ -294,7 +301,14 @@ The IndexedDB store (store.js, see Saves) adds 2.8 KB back: 78.0 KB all and
 57.9 KB script, so the limits are now 78700/58500 B, 34% under the 118.7 KB
 first load this budget started from.
 
-Village items keep that first load within budget: `node holiday/perf.mjs`
-measured 78361 B all and 58194 B script on the merged branch. `items.js`,
-`items.css`, `shop.js` and the item meshes load on the first key or tap (at once
-for an `#item=` link), so they are not in those bytes.
+Village items keep their code out of the first load: `items.js`, `items.css`,
+`shop.js` and the item meshes load on the first key or tap (at once for an
+`#item=` link). After merging current main, `node holiday/perf.mjs` measured
+80550 B all and 59291 B script. The limits are now 81000/60000 B, inside the
+83 KB target.
+
+The daily date boundary (daily.mjs, modulepreloaded), the About and How to
+play panel with its styles, and the game and festival entries in the page's
+structured data add 1.4 KB: 79.6 KB all and 58.3 KB script on 6ebcd64, against
+78.2 KB with the service worker (7fe7de0), which is past the old limits. They went in
+through land-web, which doesn't run perf.mjs. The earlier limits were 80300/58900 B, 33% under the 118.7 KB first load.

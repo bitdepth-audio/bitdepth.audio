@@ -1,6 +1,7 @@
 // Frostlight game layer: a guided start, gift deliveries, ice races, sparks, levels, unlocks and achievements.
 // Everything is free and saved on this device.
 import {store} from './store.js';
+import {dayKey, dailyFor as selectDaily} from './daily.mjs';
 const KEY='frostlight-progress-v1';
 const DEST=[
  {name:'the Lodge',x:0,z:-11},{name:'the Music Hall',x:16,z:-9.2},{name:'the Studio',x:-17,z:-8.2},{name:'the Snow friend',x:7,z:-6.2},
@@ -45,8 +46,8 @@ const ACH=[
  ['level-10','Village hero','Reach level 10',p=>level(p.xp)>=10],
  ['level-20','Keeper of Frostlight','Reach level 20',p=>level(p.xp)>=20]];
 const DAILY=[['gifts5','Deliver 5 gifts',5],['villager2','Deliver 2 gifts to villagers',2],['streak4','Reach a 4-gift streak',4],['wisps20','Pop 20 frost wisps',20],['race1','Finish an ice race',1],['skate300','Skate 300 m',300],['walk800','Travel 800 m',800],['medal','Win a silver or gold medal',1]];
-function today(){let d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
-function dailyFor(date){let h=0;for(const c of date)h=(h*31+c.charCodeAt(0))>>>0;let pool=DAILY.slice(),out=[];while(out.length<3){h=(h*1664525+1013904223)>>>0;out.push(pool.splice(h%pool.length,1)[0])}return out}
+const today=()=>dayKey();
+const dailyFor=date=>selectDaily(date,DAILY);
 function level(xp){let l=1;for(let i=1;i<LEVELS.length;i++)if(xp>=LEVELS[i])l=i+1;return l}
 
 // Where the "go here" pointer sits for a target at screen point s (world.screen): over the target
@@ -259,7 +260,7 @@ const touch=matchMedia('(pointer: coarse)').matches;
   arrow.style.transform='rotate('+at.angle.toFixed(2)+'rad)';
  }
  let lastPos=null,sledPop=false;
- world.onTick(({x,z,speed,ice,sled,dt})=>{
+ world.onTick(({x,z,speed,ice,sled,ride,dt})=>{
   guide(dt);
   if(sled&&speed>(p.topSled||0)){p.topSled=speed;if(speed>8&&!sledPop){sledPop=true;popText('Wheee! '+speed.toFixed(1)+' m/s')}}if(!sled)sledPop=false;
   let jumped=false;if(lastPos){let d=Math.hypot(x-lastPos.x,z-lastPos.z);if(d<3){p.dist+=d;if(ice)p.iceDist+=d;if(d>0)bump('walk800',d);if(ice&&d>0)bump('skate300',d)}else jumped=true}else lastPos={x:0,z:0};lastPos.x=x;lastPos.z=z;
@@ -286,7 +287,9 @@ const touch=matchMedia('(pointer: coarse)').matches;
   }
   // Race.
   let r0=RING[0];
-  if(!race&&!job&&Math.hypot(x-r0.x,z-r0.z)<2&&!finishRace.cool){race={next:1,lap:1,t:-3,count:3};finishRace.cool=true;popText('3','big');ring([440]);beacons()}
+  // The ice race is a skating race: no vehicles.
+  if(!race&&!job&&Math.hypot(x-r0.x,z-r0.z)<2&&!finishRace.cool){finishRace.cool=true;if(ride)popText('Hop off to race on skates');else{race={next:1,lap:1,t:-3,count:3};popText('3','big');ring([440]);beacons()}}
+  if(ride&&race){race=null;popText('Race cancelled · skates only','miss');beacons()}
   if(Math.hypot(x-r0.x,z-r0.z)>4)finishRace.cool=false;
   if(race){
    race.t+=dt;

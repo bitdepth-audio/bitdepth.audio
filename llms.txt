@@ -43,7 +43,7 @@ Key catalog & pricing facts (USD, one-time perpetual licenses at https://shop.bi
 
 ## Holiday world
 
-- [Frostlight Village](https://bitdepth.audio/holiday/): Guest browser game with 3D exploration, generative art, Bloom Mini music and digital gifting. GPS is optional.
+- [Frostlight Village](https://bitdepth.audio/holiday/): Free guest browser game by Bitdepth Audio. Explore a snowy 3D village, make generative art, hear music from Bloom Mini, and visit the online Winter Festival. Use keyboard or touch controls; GPS is optional.
 
 <!-- trust:start -->
 ## Why it's safe to buy

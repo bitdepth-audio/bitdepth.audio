@@ -5,7 +5,7 @@
 // on each other's writes, and the result reaches other tabs over a BroadcastChannel. Without IndexedDB (or if it
 // takes over 1.5 s to open) the keys live in localStorage, else in memory for this page.
 const DB='frostlight',OS='kv';
-export const GAME_KEYS=/^frostlight-(progress-v1|snowflakes-v1|look|stars|quality|pea-medals|waypoint|run-\d+)$/;
+export const GAME_KEYS=/^frostlight-(progress-v1|snowflakes-v1|look|stars|quality|pea-medals|minigame-(carol|wrap|fishing)|waypoint|run-\d+)$/;
 const parse=s=>{try{return JSON.parse(s)}catch{return s}};
 const done=tx=>new Promise((ok,no)=>{tx.oncomplete=ok;tx.onerror=tx.onabort=()=>no(tx.error||Error('abort'))});
 const lsKeys=ls=>{const a=[];for(let i=0;i<ls.length;i++)if(GAME_KEYS.test(ls.key(i)))a.push(ls.key(i));return a};
