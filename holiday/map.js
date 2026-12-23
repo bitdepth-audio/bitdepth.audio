@@ -4,6 +4,7 @@
 // except the waypoint arrow, which only writes when its angle or distance changes.
 import {store} from './store.js';
 import {spots,KINDS} from './vehicles.js?v=1';
+import {tip} from './guide.js';
 export const AREA={x0:-26,x1:49,z0:-32,z1:22};
 const WALK={x0:-24,x1:47,z0:-30,z1:20};
 // x,z is a spot the player can stand on (a door, a stage front); box is a building footprint.
@@ -56,7 +57,7 @@ export function mountMap(world,root){
  let folded=matchMedia('(max-width: 760px), (max-height: 510px)').matches;mini.classList.toggle('folded',folded);
  const dlg=el('dialog','g-dialog map-dialog');dlg.setAttribute('aria-labelledby','mapTitle');
  dlg.innerHTML='<div class="g-dhead"><h2 id="mapTitle">Village map</h2><button class="g-close" aria-label="Close map">×</button></div>'+
-  '<p class="g-sub" id="mapSum"></p><canvas class="map-big" role="img"></canvas>'+
+  '<p class="g-sub" id="mapSum"></p><div class="map-tip"></div><canvas class="map-big" role="img"></canvas>'+
   '<p class="map-legend" aria-hidden="true"><span class="you">▲ You</span><span class="star">◆ Star shard</span><span class="goal">◎ Goal</span><span class="quest">◎ Quest</span><span>● Villager</span><span class="way">⚑ Waypoint</span><span class="ride">🚲 Bike · 🛷 Sled</span></p>'+
   '<p class="map-hint">Tap the map or pick a place to set a waypoint. Esc closes.</p>'+
   '<p id="mapNote" role="status"></p><div class="map-way" hidden><button id="mapWalk">Walk there</button><button id="mapClear">Clear waypoint</button></div>'+

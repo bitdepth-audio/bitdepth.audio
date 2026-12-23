@@ -237,7 +237,7 @@ world.onBoom(distance=>{
   src.connect(lp).connect(g).connect(ctx.destination);src.start(t);src.stop(t+1);
  }catch{}
 });
-import('./game.js?v=rq1').then(m=>{
+import('./game.js?v=allages1').then(m=>{
  const village=m.startGame({world,ring,sky,play,season:()=>current});
  // Star Run's code and styles load on the first press, keeping them out of the first load.
  let openRun=null,loading=false;

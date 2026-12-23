@@ -6,7 +6,7 @@ const CORE = [
   './village.css?v=9',
   './festival/style.css?v=6',
   './render.js?v=w2',
-  './play.js?v=rq1',
+  './play.js?v=allages1',
   './world.js?v=rq1',
   './snowflakes.js',
   './festival/stages.js?v=10',
@@ -14,7 +14,8 @@ const CORE = [
   './store.js',
   './elves.js',
   './world-rules.js',
-  './game.js?v=rq1',
+  './game.js?v=allages1',
+  './guide.js',
   './quests.js',
   './daily.mjs',
   './festival/builders.js'

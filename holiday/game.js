@@ -3,6 +3,7 @@
 import {store} from './store.js';
 import {dayKey, dailyFor as selectDaily} from './daily.mjs';
 import * as Q from './quests.js';
+import {footprints,stillness,speaker,tip} from './guide.js';
 const KEY='frostlight-progress-v1';
 const DEST=[
  {name:'the Lodge',x:0,z:-11},{name:'the Music Hall',x:16,z:-9.2},{name:'the Studio',x:-17,z:-8.2},{name:'the Snow friend',x:7,z:-6.2},
@@ -263,6 +264,7 @@ const touch=matchMedia('(pointer: coarse)').matches;
  const point=el('button','g-point');point.hidden=true;
  const arrow=el('span','g-arrow','➜'),pointLabel=el('span','g-plabel');arrow.setAttribute('aria-hidden','true');point.append(arrow,pointLabel);worldEl.append(point);
  let pointT=1,pointFor=null,pointKey='';
+ const still=stillness(8,3),GIFTS=[{x:-3,z:-3},{x:4,z:-4}],near=(a,b,r)=>Math.hypot(a.x-b.x,a.z-b.z)<r;
  point.onclick=()=>{if(!pointFor)return;if(pointFor.use)world.walkTo(pointFor.use,pointFor);else world.goTo(pointFor.x,pointFor.z);world.say(pointFor.say)};
  function guide(dt){
   if((pointT+=dt)<.1)return;pointT=0;
@@ -270,6 +272,12 @@ const touch=matchMedia('(pointer: coarse)').matches;
   pointFor=n?{x:n.x,z:n.z,y:1.9,label:'Star',aria:'Walk to the nearest star',say:'✦ Off to the star!'}
    :st===1?{x:SANTA.x+1.2,z:SANTA.z+1.2,y:3.4,label:'Santa',aria:'Walk to Santa',say:'🎅 Off to see Santa!'}
    :st===3&&!job&&!race&&!frenzy?questPoint():null;
+  let goal=pointFor||job?.t;
+  footprints(me,goal||me,undefined,prints);
+  if(!frenzy)beacons();
+  if(still(me,.1)&&goal&&!document.querySelector('dialog[open]')){point.classList.remove('nudge');void point.offsetWidth;point.classList.add('nudge');ring([1175,1568]);voice.say(goalSpeech)}
+  if(GIFTS.some(g=>near(me,g,4)))tip('gift',touch?'🎁 Tap the gift to pick it up':'🎁 Click the gift to pick it up');
+  if(world.npcs.some(v=>near(me,v,3.5)))tip('hi',touch?'👋 Tap a villager to say hi':'👋 Click a villager to say hi');
   let s=pointFor&&!worldEl.classList.contains('menu-open')&&!document.querySelector('dialog[open]')&&world.screen(pointFor.x,pointFor.y,pointFor.z);
   if(!s||!s.w){if(!point.hidden)point.hidden=true;return}
   // The pointer stays below the quest card (its box rises about 90 px above the point it marks).
