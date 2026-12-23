@@ -15,6 +15,7 @@ const CORE = [
   './elves.js',
   './world-rules.js',
   './game.js?v=store1',
+  './daily.mjs',
   './festival/builders.js'
 ];
 
@@ -54,7 +55,7 @@ self.addEventListener('fetch', event => {
     })());
     return;
   }
-  if (!/\.(?:js|css)$/.test(path)) return;
+  if (!/\.(?:js|mjs|css)$/.test(path)) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE), cached = await cache.match(request);
     if (cached) {
