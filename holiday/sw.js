@@ -3,18 +3,19 @@ const CACHE = `${VERSION}-core`;
 const CORE = [
   './',
   './holiday.css',
-  './village.css?v=8',
+  './village.css?v=9',
   './festival/style.css?v=6',
   './render.js?v=w1',
-  './play.js?v=store1',
-  './world.js?v=store1',
+  './play.js?v=quests1',
+  './world.js?v=quests1',
   './snowflakes.js',
   './festival/stages.js?v=10',
   './season.js?v=1',
   './store.js',
   './elves.js',
   './world-rules.js',
-  './game.js?v=store1',
+  './game.js?v=quests1',
+  './quests.js',
   './daily.mjs',
   './festival/builders.js'
 ];

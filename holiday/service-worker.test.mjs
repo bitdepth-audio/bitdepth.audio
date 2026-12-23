@@ -26,7 +26,7 @@ test('service worker precache stays in sync with the startup graph and shell sty
   const paths = [...core.matchAll(/'([^']+)'/g)].map(m => m[1]);
   assert.deepEqual(paths.filter(p => /\.(?:m?js)(?:\?|$)/.test(p) && p !== './render.js?v=w1').sort(), startupGraph());
   assert.ok(paths.includes('./') && paths.includes('./holiday.css'));
-  assert.ok(paths.includes('./village.css?v=8') && paths.includes('./festival/style.css?v=6'));
+  assert.ok(paths.includes('./village.css?v=9') && paths.includes('./festival/style.css?v=6'));
   assert.ok(paths.includes('./render.js?v=w1'));
 });
 

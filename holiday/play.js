@@ -1,4 +1,4 @@
-import {createWorld} from './world.js?v=store1';
+import {createWorld} from './world.js?v=quests1';
 import {walletState,transact,rewards,styles} from './snowflakes.js';
 import {mountFestival} from './festival/stages.js?v=10';
 import {watchSeason,fireworkGain} from './season.js?v=1';
@@ -68,8 +68,6 @@ function ring(notes){
   });
  }catch{}
 }
-let celebrate=false;
-window.addEventListener('frostlight-quest',()=>{if(document.querySelectorAll('[data-quest].done').length===3)celebrate=true});
 function interact(kind){
  if(['party','meditate','pray'].includes(kind)){festival.open(kind);return}
  if(kind==='market'){openMarket();return}
@@ -88,15 +86,9 @@ function interact(kind){
  const [msg,preset]=scenes[kind]||['Frostlight Village'];
  if(['studio','hall','computer'].includes(kind)){first=false;play()}
  else if(first){first=false;play()}
- if(celebrate){
-  sky('aurora');ring([587,740,880,1109,1319,1760]);
-  world.say('✦ All three quests complete · The northern lights are dancing!');
-  celebrate=false;
- }else{
-  if(preset)sky(preset);
-  if(kind==='bells'||preset)ring(kind==='bells'?[587,740,880,1175]:[880,1175]);
-  world.say(msg);
- }
+ if(preset)sky(preset);
+ if(kind==='bells'||preset)ring(kind==='bells'?[587,740,880,1175]:[880,1175]);
+ world.say(msg);
 }
 
 // A trade runs again on the stored ledger inside the store's write, so two tabs can't spend one snowflake twice.
@@ -244,7 +236,7 @@ world.onBoom(distance=>{
   src.connect(lp).connect(g).connect(ctx.destination);src.start(t);src.stop(t+1);
  }catch{}
 });
-import('./game.js?v=store1').then(m=>{
+import('./game.js?v=quests1').then(m=>{
  const village=m.startGame({world,ring,sky,play,season:()=>current});
  // Star Run's code and styles load on the first press, keeping them out of the first load.
  let openRun=null,loading=false;
@@ -270,7 +262,7 @@ import('./game.js?v=store1').then(m=>{
 }).catch(e=>console.error(e));
 // The map loads on the guest's first key or tap, so it stays out of the first load (perf-budget.json). A first M opens it.
 let mapLoad=null;
-const loadMap=e=>{mapLoad??=import('./map.js?v=5').then(m=>{let map=m.mountMap(world,document.querySelector('.world'));if((e.key==='m'||e.key==='M')&&!document.querySelector('dialog[open]'))map.open();return map}).catch(err=>console.error(err))};
+const loadMap=e=>{mapLoad??=import('./map.js?v=6').then(m=>{let map=m.mountMap(world,document.querySelector('.world'));if((e.key==='m'||e.key==='M')&&!document.querySelector('dialog[open]'))map.open();return map}).catch(err=>console.error(err))};
 for(const t of ['keydown','pointerdown'])window.addEventListener(t,loadMap,{once:true,passive:true});
 // A saved waypoint shows its light at once; the map, with its arrow, loads once the page is idle.
 {let w=store.get('frostlight-waypoint');if(w&&isFinite(w.x)&&isFinite(w.z)){world.setWaypoint(w);if(window.requestIdleCallback)requestIdleCallback(()=>loadMap({}),{timeout:3000});else setTimeout(()=>loadMap({}),1000)}}

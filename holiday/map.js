@@ -13,6 +13,7 @@ export const LANDMARKS=[
  {id:'lodge',name:'Santa’s lodge',tiny:'Lodge',x:0,z:-10.6,icon:'⌂',box:[-4,4,-18,-12]},
  {id:'hall',name:'Music hall',tiny:'Hall',x:16,z:-8.8,icon:'♫',box:[11,21,-16,-10]},
  {id:'studio',name:'Studio',x:-17,z:-7.8,icon:'♫',box:[-20,-14,-15,-9]},
+ {id:'bridge',name:'Footbridge',short:'Bridge',tiny:'',x:23,z:-9.2,icon:'≡'},
  {id:'hut',name:'Warming hut',tiny:'Hut',x:27,z:-14,icon:'⌂',box:[24.8,29.2,-18.8,-15.2]},
  {id:'builds',name:'Villager builds',short:'Builds',tiny:'',x:0,z:-21,icon:'▦'},
  {id:'lake',name:'Frozen Lake',tiny:'Lake',x:36,z:-10,icon:'⛸'},
@@ -89,13 +90,13 @@ export function mountMap(world,root){
   for(const s of world.starsLeft()){let [x,y]=P(s.x,s.z),r2=2.6*k;g.beginPath();g.moveTo(x,y-r2*1.4);g.lineTo(x+r2,y);g.lineTo(x,y+r2*1.4);g.lineTo(x-r2,y);g.closePath();g.fill();g.stroke()}
   for(const n of world.npcs){let [x,y]=P(n.x,n.z);g.fillStyle=n.look.coat;g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.arc(x,y,3*k,0,7);g.fill();g.stroke();
    if(full&&w>=520){g.font='600 11px Inter,system-ui,sans-serif';g.fillStyle='#0d2630';g.textAlign='left';g.textBaseline='middle';g.fillText(n.name,x+6,y)}}
-  for(const q of [...world.goals,...world.quests]){let [x,y]=P(q.x,q.z),pul=reduced?0:Math.sin(t*4)*1.2;
+  for(const q of world.goals){let [x,y]=P(q.x,q.z),pul=reduced?0:Math.sin(t*4)*1.2;
    g.strokeStyle=q.kind==='quest'?'#b23a8a':'#c8293f';g.lineWidth=2.4;g.beginPath();g.arc(x,y,(5+pul)*k,0,7);g.stroke();g.fillStyle=g.strokeStyle;g.beginPath();g.arc(x,y,1.8*k,0,7);g.fill()}
   if(way){let [x,y]=P(way.x,way.z);g.strokeStyle='#0b5e4b';g.lineWidth=2;g.beginPath();g.moveTo(x,y);g.lineTo(x,y-11*k);g.stroke();g.fillStyle='#15a383';g.beginPath();g.moveTo(x,y-11*k);g.lineTo(x+8*k,y-8*k);g.lineTo(x,y-5*k);g.fill()}
   {let p=world.position,[x,y]=P(p.x,p.z),v=world.view,a=Math.atan2(v[0],-v[1]);g.save();g.translate(x,y);g.rotate(a);
    g.fillStyle='#ff5a36';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(0,-7*k);g.lineTo(5*k,5*k);g.lineTo(0,2.5*k);g.lineTo(-5*k,5*k);g.closePath();g.stroke();g.fill();g.restore()}
  }
- const state=()=>({player:world.position,found:world.stars.count,total:world.stars.total,goals:[...world.goals,...world.quests],waypoint:way});
+ const state=()=>({player:world.position,found:world.stars.count,total:world.stars.total,goals:world.goals,waypoint:way});
  function update(){
   if(document.hidden)return;
   if(dlg.open){paint(big,true);let d=describe(state());if(d!==bigLabel){bigLabel=d;big.setAttribute('aria-label','Map of Frostlight Village. '+d)}return}
