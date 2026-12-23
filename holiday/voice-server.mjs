@@ -68,7 +68,7 @@ export const server=http.createServer(async(req,res)=>{
 
  // Leaderboards: all-time and today, top 20 each. Values are sanity-bounded; lower is better for race.
  if(path==='/scores'){
-  const BOARDS={race:{min:8,max:300,low:true},frenzy:{min:1,max:120},streak:{min:1,max:500},level:{min:1,max:20}};
+  const BOARDS={race:{min:8,max:300,low:true},frenzy:{min:1,max:120},streak:{min:1,max:500},level:{min:1,max:20},'minigame-carol':{min:1,max:5000},'minigame-wrap':{min:1,max:5000},'minigame-fishing':{min:1,max:5000}};
   const day=new Date().toISOString().slice(0,10),sc=store.data.scores||(store.data.scores={});
   const top=(b,k)=>(sc[b+':'+k]||[]).slice(0,20);
   if(data.board&&BOARDS[data.board]&&data.value!=null){

@@ -58,6 +58,7 @@
 #fest #peaBack{background:#0c213e;padding:6px 13px;min-height:34px}
 #peaScreen{width:100%;height:auto;display:block;touch-action:manipulation;cursor:pointer}
 #peaKeys{padding:10px 11px 0;display:flex;gap:7px}
+#peaKeys{flex-wrap:wrap}#peaKeys button{flex:1 1 28%}
 #fest #peaKeys button{touch-action:manipulation;flex:1;border-radius:12px;padding:7px 5px;min-height:46px;background:#274965;font-size:14px}
 #fest #peaGame[data-game=echo] #peaKeys button:nth-child(1){color:#ffafbf}
 #fest #peaGame[data-game=echo] #peaKeys button:nth-child(2){color:#ffdd83}
