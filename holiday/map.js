@@ -3,6 +3,7 @@
 // North is -z. The minimap repaints four times a second from a cached base layer; nothing here runs per frame
 // except the waypoint arrow, which only writes when its angle or distance changes.
 import {store} from './store.js';
+import {spots,KINDS} from './vehicles.js?v=1';
 export const AREA={x0:-26,x1:49,z0:-32,z1:22};
 const WALK={x0:-24,x1:47,z0:-30,z1:20};
 // x,z is a spot the player can stand on (a door, a stage front); box is a building footprint.
@@ -13,6 +14,7 @@ export const LANDMARKS=[
  {id:'lodge',name:'Santa’s lodge',tiny:'Lodge',x:0,z:-10.6,icon:'⌂',box:[-4,4,-18,-12]},
  {id:'hall',name:'Music hall',tiny:'Hall',x:16,z:-8.8,icon:'♫',box:[11,21,-16,-10]},
  {id:'studio',name:'Studio',x:-17,z:-7.8,icon:'♫',box:[-20,-14,-15,-9]},
+ {id:'bridge',name:'Footbridge',short:'Bridge',tiny:'',x:23,z:-9.2,icon:'≡'},
  {id:'hut',name:'Warming hut',tiny:'Hut',x:27,z:-14,icon:'⌂',box:[24.8,29.2,-18.8,-15.2]},
  {id:'builds',name:'Villager builds',short:'Builds',tiny:'',x:0,z:-21,icon:'▦'},
  {id:'lake',name:'Frozen Lake',tiny:'Lake',x:36,z:-10,icon:'⛸'},
@@ -33,6 +35,8 @@ export function nearest(x,z,list=LANDMARKS){let best=null,bd=1/0;for(const l of 
 export function away(from,to){let dx=to.x-from.x,dz=to.z-from.z,d=Math.hypot(dx,dz);return d<2?'here':Math.round(d)+' m '+compass(dx,dz)}
 // A tap within 3 m of a landmark snaps to it, so small labels are easy to hit.
 export function pick(x,z){let l=nearest(x,z);return l&&Math.hypot(l.x-x,l.z-z)<3?{x:l.x,z:l.z,name:l.name}:{x,z,name:'your waypoint'}}
+// Parked vehicles, nearest first, leaving out the one being ridden.
+export function rideList(p,list=spots){return list.filter(s=>!s.riding).map(s=>({...s,d:Math.hypot(s.x-p.x,s.z-p.z)})).sort((a,b)=>a.d-b.d)}
 export function describe({player,found,total,goals=[],waypoint}){
  let s=['You are near '+nearest(player.x,player.z).name+'.',found+' of '+total+' star shards found, '+(total-found)+' to go.'];
  for(const g of goals.slice(0,4))s.push(g.label+': '+away(player,g)+'.');
@@ -46,15 +50,15 @@ export function mountMap(world,root){
  const mini=el('button','map-mini'),mc=el('canvas');
  mc.setAttribute('aria-hidden','true');mini.setAttribute('aria-haspopup','dialog');mini.setAttribute('aria-keyshortcuts','M');
  // Its styles load with it, and the minimap shows once they have.
- const css=el('link');css.rel='stylesheet';css.href=new URL('map.css?v=2',import.meta.url).href;mini.hidden=true;css.onload=css.onerror=()=>{mini.hidden=false};document.head.append(css);
+ const css=el('link');css.rel='stylesheet';css.href=new URL('map.css?v=3',import.meta.url).href;mini.hidden=true;css.onload=css.onerror=()=>{mini.hidden=false};document.head.append(css);
  mini.append(mc,el('span','map-key','Map · M'));root.append(mini);
  const dlg=el('dialog','g-dialog map-dialog');dlg.setAttribute('aria-labelledby','mapTitle');
  dlg.innerHTML='<div class="g-dhead"><h2 id="mapTitle">Village map</h2><button class="g-close" aria-label="Close map">×</button></div>'+
   '<p class="g-sub" id="mapSum"></p><canvas class="map-big" role="img"></canvas>'+
-  '<p class="map-legend" aria-hidden="true"><span class="you">▲ You</span><span class="star">◆ Star shard</span><span class="goal">◎ Goal</span><span class="quest">◎ Quest</span><span>● Villager</span><span class="way">⚑ Waypoint</span></p>'+
+  '<p class="map-legend" aria-hidden="true"><span class="you">▲ You</span><span class="star">◆ Star shard</span><span class="goal">◎ Goal</span><span class="quest">◎ Quest</span><span>● Villager</span><span class="way">⚑ Waypoint</span><span class="ride">🚲 Bike · 🛷 Sled</span></p>'+
   '<p class="map-hint">Tap the map or pick a place to set a waypoint. Esc closes.</p>'+
   '<p id="mapNote" role="status"></p><div class="map-way" hidden><button id="mapWalk">Walk there</button><button id="mapClear">Clear waypoint</button></div>'+
-  '<h3>Goals</h3><ul class="map-list" id="mapGoals"></ul><h3>Places</h3><ul class="map-list" id="mapPlaces"></ul>';
+  '<h3>Goals</h3><ul class="map-list" id="mapGoals"></ul><h3>Places</h3><ul class="map-list" id="mapPlaces"></ul><h3>Free rides</h3><ul class="map-list" id="mapRides"></ul>';
  document.body.append(dlg);
  const $=s=>dlg.querySelector(s),big=$('.map-big');
  const arrow=el('div','map-arrow');arrow.setAttribute('aria-hidden','true');arrow.hidden=true;
@@ -89,13 +93,16 @@ export function mountMap(world,root){
   for(const s of world.starsLeft()){let [x,y]=P(s.x,s.z),r2=2.6*k;g.beginPath();g.moveTo(x,y-r2*1.4);g.lineTo(x+r2,y);g.lineTo(x,y+r2*1.4);g.lineTo(x-r2,y);g.closePath();g.fill();g.stroke()}
   for(const n of world.npcs){let [x,y]=P(n.x,n.z);g.fillStyle=n.look.coat;g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.arc(x,y,3*k,0,7);g.fill();g.stroke();
    if(full&&w>=520){g.font='600 11px Inter,system-ui,sans-serif';g.fillStyle='#0d2630';g.textAlign='left';g.textBaseline='middle';g.fillText(n.name,x+6,y)}}
-  for(const q of [...world.goals,...world.quests]){let [x,y]=P(q.x,q.z),pul=reduced?0:Math.sin(t*4)*1.2;
+  for(const q of world.goals){let [x,y]=P(q.x,q.z),pul=reduced?0:Math.sin(t*4)*1.2;
    g.strokeStyle=q.kind==='quest'?'#b23a8a':'#c8293f';g.lineWidth=2.4;g.beginPath();g.arc(x,y,(5+pul)*k,0,7);g.stroke();g.fillStyle=g.strokeStyle;g.beginPath();g.arc(x,y,1.8*k,0,7);g.fill()}
+  // Free vehicles where they are parked (the one you ride moves with you).
+  g.font=Math.round(11*k)+'px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';
+  for(const s of spots){if(s.riding)continue;let [x,y]=P(s.x,s.z);g.fillStyle='#fffdf4';g.strokeStyle='#2f8f83';g.lineWidth=1.5;g.beginPath();g.arc(x,y,6*k,0,7);g.fill();g.stroke();g.fillText(KINDS[s.kind].icon,x,y+.5)}
   if(way){let [x,y]=P(way.x,way.z);g.strokeStyle='#0b5e4b';g.lineWidth=2;g.beginPath();g.moveTo(x,y);g.lineTo(x,y-11*k);g.stroke();g.fillStyle='#15a383';g.beginPath();g.moveTo(x,y-11*k);g.lineTo(x+8*k,y-8*k);g.lineTo(x,y-5*k);g.fill()}
   {let p=world.position,[x,y]=P(p.x,p.z),v=world.view,a=Math.atan2(v[0],-v[1]);g.save();g.translate(x,y);g.rotate(a);
    g.fillStyle='#ff5a36';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(0,-7*k);g.lineTo(5*k,5*k);g.lineTo(0,2.5*k);g.lineTo(-5*k,5*k);g.closePath();g.stroke();g.fill();g.restore()}
  }
- const state=()=>({player:world.position,found:world.stars.count,total:world.stars.total,goals:[...world.goals,...world.quests],waypoint:way});
+ const state=()=>({player:world.position,found:world.stars.count,total:world.stars.total,goals:world.goals,waypoint:way});
  function update(){
   if(document.hidden)return;
   if(dlg.open){paint(big,true);let d=describe(state());if(d!==bigLabel){bigLabel=d;big.setAttribute('aria-label','Map of Frostlight Village. '+d)}return}
@@ -131,6 +138,8 @@ export function mountMap(world,root){
   if(!goals.children.length)goals.append(el('li',null,'Every goal done. Free roam!'));
   for(const l of LANDMARKS){let extra=null;if(l.play){extra=el('button','map-play','Play now');extra.onclick=()=>{dlg.close();if(location.hash===l.play)dispatchEvent(new HashChangeEvent('hashchange'));else location.hash=l.play}}
    row(places,l.icon+' '+l.name,away(p,l),()=>setWay({x:l.x,z:l.z,name:l.name}),extra)}
+  let rides=$('#mapRides');rides.innerHTML='';
+  for(const s of rideList(p))row(rides,KINDS[s.kind].icon+' '+KINDS[s.kind].name,away(p,s),()=>setWay({x:s.x,z:s.z,name:'the '+KINDS[s.kind].name.toLowerCase()}));
  }
  function open(){if(dlg.open)return;lists();$('#mapNote').textContent='';dlg.showModal();bigLabel='';update()}
  mini.onclick=open;
