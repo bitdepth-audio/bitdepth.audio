@@ -26,7 +26,7 @@
 <link rel="preload" href="render.js?v=w1" as="fetch" crossorigin>
 <link rel="stylesheet" href="holiday.css">
 <link rel="stylesheet" href="village.css?v=8">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Frostlight Village","url":"https://bitdepth.audio/holiday/","gamePlatform":"Web browser","isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://bitdepth.audio/holiday/#game","name":"Frostlight Village","description":"A free browser game by Bitdepth Audio. Explore a snowy 3D village, make generative art, listen to live music made with Bloom Mini, and share gifts. Play as a guest with keyboard or touch controls; GPS is optional.","url":"https://bitdepth.audio/holiday/","image":"https://bitdepth.audio/holiday/social.png","gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Any with a modern browser","genre":["Adventure","Music","Family"],"isAccessibleForFree":true,"publisher":{"@type":"Organization","@id":"https://bitdepth.audio/#org","name":"Bitdepth Audio","url":"https://bitdepth.audio/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","url":"https://bitdepth.audio/holiday/","description":"Free browser access"}},{"@type":"Event","@id":"https://bitdepth.audio/holiday/#winter-festival","name":"Frostlight Winter Festival","description":"A free online winter music festival in Frostlight Village, with live music, quiet reflection, games and a place for everyone. No ticket or account is needed.","url":"https://bitdepth.audio/holiday/#festival","startDate":"2026-12-26T00:00:00Z","endDate":"2027-01-02T00:00:00Z","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OnlineEventAttendanceMode","isAccessibleForFree":true,"image":"https://bitdepth.audio/holiday/social.png","location":{"@type":"VirtualLocation","url":"https://bitdepth.audio/holiday/#festival"},"organizer":{"@type":"Organization","@id":"https://bitdepth.audio/#org","name":"Bitdepth Audio","url":"https://bitdepth.audio/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","url":"https://bitdepth.audio/holiday/"}}]}</script>
 <script>if (new URLSearchParams(location.hash.slice(1)).get('pass')) location.replace('pass.html'+location.hash)</script>
 <link rel="stylesheet" href="festival/style.css?v=6">
 </head>
@@ -155,6 +155,13 @@
  <p id="fNote" role="status"></p>
 </dialog>
 </main>
+<details class="discoverability" aria-label="About Frostlight Village">
+ <summary>About Frostlight Village · How to play</summary>
+ <div><h2>A free winter village game with music</h2>
+ <p>Frostlight Village is a free browser game from Bitdepth Audio. Walk through a snowy 3D village, discover generative art, make music with Bloom Mini, visit the Winter Festival and create gifts to share. You can start as a guest; no account or purchase is needed.</p>
+ <h3>How to play</h3><p>Use W, A, S, D, the arrow keys or the on-screen touch controls to walk. Tap the ground to move on a phone and drag to look around. Open the Winter Festival for live music, the Snow Pea Arcade, quiet reflection and festival activities. GPS is optional and is never needed to play.</p>
+ <p><a href="/bloom/">Discover Bloom</a> · <a href="/holiday/pass.html">Frostlight gift passes</a></p></div>
+</details>
 <!-- Every module play.js needs before the first frame, so they load in one round trip (perf.test.mjs checks the list). -->
 <link rel="modulepreload" href="world.js?v=store1"><link rel="modulepreload" href="store.js"><link rel="modulepreload" href="world-rules.js"><link rel="modulepreload" href="elves.js"><link rel="modulepreload" href="snowflakes.js"><link rel="modulepreload" href="season.js?v=1"><link rel="modulepreload" href="game.js?v=store1">
 <link rel="modulepreload" href="daily.mjs">
