@@ -3,7 +3,8 @@
 // Either way it draws from one Float32Array per frame that world.js packs; scene.F names its fields.
 
 // scene: {F, shows (the fireworks), aa, reduced, npcs, elves, models, stars (counts), meshes: name -> Float32Array of
-// 7-float vertices (static, avatar, lake, gate, skaterA, skaterB, star, carry, sled, sleigh, shadow, npcs, evolved, elf0..),
+// 7-float vertices (static, avatar, lake, gate, skaterA, skaterB, star, carry, sled, sleigh, shadow, npcs, evolved, elf0..;
+// parked and ride2, ride3.. once vehicles.js has built them),
 // npcK (each npcs vertex's villager), chunks (runs of meshes.static, each with a bounding sphere)}.
 export function makeGL(canvas,scene){
  // WebGL2 where there is one (native VAOs and instancing), WebGL1 with their extensions, then without them.
@@ -131,10 +132,10 @@ export function makeGL(canvas,scene){
   gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.DEPTH_BUFFER_BIT);
   // Scene.
   gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.useProgram(P.p);camU(P);gl.uniform3fv(P.u.fogc,fogc);gl.uniform3fv(P.u.tint,tint);gl.uniform1f(P.u.t,clock);gl.uniform1f(P.u.ta,clock);gl.uniform1f(P.u.ia,0);gl.uniform1f(P.u.fd,(overview?.0055:.0115)*S[F.fd]);gl.vertexAttrib1f(P.a.k,-1);gl.vertexAttrib1f(P.a.s,0);
-  drawStatic();if(onScreen(35,4,-9,16))drawMesh(bufs.lake);if(!expanded)drawMesh(bufs.gate);if(bufs.evolved)drawMesh(bufs.evolved);
+  drawStatic();if(onScreen(35,4,-9,16))drawMesh(bufs.lake);if(bufs.parked)drawMesh(bufs.parked);if(!expanded)drawMesh(bufs.gate);if(bufs.evolved)drawMesh(bufs.evolved);
   let ns=0;for(let i=0;i<scene.npcs;i++){let o=i*4;if(onScreen(npcO[o],1.2,npcO[o+2],1.6))copy(ns++,npcO[o],0,npcO[o+2],0)}
   if(ns){gl.uniform4fv(P.u['npc[0]'],npcO);use(lay.npcs);gl.drawArrays(gl.TRIANGLES,0,bufs.npcs.n);done(lay.npcs)}
-  if(!firstPerson||overview){let px=S[F.px],py=S[F.py],pz=S[F.pz],bob=S[F.bob],hd=S[F.head],sl=S[F.sled];copy(ns++,px,py,pz,0);if(sl)drawMesh(bufs.sled,px,py,pz,hd);drawMesh(bufs.avatar,px,bob+py+(sl?.2:0),pz,hd);if(S[F.carrying])drawMesh(bufs.carry,px,2.55+bob+py+Math.sin(clock*4)*.06,pz,hd+clock*.8)}
+  if(!firstPerson||overview){let px=S[F.px],py=S[F.py],pz=S[F.pz],bob=S[F.bob],hd=S[F.head],sl=S[F.sled];copy(ns++,px,py,pz,0);let rb=sl===1?bufs.sled:bufs['ride'+sl];if(rb)drawMesh(rb,px,py,pz,hd);drawMesh(bufs.avatar,px,bob+py+(rb?S[F.sled+1]:0),pz,hd);if(S[F.carrying])drawMesh(bufs.carry,px,2.55+bob+py+Math.sin(clock*4)*.06,pz,hd+clock*.8)}
   if(ns){gl.bindBuffer(gl.ARRAY_BUFFER,instBuf);gl.bufferSubData(gl.ARRAY_BUFFER,0,instData,0,ns*4)}drawCopies('shadow',ns,instData);
   // Stars bob and spin in the vertex shader (ia), from their rest positions.
   gl.uniform1f(P.u.ia,1);drawCopies('star',nStars,starData,8);gl.uniform1f(P.u.ia,0);
