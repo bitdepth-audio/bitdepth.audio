@@ -5,6 +5,7 @@
 import {store} from './store.js';
 import {spots,KINDS} from './vehicles.js?v=1';
 import {tip} from './guide.js';
+import {createScheduler} from './scheduler.js';
 export const AREA={x0:-26,x1:49,z0:-32,z1:22};
 const WALK={x0:-24,x1:47,z0:-30,z1:20};
 // x,z is a spot the player can stand on (a door, a stage front); box is a building footprint.
@@ -116,7 +117,12 @@ export function mountMap(world,root){
   if(lbl!==miniLabel){miniLabel=lbl;mini.setAttribute('aria-label',lbl)}
   if(way&&Math.hypot(way.x-s.player.x,way.z-s.player.z)<2.2){let at=way.name;setWay(null);world.say('✦ You reached '+at+'.')}
  }
- setInterval(update,250);
+ const background=createScheduler();let updateCancel=null;
+ function queueUpdate(){updateCancel=background.schedule(()=>{updateCancel=null;update();queueUpdate()},{delay:250})}
+ queueUpdate();
+ document.addEventListener('visibilitychange',()=>{updateCancel?.();updateCancel=null;if(!document.hidden)queueUpdate()});
+ document.addEventListener('freeze',()=>{updateCancel?.();updateCancel=null});
+ document.addEventListener('resume',()=>{updateCancel?.();updateCancel=null;if(!document.hidden)queueUpdate()});
  // Waypoint arrow: points from the camera's view toward the waypoint, updated at most 15 times a second.
  let lastA=null,lastD=null;
  function steer(){

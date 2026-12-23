@@ -2,6 +2,7 @@ import {elfTeam,guideElves} from './elves.js';
 import {makeWorldRules} from './world-rules.js';
 import {sleighProgress} from './season.js?v=1';
 import {store} from './store.js';
+import {createScheduler,createLifecycle} from './scheduler.js';
 // Frostlight Village: a compact scene graph rendered with WebGL (Canvas 2D fallback).
 export function createWorld(canvas, markerRoot, interact, free = false) {
  const elves=free?elfTeam():[];
@@ -533,8 +534,12 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  // In a worker the canvas is the worker's: the frame carries its size.
  function resize(){let r=canvas.getBoundingClientRect();w=r.width;h=r.height;cw=Math.round(w*dpr);ch=Math.round(h*dpr);if(!early&&(canvas.width!==cw||canvas.height!==ch)){canvas.width=cw;canvas.height=ch}}
  new ResizeObserver(resize).observe(canvas);resize();start();
- new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)schedule()}).observe(canvas);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule()});
+ const lifecycle=createLifecycle({start(){if(worker)worker.postMessage({type:'resume'});schedule()},stop(){if(raf){cancelAnimationFrame(raf);raf=0}last=0;declutterCancel?.();declutterCancel=null;if(worker)worker.postMessage({type:'pause'})},canRun:()=>!suspended&&visible&&!document.hidden});
+ new IntersectionObserver(([e])=>{visible=e.isIntersecting;lifecycle.change()}).observe(canvas);
+ document.addEventListener('visibilitychange',()=>lifecycle.change());
+ document.addEventListener('freeze',()=>lifecycle.freeze());
+ document.addEventListener('resume',()=>lifecycle.resume());
+ lifecycle.change();
  // A modal dialog (the festival, the closet, progress) over the village: keep it moving, repaint less.
  let covered=false,peaGame=null;
  new MutationObserver(()=>{covered=!!document.querySelector('dialog[open]')}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
@@ -544,12 +549,12 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
 
  let markerHidden=points.map(()=>null),blockers=[],markW=[];
  const tag=i=>({i,x:0,y:0,d:0,s:1,tx:NaN,ty:NaN,ts:NaN}),tags=points.map((p,i)=>tag(i)),near=tags.slice(),byDepth=(a,b)=>a.d-b.d;
- let declutter=1,placed=new Float64Array(points.length*4);
+ let declutter=1,placed=new Float64Array(points.length*4),background=createScheduler(),declutterCancel=null;
  // Labels follow the camera every frame but only write a transform when they move. Which ones show
  // (nearest first, none over the HUD or a nearer label) is decided at most 10 times a second.
  function labels(dt){
   for(const g of tags){let p=points[g.i];projectTo(p[0],p[2],p[1],g);g.s=Math.round(Math.max(.78,Math.min(1.08,14/g.d))*200)/200}
-  if((declutter+=dt)>=.1){declutter=0;near.sort(byDepth);let np=0;
+  if((declutter+=dt)>=.1&&!declutterCancel){declutter=0;declutterCancel=background.schedule(()=>{declutterCancel=null;near.sort(byDepth);let np=0;
    for(const g of near){let i=g.i,x=g.x,y=g.y,s=g.s,bw=(markW[i]||p0w(i))*s/2+4,bh=36*s;
     let hide=points[i].off||(p5(i)==='locked'&&expanded)||(p5(i)==='open'&&!expanded)||!(g.d>1&&x>bw&&x<w-bw&&y>56&&y<h-20);
     for(let k=0;!hide&&k<blockers.length;k++){let r=blockers[k];if(x>r[0]&&x<r[2]&&y>r[1]&&y<r[3])hide=true}
@@ -557,7 +562,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
     if(hide!==markerHidden[i]){marks[i].classList.toggle('off',hide);markerHidden[i]=hide;g.tx=NaN}
     if(!hide){placed[np]=x-bw;placed[np+1]=y-bh;placed[np+2]=x+bw;placed[np+3]=y;np+=4}
    }
-  }
+  },{timeout:100})}
   for(const g of tags)if(!markerHidden[g.i]&&(Math.abs(g.x-g.tx)>.2||Math.abs(g.y-g.ty)>.2||g.s!==g.ts)){g.tx=g.x;g.ty=g.y;g.ts=g.s;marks[g.i].style.transform='translate3d('+g.x.toFixed(1)+'px,'+g.y.toFixed(1)+'px,0) translate(-50%,-100%) scale('+g.s+')'}
  }
  const p0w=i=>{let el=marks[i],off=el.classList.contains('off');if(off)el.classList.remove('off');let v=el.offsetWidth;if(off)el.classList.add('off');return markW[i]=v||p0wGuess(i)};
@@ -711,7 +716,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  window.addEventListener('blur',stop);
  schedule();
  return {position:player,say,setOverview,buildPlot,
-  suspend(on){suspended=on;keys.clear();last=0;if(!on)schedule()},
+  suspend(on){suspended=on;keys.clear();last=0;lifecycle.change()},
   stars:{total:STARS.length,get count(){return gotStars.size}},
   setStars(ids){gotStars=new Set((Array.isArray(ids)?ids:[]).filter(i=>i>=0&&i<STARS.length))},
   celebrate(on=true){celebrating=on},

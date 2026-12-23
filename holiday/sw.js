@@ -12,6 +12,7 @@ const CORE = [
   './festival/stages.js?v=10',
   './season.js?v=1',
   './store.js',
+  './scheduler.js',
   './elves.js',
   './world-rules.js',
   './game.js?v=allages1',

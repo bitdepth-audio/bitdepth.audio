@@ -3,6 +3,9 @@
 // Prices come from the public products feed; catalog.json (_build/frostlight_catalog.py) is the fallback.
 // Items marked live show only once the feed lists them. Buying always opens Shopify checkout in a new tab,
 // behind "Ask a grown-up". No card data and no secrets here.
+import {createScheduler} from './scheduler.js';
+const background=createScheduler();
+
 export const SHOP='https://shop.bitdepth.audio';
 export const FEED=SHOP+'/products.json?limit=250';
 // HOLIDAY25 ends Thu 2027-01-01 23:59 America/Denver (_build/sale_banner.py). It covers the software;
@@ -55,7 +58,7 @@ let loaded=null;
 export function loadShop({fetch:get=globalThis.fetch.bind(globalThis),base='./'}={}){
  if(loaded)return loaded;
  let snap=get(base+'catalog.json').then(r=>r.ok?r.json():[]).catch(()=>[]);
- let feed=globalThis.__shopFeed||=get(FEED,{signal:AbortSignal.timeout(5000)}).then(r=>r.ok?r.json():Promise.reject(r.status));
+ let feed=globalThis.__shopFeed||=get(FEED,{signal:AbortSignal.timeout(5000)}).then(r=>r.ok?new Promise((resolve,reject)=>background.schedule(()=>r.json().then(resolve,reject),{timeout:1000})):Promise.reject(r.status));
  loaded=Promise.all([snap,feed.catch(()=>null)]).then(([s,f])=>merge(s,f));
  return loaded;
 }
