@@ -4,6 +4,8 @@
 // except the waypoint arrow, which only writes when its angle or distance changes.
 import {store} from './store.js';
 import {spots,KINDS} from './vehicles.js?v=1';
+import {tip} from './guide.js';
+import {createScheduler} from './scheduler.js';
 export const AREA={x0:-26,x1:49,z0:-32,z1:22};
 const WALK={x0:-24,x1:47,z0:-30,z1:20};
 // x,z is a spot the player can stand on (a door, a stage front); box is a building footprint.
@@ -52,9 +54,11 @@ export function mountMap(world,root){
  // Its styles load with it, and the minimap shows once they have.
  const css=el('link');css.rel='stylesheet';css.href=new URL('map.css?v=3',import.meta.url).href;mini.hidden=true;css.onload=css.onerror=()=>{mini.hidden=false};document.head.append(css);
  mini.append(mc,el('span','map-key','Map · M'));root.append(mini);
+ // On phones the minimap starts as a small Map chip; the first tap unfolds it, the next opens the full map.
+ let folded=matchMedia('(max-width: 760px), (max-height: 510px)').matches;mini.classList.toggle('folded',folded);
  const dlg=el('dialog','g-dialog map-dialog');dlg.setAttribute('aria-labelledby','mapTitle');
  dlg.innerHTML='<div class="g-dhead"><h2 id="mapTitle">Village map</h2><button class="g-close" aria-label="Close map">×</button></div>'+
-  '<p class="g-sub" id="mapSum"></p><canvas class="map-big" role="img"></canvas>'+
+  '<p class="g-sub" id="mapSum"></p><div class="map-tip"></div><canvas class="map-big" role="img"></canvas>'+
   '<p class="map-legend" aria-hidden="true"><span class="you">▲ You</span><span class="star">◆ Star shard</span><span class="goal">◎ Goal</span><span class="quest">◎ Quest</span><span>● Villager</span><span class="way">⚑ Waypoint</span><span class="ride">🚲 Bike · 🛷 Sled</span></p>'+
   '<p class="map-hint">Tap the map or pick a place to set a waypoint. Esc closes.</p>'+
   '<p id="mapNote" role="status"></p><div class="map-way" hidden><button id="mapWalk">Walk there</button><button id="mapClear">Clear waypoint</button></div>'+
@@ -107,12 +111,18 @@ export function mountMap(world,root){
   if(document.hidden)return;
   if(dlg.open){paint(big,true);let d=describe(state());if(d!==bigLabel){bigLabel=d;big.setAttribute('aria-label','Map of Frostlight Village. '+d)}return}
   if(root.classList.contains('menu-open'))return;
+  if(folded){if(miniLabel!=='folded'){miniLabel='folded';mini.setAttribute('aria-label','Show the village map')}return}
   paint(mc,false);
   let s=state(),lbl='Open the village map. Near '+nearest(s.player.x,s.player.z).name+'. '+(s.total-s.found)+' star shards to find.'+(way?' Waypoint: '+way.name+', '+away(s.player,way)+'.':'');
   if(lbl!==miniLabel){miniLabel=lbl;mini.setAttribute('aria-label',lbl)}
   if(way&&Math.hypot(way.x-s.player.x,way.z-s.player.z)<2.2){let at=way.name;setWay(null);world.say('✦ You reached '+at+'.')}
  }
- setInterval(update,250);
+ const background=createScheduler();let updateCancel=null;
+ function queueUpdate(){updateCancel=background.schedule(()=>{updateCancel=null;update();queueUpdate()},{delay:250})}
+ queueUpdate();
+ document.addEventListener('visibilitychange',()=>{updateCancel?.();updateCancel=null;if(!document.hidden)queueUpdate()});
+ document.addEventListener('freeze',()=>{updateCancel?.();updateCancel=null});
+ document.addEventListener('resume',()=>{updateCancel?.();updateCancel=null;if(!document.hidden)queueUpdate()});
  // Waypoint arrow: points from the camera's view toward the waypoint, updated at most 15 times a second.
  let lastA=null,lastD=null;
  function steer(){
@@ -141,8 +151,8 @@ export function mountMap(world,root){
   let rides=$('#mapRides');rides.innerHTML='';
   for(const s of rideList(p))row(rides,KINDS[s.kind].icon+' '+KINDS[s.kind].name,away(p,s),()=>setWay({x:s.x,z:s.z,name:'the '+KINDS[s.kind].name.toLowerCase()}));
  }
- function open(){if(dlg.open)return;lists();$('#mapNote').textContent='';dlg.showModal();bigLabel='';update()}
- mini.onclick=open;
+ function open(){if(dlg.open)return;lists();$('#mapNote').textContent='';dlg.showModal();bigLabel='';update();tip('map',(matchMedia('(pointer: coarse)').matches?'🗺 Tap':'🗺 Click')+' a place, then Walk there',$('.map-tip'))}
+ mini.onclick=()=>{if(!folded)return open();folded=false;mini.classList.remove('folded');miniLabel='';update()};
  $('.g-close').onclick=()=>dlg.close();
  $('#mapWalk').onclick=()=>{if(way){world.goTo(way.x,way.z);dlg.close()}};
  $('#mapClear').onclick=()=>setWay(null);

@@ -1,0 +1,13 @@
+/* Village items (items.js). Uses the Market's dialog styles (shop.css); text is at least 4.5:1. */
+.marker.sign{pointer-events:none;border:1px solid #ffd27a88;background:rgba(10,24,32,.78);color:#fff3cf;padding:3px 9px;font-size:12px;box-shadow:0 0 14px #ffd27a55}
+.marker.sign:after{display:none}
+.village-items .item-mine{border:1px solid #5b7a66;border-radius:14px;padding:10px 14px;margin:8px 0;background:#183134}
+.village-items .item-mine h4{margin:0}
+.village-items .item-field{display:block;margin:6px 0}
+.village-items input:not([type=radio]){display:block;width:100%;box-sizing:border-box;min-height:44px;margin-top:4px;border-radius:10px;border:1px solid #7d9a8a;background:#0f1f26;color:#f1ead6;padding:0 10px}
+.village-items .m-stall .m-price{font-size:15px}
+.village-items .redeem{margin-top:12px}.village-items .redeem summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#d5f5e6}
+.village-items .redeem button{border:1px solid #5b7a66;background:#203c3d;color:#f1ead6;padding:0 16px;margin-top:6px}
+#palette .item-row{flex-wrap:wrap;gap:6px;justify-content:flex-start}
+#palette .item-choice{min-height:44px;width:auto;aspect-ratio:auto;box-shadow:none;padding:0 12px;border-radius:12px;border:1px solid #7d9a8a;background:#14262d;color:#f1ead6;font:inherit}
+#palette .item-choice[aria-pressed=true]{border:2px solid #ffd38a;background:#2d4339}

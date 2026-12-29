@@ -140,6 +140,7 @@ export function makeGL(canvas,scene){
   // Stars bob and spin in the vertex shader (ia), from their rest positions.
   gl.uniform1f(P.u.ia,1);drawCopies('star',nStars,starData,8);gl.uniform1f(P.u.ia,0);
   if(expanded){let a=clock*.45;drawMesh(bufs.skaterA,36+Math.cos(a)*5.6,.06,-10+Math.sin(a)*3.4);drawMesh(bufs.skaterB,36+Math.cos(-a*.8+2)*3.2,.06,-10+Math.sin(-a*.8+2)*2.1)}
+  for(const name in bufs)if(name.startsWith('prop:'))drawMesh(bufs[name]);
   if(scene.elves){elfN.fill(0);
    for(let i=0;i<scene.elves;i++){let e=e0+i*6;if(!onScreen(S[e+1],.7,S[e+3],1.2))continue;let m=S[e],o=(m*ELVES+elfN[m]++)*5;elfData[o]=S[e+1];elfData[o+1]=S[e+2];elfData[o+2]=S[e+3];elfData[o+3]=S[e+4];elfData[o+4]=S[e+5]}
    if(inst){gl.bindBuffer(gl.ARRAY_BUFFER,elfBuf);gl.bufferSubData(gl.ARRAY_BUFFER,0,elfData);for(let m=0;m<MODELS;m++)if(elfN[m]){let l=lay['elf'+m];use(l);drawInst(bufs['elf'+m].n,elfN[m]);done(l)}}
@@ -177,14 +178,16 @@ export function makeGL(canvas,scene){
 // before this module (in self.boot). Each frame is drawn on the worker's next animation frame (the newest one, if
 // several came) and goes back with the time since the frame before it, for world.js's render scale.
 if(typeof WorkerGlobalScope!=='undefined'&&self instanceof WorkerGlobalScope&&self.boot){
- let r=null,next=null,pending=false,prev=0,calls=0,draws=0;
+ let r=null,next=null,pending=false,paused=false,prev=0,calls=0,draws=0;
  // holiday/perf.mjs counts every WebGL call; on the page it wraps the prototypes, here this does.
  const count=()=>{for(const C of [self.WebGLRenderingContext,self.WebGL2RenderingContext,self.ANGLEInstancedArrays,self.OESVertexArrayObject]){if(!C)continue;
   for(const k of Object.getOwnPropertyNames(C.prototype)){const d=Object.getOwnPropertyDescriptor(C.prototype,k);if(typeof d.value!=='function'||k==='constructor')continue;const f=d.value,dr=k.startsWith('draw');C.prototype[k]=function(...a){calls++;if(dr)draws++;return f.apply(this,a)}}}};
  const raf=self.requestAnimationFrame?.bind(self);
- const show=now=>{pending=false;if(!next)return;let f=next;next=null;r.draw(f);let t=now??performance.now(),dt=prev&&t-prev<250?t-prev:0;prev=t;postMessage({type:'shown',f,dt,calls,draws},[f.buffer])};
+ const show=now=>{pending=false;if(!next)return;if(paused){postMessage({type:'skipped',f:next},[next.buffer]);next=null;return}let f=next;next=null;r.draw(f);let t=now??performance.now(),dt=prev&&t-prev<250?t-prev:0;prev=t;postMessage({type:'shown',f,dt,calls,draws},[f.buffer])};
  const on=m=>{
-  if(m.type==='frame'){if(!r){postMessage({type:'skipped',f:m.f},[m.f.buffer]);return}
+  if(m.type==='pause'){paused=true;prev=0;if(next){postMessage({type:'skipped',f:next},[next.buffer]);next=null}return}
+  if(m.type==='resume'){paused=false;prev=0;return}
+  if(m.type==='frame'){if(paused||!r){postMessage({type:'skipped',f:m.f},[m.f.buffer]);return}
    if(next)postMessage({type:'skipped',f:next},[next.buffer]);next=m.f;
    if(!raf)show();else if(!pending){pending=true;raf(show)}}
   else if(m.type==='init'){if(m.count)count();try{r=makeGL(self.boot.canvas,m.scene)}catch(e){console.error(e)}if(!r)postMessage({type:'error'})}

@@ -20,4 +20,3 @@ export function dailyFor(date, pool, count = 3) {
   }
   return out;
 }
-

@@ -5,6 +5,8 @@
 // on each other's writes, and the result reaches other tabs over a BroadcastChannel. Without IndexedDB (or if it
 // takes over 1.5 s to open) the keys live in localStorage, else in memory for this page.
 const DB='frostlight',OS='kv';
+import {createScheduler} from './scheduler.js';
+const background=createScheduler();
 export const GAME_KEYS=/^frostlight-(progress-v1|snowflakes-v1|look|stars|quality|pea-medals|minigame-(carol|wrap|fishing)|waypoint|run-\d+)$/;
 const parse=s=>{try{return JSON.parse(s)}catch{return s}};
 const done=tx=>new Promise((ok,no)=>{tx.oncomplete=ok;tx.onerror=tx.onabort=()=>no(tx.error||Error('abort'))});
@@ -21,6 +23,7 @@ function opening(idb,wait){
 export async function openStore({idb=globalThis.indexedDB,ls=local(),Channel=globalThis.BroadcastChannel,doc=globalThis.document,wait=1500,delay=400}={}){
  const mem=new Map(),subs=new Map(),journal=new Map();
  let queue=new Map(),db=null,timer=0,busy=null,sending=[],seq=0;
+ const cancelTimer=()=>{if(typeof timer==='function')timer();else clearTimeout(timer);timer=0};
  try{
   db=await opening(idb,wait);
   // Requests in a transaction finish in order: the keys are in when the values arrive.
@@ -54,11 +57,11 @@ export async function openStore({idb=globalThis.indexedDB,ls=local(),Channel=glo
   }
   sending=[];
  }
- function flush(){clearTimeout(timer);timer=0;return busy=(busy||Promise.resolve()).then(write)}
+ function flush(){cancelTimer();return busy=(busy||Promise.resolve()).then(write)}
  // A page being hidden or closed may not get another callback (or its transaction), so its values go out in the
  // event itself, unread (they hold every change that reached this tab), and into the journal until a commit.
  function leave(){
-  clearTimeout(timer);timer=0;
+  cancelTimer();
   if(!db||!queue.size&&!sending.length)return;
   const keys=new Set([...queue.keys(),...sending]),at=++seq;queue=new Map();
   try{
@@ -69,7 +72,7 @@ export async function openStore({idb=globalThis.indexedDB,ls=local(),Channel=glo
  }
  function update(k,fn,{now=false}={}){
   const v=fn(mem.get(k));mem.set(k,v);
-  if(db){(queue.get(k)||queue.set(k,[]).get(k)).push(fn);if(now)flush();else timer||=setTimeout(flush,delay)}
+  if(db){(queue.get(k)||queue.set(k,[]).get(k)).push(fn);if(now)flush();else timer||=background.schedule(flush,{delay})}
   else if(ls)try{ls.setItem(k,JSON.stringify(v));channel?.postMessage({key:k,value:v})}catch{}
   return v;
  }

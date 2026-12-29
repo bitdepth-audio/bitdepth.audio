@@ -5,7 +5,7 @@ import {watchSeason,fireworkGain} from './season.js?v=1';
 import {store} from './store.js';
 const $=id=>document.getElementById(id);
 // The Market loads on first use, so it stays out of the first load (perf-budget.json).
-const openMarket=(...a)=>import('./shop.js?v=1').then(m=>m.openMarket(...a)).catch(e=>console.error(e));
+const openMarket=(...a)=>import('./shop.js?v=2').then(m=>m.openMarket(...a)).catch(e=>console.error(e));
 const world=createWorld($('scene'),$('markers'),interact,true);window.frostlightWorld=world;
 const hud=document.querySelector('.hud-actions');
 function action(id,label,run){
@@ -134,12 +134,12 @@ const wardrobe={
  scarf:['Scarf',['Amber','#ffc25e'],['Mint','#89e4cf'],['Sky','#83bfea'],['Rose','#ff889a'],['Cream','#f7efd9']],
  skin:['Skin',['Sand','#f0bc91'],['Umber','#673f31'],['Bronze','#9d6043'],['Caramel','#cd8f60'],['Peach','#ffe0bf']]
 };
-let look=store.get('frostlight-look',{});
+let look=store.get('frostlight-look',{}),items=null;
 function dress(){
  for(const key of Object.keys(wardrobe))$('portrait').style.setProperty('--'+key,look[key]);
  for(const b of $('palette').querySelectorAll('button'))b.setAttribute('aria-pressed',String(look[b.dataset.part]===b.value));
  $('extras').setAttribute('data-style',wallet.wearing);
- world.dress({...look,accessory:wallet.wearing});
+ world.dress(items?.look({...look,accessory:wallet.wearing})||{...look,accessory:wallet.wearing});
  store.set('frostlight-look',{...look});if(store.mode==='memory')$('saveNote').textContent='Your outfit stays until you leave this page.';
 }
 for(const [key,[label,...colors]] of Object.entries(wardrobe)){
@@ -237,7 +237,7 @@ world.onBoom(distance=>{
   src.connect(lp).connect(g).connect(ctx.destination);src.start(t);src.stop(t+1);
  }catch{}
 });
-import('./game.js?v=rq1').then(m=>{
+import('./game.js?v=allages1').then(m=>{
  const village=m.startGame({world,ring,sky,play,season:()=>current});
  // Star Run's code and styles load on the first press, keeping them out of the first load.
  let openRun=null,loading=false;
@@ -262,8 +262,10 @@ import('./game.js?v=rq1').then(m=>{
  }));
 }).catch(e=>console.error(e));
 // The map loads on the guest's first key or tap, so it stays out of the first load (perf-budget.json). A first M opens it.
-let mapLoad=null;
-const loadMap=e=>{mapLoad??=import('./map.js?v=7').then(m=>{let map=m.mountMap(world,document.querySelector('.world'));if((e.key==='m'||e.key==='M')&&!document.querySelector('dialog[open]'))map.open();return map}).catch(err=>console.error(err))};
+let itemsLoad=null,mapLoad=null;
+const loadItems=()=>itemsLoad??=import('./items.js?v=1').then(m=>m.mountItems({world,look:()=>look,setLook:p=>{Object.assign(look,p);dress()},openCloset:()=>$('closet').showModal()})).then(m=>{if(items=m)dress()},e=>console.error(e));
+if(location.hash.includes('item='))loadItems();
+const loadMap=e=>{loadItems();mapLoad??=import('./map.js?v=7').then(m=>{let map=m.mountMap(world,document.querySelector('.world'));if((e.key==='m'||e.key==='M')&&!document.querySelector('dialog[open]'))map.open();return map}).catch(err=>console.error(err))};
 for(const t of ['keydown','pointerdown'])window.addEventListener(t,loadMap,{once:true,passive:true});
 // Vehicles load with the first key or tap too.
 let rides;

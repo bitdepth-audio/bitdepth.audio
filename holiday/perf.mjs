@@ -22,6 +22,7 @@
 //
 //   npm i --no-save playwright && npx playwright install chromium
 //   node holiday/perf.mjs [--json] [--profile mobile|desktop] [--quality high|low] [--no-fail] [--hot] [--ride]
+//   node holiday/perf.mjs --deterministic [--profile mobile|desktop]
 //
 // --hot records a CPU profile over the three areas and prints the top
 // functions by self time. --quality starts the game at that setting (default:
@@ -185,7 +186,7 @@ export function hotFunctions(profile, n = 8) {
  return [...self].sort((a, b) => b[1] - a[1]).slice(0, n).map(([fn, ms]) => ({fn, ms: Math.round(ms), share: Math.round(ms / total * 1000) / 10}));
 }
 
-async function measure(browser, name, {seconds, hot, quality, ride}) {
+async function measure(browser, name, {seconds, hot, quality, ride, deterministic}) {
  const p = PROFILES[name];
  const {server, log, port} = await serve();
  const context = await browser.newContext({
@@ -209,13 +210,13 @@ async function measure(browser, name, {seconds, hot, quality, ride}) {
  if (p.network) await cdp.send('Network.emulateNetworkConditions', {offline: false, ...p.network});
  if (p.cpu > 1) await cdp.send('Emulation.setCPUThrottlingRate', {rate: p.cpu});
 
- await cdp.send('Performance.enable');
+ if (!deterministic) await cdp.send('Performance.enable');
  const metrics = async () => Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(m => [m.name, m.value]));
  await page.goto(`http://127.0.0.1:${port}/holiday/`, {waitUntil: 'commit'});
  await page.waitForFunction(() => window.__perf.interactive != null, null, {timeout: 120000, polling: 100});
  const interactive = await page.evaluate(() => window.__perf.interactive);
  // The page thread's script time up to here: what kept it from taking input while the game started.
- const startScript = (await metrics()).ScriptDuration * 1000;
+ const startScript = deterministic ? null : (await metrics()).ScriptDuration * 1000;
  // First load: everything the page fetches until the network is quiet.
  await page.waitForLoadState('networkidle', {timeout: 60000}).catch(() => {});
  blocking.push(...await page.evaluate(() => { window.__perf.checkModals(); return window.__perf.modals; }));
@@ -225,16 +226,19 @@ async function measure(browser, name, {seconds, hot, quality, ride}) {
  // Steady fps runs untouched by the network profile.
  if (p.network) await cdp.send('Network.emulateNetworkConditions', {offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1});
 
- const ms = seconds * 1000, fps = {}, frame = {};
+ const ms = deterministic ? 1000 : seconds * 1000, fps = {}, frame = {};
  const area = async key => {
-  await page.waitForTimeout(1000);
-  const a = await metrics(), ca = await browserCpu();
+  if (!deterministic) await page.waitForTimeout(1000);
+  const a = deterministic ? null : await metrics(), ca = deterministic ? null : await browserCpu();
   const f = await page.evaluate(ms => window.__perf.frames(ms), ms);
-  const b = await metrics(), cb = await browserCpu(), per = k => (b[k] - a[k]) * 1000 / f.frames;
+  const b = deterministic ? null : await metrics(), cb = deterministic ? null : await browserCpu(), per = k => (b[k] - a[k]) * 1000 / f.frames;
   fps[key] = f.fps;
-  const r = await page.evaluate(() => window.frostlightWorld.render?.dpr);
-  frame[key] = {scale: r, drawnFps: f.drawnFps, p50: f.p50, p95: f.p95, script: per('ScriptDuration'), layout: per('LayoutDuration') + per('RecalcStyleDuration'), glCalls: f.glCalls, draws: f.draws,
-   ...(ca ? {cpu: (cb.all - ca.all) / f.frames, gpu: (cb.gpu - ca.gpu) / f.frames} : {})};
+  if (deterministic) frame[key] = {glCalls: f.glCalls, draws: f.draws};
+  else {
+   const r = await page.evaluate(() => window.frostlightWorld.render?.dpr);
+   frame[key] = {scale: r, drawnFps: f.drawnFps, p50: f.p50, p95: f.p95, script: per('ScriptDuration'), layout: per('LayoutDuration') + per('RecalcStyleDuration'), glCalls: f.glCalls, draws: f.draws,
+    ...(ca ? {cpu: (cb.all - ca.all) / f.frames, gpu: (cb.gpu - ca.gpu) / f.frames} : {})};
+  }
  };
  if (ride) await page.evaluate(async () => { const m = await import('./vehicles.js?v=1'); m.mountVehicles(window.frostlightWorld).spawnNear(); });
  if (hot) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', {interval: 200}); await cdp.send('Profiler.start'); }
@@ -251,7 +255,7 @@ async function measure(browser, name, {seconds, hot, quality, ride}) {
  server.close();
  const round = n => Math.round(n * 10) / 10;
  return {
-  profile: name, interactiveMs: Math.round(interactive), startScriptMs: Math.round(startScript), api: worker ? api + ' in a worker' : api,
+  profile: name, interactiveMs: deterministic ? undefined : Math.round(interactive), startScriptMs: deterministic ? undefined : Math.round(startScript), api: deterministic ? undefined : (worker ? api + ' in a worker' : api),
   fps: Object.fromEntries(Object.entries(fps).map(([k, v]) => [k, round(v)])),
   frameMs: Object.fromEntries(Object.entries(frame).map(([k, v]) => [k, Object.fromEntries(Object.entries(v).map(([m, x]) => [m, round(x)]))])),
   ...(hotList ? {hot: hotList} : {}),
@@ -284,6 +288,18 @@ export function checkBudget(result, budget) {
  return out;
 }
 
+export function checkDeterministicBudget(result, budget) {
+ const out = [], lim = budget?.[result.profile]?.limit || {};
+ for (const [k, v] of Object.entries(lim.firstLoad || {}))
+  if (result.firstLoad[k] > v) out.push(`${result.profile} first-load ${k} ${result.firstLoad[k]} B > ${v} B`);
+ for (const m of ['glCalls', 'draws'])
+  for (const [k, v] of Object.entries(lim[m] || {})) {
+   const n = result.frameMs?.[k]?.[m];
+   if (n != null && n > v) out.push(`${result.profile} ${k} ${m} ${n} per frame > ${v}`);
+  }
+ return out;
+}
+
 export function table(result, budget) {
  const b = budget?.[result.profile] || {}, t = b.target || {}, l = b.limit || {};
  const kb = n => n == null ? '-' : (n / 1024).toFixed(0) + ' KiB';
@@ -312,6 +328,7 @@ async function loadPlaywright() {
  for (const base of [import.meta.url, pathToFileURL(join(process.cwd(), 'x')).href]) {
   try { return createRequire(base)('playwright'); } catch {}
  }
+ try { return createRequire('/opt/stave-ci/playwright/loader.cjs')('playwright'); } catch {}
  throw new Error('playwright not found: npm i --no-save playwright && npx playwright install chromium');
 }
 
@@ -320,18 +337,24 @@ async function main(argv) {
  const names = flag('--profile') ? [opt('--profile')] : ['mobile', 'desktop'];
  const budget = JSON.parse(await readFile(join(HERE, 'perf-budget.json'), 'utf8'));
  const seconds = Number(process.env.FROSTLIGHT_PERF_SECONDS || 5);
+ const deterministic = flag('--deterministic');
  const {chromium} = await loadPlaywright();
  // WebGL in headless Chromium goes through SwiftShader on machines without a GPU.
  const browser = await chromium.launch({args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--autoplay-policy=no-user-gesture-required']});
  const results = [], fails = [];
  try {
   for (const name of names) {
-   const r = await measure(browser, name, {seconds, hot: flag('--hot'), ride: flag('--ride'), quality: flag('--quality') ? opt('--quality') : null});
+   const r = await measure(browser, name, {seconds, hot: flag('--hot'), ride: flag('--ride'), quality: flag('--quality') ? opt('--quality') : null, deterministic});
    results.push(r);
-   fails.push(...checkBudget(r, budget));
+   fails.push(...(deterministic ? checkDeterministicBudget(r, budget) : checkBudget(r, budget)));
   }
  } finally { await browser.close(); }
  if (flag('--json')) console.log(JSON.stringify(results, null, 1));
+ else if (deterministic) for (const r of results) {
+  console.log(`${r.profile}: first-load all ${r.firstLoad.all} B (limit ${budget[r.profile].limit.firstLoad.all}), JS ${r.firstLoad.js} B (limit ${budget[r.profile].limit.firstLoad.js})`);
+  for (const [area, frame] of Object.entries(r.frameMs))
+   console.log(`  ${area}: ${frame.glCalls} GL calls/frame (limit ${budget[r.profile].limit.glCalls[area]}), ${frame.draws} draws/frame (limit ${budget[r.profile].limit.draws[area]})`);
+ }
  else for (const r of results) console.log(table(r, budget));
  if (fails.length) {
   console.error(`\nFrostlight perf budget exceeded:\n  ${fails.join('\n  ')}`);

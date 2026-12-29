@@ -829,5 +829,100 @@
   ],
   "market": false,
   "adult": true
+ },
+ {
+  "id": "frostlight-name-a-star",
+  "handle": "frostlight-name-a-star",
+  "name": "Name a Star",
+  "type": "frostlight",
+  "kind": "game",
+  "price": "0.99",
+  "description": "One star in the Frostlight sky with the name you choose on it.",
+  "gets": "One star in the Frostlight sky with the name you choose on it.",
+  "lasts": "30 days from when you name it",
+  "seen": "Everyone in the village",
+  "sale": false,
+  "live": true,
+  "options": [
+   {
+    "price": "0.99"
+   }
+  ]
+ },
+ {
+  "id": "frostlight-song-request",
+  "handle": "frostlight-song-request",
+  "name": "Song Request",
+  "type": "frostlight",
+  "kind": "game",
+  "price": "0.99",
+  "description": "Your pick of the festival's four sounds plays on the Party stage for one 30-second round, the next free one, with your name on the stage board.",
+  "gets": "Your pick of the festival's four sounds plays on the Party stage for one 30-second round, the next free one, with your name on the stage board.",
+  "lasts": "One 30-second round",
+  "seen": "Everyone at the Party stage",
+  "sale": false,
+  "live": true,
+  "options": [
+   {
+    "price": "0.99"
+   }
+  ]
+ },
+ {
+  "id": "frostlight-gifts-for-everyone",
+  "handle": "frostlight-gifts-for-everyone",
+  "name": "Gifts for Everyone",
+  "type": "frostlight",
+  "kind": "game",
+  "price": "1.99",
+  "description": "Everyone in the village in the next 2 minutes gets the Gift Wrap sweater for their character, with a note saying it is from you. Cosmetic only.",
+  "gets": "Everyone in the village in the next 2 minutes gets the Gift Wrap sweater for their character, with a note saying it is from you. Cosmetic only.",
+  "lasts": "24 hours for each player",
+  "seen": "Everyone in the village",
+  "sale": false,
+  "live": true,
+  "options": [
+   {
+    "price": "1.99"
+   }
+  ]
+ },
+ {
+  "id": "frostlight-patterns",
+  "handle": "frostlight-patterns",
+  "name": "Sweater & Sled Patterns",
+  "type": "frostlight",
+  "kind": "game",
+  "price": "1.99",
+  "description": "Three sweater patterns and three sled colours for your character. Cosmetic only: no speed or other advantage.",
+  "gets": "Three sweater patterns and three sled colours for your character. Cosmetic only: no speed or other advantage.",
+  "lasts": "For good, on this device",
+  "seen": "You, on your screen",
+  "sale": false,
+  "live": true,
+  "options": [
+   {
+    "price": "1.99"
+   }
+  ]
+ },
+ {
+  "id": "frostlight-lantern",
+  "handle": "frostlight-lantern",
+  "name": "Lantern on the Lake",
+  "type": "frostlight",
+  "kind": "game",
+  "price": "1.99",
+  "description": "A glowing lantern on the Frozen Lake with the name you choose on it.",
+  "gets": "A glowing lantern on the Frozen Lake with the name you choose on it.",
+  "lasts": "All season, until January 6, 2027",
+  "seen": "Everyone who visits the lake",
+  "sale": false,
+  "live": true,
+  "options": [
+   {
+    "price": "1.99"
+   }
+  ]
  }
 ]

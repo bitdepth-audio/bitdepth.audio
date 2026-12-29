@@ -172,7 +172,7 @@ def main():
             err(f"{rel}: sale banner without its end-date guard")
         if txt.count("sale-banner:start") != 1 or "sale-banner" in txt.replace(m.group(0), ""):
             err(f"{rel}: sale banner outside its one marked block")
-        if rel.startswith(("dashboard/", "holiday/festival/")):
+        if rel.startswith(("dashboard/", "holiday/")):
             err(f"{rel}: sale banner on a page that must not have one")
 
     # Sitemap completeness (excluding noindex pages)

@@ -1,6 +1,6 @@
 {
  "generated": {
-  "stave": "c386a0121cc4b599427df15bdf9c90e3134918b4",
+  "stave": "23a60349d03d678ce116a4eca883329c5297d24a",
   "stave_plugins": "f5e81fcefd733fe871c953762dfa2ee5cd2eec3b"
  },
  "claims": [
@@ -12,7 +12,7 @@
    "evidence": [
     {
      "label": "Quick start: crash recovery",
-     "url": "https://github.com/bitdepth-audio/stave/blob/110d0d89719d65804800c78593b4d386430e5ba1/docs/quick-start.md#L65"
+     "url": "https://github.com/bitdepth-audio/stave/blob/23a60349d03d678ce116a4eca883329c5297d24a/docs/quick-start.md#L68"
     },
     {
      "label": "The journal (source)",
@@ -28,7 +28,7 @@
    "evidence": [
     {
      "label": "Quick start: plugin safe mode",
-     "url": "https://github.com/bitdepth-audio/stave/blob/110d0d89719d65804800c78593b4d386430e5ba1/docs/quick-start.md#L67"
+     "url": "https://github.com/bitdepth-audio/stave/blob/23a60349d03d678ce116a4eca883329c5297d24a/docs/quick-start.md#L70"
     },
     {
      "label": "Safe mode (source)",
@@ -44,7 +44,7 @@
    "evidence": [
     {
      "label": "Quick start: feedback",
-     "url": "https://github.com/bitdepth-audio/stave/blob/110d0d89719d65804800c78593b4d386430e5ba1/docs/quick-start.md#L71"
+     "url": "https://github.com/bitdepth-audio/stave/blob/23a60349d03d678ce116a4eca883329c5297d24a/docs/quick-start.md#L74"
     },
     {
      "label": "Crash reports (source)",
@@ -112,17 +112,22 @@
    "evidence": [
     {
      "label": "Bloom README",
-     "url": "https://github.com/bitdepth-audio/stave/blob/e996910f4e98d1c4446078f05fc273b754e76348/tools/bitdepth-daw/README.md#L11"
+     "url": "https://github.com/bitdepth-audio/stave/blob/37c225fcd6f1dc2f1a897784e57c7aa3f7e6ca93/tools/bitdepth-daw/README.md#L11"
     }
    ]
   },
   {
    "id": "compatibility",
    "group": "setup",
-   "status": "coming",
-   "series": 1,
-   "text": "A compatibility table from recorded passes in real DAWs (REAPER and Bloom first).",
-   "evidence": []
+   "status": "shipped",
+   "page": "/compatibility/",
+   "text": "Every plugin's recorded passes in real DAWs, host by host.",
+   "evidence": [
+    {
+     "label": "The recorded results",
+     "url": "https://github.com/bitdepth-audio/stave/tree/c386a0121cc4b599427df15bdf9c90e3134918b4/compat"
+    }
+   ]
   },
   {
    "id": "macos-signed",
@@ -153,7 +158,7 @@
    "evidence": [
     {
      "label": "Quick start",
-     "url": "https://github.com/bitdepth-audio/stave/blob/110d0d89719d65804800c78593b4d386430e5ba1/docs/quick-start.md#L44"
+     "url": "https://github.com/bitdepth-audio/stave/blob/23a60349d03d678ce116a4eca883329c5297d24a/docs/quick-start.md#L44"
     }
    ]
   },
@@ -164,7 +169,7 @@
    "evidence": [
     {
      "label": "Quick start",
-     "url": "https://github.com/bitdepth-audio/stave/blob/110d0d89719d65804800c78593b4d386430e5ba1/docs/quick-start.md#L57"
+     "url": "https://github.com/bitdepth-audio/stave/blob/23a60349d03d678ce116a4eca883329c5297d24a/docs/quick-start.md#L57"
     }
    ]
   },
@@ -185,9 +190,13 @@
   {
    "id": "midi-export",
    "name": "MIDI file export and a portable project folder",
-   "status": "coming",
-   "series": 5,
-   "evidence": []
+   "status": "shipped",
+   "evidence": [
+    {
+     "label": "Quick start",
+     "url": "https://github.com/bitdepth-audio/stave/blob/23a60349d03d678ce116a4eca883329c5297d24a/docs/quick-start.md#L61"
+    }
+   ]
   },
   {
    "id": "presets",
@@ -650,7 +659,7 @@
  },
  "plugin_gate": {
   "label": "The stave-plugins landing gate",
-  "url": "https://github.com/bitdepth-audio/stave/blob/1f65e0aed260b183dc3bb8073707e292f16f8b6a/ci/stave-plugins/land.yaml#L97"
+  "url": "https://github.com/bitdepth-audio/stave/blob/494a1a5f06b9542f7ee193114cbb741b0babd205/ci/stave-plugins/land.yaml#L122"
  },
  "changelog": [
   {
@@ -1117,7 +1126,7 @@
  ],
  "roadmap": {
   "series": "Buyer trust",
-  "snapshot": "2026-12-22",
+  "snapshot": "2026-12-23",
   "items": [
    {
     "n": 1,
@@ -1159,7 +1168,7 @@
     "n": 7,
     "of": 7,
     "outcome": "bitdepth.audio answers every buying worry on the page, with proof.",
-    "state": "in progress"
+    "state": "done"
    }
   ]
  }

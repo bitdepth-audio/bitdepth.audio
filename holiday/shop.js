@@ -3,6 +3,9 @@
 // Prices come from the public products feed; catalog.json (_build/frostlight_catalog.py) is the fallback.
 // Items marked live show only once the feed lists them. Buying always opens Shopify checkout in a new tab,
 // behind "Ask a grown-up". No card data and no secrets here.
+import {createScheduler} from './scheduler.js';
+const background=createScheduler();
+
 export const SHOP='https://shop.bitdepth.audio';
 export const FEED=SHOP+'/products.json?limit=250';
 // HOLIDAY25 ends Thu 2027-01-01 23:59 America/Denver (_build/sale_banner.py). It covers the software;
@@ -55,7 +58,7 @@ let loaded=null;
 export function loadShop({fetch:get=globalThis.fetch.bind(globalThis),base='./'}={}){
  if(loaded)return loaded;
  let snap=get(base+'catalog.json').then(r=>r.ok?r.json():[]).catch(()=>[]);
- let feed=globalThis.__shopFeed||=get(FEED,{signal:AbortSignal.timeout(5000)}).then(r=>r.ok?r.json():Promise.reject(r.status));
+ let feed=globalThis.__shopFeed||=get(FEED,{signal:AbortSignal.timeout(5000)}).then(r=>r.ok?new Promise((resolve,reject)=>background.schedule(()=>r.json().then(resolve,reject),{timeout:1000})):Promise.reject(r.status));
  loaded=Promise.all([snap,feed.catch(()=>null)]).then(([s,f])=>merge(s,f));
  return loaded;
 }
@@ -123,6 +126,8 @@ function detail(item,mode='self'){
  // Ask a grown-up: a plain confirmation before anything opens.
  let ask=el('div',null,'m-ask');ask.setAttribute('role','group');ask.setAttribute('aria-label','Ask a grown-up');
  ask.append(el('h4','Ask a grown-up'),el('p','This costs real money. A grown-up checks the price and pays at the Bitdepth shop, in a new tab.'));
+ // The HOLIDAY25 sale lives here, not in a banner over the game: the code is for the grown-up at checkout.
+ if(onSale(item))ask.append(el('p','Holiday sale: code '+SALE.code+' takes '+SALE.off+'% off until '+SALE.until+'. Checkout applies it for you.','m-sale'));
  let okBox=el('label',null,'m-check'),ok=el('input');ok.type='checkbox';okBox.append(ok,' I am a grown-up and I want to buy this');
  let go=btn('Continue to checkout ↗',()=>{
   let url=purchase(item,option,{grownUp:ok.checked,gift:giftOn.checked?{who:who.value.trim(),note:note.value.trim()}:null,open:u=>window.open(u,'_blank','noopener')});

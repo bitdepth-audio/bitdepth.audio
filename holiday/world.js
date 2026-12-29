@@ -2,6 +2,7 @@ import {elfTeam,guideElves} from './elves.js';
 import {makeWorldRules} from './world-rules.js';
 import {sleighProgress} from './season.js?v=1';
 import {store} from './store.js';
+import {createScheduler,createLifecycle} from './scheduler.js';
 // Frostlight Village: a compact scene graph rendered with WebGL (Canvas 2D fallback).
 export function createWorld(canvas, markerRoot, interact, free = false) {
  const elves=free?elfTeam():[];
@@ -171,7 +172,8 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  const santa=person(-6,-5,'santa'),snow=person(7,-8,'snow'),avatar=person(0,0,'player'),skaterA=person(0,0,'skater'),skaterB=person(0,0,'santa');
  gift(-3,-3,'#b7474a');gift(4,-4,'#38877e');gift(2,-9,'#9c537e');gift(-5,-10,'#c15848');
  let avatarDirty=false;
- const sledMesh=(()=>{let a=faces.length;box(0,.05,0,.38,.12,.75,'#b83f42');box(-.3,0,0,.05,.08,.8,'#e6b86c');box(.3,0,0,.05,.08,.8,'#e6b86c');box(0,.17,.68,.38,.18,.07,'#b83f42');return faces.splice(a)})();
+ const sledFaces=(body='#b83f42',runner='#e6b86c')=>{let a=faces.length;box(0,.05,0,.38,.12,.75,body);box(-.3,0,0,.05,.08,.8,runner);box(.3,0,0,.05,.08,.8,runner);box(0,.17,.68,.38,.18,.07,body);return faces.splice(a)};
+ const sledMesh=sledFaces(),shape=build=>{let a=faces.length;build({box,ball,cone});return faces.splice(a)};
  // Santa's sleigh and three reindeer for the Christmas flyover, facing +z like the sled.
  const sleighMesh=(()=>{let a=faces.length;box(0,0,0,.6,.35,1,'#b83f42');box(0,.35,-.7,.6,.45,.3,'#b83f42');box(-.5,-.15,0,.06,.08,1.2,'#e6b86c');box(.5,-.15,0,.06,.08,1.2,'#e6b86c');
   box(0,.35,-.1,.28,.5,.25,'#b63837');ball(0,1,-.1,.2,'#f0bc91');box(0,1.17,-.1,.22,.12,.22,'#b63837');ball(0,1.36,-.1,.07,'#fff3d4');box(0,.35,.45,.38,.4,.3,'#c15848');box(0,.55,.45,.06,.25,.31,'#f5c675');
@@ -184,6 +186,8 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  function sleighAt(){if(!festive)return null;if(clock!==sleighT){sleighT=clock;sleighK=sleighProgress(new Date())}let k=sleighK;if(k===null)return null;let o=sleighPos;o.x=-35+k*80;o.y=6.4+Math.sin(k*Math.PI)*1.2;o.z=-30+k*6;o.k=k;return o}
  // Collectible star shards: a spinning octahedron with a halo, bobbing above the snow.
  const starMesh=(()=>{let a=faces.length,t=[0,.42,0],b=[0,-.42,0],r=.3,ring=[[r,0,0],[0,0,r],[-r,0,0],[0,0,-r]];for(let i=0;i<4;i++){let p=ring[i],q=ring[(i+1)%4];add([t,p,q],i%2?'#ffd588':'#ffc778');add([b,q,p],i%2?'#ffc778':'#ffd588')}return faces.splice(a)})();
+ // A footprint pressed into the snow, glowing gold (the guide's trail toward a goal).
+ const printMesh=(()=>{let a=faces.length,pts=[];for(let j=0;j<10;j++){let an=j*2*Math.PI/10;pts.push([Math.cos(an)*.17,.05,Math.sin(an)*.3])}add(pts,'#ffb02e');return faces.splice(a)})();
  const shadowMesh=(()=>{let a=faces.length,pts=[];for(let j=0;j<14;j++){let an=j*2*Math.PI/14;pts.push([Math.cos(an)*.62,.05,Math.sin(an)*.5])}add(pts,'#8fb1b6');return faces.splice(a)})();
  const STARS=[[0,2],[-15,13],[-11,17],[-4,4],[6,1],[-9,-2],[10,-4],[-13,-6],[12,-18],[-12,-19],[0,-21],[5,-26],[-6,-27],[-21,-3],[-22,-24],[21,-25],[20,-2],[14,8],[-14,9],[0,15],[-20,16],[19,17],[8,-11],[-3,-11],[30,-8],[36,-14],[42,-9],[34,-4],[39,-17],[44,-12],[46,4],[28,2]].map(([x,z],i)=>({x,z,i}));
  solids.push({x:-6,z:-5,r:.6},{x:7,z:-8,r:.75},{x:44,z:-1,r:1.8},{x:-.95,z:-7.95,r:.28},{x:.95,z:-7.95,r:.28},{x:-.95,z:-6.05,r:.28},{x:.95,z:-6.05,r:.28},
@@ -199,7 +203,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  const spare=[];
  function spark(x,y,z,vx,vy,vz,t,s,r,g,b){let o=spare.pop()||{};o.x=x;o.y=y;o.z=z;o.vx=vx;o.vy=vy;o.vz=vz;o.t=t;o.s=s;o.r=r;o.g=g;o.b=b;bursts.push(o)}
  const tickInfo={x:0,z:0,speed:0,ice:false,sled:false,ride:null,dt:0};
- let festive=false,heavy=0,boom=null,booms=[],present=null,gotStars=new Set(),bursts=[],beacons=[],waypoint=null,goals=[],carrying=false,speedMul=1,trail=null,tick=null,trailT=0,ride=null,useHook=null,rideModels={};
+ let props=new Map(),festive=false,heavy=0,boom=null,booms=[],present=null,gotStars=new Set(),bursts=[],beacons=[],waypoint=null,goals=[],carrying=false,speedMul=1,trail=null,tick=null,trailT=0,ride=null,useHook=null,rideModels={};
  const carryMesh=(()=>{let a=faces.length;gift(0,0,'#c44654',false);return faces.splice(a).map(f=>({...f,pts:f.pts.map(p=>[p[0]*.5,p[1]*.5,p[2]*.5])}))})();
  // Three open pavilions on the south path.
  if(free)for(const [x,light,k] of [[6,'#72fbd4',0],[13,'#acd9ff',1],[20,'#ffd58b',2]]){
@@ -530,8 +534,12 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  // In a worker the canvas is the worker's: the frame carries its size.
  function resize(){let r=canvas.getBoundingClientRect();w=r.width;h=r.height;cw=Math.round(w*dpr);ch=Math.round(h*dpr);if(!early&&(canvas.width!==cw||canvas.height!==ch)){canvas.width=cw;canvas.height=ch}}
  new ResizeObserver(resize).observe(canvas);resize();start();
- new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)schedule()}).observe(canvas);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule()});
+ const lifecycle=createLifecycle({start(){if(worker)worker.postMessage({type:'resume'});schedule()},stop(){if(raf){cancelAnimationFrame(raf);raf=0}last=0;declutterCancel?.();declutterCancel=null;if(worker)worker.postMessage({type:'pause'})},canRun:()=>!suspended&&visible&&!document.hidden});
+ new IntersectionObserver(([e])=>{visible=e.isIntersecting;lifecycle.change()}).observe(canvas);
+ document.addEventListener('visibilitychange',()=>lifecycle.change());
+ document.addEventListener('freeze',()=>lifecycle.freeze());
+ document.addEventListener('resume',()=>lifecycle.resume());
+ lifecycle.change();
  // A modal dialog (the festival, the closet, progress) over the village: keep it moving, repaint less.
  let covered=false,peaGame=null;
  new MutationObserver(()=>{covered=!!document.querySelector('dialog[open]')}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
@@ -541,12 +549,12 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
 
  let markerHidden=points.map(()=>null),blockers=[],markW=[];
  const tag=i=>({i,x:0,y:0,d:0,s:1,tx:NaN,ty:NaN,ts:NaN}),tags=points.map((p,i)=>tag(i)),near=tags.slice(),byDepth=(a,b)=>a.d-b.d;
- let declutter=1,placed=new Float64Array(points.length*4);
+ let declutter=1,placed=new Float64Array(points.length*4),background=createScheduler(),declutterCancel=null;
  // Labels follow the camera every frame but only write a transform when they move. Which ones show
  // (nearest first, none over the HUD or a nearer label) is decided at most 10 times a second.
  function labels(dt){
   for(const g of tags){let p=points[g.i];projectTo(p[0],p[2],p[1],g);g.s=Math.round(Math.max(.78,Math.min(1.08,14/g.d))*200)/200}
-  if((declutter+=dt)>=.1){declutter=0;near.sort(byDepth);let np=0;
+  if((declutter+=dt)>=.1&&!declutterCancel){declutter=0;declutterCancel=background.schedule(()=>{declutterCancel=null;near.sort(byDepth);let np=0;
    for(const g of near){let i=g.i,x=g.x,y=g.y,s=g.s,bw=(markW[i]||p0w(i))*s/2+4,bh=36*s;
     let hide=points[i].off||(p5(i)==='locked'&&expanded)||(p5(i)==='open'&&!expanded)||!(g.d>1&&x>bw&&x<w-bw&&y>56&&y<h-20);
     for(let k=0;!hide&&k<blockers.length;k++){let r=blockers[k];if(x>r[0]&&x<r[2]&&y>r[1]&&y<r[3])hide=true}
@@ -554,7 +562,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
     if(hide!==markerHidden[i]){marks[i].classList.toggle('off',hide);markerHidden[i]=hide;g.tx=NaN}
     if(!hide){placed[np]=x-bw;placed[np+1]=y-bh;placed[np+2]=x+bw;placed[np+3]=y;np+=4}
    }
-  }
+  },{timeout:100})}
   for(const g of tags)if(!markerHidden[g.i]&&(Math.abs(g.x-g.tx)>.2||Math.abs(g.y-g.ty)>.2||g.s!==g.ts)){g.tx=g.x;g.ty=g.y;g.ts=g.s;marks[g.i].style.transform='translate3d('+g.x.toFixed(1)+'px,'+g.y.toFixed(1)+'px,0) translate(-50%,-100%) scale('+g.s+')'}
  }
  const p0w=i=>{let el=marks[i],off=el.classList.contains('off');if(off)el.classList.remove('off');let v=el.offsetWidth;if(off)el.classList.add('off');return markW[i]=v||p0wGuess(i)};
@@ -689,7 +697,12 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  canvas.addEventListener('pointerup',e=>{
   if(e.pointerId!==origin?.id)return;
   if(!dragging){
-   const r=canvas.getBoundingClientRect(),u=(e.clientX-r.left-w/2)/C.scale,v=(h*C.cy-e.clientY+r.top)/C.scale;
+   const r=canvas.getBoundingClientRect();
+   // A tap on a villager says hi: they wave back instead of the player walking off.
+   let hi=null,best=Infinity;
+   for(const n of npcs){let q=project([n.x,1+hgt(n.x,n.z),n.z]),dd=Math.hypot(q[0]-e.clientX+r.left,q[1]-e.clientY+r.top);if(q[2]>.5&&dd<Math.max(28,C.scale*.6/q[2])&&dd<best){best=dd;hi=n}}
+   if(hi){hi.wave=1.2;say(hi.name+': “Hi there!” 👋');window.dispatchEvent(new CustomEvent('frostlight-hi',{detail:hi.name}));stop();return}
+   const u=(e.clientX-r.left-w/2)/C.scale,v=(h*C.cy-e.clientY+r.top)/C.scale;
    const ray=C.forward.map((f,i)=>f+u*C.right[i]+v*C.up[i]);
    if(ray[1]<-.01){
     const dist=Math.min(95,-C.cam[1]/ray[1]);
@@ -703,7 +716,7 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
  window.addEventListener('blur',stop);
  schedule();
  return {position:player,say,setOverview,buildPlot,
-  suspend(on){suspended=on;keys.clear();last=0;if(!on)schedule()},
+  suspend(on){suspended=on;keys.clear();last=0;lifecycle.change()},
   stars:{total:STARS.length,get count(){return gotStars.size}},
   setStars(ids){gotStars=new Set((Array.isArray(ids)?ids:[]).filter(i=>i>=0&&i<STARS.length))},
   celebrate(on=true){celebrating=on},
@@ -724,7 +737,8 @@ export function createWorld(canvas, markerRoot, interact, free = false) {
   // Where a world point (y above the ground) is on screen, in CSS px; d<=0 is behind the camera.
   screen(x,y,z){if(!C.cam)return null;let v=project([x,y+hgt(x,z),z]);return {x:v[0],y:v[1],d:v[2],w,h}},
   nearestStar(){let best=null;for(const st of STARS)if(!gotStars.has(st.i)){let d=Math.hypot(st.x-player.x,st.z-player.z);if(!best||d<best.d)best={...st,d}}return best},
-  dress(look){avatar.splice(0,avatar.length,...person(0,0,'player',look));avatarDirty=true},
+  dress(look){avatar.splice(0,avatar.length,...person(0,0,'player',look),...(look.wear?shape(look.wear):[]));sledMesh.splice(0,sledMesh.length,...sledFaces(look.sled?.body,look.sled?.runner));avatarDirty=true},
+  setProp(name,build){const data=mesh(shape(build));props.set(name,name);sendMesh('prop:'+name,data)},
   get quality(){return quality},setQuality,get render(){return {quality,dpr,lite,canvas:[cw,ch],worker:!!worker,api,presented,gl:glCount}},
   setGPS(v){gps=v;target=null},setPosition(x,z){player.x=Math.max(-24,Math.min(maxX(),x));player.z=Math.max(-30,Math.min(20,z))},
   // Vehicles (vehicles.js): markers, the ride, and meshes (parked, ride2..).

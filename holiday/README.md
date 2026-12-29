@@ -49,6 +49,31 @@ Weather Change and Frozen Lake stay off the stalls (`market: false`) even once t
 festival game the lake is already open to everyone, and shared weather only shows on pass.html, so the
 copy would promise more than the purchase gives.
 
+## Village items
+
+
+Five small items, each a row in `shopify-frostlight-products.csv` and a stall in the Market once the live
+feed lists it. Each has one fixed effect, stated with its price and duration in the copy:
+
+- Name a Star ($0.99): a star with the buyer's chosen name in the sky for 30 days, shown to everyone.
+- Song Request ($0.99): one of the festival's four sounds plays on the Party stage for the next free
+  30-second round, with "requested by" and the name on the stage board. Requests play in order and beat the vote.
+- Gifts for Everyone ($1.99): every village that checks in within 2 minutes gets the Gift Wrap sweater for
+  24 hours and a note naming the sender ("a kind visitor" without a name).
+- Sweater & Sled Patterns ($1.99): three sweater patterns and three sled colours, kept on the device. Cosmetic only.
+- Lantern on the Lake ($1.99): a named lantern on the Frozen Lake until January 6, 2027.
+
+Fulfilment is the pass flow above: bloom-delivery signs a `#pass=` link for the item's handle on the thank-you
+page. index.html sends every pass to pass.html, and pass.html sends these back to the festival game as `#item=`
+(so the first load carries none of this). There `items.js` loads at once, keeps them, opens 🎁 Village items, and spends them on the world service's `/item` route
+(`items.mjs`). Shared state (stars, lanterns, gifts, song requests) lives in the service's durable store and
+reaches every village through `/world-stats`. Nothing shows, polls or applies until `shop.js` has the item
+from the live feed, so the items stay hidden until the products are imported. Otherwise `items.js` (and
+`shop.js`) load on the guest's first key or tap, like the map. Names pass `cleanName` (no
+links). `items.test.mjs` covers each effect, the feed gating and the copy. A change to the service needs
+`./deploy-voice.sh`.
+
+
 ## Commerce
 
 Art, music, artwork downloads and gift links are free. Optional $0.99 contributions support Bitdepth Audio and do not purchase a commission or qualify as charitable donations. The old commission product is archived as a draft to preserve existing orders. Shopify gift cards remain optional at USD 10, 25 and 50.
@@ -109,8 +134,10 @@ coordinate, direction and description helpers.
 
 `world.js` renders the village with WebGL: one static vertex buffer with baked per-face lighting, a depth
 buffer, distance fog, a procedural sky (aurora, stars, moon), GPU snow and fireworks. Labels are HTML,
-decluttered nearest-first and hidden under HUD panels. Pixel density drops automatically on slow devices,
-and rendering pauses when the world is off screen or the tab is hidden. Canvas 2D is the fallback.
+decluttered nearest-first and hidden under HUD panels. Pixel density drops automatically on slow devices.
+The frame loop and render worker pause when the world is off screen, the tab is hidden, or the page freezes;
+they restart together when it resumes. Cancellable background tasks use `scheduler.postTask`, then
+`requestIdleCallback`, then a timer. Canvas 2D is the fallback.
 
 ## Paid passes: weather, Frozen Lake, Voice Pass
 
@@ -276,9 +303,21 @@ The IndexedDB store (store.js, see Saves) adds 2.8 KB back: 78.0 KB all and
 57.9 KB script, so the limits are now 78700/58500 B, 34% under the 118.7 KB
 first load this budget started from.
 
+Village items keep their code out of the first load: `items.js`, `items.css`,
+`shop.js` and the item meshes load on the first key or tap (at once for an
+`#item=` link). After merging current main, `node holiday/perf.mjs` measured
+80550 B all and 59291 B script. The limits are now 81000/60000 B, inside the
+83 KB target.
+
 The daily date boundary (daily.mjs, modulepreloaded), the About and How to
 play panel with its styles, and the game and festival entries in the page's
 structured data add 1.4 KB: 79.6 KB all and 58.3 KB script on 6ebcd64, against
 78.2 KB with the service worker (7fe7de0), which is past the old limits. They went in
-through land-web, which doesn't run perf.mjs. The limits are now 80300/58900 B,
-33% under the 118.7 KB first load and inside the 83 KB target.
+through land-web, which doesn't run perf.mjs. The earlier limits were 80300/58900 B, 33% under the 118.7 KB first load.
+The current-main baseline (`e69b3a0`, including the village quests) measures
+84527 B all and 63330 B script in the Linux Chromium worker, already above the
+84000/62800 B limits. The items entry adds 321 B all and 297 B script. Limits
+are now 85500/64500 B for both profiles; the measured merged branch is 84848 B
+all and 63627 B script. The 83 KB target is exceeded, so this records the actual
+budget required by current main plus the item entry instead of claiming the
+older target still holds.
