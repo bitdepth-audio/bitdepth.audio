@@ -8,9 +8,9 @@ const background=createScheduler();
 
 export const SHOP='https://shop.bitdepth.audio';
 export const FEED=SHOP+'/products.json?limit=250';
-// HOLIDAY25 ends Thu 2027-01-01 23:59 America/Denver (_build/sale_banner.py). It covers the software;
-// gift cards and the small Frostlight items show their full price.
-export const SALE={code:'HOLIDAY25',off:25,ends:Date.parse('2027-01-02T06:59:00Z'),kinds:['studio','rack','plugin'],until:'Jan 1'};
+// HOLIDAY25 ended 2026-12-29 (the store stopped applying it; _build/sale_banner.py). It covers the
+// software; gift cards and the small Frostlight items show their full price.
+export const SALE={code:'HOLIDAY25',off:25,ends:Date.parse('2026-12-29T22:25:00Z'),kinds:['studio','rack','plugin'],until:'Jan 1'};
 export const UTM={utm_source:'frostlight',utm_medium:'game',utm_campaign:'holiday25'};
 const KINDS=[['studio','Studio'],['rack','Plugin racks'],['plugin','Plugins'],['gift-card','Gift cards'],['music','Music'],['game','Village items'],['support','Support']];
 const cents=p=>Math.round(Number(p)*100);
