@@ -30,7 +30,7 @@ SHOP = "https://shop.bitdepth.audio"
 COLLECTIONS = ("bundles", "plugins")
 BEACON = (
     "<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' "
-    "data-cf-beacon='{\"token\": \"984f8078410a4974a9859e4779ce409d\"}'></script><!-- End Cloudflare Web Analytics -->"
+    "data-cf-beacon='{\"token\": \"f518518e97c84c979afd97aa0a9c3793\"}'></script><!-- End Cloudflare Web Analytics -->"
 )
 # Redirects that predate /go/: path -> (title, target, tag the target for Shopify).
 ALIASES = {

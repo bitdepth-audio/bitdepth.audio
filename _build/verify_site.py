@@ -28,7 +28,7 @@ def check_funnel(html_files):
         rel = str(f.relative_to(REPO))
         if rel in no_beacon or re.fullmatch(r"google[0-9a-f]+\.html", rel):
             continue
-        if "984f8078410a4974a9859e4779ce409d" not in f.read_text(errors="ignore"):
+        if "f518518e97c84c979afd97aa0a9c3793" not in f.read_text(errors="ignore"):
             err(f"{rel}: no Cloudflare Web Analytics beacon")
 
     cat = go_pages.catalog()
