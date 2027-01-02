@@ -42,6 +42,11 @@ test('the HOLIDAY25 price shows while the sale runs and disappears after the end
  assert.doesNotMatch(checkoutUrl(plugin),/discount/);
  Date.now.mock.mockImplementation(()=>SALE.ends-1);assert.equal(onSale(plugin),true);
 });
+test('HOLIDAY25 is off: the store stopped applying it on 2026-12-29',()=>{
+ const plugin=find(live,'aeolian'),now=Date.parse('2026-12-29T23:00:00Z');
+ assert.ok(SALE.ends<=now);assert.equal(onSale(plugin,now),false);
+ assert.doesNotMatch(checkoutUrl(plugin,undefined,{now}),/discount/);
+});
 test('every buy link is a Shopify cart for one unit and carries utm_source=frostlight',()=>{
  let n=0;
  for(const item of [...live,...merge(snapshot,null)])for(const o of item.options)for(const now of [BEFORE,AFTER])for(const gift of [null,{who:'Sam',note:'Merry Christmas'}]){

@@ -43,6 +43,10 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
 
+// Page frames the deterministic GL count spans at least, whatever the machine's speed: a multiple of the one
+// drawn frame in three behind a dialog, so the count is a steady per-frame mean and not a window's luck.
+export const DETERMINISTIC_FRAMES = 30;
+
 export const PROFILES = {
  // A mid phone: 4x CPU slowdown and DevTools' 3G ("Fast 3G") network.
  mobile: {
@@ -92,7 +96,7 @@ function serve() {
 }
 
 // Runs in the page before any of its scripts.
-function probe() {
+export function probe() {
  const t = {interactive: null, modals: []};
  window.__perf = t;
  t.checkModals = () => {
@@ -127,8 +131,10 @@ function probe() {
  // frame; script; CPU) are per page frame, as before the render worker, so they compare with older runs: behind a
  // dialog the village redraws one page frame in three. The frame time percentiles and drawn fps count the frames
  // the game drew, which with the worker aren't this thread's rAF ticks, so the page's rAF watches their count.
+ // At least `min` page frames: behind a dialog one page frame in three carries a whole frame's GL work, so a window
+ // of two or three frames (the throttled mobile profile on a one-CPU gate) reads 0 or half a frame's calls.
  const gl = () => window.frostlightWorld.render.gl || t.gl;
- t.frames = ms => new Promise(ok => {
+ t.frames = (ms, min = 0) => new Promise(ok => {
   const drawn = () => window.frostlightWorld.render.presented ?? ticks, gaps = [];
   let ticks = 0, start = 0, prev = 0, seen = 0, first = 0, calls = 0, draws = 0;
   const frame = now => {
@@ -136,7 +142,7 @@ function probe() {
    const n = drawn();
    if (!start) { start = prev = now; ticks = 0; seen = first = n; calls = gl().calls; draws = gl().draws; }
    else if (n !== seen) { for (let i = seen; i < n; i++) gaps.push((now - prev) / (n - seen)); prev = now; seen = n; }
-   if (now - start < ms) requestAnimationFrame(frame);
+   if (now - start < ms || ticks < min) requestAnimationFrame(frame);
    else {
     gaps.sort((a, b) => a - b);
     const at = q => gaps[Math.min(gaps.length - 1, Math.floor(q * gaps.length))] || 0, frames = Math.max(1, ticks);
@@ -228,9 +234,12 @@ async function measure(browser, name, {seconds, hot, quality, ride, deterministi
 
  const ms = deterministic ? 1000 : seconds * 1000, fps = {}, frame = {};
  const area = async key => {
-  if (!deterministic) await page.waitForTimeout(1000);
+  // Settle first in both modes. With the render worker the GL count moves when a frame comes back, so frames
+  // sent before the move (up to two full village frames as the festival opens) would land in this area's window;
+  // on a slow, throttled machine with few page frames a second that alone pushed mobile festival to 62 calls.
+  await page.waitForTimeout(1000);
   const a = deterministic ? null : await metrics(), ca = deterministic ? null : await browserCpu();
-  const f = await page.evaluate(ms => window.__perf.frames(ms), ms);
+  const f = await page.evaluate(([ms, min]) => window.__perf.frames(ms, min), [ms, deterministic ? DETERMINISTIC_FRAMES : 0]);
   const b = deterministic ? null : await metrics(), cb = deterministic ? null : await browserCpu(), per = k => (b[k] - a[k]) * 1000 / f.frames;
   fps[key] = f.fps;
   if (deterministic) frame[key] = {glCalls: f.glCalls, draws: f.draws};

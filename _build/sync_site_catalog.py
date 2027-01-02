@@ -16,8 +16,10 @@ BUY_COMPLETE = f"{SHOP}/products/complete-studio"
 BUY_HALFLIFE = f"{SHOP}/products/halflife"
 LOGO = '<svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#0e1320" stroke="#222b3e"/><path d="M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2" fill="none" stroke="#37e3cf" stroke-width="1.8"/></svg>'
 E = html.escape
-# Holiday sale line under the pricing heading of llms.txt and llms-full.txt; set to "" after 2027-01-02.
-SALE_NOTE = "Holiday sale through 2027-01-01 23:59 America/Denver: 25% off everything with code HOLIDAY25 (Bloom $14.25, Complete Studio $29.25, racks $21.75, plugins from $11.24)."
+# Holiday sale line under the pricing heading of llms.txt and llms-full.txt; "" while no sale runs.
+# HOLIDAY25 came off 2026-12-29: the store stopped applying the code. The last text was:
+# "Holiday sale through 2027-01-01 23:59 America/Denver: 25% off everything with code HOLIDAY25 (Bloom $14.25, Complete Studio $29.25, racks $21.75, plugins from $11.24)."
+SALE_NOTE = ""
 
 
 def header_html(root: str) -> str:
@@ -398,6 +400,10 @@ Key catalog & pricing facts (USD, one-time perpetual licenses at https://shop.bi
 - [Curated Studio Bundles ($29)](https://shop.bitdepth.audio/collections/bundles)
 - [Standalone VST3/CLAP Plugins ($14.99–$19.99)](https://shop.bitdepth.audio/collections/plugins)
 - [Halflife ($9.99)](https://shop.bitdepth.audio/products/halflife)
+
+## Holiday world
+
+- [Frostlight Village](https://bitdepth.audio/holiday/): Free guest browser game by Bitdepth Audio. Explore a snowy 3D village, make generative art, hear music from Bloom Mini, and visit the online Winter Festival. Use keyboard or touch controls; GPS is optional.
 """
     (REPO / "llms.txt").write_text(llms)
 
@@ -459,6 +465,10 @@ Discord: https://discord.com/invite/Pzs5bxfKk
 - **Neural Amp Modeler & Capture:** First-class `.nam` and cab IR support via Replica, plus built-in 3-minute hardware amp/pedal capture and training on macOS.
 - **AI / MCP Integration:** `bloom-mcp` exposes 44 tools over Model Context Protocol (`claude mcp add bloom -- /Applications/Bloom.app/Contents/MacOS/bloom-mcp`) plus local HTTP API and headless offline rendering.
 - **Open Source:** `stave` framework (https://github.com/bitdepth-audio/stave) and `stave-plugins` (https://github.com/bitdepth-audio/stave-plugins) are MIT-licensed; Bloom DAW is GPLv3 (https://github.com/bitdepth-audio/stave/tree/main/tools/bitdepth-daw).
+
+## Holiday world
+
+- [Frostlight Village](https://bitdepth.audio/holiday/): Free guest browser game by Bitdepth Audio. Explore a snowy 3D village, make generative art, hear music from Bloom Mini, and visit the online Winter Festival. Use W/A/S/D, arrow keys or touch controls to walk; tap the ground on a phone and drag to look around. GPS is optional and is never needed. No account or purchase is required.
 """
     (REPO / "llms-full.txt").write_text(llms_full)
 
