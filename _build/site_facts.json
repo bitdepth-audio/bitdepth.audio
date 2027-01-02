@@ -1,7 +1,7 @@
 {
  "generated": {
-  "stave": "23a60349d03d678ce116a4eca883329c5297d24a",
-  "stave_plugins": "f5e81fcefd733fe871c953762dfa2ee5cd2eec3b"
+  "stave": "6d8c391793c43fc61f9692e4c099146a693deafc",
+  "stave_plugins": "cb77be28e41a7cf7cd75174b21e8a03caa615e16"
  },
  "claims": [
   {
@@ -12,7 +12,7 @@
    "evidence": [
     {
      "label": "Quick start: crash recovery",
-     "url": "https://github.com/bitdepth-audio/stave/blob/23a60349d03d678ce116a4eca883329c5297d24a/docs/quick-start.md#L68"
+     "url": "https://github.com/bitdepth-audio/stave/blob/a596b4441149147f0b46ac824ed442bcf8329c4e/docs/quick-start.md#L69"
     },
     {
      "label": "The journal (source)",
@@ -28,7 +28,7 @@
    "evidence": [
     {
      "label": "Quick start: plugin safe mode",
-     "url": "https://github.com/bitdepth-audio/stave/blob/23a60349d03d678ce116a4eca883329c5297d24a/docs/quick-start.md#L70"
+     "url": "https://github.com/bitdepth-audio/stave/blob/a596b4441149147f0b46ac824ed442bcf8329c4e/docs/quick-start.md#L71"
     },
     {
      "label": "Safe mode (source)",
@@ -44,7 +44,7 @@
    "evidence": [
     {
      "label": "Quick start: feedback",
-     "url": "https://github.com/bitdepth-audio/stave/blob/23a60349d03d678ce116a4eca883329c5297d24a/docs/quick-start.md#L74"
+     "url": "https://github.com/bitdepth-audio/stave/blob/a596b4441149147f0b46ac824ed442bcf8329c4e/docs/quick-start.md#L75"
     },
     {
      "label": "Crash reports (source)",
@@ -60,7 +60,7 @@
    "evidence": [
     {
      "label": "Bloom's source (GPLv3)",
-     "url": "https://github.com/bitdepth-audio/stave/blob/8049428e1b80feb63e7ca2ce7f6f5d63dc8fecbf/tools/bitdepth-daw/Cargo.toml#L5"
+     "url": "https://github.com/bitdepth-audio/stave/blob/4b788faacd6f7ad07cb03b18b7d3563011089626/tools/bitdepth-daw/Cargo.toml#L5"
     },
     {
      "label": "The plugins' source (MIT)",
@@ -158,7 +158,7 @@
    "evidence": [
     {
      "label": "Quick start",
-     "url": "https://github.com/bitdepth-audio/stave/blob/23a60349d03d678ce116a4eca883329c5297d24a/docs/quick-start.md#L44"
+     "url": "https://github.com/bitdepth-audio/stave/blob/a596b4441149147f0b46ac824ed442bcf8329c4e/docs/quick-start.md#L44"
     }
    ]
   },
@@ -169,16 +169,20 @@
    "evidence": [
     {
      "label": "Quick start",
-     "url": "https://github.com/bitdepth-audio/stave/blob/23a60349d03d678ce116a4eca883329c5297d24a/docs/quick-start.md#L57"
+     "url": "https://github.com/bitdepth-audio/stave/blob/a596b4441149147f0b46ac824ed442bcf8329c4e/docs/quick-start.md#L57"
     }
    ]
   },
   {
    "id": "dawproject",
    "name": "DAWproject (.dawproject) open and save",
-   "status": "coming",
-   "series": 3,
-   "evidence": []
+   "status": "shipped",
+   "evidence": [
+    {
+     "label": "Quick start",
+     "url": "https://github.com/bitdepth-audio/stave/blob/a596b4441149147f0b46ac824ed442bcf8329c4e/docs/quick-start.md#L62"
+    }
+   ]
   },
   {
    "id": "ableton",
@@ -194,7 +198,7 @@
    "evidence": [
     {
      "label": "Quick start",
-     "url": "https://github.com/bitdepth-audio/stave/blob/23a60349d03d678ce116a4eca883329c5297d24a/docs/quick-start.md#L61"
+     "url": "https://github.com/bitdepth-audio/stave/blob/a596b4441149147f0b46ac824ed442bcf8329c4e/docs/quick-start.md#L61"
     }
    ]
   },
@@ -220,14 +224,15 @@
   },
   "alnico": {
    "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/d04fea6783f16db730006cd38e0ef949cf78d918/plugins/alnico/tests/checks.rs",
-   "tests": 17,
+   "tests": 22,
    "test_files": [
+    "clicks.rs",
     "editor.rs",
     "listen.rs",
     "properties.rs"
    ],
    "models": [],
-   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/d04fea6783f16db730006cd38e0ef949cf78d918/plugins/alnico/tests"
+   "tests_url": "https://github.com/bitdepth-audio/stave-plugins/tree/cb77be28e41a7cf7cd75174b21e8a03caa615e16/plugins/alnico/tests"
   },
   "anvil": {
    "conformance": "https://github.com/bitdepth-audio/stave-plugins/blob/54ed5c1ceb1332a52d5273c05ddb57ef2971bee6/plugins/anvil/tests/checks.rs",
@@ -659,7 +664,7 @@
  },
  "plugin_gate": {
   "label": "The stave-plugins landing gate",
-  "url": "https://github.com/bitdepth-audio/stave/blob/494a1a5f06b9542f7ee193114cbb741b0babd205/ci/stave-plugins/land.yaml#L122"
+  "url": "https://github.com/bitdepth-audio/stave/blob/f0ef59132adfab1b2e67b2bd0cdb4ef2fd000993/ci/stave-plugins/land.yaml#L137"
  },
  "changelog": [
   {
@@ -1126,7 +1131,7 @@
  ],
  "roadmap": {
   "series": "Buyer trust",
-  "snapshot": "2026-12-23",
+  "snapshot": "2027-01-02",
   "items": [
    {
     "n": 1,
@@ -1156,13 +1161,13 @@
     "n": 5,
     "of": 7,
     "outcome": "leaving Bloom is one click. Stems, MIDI and a portable project folder.",
-    "state": "in progress"
+    "state": "done"
    },
    {
     "n": 6,
     "of": 7,
     "outcome": "people's existing sounds come with them. Preset and library interchange for Bloom and the Bitdepth plugins.",
-    "state": "in progress"
+    "state": "done"
    },
    {
     "n": 7,
