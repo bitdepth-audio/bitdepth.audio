@@ -4,8 +4,8 @@ A launch is one day (00:01 to 23:59 Pacific). The owner is the maker and posts
 the first comment. Schedule it from the maker account a few days ahead, so the
 gallery and the first comment are ready at 00:01.
 
-Suggested day: Tue 2027-01-12, after the holiday lull. HOLIDAY25 ends
-2027-01-01, so the launch shows the regular $19 price.
+Suggested day: Tue 2027-01-12, after the holiday lull. The HOLIDAY25
+sale came off on 2026-12-29, so the launch shows the regular $19 price.
 
 | Field | Value |
 |---|---|

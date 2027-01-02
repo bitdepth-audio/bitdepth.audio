@@ -280,8 +280,9 @@ def llms_section(facts, approved):
     return "\n".join(lines) + "\n"
 
 
-def page_from_shell(slug, title, desc, crumb, h1, h1em, body):
-    """A one-level page on the site's shell (support/'s head, header and footer)."""
+def page_from_shell(slug, title, desc, crumb, h1, h1em, body, marker="trust", style=STYLE):
+    """A one-level page on the site's shell (support/'s head, header and footer), between
+    `<!-- MARKER:page -->` markers."""
     shell = (REPO / "support" / "index.html").read_text()
     url = f"{SITE}/{slug}/"
     head = {"title": title, "description": desc, "url": url}
@@ -299,8 +300,8 @@ def page_from_shell(slug, title, desc, crumb, h1, h1em, body):
     out = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', out, count=1)
     out = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">', out, count=1)
     out = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda _: f'<script type="application/ld+json">\n{ld}\n</script>', out, count=1, flags=re.S)
-    main = (f'<!-- trust:page -->\n  <p class="crumbs"><a href="../">Bloom</a> / {E(crumb)}</p>\n'
-            f"  <h1>{E(h1)} <em>{E(h1em)}</em></h1>\n{STYLE}\n{body}\n<!-- trust:page-end -->\n")
+    main = (f'<!-- {marker}:page -->\n  <p class="crumbs"><a href="../">Bloom</a> / {E(crumb)}</p>\n'
+            f"  <h1>{E(h1)} <em>{E(h1em)}</em></h1>\n{style}\n{body}\n<!-- {marker}:page-end -->\n")
     out, n = re.subn(r'  <p class="crumbs">.*?(?=  <section class="buy")', lambda _: main, out, count=1, flags=re.S)
     if n != 1:
         raise SystemExit("support/index.html: no crumbs-to-buy region to build a page from")

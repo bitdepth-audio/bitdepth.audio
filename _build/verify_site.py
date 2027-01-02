@@ -224,6 +224,16 @@ def main():
         if not (REPO / rel).exists():
             err(f"missing {rel} (run _build/trust_pages.py)")
 
+    # /compatibility/ and its links are what stave's recorded host passes say (compat_pages.py).
+    import compat_pages
+    try:
+        for rel in compat_pages.stale():
+            err(f"{rel}: compatibility content differs from _build/compat.json (run _build/compat_pages.py)")
+    except SystemExit as refused:
+        err(f"compat_pages.py: {refused}")
+    if not (REPO / "compatibility" / "index.html").exists():
+        err("missing compatibility/index.html (run _build/compat_pages.py)")
+
     if ERRORS:
         print(f"\nVerification FAILED with {len(ERRORS)} error(s).")
         sys.exit(1)

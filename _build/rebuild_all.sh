@@ -24,14 +24,19 @@ python3 "$ROOT/_build/sync_site_catalog.py"
 echo "==> Writing /trust/, /changelog/, /roadmap/ and the trust blocks from site_facts.json..."
 python3 "$ROOT/_build/trust_pages.py"
 
+echo "==> Writing /compatibility/ and its links from compat.json..."
+python3 "$ROOT/_build/compat_pages.py"
+
 echo "==> Building /blog/ articles, RSS feed & sitemap.xml..."
 python3 "$ROOT/_build/blog_pages.py"
 
 echo "==> Writing /go/ pages and routing Shopify links through them..."
 python3 "$ROOT/_build/go_pages.py"
 
-echo "==> Holiday sale banner (python3 _build/sale_banner.py --remove after the sale)..."
-python3 "$ROOT/_build/sale_banner.py"
+# HOLIDAY25 came off on 2026-12-29 (the store stopped applying the code). To bring the banner back,
+# check a cart first, then drop --remove here.
+echo "==> Holiday sale banner: off..."
+python3 "$ROOT/_build/sale_banner.py" --remove
 
 echo "==> Running full site verification..."
 python3 "$ROOT/_build/verify_site.py"

@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {checkBudget, checkDeterministicBudget, hotFunctions, kind, PROFILES} from './perf.mjs';
+import {checkBudget, checkDeterministicBudget, hotFunctions, kind, probe, DETERMINISTIC_FRAMES, PROFILES} from './perf.mjs';
 const budget = JSON.parse(readFileSync(new URL('./perf-budget.json', import.meta.url), 'utf8'));
 const ok = {profile: 'mobile', interactiveMs: 2500, fps: {village: 40, lake: 40, festival: 40}, firstLoad: {all: 60000, js: 30000}, blocking: [], errors: []};
 test('the budget has a limit for every profile the script measures', () => {
@@ -32,6 +32,37 @@ test('the deterministic audit checks first-load bytes and GL budgets only', () =
  assert.match(checkDeterministicBudget({...result, firstLoad: {all: 999999, js: 1}}, budget)[0], /first-load all/);
  assert.match(checkDeterministicBudget({...result, frameMs: {village: {glCalls: 999, draws: 10}}}, budget)[0], /village glCalls/);
  assert.match(checkDeterministicBudget({...result, firstLoad: {all: 1, js: 999999}}, budget)[0], /first-load js/);
+});
+// probe() in a fake page: a page frame every `every` ms, the game drawing one in three (a dialog is open) at
+// 124 GL calls and 21 draws each, as the gate's throttled mobile profile at the festival (land-web-9c56848c).
+async function festivalFrames(ms, min, every = 500) {
+ const queue = [], g = globalThis, saved = {};
+ for (const k of ['window', 'self', 'document', 'requestAnimationFrame', 'HTMLCanvasElement']) saved[k] = g[k];
+ g.window = g.self = g;
+ g.document = {querySelectorAll: () => [], querySelector: () => null};
+ g.HTMLCanvasElement = class { getContext() { return null; } };
+ g.requestAnimationFrame = f => queue.push(f);
+ try {
+  probe();
+  const render = {gl: {calls: 0, draws: 0}, presented: 0};
+  window.frostlightWorld = {render};
+  const done = window.__perf.frames(ms, min);
+  let result = null;
+  done.then(r => { result = r; });
+  for (let tick = 0, now = 10000; !result && tick < 10000; tick++, now += every) {
+   if (tick % 3 === 1) { render.gl.calls += 124; render.gl.draws += 21; render.presented++; }
+   for (const f of queue.splice(0)) f(now);
+   await null;
+  }
+  return result;
+ } finally { Object.assign(g, saved); delete g.frostlightWorld; delete g.__perf; }
+}
+test('the deterministic GL count covers enough page frames that a slow machine reads the same as a fast one', async () => {
+ // Two page frames in the 1 s window, one of them a full festival frame: 62 calls, the gate's failure.
+ assert.equal((await festivalFrames(1000)).glCalls, 62);
+ const slow = await festivalFrames(1000, DETERMINISTIC_FRAMES), fast = await festivalFrames(1000, DETERMINISTIC_FRAMES, 16);
+ assert.ok(slow.frames >= DETERMINISTIC_FRAMES && fast.frames >= DETERMINISTIC_FRAMES);
+ for (const r of [slow, fast]) { assert.ok(Math.abs(r.glCalls - 124 / 3) < 124 / 30, String(r.glCalls)); assert.ok(r.draws < 12); }
 });
 test('JS and wasm count as script bytes', () => {
  assert.equal(kind('/holiday/world.js'), 'js');
