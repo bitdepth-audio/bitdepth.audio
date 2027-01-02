@@ -20,15 +20,16 @@
   <p class="answer">Bloom is building an importer for Ableton Live 10, 11, and 12 set files (.als). The importer is in progress; this page describes the planned mapping and current limitations so you can decide what to expect.</p>
 
   <h2>What the importer is designed to carry over</h2>
-  <p>The first import slice covers arrangement audio and MIDI tracks, groups and returns, clips and notes, tempo and meter, track mixer settings, sends, and colour. Audio is copied into the new Bloom project so it does not depend on the original file location. MIDI notes and audio clip timing, fades, transpose, and detune are mapped where the source set contains them.</p>
+  <p>The first import slice covers arrangement audio and MIDI tracks, groups and returns, clips and notes, tempo and meter, track mixer settings, sends, and colour. Audio is copied into the new Bloom project so it does not depend on the original file location. MIDI notes, audio clip timing, clip gain, transpose and detune, and track volume and pan automation are mapped where the source set contains them. VST3 and Audio Unit plugins that are installed on your computer load with the sound settings Live saved for them.</p>
 
   <h2>What needs attention after import</h2>
   <ul>
     <li>Warped audio is placed at its original timing without time-stretching, and is listed in the import report.</li>
+    <li>Clip fades and plugin parameter automation are not imported yet; the import report lists each one.</li>
     <li>Live tempo changes cannot be represented by Bloom's single tempo setting and are reported.</li>
     <li>Session View clips are reported; they are not added to the arrangement.</li>
-    <li>Missing audio, unsupported devices, and parameter values without a direct unit match are listed in the import report. A device without a matching Bloom plugin remains identifiable as an unavailable insert.</li>
-    <li>Native Live devices use documented nearest-match mappings where Bloom has a compatible device. Other devices remain placeholders; their sound and settings may need rebuilding.</li>
+    <li>Missing audio, unsupported devices, and parameter values without a direct unit match are listed in the import report. A plugin that is not installed, a VST2 plugin, or a rack stays in the chain as a named, unavailable insert.</li>
+    <li>Native Live devices use documented nearest-match mappings where Bloom has a compatible device. Their settings are not carried over, and other native devices remain placeholders, so their sound may need rebuilding.</li>
   </ul>
 
   <h2>Keep the original set</h2>
