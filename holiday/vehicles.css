@@ -1,0 +1,9 @@
+/* Frostlight vehicles: the hop on/off button and speed lines. Loaded by vehicles.js. */
+.g-ride{position:absolute;z-index:4;right:84px;bottom:78px;min-width:58px;height:58px;padding:0 14px;border-radius:29px;font-size:26px;background:rgba(12,26,33,.82);border:2px solid #8fe7cf;color:#e8fbff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 0 0 3px #8fe7cf44,0 8px 24px rgba(5,14,20,.4);touch-action:manipulation;cursor:pointer}
+.g-ride::after{content:attr(data-l);position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;font:700 12px Inter,system-ui,sans-serif;color:#fff1cc;text-shadow:0 1px 3px #000;white-space:nowrap}
+.g-ride:active{transform:scale(.94)}
+.g-ride:focus-visible{outline:3px solid #ffd588;outline-offset:3px}
+@media(pointer:fine){.g-ride{right:16px}.g-ride::after{content:attr(data-l) ' · E'}}
+.menu-open .g-ride{display:none}
+.speed-lines{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .3s;background:repeating-conic-gradient(from 0deg at 50% 55%,#ffffff00 0deg 4deg,#ffffff2e 4.5deg 5deg,#ffffff00 5.5deg 11deg);-webkit-mask:radial-gradient(circle at 50% 55%,transparent 38%,#000 75%);mask:radial-gradient(circle at 50% 55%,transparent 38%,#000 75%)}
+@media(prefers-reduced-motion:reduce){.speed-lines{display:none}}

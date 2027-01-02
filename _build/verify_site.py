@@ -155,6 +155,26 @@ def main():
             if not ok:
                 err(f"{rel}: broken internal link/asset {url}")
 
+    # A sale banner is only ever whole: hidden in the markup, shown by the end-date guard.
+    for f in html_files:
+        txt = f.read_text(errors="ignore")
+        rel = f.relative_to(REPO).as_posix()
+        if "sale-banner" not in txt:
+            continue
+        m = re.search(r"<!-- sale-banner:start -->(.*?)<!-- sale-banner:end -->", txt, re.S)
+        if not m:
+            err(f"{rel}: sale banner without its start/end markers")
+            continue
+        block = m.group(1)
+        if not re.search(r'<div id="sale-banner" hidden[ >]', block):
+            err(f"{rel}: sale banner is not hidden by default")
+        if not re.search(r'if\(Date\.now\(\)<Date\.parse\("\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ"\)\)document\.getElementById\("sale-banner"\)\.hidden=false;', block):
+            err(f"{rel}: sale banner without its end-date guard")
+        if txt.count("sale-banner:start") != 1 or "sale-banner" in txt.replace(m.group(0), ""):
+            err(f"{rel}: sale banner outside its one marked block")
+        if rel.startswith(("dashboard/", "holiday/")):
+            err(f"{rel}: sale banner on a page that must not have one")
+
     # Sitemap completeness (excluding noindex pages)
     disk_urls = set()
     for p in REPO.rglob("index.html"):
@@ -176,6 +196,33 @@ def main():
             continue
         if ".gemini" in py.read_text():
             err(f"{py.name}: still contains hardcoded .gemini scratch path")
+
+    # Claims the facts don't support: no build is shown notarized yet (stave
+    # Buyer trust 2/7's audit), and Bloom is already GPLv3 on GitHub.
+    unsupported = re.compile(r"notari[sz]|prepar\w* for GPLv3 release", re.I)
+    public = [p for p in REPO.rglob("*") if p.is_file() and p.suffix in (".html", ".txt", ".md", ".xml", ".json")
+              and not any(part.startswith((".", "_")) for part in p.relative_to(REPO).parts)]
+    for p in public + sorted((REPO / "_build").glob("*.py")):
+        if p.name == "verify_site.py":
+            continue
+        # trust_pages.py's regions say "coming" for what isn't done; it checks those itself.
+        text = re.sub(r"<!-- (trust|verify):(?:start|page) -->.*?<!-- \1:(?:end|page-end) -->", "",
+                      p.read_text(errors="ignore"), flags=re.S)
+        m = unsupported.search(text)
+        if m:
+            err(f"{p.relative_to(REPO)}: unsupported claim {m.group(0)!r}")
+
+    # The trust pages, blocks and plugin verification leads are what the facts say (trust_pages.py).
+    sys.path.insert(0, str(REPO / "_build"))
+    import trust_pages
+    try:
+        for rel in trust_pages.stale():
+            err(f"{rel}: trust content differs from _build/site_facts.json (run _build/trust_pages.py)")
+    except SystemExit as refused:
+        err(f"trust_pages.py: {refused}")
+    for rel in ["trust/index.html", "changelog/index.html", "roadmap/index.html"]:
+        if not (REPO / rel).exists():
+            err(f"missing {rel} (run _build/trust_pages.py)")
 
     if ERRORS:
         print(f"\nVerification FAILED with {len(ERRORS)} error(s).")

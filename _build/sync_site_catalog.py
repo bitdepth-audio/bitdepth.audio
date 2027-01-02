@@ -16,6 +16,8 @@ BUY_COMPLETE = f"{SHOP}/products/complete-studio"
 BUY_HALFLIFE = f"{SHOP}/products/halflife"
 LOGO = '<svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#0e1320" stroke="#222b3e"/><path d="M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2" fill="none" stroke="#37e3cf" stroke-width="1.8"/></svg>'
 E = html.escape
+# Holiday sale line under the pricing heading of llms.txt and llms-full.txt; set to "" after 2027-01-02.
+SALE_NOTE = "Holiday sale through 2027-01-01 23:59 America/Denver: 25% off everything with code HOLIDAY25 (Bloom $14.25, Complete Studio $29.25, racks $21.75, plugins from $11.24)."
 
 
 def header_html(root: str) -> str:
@@ -360,7 +362,7 @@ def update_llms_and_readme(shopify: dict, master: dict):
 
 Key catalog & pricing facts (USD, one-time perpetual licenses at https://shop.bitdepth.audio):
 
-- **Free Tier ($0):** Play Bloom DAW and all 31 plugins live in your browser via WebAssembly (https://bitdepth.audio/bloom/try/) and download 40+ royalty-free 24-bit WAV stems (https://bitdepth.audio/samples/ & https://bitdepth.audio/halflife/#destroyed).
+{f"- **{SALE_NOTE}**{chr(10)}" if SALE_NOTE else ""}- **Free Tier ($0):** Play Bloom DAW and all 31 plugins live in your browser via WebAssembly (https://bitdepth.audio/bloom/try/) and download 40+ royalty-free 24-bit WAV stems (https://bitdepth.audio/samples/ & https://bitdepth.audio/halflife/#destroyed).
 - **Halflife Standalone Mac App ($9.99, regularly $19.99):** 1×–100× paulstretch per pass + 7 switchable tape decay circuits, mic recording, 24-bit WAV export — https://shop.bitdepth.audio/products/halflife
 - **31 Standalone VST3 & CLAP Plugins ($14.99 standard / $19.99 flagship):** Perpetual cross-platform installers for macOS, Windows, and Linux — https://shop.bitdepth.audio/collections/plugins
 - **Bloom DAW + All 31 Plugins — Early Access Founder Tier ($19.00, regularly $79.00):** Full DAW + all 31 VST3/CLAP plugins + NAM (.nam) & hardware amp/pedal capture + 44-tool `bloom-mcp` server + 4 upcoming v1 plugins (`Howl`, `Tails`, `Delta`, `Pull`) — https://shop.bitdepth.audio/products/bloom
@@ -371,7 +373,7 @@ Key catalog & pricing facts (USD, one-time perpetual licenses at https://shop.bi
   4. [Zero-Latency Mastering & Low-End Chain](https://shop.bitdepth.audio/products/zero-latency-mastering-chain) ($29): Lucid, Contour, Multiband, Ballast, Undertow, Meridian.
   5. [Surreal Instrument Collection](https://shop.bitdepth.audio/products/surreal-instrument-collection) ($29): Fracture, Splinter, Dynamo, Opal, Chime, Alnico, Shiver.
 - **Bitdepth Complete Studio — v1 All-Access ($39.00, regularly $149.00):** Everything Bitdepth makes — Bloom DAW + Halflife + All 31 VST3/CLAP plugins + all 4 upcoming v1 releases — https://shop.bitdepth.audio/products/complete-studio
-- **Open source:** The Stave Rust plugin framework (https://github.com/bitdepth-audio/stave) and Bitdepth plugins (https://github.com/bitdepth-audio/stave-plugins) are MIT-licensed on GitHub; Bloom DAW is being prepared for GPLv3 release.
+- **Open source:** The Stave Rust plugin framework (https://github.com/bitdepth-audio/stave) and Bitdepth plugins (https://github.com/bitdepth-audio/stave-plugins) are MIT-licensed on GitHub; Bloom DAW is open source under GPLv3 (github.com/bitdepth-audio/stave, tools/bitdepth-daw).
 - **Support & creator partnerships:** info@bitdepth.audio
 
 ## Product & Documentation Pages
@@ -434,7 +436,7 @@ Discord: https://discord.com/invite/Pzs5bxfKk
 
 ## Pricing & Product Tiers (One-Time Perpetual Licenses)
 
-1. **Bitdepth Complete Studio — $39.00** (compare-at $149.00, SKU `BITDEPTH-COMPLETE`, {BUY_COMPLETE})
+{f"{SALE_NOTE}{chr(10)}{chr(10)}" if SALE_NOTE else ""}1. **Bitdepth Complete Studio — $39.00** (compare-at $149.00, SKU `BITDEPTH-COMPLETE`, {BUY_COMPLETE})
    Includes Bloom DAW (macOS DMG, Windows x86_64, Linux x86_64), Halflife (macOS), all 31 VST3/CLAP plugins, NAM & hardware capture, 44-tool `bloom-mcp`, and all 4 upcoming v1 plugins (`Howl`, `Tails`, `Delta`, `Pull`).
 2. **Bloom DAW + All 31 Plugins (Early Access Founder Tier) — $19.00** (compare-at $79.00, SKU `BLOOM-EA`, {BUY_BLOOM})
    Includes Bloom DAW (macOS, Windows, Linux), all 31 VST3/CLAP plugins, NAM & hardware capture, `bloom-mcp`, and free updates through v1.
@@ -456,7 +458,7 @@ Discord: https://discord.com/invite/Pzs5bxfKk
 - **Audio Engine:** Lock-free real-time Rust audio graph benchmarked at a 32-sample buffer recording 100 tracks while playing 100 tracks with zero dropouts. Silent plugins automatically sleep.
 - **Neural Amp Modeler & Capture:** First-class `.nam` and cab IR support via Replica, plus built-in 3-minute hardware amp/pedal capture and training on macOS.
 - **AI / MCP Integration:** `bloom-mcp` exposes 44 tools over Model Context Protocol (`claude mcp add bloom -- /Applications/Bloom.app/Contents/MacOS/bloom-mcp`) plus local HTTP API and headless offline rendering.
-- **Open Source:** `stave` framework (https://github.com/bitdepth-audio/stave) and `stave-plugins` (https://github.com/bitdepth-audio/stave-plugins) are MIT-licensed; Bloom DAW is preparing for GPLv3 release.
+- **Open Source:** `stave` framework (https://github.com/bitdepth-audio/stave) and `stave-plugins` (https://github.com/bitdepth-audio/stave-plugins) are MIT-licensed; Bloom DAW is GPLv3 (https://github.com/bitdepth-audio/stave/tree/main/tools/bitdepth-daw).
 """
     (REPO / "llms-full.txt").write_text(llms_full)
 

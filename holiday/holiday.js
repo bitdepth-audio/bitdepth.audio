@@ -24,7 +24,7 @@ function makeGift(occasion='Winter magic'){
 function market(){
  let root=panel('Free holiday gifts','GIVE SOMEONE A MOMENT');
  root.append(el('p','Make a personal art and sound gift, save the artwork or share a link for free.','subtle'),
-  button('Make a free gift ↗',()=>makeGift()),button('Gift ideas',()=>{$('panel').close();document.querySelector('#gift-guide').scrollIntoView({behavior:'smooth'})}),
+  button('Make a free gift ↗',()=>makeGift()),button('Gift Guide',()=>{$('panel').close();import('./gift-guide.js?v=1').then(m=>m.openGiftGuide())}),
   el('p','Optional Bitdepth products are available in the shop catalog below.','subtle'),
   button('✦ Village shop: weather, Frozen Lake, Voice Pass',()=>{$('panel').close();window.frostlightPasses?.open()}),
   button('Browse optional shop catalog',()=>listing(products,'Bitdepth shop catalog','OPTIONAL SHOPPING')));
@@ -37,6 +37,7 @@ function wishes(){listing(products.filter(p=>wish.includes(p.id)),'Your wish lis
 // Checkout goes through the Frostlight Market's grown-up step (shop.js).
 function checkout(p){$('panel').close();if(p.type==='frostlight'&&window.frostlightBuy){window.frostlightBuy(p);return}openMarket(p.handle)}
 $('market').onclick=$('marketNav').onclick=market;$('wishNav').onclick=wishes;count();
+document.getElementById('openGiftGuide')?.addEventListener('click',()=>import('./gift-guide.js?v=1').then(m=>m.openGiftGuide()));
 window.frostlightWish={has:id=>wish.includes(id),toggle};
 function interact(kind){if(kind==='bells'||kind==='computer'){window.dispatchEvent(new CustomEvent('open-sound-station',{detail:kind}));return}spark();if(kind==='hall'||kind==='studio'){let root=panel(kind==='hall'?'Christmas Music Hall':'Holiday Recording Studio','MUSIC WORLD');root.append(el('p',kind==='hall'?'Gather for a holiday carol. Start the music and sing along together.':'Play a live Bloom instrument or start the holiday soundtrack.','subtle'));root.append(el('p',kind==='hall'?'Dashing through the snow, in a one horse open sleigh…':'Create a melody with a MIDI keyboard.','subtle'),button('♫ Sing a carol',()=>window.dispatchEvent(new Event('open-carol'))),button('▶ Play music',()=>$('audio').click()),button('MIDI controls',()=>{ $('panel').close();let m=document.querySelector('.midi-panel');if(m)m.open=true }));return}if(kind==='santa'||kind==='snow'||kind==='gift'){
  let title=kind==='santa'?'Santa has a gift for you':kind==='snow'?'Snow friend’s gift studio':'You found a holiday gift';

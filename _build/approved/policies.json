@@ -1,0 +1,13 @@
+{
+ "_why": "Wording the owner approved, quoted verbatim from the live store policies. trust_pages.py shows an item only when it is here (bitdepth-audio.work m-f7380a47). Approved: the owner applied these policies in the Shopify admin on 2026-12-19 (ctrl.work Revenue 2/6, m-a6a68cd3; read back live in m-7270904c). Read again 2026-12-22.",
+ "licence": {
+  "text": "A purchase gives you a personal, perpetual, non-transferable license to use the software you bought on computers you own.",
+  "also": "No DRM, no subscriptions.",
+  "source": "https://shop.bitdepth.audio/policies/terms-of-service"
+ },
+ "refund": {
+  "text": "If a product doesn't work for you, email info@bitdepth.audio within 30 days of purchase with your order number and we'll refund it to your original payment method. No physical return is needed.",
+  "title": "30-day refunds.",
+  "source": "https://shop.bitdepth.audio/policies/refund-policy"
+ }
+}

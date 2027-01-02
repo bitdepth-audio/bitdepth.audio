@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101e27">
 <title>Frostlight Winter Festival | Bitdepth Audio</title>
 <meta name="description" content="A free winter music festival in a snowy village. Choose the next song, find a quiet place to breathe or light a candle. Everyone has a place here.">
@@ -22,15 +22,19 @@
 <meta name="twitter:image" content="https://bitdepth.audio/holiday/social.png">
 <meta name="twitter:image:alt" content="Illustrated snowy Frostlight Village beneath a teal aurora">
 <meta name="referrer" content="no-referrer">
+<!-- The render worker's code, requested with the stylesheets: the starter below can run only once they are in. -->
+<link rel="preload" href="render.js?v=w2" as="fetch" crossorigin>
 <link rel="stylesheet" href="holiday.css">
-<link rel="stylesheet" href="village.css?v=8">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Frostlight Village","url":"https://bitdepth.audio/holiday/","gamePlatform":"Web browser","isAccessibleForFree":true}</script>
+<link rel="stylesheet" href="village.css?v=9">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://bitdepth.audio/holiday/#game","name":"Frostlight Village","description":"A free browser game by Bitdepth Audio. Explore a snowy 3D village, make generative art, listen to live music made with Bloom Mini, and share gifts. Play as a guest with keyboard or touch controls; GPS is optional.","url":"https://bitdepth.audio/holiday/","image":"https://bitdepth.audio/holiday/social.png","gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Any with a modern browser","genre":["Adventure","Music","Family"],"isAccessibleForFree":true,"publisher":{"@type":"Organization","@id":"https://bitdepth.audio/#org","name":"Bitdepth Audio","url":"https://bitdepth.audio/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","url":"https://bitdepth.audio/holiday/","description":"Free browser access"}},{"@type":"Event","@id":"https://bitdepth.audio/holiday/#winter-festival","name":"Frostlight Winter Festival","description":"A free online winter music festival in Frostlight Village, with live music, quiet reflection, games and a place for everyone. No ticket or account is needed.","url":"https://bitdepth.audio/holiday/#festival","startDate":"2026-12-26T00:00:00Z","endDate":"2027-01-02T00:00:00Z","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OnlineEventAttendanceMode","isAccessibleForFree":true,"image":"https://bitdepth.audio/holiday/social.png","location":{"@type":"VirtualLocation","url":"https://bitdepth.audio/holiday/#festival"},"organizer":{"@type":"Organization","@id":"https://bitdepth.audio/#org","name":"Bitdepth Audio","url":"https://bitdepth.audio/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","url":"https://bitdepth.audio/holiday/"}}]}</script>
 <script>if (new URLSearchParams(location.hash.slice(1)).get('pass')) location.replace('pass.html'+location.hash)</script>
 <link rel="stylesheet" href="festival/style.css?v=6">
 </head>
 <body>
 <main class="world" aria-label="Frostlight Village">
 <canvas id="scene" aria-label="Walk with WASD, the arrow keys or a tap on the ground. Drag to look around."></canvas>
+<!-- The render worker starts before the first paint: see holiday/README.md, "Performance budget". -->
+<script>try{let c=document.getElementById("scene"),g=c.transferControlToOffscreen&&!/render=page/.test(location.hash)&&sessionStorage.getItem("frostlight-render")!=="page"&&new OffscreenCanvas(1,1),x=g&&(g.getContext("webgl2")||g.getContext("webgl"));if(x){x.getExtension("WEBGL_lose_context")?.loseContext();let q=[],o=c.transferControlToOffscreen(),w=new Worker(URL.createObjectURL(new Blob(['let b=self.boot={q:[]};onmessage=async({data:m})=>{if(m.type==="canvas"){b.canvas=m.canvas;let api=null;for(const k of ["webgl2","webgl"]){try{if(m.canvas.getContext(k,{antialias:m.aa,alpha:false,powerPreference:"high-performance",preserveDrawingBuffer:false})){api=k;break}}catch{}}postMessage({type:"probe",api})}else if(m.type==="code"){try{if(!m.code)throw 0;await import(URL.createObjectURL(new Blob([m.code],{type:"text/javascript"})))}catch{postMessage({type:"error"})}}else b.q.push(m)}'],{type:"text/javascript"})),{type:"module",name:"frostlight-render"});w.onmessage=e=>q.push(e.data);w.onerror=()=>q.push({type:"error"});w.postMessage({type:"canvas",canvas:o,aa:!(matchMedia("(pointer: coarse)").matches&&devicePixelRatio>=2)},[o]);fetch("render.js?v=w2").then(r=>r.ok?r.text():"").catch(()=>"").then(code=>w.postMessage({type:"code",code}));window.frostlightRender={w,q}}}catch{}</script>
 <div class="world-title"><div class="eyebrow"><span class="pulse"></span> BITDEPTH AUDIO</div><h1>Frostlight Village</h1></div>
 <div id="markers" class="markers"></div>
 <div class="world-bottom"><div class="touch" aria-label="Walk controls"><button data-key="w" aria-label="Forward">↑</button><button data-key="a" aria-label="Left">←</button><button data-key="s" aria-label="Back">↓</button><button data-key="d" aria-label="Right">→</button></div></div>
@@ -49,12 +53,25 @@
   <path fill="var(--hat)" d="M19 23h42v9H19zm6-9h30v9H25zm6-6h18v6H31zM12 72h10v9H12zm46 0h10v9H58z"/>
   <path fill="#fff3d4" d="M35 2h10v9H35zM38 63h4v4h-4zm0 10h4v4h-4z"/>
   <path fill="var(--scarf)" d="M20 49h40v9H20zm26 9h9v15h-9z"/>
+  <g id="extras">
+   <path class="crown" fill="#ffce5c" d="M20 18V3h6v7h10V1h8v9h10V3h6v15z"/>
+   <path class="fox" fill="#e77d45" d="M18 23V3h7v5h6v6h5v9zm44 0V3h-7v5h-6v6h-5v9z"/>
+   <path class="phones" fill="#162539" d="M12 40V13h6V7h44v6h6v27h-6V14H18v26z"/>
+   <path class="phones" fill="#6df4dc" d="M9 29h13v17H9zm49 0h13v17H58z"/>
+  </g>
  </svg>
  </div>
  <div id="palette"></div>
  </div>
  <p id="saveNote">Saved on this device. No account needed.</p>
  <button class="primary" id="wear">See my character on the map</button>
+ <details id="snowshop">
+  <summary>❄ &nbsp; Snowflake shop <strong id="balance"></strong></summary>
+  <p>Each village quest earns one snowflake once. Each accessory costs one snowflake. All trades stay on this device and use game points only.</p>
+  <div id="goods"></div>
+  <div id="receipt" role="status"></div>
+  <details id="history"><summary>Wallet history</summary><ol id="ledger"></ol></details>
+ </details>
  <details id="verification">
   <summary>Optional identity badge · 18+</summary>
   <p>Every outfit and place is free without a badge. A badge shows that Stripe checked an identity document for this character on this device.</p>
@@ -101,6 +118,7 @@
    <p>Up to three hours of festival music and lessons. Free to rewind.</p>
   </div>
   <div class="f-space"><strong>Pick the next sound</strong><small id="fClock">Connecting…</small></div>
+  <p id="fRequest" role="status"></p>
   <div id="fVotes"><button data-genre="riddim">Riddim <i>0</i></button><button data-genre="breaks">Breaks <i>0</i></button><button data-genre="house">House <i>0</i></button><button data-genre="ambient">Ambient <i>0</i></button></div>
   <p id="fBallot" role="status">The crowd chooses the next 30 seconds. Change your vote anytime.</p>
  </div>
@@ -134,9 +152,19 @@
  <p id="fNote" role="status"></p>
 </dialog>
 </main>
+<details class="discoverability" aria-label="About Frostlight Village">
+ <summary>About Frostlight Village · How to play</summary>
+ <div><h2>A free winter village game with music</h2>
+ <p>Frostlight Village is a free browser game from Bitdepth Audio. Walk through a snowy 3D village, discover generative art, make music with Bloom Mini, visit the Winter Festival and create gifts to share. You can start as a guest; no account or purchase is needed.</p>
+ <h3>How to play</h3><p>Use W, A, S, D, the arrow keys or the on-screen touch controls to walk. Tap the ground to move on a phone and drag to look around. Open the Winter Festival for live music, the Snow Pea Arcade, quiet reflection and festival activities. GPS is optional and is never needed to play.</p>
+ <p><a href="/bloom/">Discover Bloom</a> · <a href="/holiday/pass.html">Frostlight gift passes</a></p></div>
+</details>
 <!-- Every module play.js needs before the first frame, so they load in one round trip (perf.test.mjs checks the list). -->
-<link rel="modulepreload" href="world.js?v=market4"><link rel="modulepreload" href="world-rules.js"><link rel="modulepreload" href="season.js?v=1"><link rel="modulepreload" href="game.js?v=market4">
-<link rel="modulepreload" href="festival/stages.js?v=8"><link rel="modulepreload" href="festival/builders.js"><link rel="modulepreload" href="festival/replay.js?v=3">
-<script type="module" src="play.js?v=market4"></script>
+<link rel="modulepreload" href="world.js?v=rq1"><link rel="modulepreload" href="store.js"><link rel="modulepreload" href="world-rules.js"><link rel="modulepreload" href="elves.js"><link rel="modulepreload" href="snowflakes.js"><link rel="modulepreload" href="season.js?v=1"><link rel="modulepreload" href="game.js?v=allages1"><link rel="modulepreload" href="guide.js"><link rel="modulepreload" href="quests.js">
+<link rel="modulepreload" href="scheduler.js">
+<link rel="modulepreload" href="daily.mjs">
+<link rel="modulepreload" href="festival/stages.js?v=10"><link rel="modulepreload" href="festival/builders.js">
+<script type="module" src="play.js?v=allages1"></script>
+<script>if('serviceWorker'in navigator){const start=()=>setTimeout(()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{}),0);if(document.readyState==='complete')start();else addEventListener('load',start,{once:true})}</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "984f8078410a4974a9859e4779ce409d"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>

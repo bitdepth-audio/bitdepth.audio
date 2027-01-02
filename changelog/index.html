@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Changelog: Bloom and stave | Bitdepth Audio</title>
+<meta name="description" content="Every change to Bloom DAW and the stave plugin framework, newest first, generated from the release notes.">
+<link rel="canonical" href="https://bitdepth.audio/changelog/">
+<meta name="theme-color" content="#070a12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bitdepth Audio">
+<meta property="og:url" content="https://bitdepth.audio/changelog/">
+<meta property="og:title" content="Changelog: Bloom and stave | Bitdepth Audio">
+<meta property="og:description" content="Every change to Bloom DAW and the stave plugin framework, newest first, generated from the release notes.">
+<meta property="og:image" content="https://bitdepth.audio/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Changelog: Bloom and stave | Bitdepth Audio">
+<meta name="twitter:description" content="Every change to Bloom DAW and the stave plugin framework, newest first, generated from the release notes.">
+<meta name="twitter:image" content="https://bitdepth.audio/img/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%230e1320'/%3E%3Cpath d='M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2' fill='none' stroke='%2337e3cf' stroke-width='1.8'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../site.css?v=5">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://bitdepth.audio/changelog/",
+   "url": "https://bitdepth.audio/changelog/",
+   "name": "Changelog: Bloom and stave | Bitdepth Audio",
+   "description": "Every change to Bloom DAW and the stave plugin framework, newest first, generated from the release notes.",
+   "isPartOf": {
+    "@id": "https://bitdepth.audio/#website"
+   },
+   "about": {
+    "@id": "https://bitdepth.audio/#bloom"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Bloom",
+     "item": "https://bitdepth.audio/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Changelog",
+     "item": "https://bitdepth.audio/changelog/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<!-- sale-banner:start -->
+<div id="sale-banner" hidden style="background:#f4b740;color:#120c00;text-align:center;font:600 14px/1.4 Inter,system-ui,-apple-system,sans-serif;padding:9px max(14px, env(safe-area-inset-left, 0px))"><a href="https://shop.bitdepth.audio/discount/HOLIDAY25?redirect=%2Fcollections%2Fall&amp;utm_source=bitdepth.audio&amp;utm_medium=banner&amp;utm_campaign=holiday25" style="color:inherit;text-decoration:none">Holiday sale: 25% off everything. Code <strong>HOLIDAY25</strong>, ends Jan 1. <span style="text-decoration:underline;white-space:nowrap">Shop the sale →</span></a></div>
+<script>if(Date.now()<Date.parse("2027-01-02T06:59:00Z"))document.getElementById("sale-banner").hidden=false;</script>
+<!-- sale-banner:end -->
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="top">
+  <a class="brand" href="../"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#0e1320" stroke="#222b3e"/><path d="M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2" fill="none" stroke="#37e3cf" stroke-width="1.8"/></svg> BITDEPTH AUDIO</a>
+  <nav class="cta" aria-label="Primary">
+    <a class="btn" href="/go/bloom/">Bloom + 31 Plugins · $19</a> <a class="ghost" href="/go/complete-studio/">Complete Studio · $39</a> <a class="ghost" href="/go/shop/">Shop</a> <a class="ghost" href="../blog/">Blog</a> <a class="ghost" href="../dashboard/">Downloads</a>
+  </nav>
+</header>
+<main class="wrap" id="main-content" tabindex="-1">
+<a class="holiday-bar" href="/holiday/" aria-label="Frostlight Village, a free holiday music world. Play free" style="position:fixed;left:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:linear-gradient(90deg,#123540,#1c4a43 55%,#4a3520);color:#fff1cc;font:600 14px/1.2 Inter,system-ui,-apple-system,sans-serif;text-decoration:none;border:1px solid #f4c68088;box-shadow:0 10px 30px rgba(0,0,0,.45)"><span aria-hidden="true">❄</span><span>Frostlight Village</span><span style="color:#8fe7cf;white-space:nowrap">Play free →</span></a>
+<!-- trust:page -->
+  <p class="crumbs"><a href="../">Bloom</a> / Changelog</p>
+  <h1>Changelog <em>Bloom and stave</em></h1>
+<style>
+.trust-why { margin: 2.2rem 0; }
+.trust-why .tw-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.trust-why .tw-grid > li { margin: 0; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; font-size: 14.5px; line-height: 1.5; }
+.trust-why h3 { margin: 0 0 8px; font-size: 16px; }
+.trust-why ul.tw-claims { margin: 0; padding-left: 18px; }
+.tw-src { font: 500 11px/1.4 var(--mono); color: var(--dim); }
+.tw-tag { font: 600 10.5px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; border: 1px solid var(--line); color: var(--dim); white-space: nowrap; }
+.tw-tag.coming { color: #ffb547; border-color: #ffb54766; }
+.tw-tag.gap { color: #ff8a7a; border-color: #ff8a7a66; }
+.verify-lead { margin: 1rem 0 1.4rem; padding: 14px 16px; border: 1px solid var(--line); border-left: 3px solid var(--teal); border-radius: 8px; background: var(--panel); font-size: 14.5px; line-height: 1.5; }
+.verify-lead h2 { margin: 0 0 6px; font-size: 16px; }
+.verify-lead ul { margin: 0; padding-left: 18px; }
+</style>
+  <p class="answer">Every change to Bloom and to the stave framework under the plugins, newest first. Generated from the release notes in <a href="https://github.com/bitdepth-audio/stave/tree/main/releases">stave/releases</a>.</p>
+  <h2 id="bloom-0.0.1">Bloom 0.0.1 (early access)</h2>
+  <p>Bloom is in early access: builds come from main and update inside the app. This file is what changed for people using it, newest first; each line names the commit that made it. The site&#x27;s changelog (bitdepth.audio/changelog/) is generated from this file and the stave release notes beside it.</p>
+  <h3>2026-12-20</h3>
+  <ul><li>The audio device opening on its own thread shows as &quot;opening&quot;, not as an error, and a device that fails or disappears says which (<a href="https://github.com/bitdepth-audio/stave/commit/47cc8edb">47cc8edb</a>).</li></ul>
+  <h3>2026-12-18</h3>
+  <ul><li>Group tracks: Track › Group Tracks (⌘G) and Ungroup Tracks (⌘⇧G), multi-select with ⇧-click and ⌘-click, groups that fold away in the arrangement and the mixer (<a href="https://github.com/bitdepth-audio/stave/commit/cea3c523">cea3c523</a>), with solo, mute, delay compensation and exports through the group (<a href="https://github.com/bitdepth-audio/stave/commit/7f6d2eea">7f6d2eea</a>), and the same over the HTTP API, bloom-mcp and the Scripts API (<a href="https://github.com/bitdepth-audio/stave/commit/437a3c98">437a3c98</a>).</li><li>A sandboxed JavaScript Scripts API and a localhost HTTP API gateway (<a href="https://github.com/bitdepth-audio/stave/commit/20991281">20991281</a>).</li><li>Plugin editors no longer starve Bloom&#x27;s own window of redraws (<a href="https://github.com/bitdepth-audio/stave/commit/ae44d941">ae44d941</a>).</li><li>Sideways scrolling and clipped panels fixed in Devices, Effects and the Mixer (<a href="https://github.com/bitdepth-audio/stave/commit/8049428e">8049428e</a>).</li></ul>
+  <h3>2026-12-16</h3>
+  <ul><li>Per-note expression: Bloom plays and records MPE and MIDI 2.0 controllers per note (<a href="https://github.com/bitdepth-audio/stave/commit/b5657b9c">b5657b9c</a>), the piano roll draws and edits each note&#x27;s pitch, timbre and pressure (<a href="https://github.com/bitdepth-audio/stave/commit/e5cff291">e5cff291</a>), and the API and bloom-mcp read and write it (<a href="https://github.com/bitdepth-audio/stave/commit/9f35d44f">9f35d44f</a>).</li><li>ARA 2 for Melodyne, plugin editors that resize, and layouts that don&#x27;t collide (<a href="https://github.com/bitdepth-audio/stave/commit/c1692c54">c1692c54</a>).</li><li>Ask the chat by voice (<a href="https://github.com/bitdepth-audio/stave/commit/e61740c5">e61740c5</a>).</li><li>A take that can&#x27;t be written (a full disk) stops at once and keeps what it recorded, instead of showing &quot;recording&quot; until Stop (<a href="https://github.com/bitdepth-audio/stave/commit/85b78038">85b78038</a>).</li><li>Loading an amp model into a Replica keeps its knobs (<a href="https://github.com/bitdepth-audio/stave/commit/0b76b3ab">0b76b3ab</a>).</li><li>Windows and Linux downloads: the Bitdepth plugins bundled, a Linux tarball and a self-contained Windows zip (<a href="https://github.com/bitdepth-audio/stave/commit/ed86059a">ed86059a</a>).</li><li>The engine and the DSP core are faster on every platform, with gates on dropouts and headroom (<a href="https://github.com/bitdepth-audio/stave/commit/e7b1fb68">e7b1fb68</a>).</li></ul>
+  <h3>2026-12-09</h3>
+  <ul><li>Bloom on Windows and Linux: audio devices, MIDI input and plugin editors (<a href="https://github.com/bitdepth-audio/stave/commit/15f6f9d2">15f6f9d2</a>).</li></ul>
+  <h3>2026-12-03</h3>
+  <ul><li>Bloom and its engine crates are on main, public under GPLv3: real-time hosting of VST3, CLAP and Audio Units, crash recovery, plugin safe mode and opt-in crash reports (<a href="https://github.com/bitdepth-audio/stave/commit/110d0d89">110d0d89</a>).</li></ul>
+  <p class="tw-src"><a href="https://github.com/bitdepth-audio/stave/blob/0fdfa51f1021084b267a4f469c40f2102983f3b5/releases/bloom-0.0.1.md">Source: releases/bloom-0.0.1.md</a></p>
+  <h2 id="v0.6.0">stave 0.6.0 (unreleased)</h2>
+  <p>New: Audio Units (FRAMEWORK.md F-AU). <code>stave::export!</code> also makes the crate an Audio Unit v2 on macOS (<code>scripts/bundle-au.sh</code>, <code>install.sh</code> and <code>validate-formats.sh au</code>; auval in CI; <code>plugin_checks!</code> runs the validation suite through each plugin&#x27;s Audio Unit). <code>Info</code> gains <code>au: Option&lt;AuCodes&gt;</code>, the Audio Unit&#x27;s manufacturer and subtype codes (<code>None</code> derives them from <code>vendor</code> and <code>id</code>); <code>stave::identity</code> reports them as <code>au</code>. <code>examples/pluck</code> is the example instrument.</p>
+  <p>New: per-note expression (MPE, MIDI 2.0, CLAP and VST3 note expressions). <code>EventKind::NoteExpression(NoteExpressionEvent { note: NoteRef, kind, value })</code> carries one note&#x27;s <code>Pitch</code> (semitones), <code>Timbre</code>, <code>Pressure</code>, <code>Volume</code>, <code>Pan</code>, <code>Vibrato</code> or <code>Expression</code>, naming its note CLAP&#x27;s way (<code>NoteRef { note_id, channel, key }</code>, −1 a wildcard). A plugin declares what it plays in <code>Plugin::NOTE_EXPRESSIONS</code> (empty by default; stave-test fails a plugin sent a kind it does not declare). <code>stave::play</code> routes it to the matching voices, released ones included; a voice opts in with <code>Voice::EXPRESSIVE</code> and reads it smoothed in <code>Voice::tick_expressive</code> (a rack that does not is unchanged, bit for bit). <code>stave::mpe</code> decodes MIDI 1.0 (MPE zones included) and MIDI 2.0 into events with note ids and encodes events back into MPE; <code>stave::ump</code> parses and writes Universal MIDI Packets. The channel <code>Expression</code> honours RPN 0 (bend range).</p>
+  <ul><li>Every format carries it: CLAP note expressions and MIDI 1.0/2.0 events (the note port adds MIDI_MPE and MIDI2 for a plugin that declares note expressions); VST3 note expression values, poly pressure and a note on&#x27;s tuning, with <code>INoteExpressionController</code> and <code>INoteExpressionPhysicalUIMapping</code>; Audio Units through <code>MusicDeviceMIDIEvent</code> (MPE) and, for a plugin that declares note expressions, MIDI 2.0 (<code>AudioUnitMIDIProtocol</code>, <code>MusicDeviceMIDIEventList</code>) and <code>SupportsMPE</code>; the standalone hears MIDI controllers and MPE. What a plugin does not declare, or MIDI with no place in the model, is counted (<code>ProcessFault::UndeclaredExpression</code>, <code>UnplayableMidi</code>).</li><li>stave-host sends each plugin its own dialect: CLAP note expressions, VST3 note expression values for the types its controller declares, MIDI 2.0 to an Audio Unit that asks for it, and MPE through the encoder once <code>Processor::set_mpe</code> asks; what cannot be carried is counted (<code>uncarried_note_expression</code>). <code>stave bench --voices N [--expression]</code> measures per-voice cost.</li></ul>
+  <p>Migrating a plugin</p>
+  <ul><li>An <code>Info</code> written without <code>..Info::EFFECT</code> (or <code>..Info::INSTRUMENT</code>) → add <code>au: None,</code> (or pin the codes: <code>au: Some(AuCodes::new(*b&quot;Exmp&quot;, *b&quot;tilt&quot;))</code>)</li><li><code>EventKind</code> is <code>#[non_exhaustive]</code>: <code>let EventKind::Note(n) = e.kind;</code> → <code>let EventKind::Note(n) = e.kind else { continue };</code> (and a <code>_</code> arm in a <code>match</code>)</li><li>A <code>NoteEvent { .. }</code> written field by field → add <code>tuning: 0.0,</code> (or build it with <code>NoteEvent::on(key, velocity)</code> and <code>.with_id</code>, <code>.with_channel</code>, <code>.with_tuning</code>)</li><li><code>VoiceEvent::On</code>, <code>Off</code> and <code>Choke</code> gain <code>channel</code>: a pattern naming every field → add <code>..</code></li></ul>
+  <p class="tw-src"><a href="https://github.com/bitdepth-audio/stave/blob/e87952cc152d7c871d40378ebbd3a5fda0866be4/releases/v0.6.0.md">Source: releases/v0.6.0.md</a></p>
+  <h2 id="v0.5.0">stave 0.5.0 <span class="tw-src">2026-11-14</span></h2>
+  <p>Breaking: units are types in stave-dsp (DSP.md U4/U5). Every setter and constructor that took a frequency, level or time as a bare <code>f32</code> takes <code>Hz</code>, <code>Db</code> or <code>Seconds</code>; <code>FilterSpec</code> holds them. The newtypes are <code>#[repr(transparent)]</code>, so the typed code compiles to the same instructions. The prelude now carries the units (<code>Hz</code>, <code>Db</code>, <code>Gain</code>, <code>Seconds</code>, <code>Ratio</code>, <code>hz</code>, <code>khz</code>, <code>db</code>, <code>ms</code>, <code>seconds</code>).</p>
+  <p>Migrating a plugin (one line per pattern, before → after)</p>
+  <ul><li><code>FilterSpec::Peak { hz: 1_000.0, db: 6.0, q }</code> → <code>FilterSpec::Peak { frequency: hz(1_000.0), gain: db(6.0), q }</code> (every variant: <code>hz</code> is <code>frequency: Hz</code>, <code>db</code> is <code>gain: Db</code>)</li><li><code>x.set_hz(f)</code> → <code>x.set_frequency(hz(f))</code> (<code>Lfo</code>, <code>Osc</code>, <code>Wavetable</code>, <code>OnePole</code>, <code>DcBlocker</code>, <code>Allpass1</code>, <code>LinkwitzRiley4</code>, <code>Coupler</code>); <code>Crossover3::set_hz(lo, hi)</code> → <code>set_corners(hz(lo), hz(hi))</code></li><li><code>OnePole::lowpass(800.0)</code>, <code>Svf::new(1_000.0, q)</code>, <code>Lfo::new(0.5)</code> → <code>OnePole::lowpass(hz(800.0))</code>, <code>Svf::new(hz(1_000.0), q)</code>, <code>Lfo::new(hz(0.5))</code>; <code>svf.set(f, q)</code> → <code>svf.set(hz(f), q)</code>; <code>one_pole.hz()</code> → <code>one_pole.frequency()</code> (a <code>Hz</code>)</li><li><code>c.set_attack_ms(10.0)</code> / <code>set_release_ms</code> / <code>set_lookahead_ms</code> / <code>set_time_ms</code> → <code>c.set_attack(ms(10.0))</code> / <code>set_release</code> / <code>set_lookahead</code> / <code>set_time</code></li><li><code>Peak::new(1.0, 50.0)</code>, <code>Rms::new(10.0)</code>, <code>Lag::new(5.0, 50.0)</code>, <code>RandomWalk::new(140.0, 30.0, seed)</code> → the same with <code>ms(..)</code> per time</li><li><code>c.set_makeup_db(3.0)</code>, <code>l.set_ceiling_db(-1.0)</code>, <code>Limiter::new(peaks, -1.0)</code> → <code>c.set_makeup(db(3.0))</code>, <code>l.set_ceiling(db(-1.0))</code>, <code>Limiter::new(peaks, db(-1.0))</code>; <code>c.reduction_db()</code> → <code>c.reduction().get()</code></li><li><code>GainComputer::gain_db(l)</code> / <code>output_db(l)</code> / <code>feedback_gain_db(o)</code> → <code>gain(db(l))</code> / <code>output(db(l))</code> / <code>feedback_gain(db(o))</code> (each a <code>Db</code>)</li><li><code>Sidechain::new(Some(80.0), None)</code> → <code>Sidechain::new(Some(hz(80.0)), None)</code></li><li><code>Dattorro::new(100.0)</code>, <code>set_t60_s(2.0)</code>, <code>set_predelay_ms(20.0)</code>, <code>set_damping_hz(8_000.0)</code>, <code>set_bandwidth_hz(16_000.0)</code> → <code>Dattorro::new(ms(100.0))</code>, <code>set_t60(seconds(2.0))</code>, <code>set_predelay(ms(20.0))</code>, <code>set_damping(hz(8_000.0))</code>, <code>set_bandwidth(hz(16_000.0))</code></li><li><code>Schroeder::set_t60_s(t)</code> → <code>set_t60(seconds(t))</code>; <code>Fdn::set_t60_s(t)</code> and <code>VelvetNoise::set_t60_s(t)</code> → <code>set_decay(seconds(t))</code> (their <code>set_t60(T60)</code> profile setters are unchanged); <code>Fdn::set_modulation_ms(d)</code> → <code>set_modulation(ms(d))</code></li><li><code>DelayLine</code>-backed stages: <code>Delay::new(20.0, 10.0)</code> / <code>set_ms(ms)</code> → <code>Delay::new(ms(20.0), ms(10.0))</code> / <code>set_delay(ms(ms))</code>; <code>Comb::new(max, delay, fb)</code> / <code>DelayAllpass::new</code> / <code>set_delay_ms</code> → <code>ms(..)</code> for both times / <code>set_delay</code></li><li><code>EnvelopeFollower::set_attack_ms</code> / <code>set_release_ms</code> / <code>set_slow_release_ms(Some(t))</code> → <code>set_attack(ms(..))</code> / <code>set_release(ms(..))</code> / <code>set_slow_release(Some(ms(t)))</code> (<code>EnvelopeTimes</code> keeps its <code>*_ms</code> fields)</li><li><code>PushPull::set_drive_db(d)</code> / <code>set_feedback_db(d)</code> → <code>set_drive(db(d))</code> / <code>set_feedback(db(d))</code>; <code>small_signal_gain_db()</code> / <code>ceiling_db()</code> / <code>gain_reduction_db()</code> → <code>small_signal_gain()</code> / <code>ceiling()</code> / <code>gain_reduction()</code> (each a <code>Db</code>)</li><li><code>SmoothSat::set_hf_smoothing(6.0)</code> → <code>set_hf_smoothing(db(6.0))</code>; <code>mod_lfo_hz(f, sync, bpm)</code> → <code>mod_lfo_rate(hz(f), sync, bpm)</code> (a <code>Hz</code>); <code>rise(age, 10.0, sr)</code> → <code>rise(age, ms(10.0), sr)</code>; <code>note_on(f, v)</code> / <code>key_position(f)</code> → <code>hz(f)</code></li><li><code>tau_coeff(0.010, sr)</code> → <code>tau_coeff(ms(10.0), sr)</code>; <code>Tail::from_time_constant(t, sr)</code> → <code>Tail::from_time_constant(seconds(t), sr)</code></li><li>Converters and circuits: <code>Machine::with_rate(32_000.0)</code> → <code>with_rate(SampleRate::new(32_000.0))</code>; <code>Chip::delay_s(clock)</code> → <code>delay(clock)</code> (a <code>Seconds</code>); <code>clock_for(t)</code> → <code>clock_for(seconds(t))</code>; <code>Variable::with_ramp(0.01)</code> → <code>with_ramp(ms(10.0))</code>; <code>Tracking::draw(1.0, 40.0, seed)</code> → <code>Tracking::draw(db(1.0), db(40.0), seed)</code></li><li>A param into a setter: <code>filter.set_frequency(hz(p.cutoff.value()))</code> → <code>filter.set_frequency(p.cutoff.value_as())</code>, and per frame <code>ramp.next()</code> → <code>ramp.next_as::&lt;Hz&gt;()</code> (<code>Unit::Hz</code> yields <code>Hz</code>, <code>Unit::Db</code> yields <code>Db</code> or <code>Gain</code>, <code>Unit::Ms</code> yields <code>Seconds</code>, <code>Unit::Ratio</code> yields <code>Ratio</code>; debug builds check the unit)</li><li>A name ending <code>_hz</code>, <code>_db</code>, <code>_ms</code> or <code>_s</code> in stave-dsp&#x27;s public API now fails <code>scripts/check-vocabulary.sh</code> (the justified exceptions, f64 analysis queries among them, are listed in it with their reasons).</li></ul>
+  <p>New since 0.4 (DSP.md ledger, 85 of 107 items; each cites its PR):</p>
+  <ul><li>Circuits: nonlinear junction charge in DK (R11); device presets refitted to their datasheets, Reefman pentode law, asymmetric op-amp slew (E11); LM741/NJM2904 macromodels; classic decks — CE-2 filters, Phase 90 (incl. swept LFO), DS-1, Klon, MXR Distortion+, Moog 904-A; cathode-bias and grid-blocking tube stages; KiCad netlist import (G1).</li><li>Accuracy at the plugin&#x27;s rate: per-circuit shipping oversampling defaults chosen by audibility (R12); the reference script&#x27;s <code>.options</code> and junction gmin fixed, so operating points match ngspice to µV.</li><li>Speed: sparse, block-split DK Newton solve and a faster tape solver (P7) — every shipping default is real-time at 48 kHz; portable SIMD lanes for the oversampler, FFT, convolution, FIR and WaveNet (P4); per-stage cost taps (P5).</li><li>Effects and primitives: linear-phase and dynamic EQ (S5); phase vocoder, PSOLA, granulator (S6); per-band reverb T60, Kronecker FDN, velvet noise, threaded convolution with click-free IR swaps (S3b/F3b); N-band crossover and multiband frame (D4); formant filters and resonators (S7).</li><li>Physical and hardware: vactrol + opto compressor (E7); Chowdhury tape with transport drift, splices and dropouts (E8/H5); loudspeaker driver from Thiele–Small with large-signal curves, captured-IR cabinet with mic placement, close mic, room (E9/H7); EMT 140 plate and Leslie 122H (H3/H4); pot tapers, switches, vintage converters and fixed-point delay, circuit noise and drift (H6/H8/H9); waveguide strings and tubes, membranes and bars (H10).</li><li>Learned: NAM slimmable containers, recurrent models at any rate (M7); Wiener–Hammerstein block models and the <code>stave-fit</code> capture workflow (M3/M4); Volterra/ESS kernel analysis (M6).</li><li>Measurement: the characterisation matrix (R17), fingerprints (R18), perceptual metrics NMR/ANMR/ERB/Rnonlin (R19), audibility budgets by null NMR (R16), a library-wide sample-rate sweep and solver fuzzing (R6/R7), program-material corpus roles (R22), Audio Unit hosting and black-box characterisation of any plugin (R26), design sweeps, Monte Carlo tolerances, component fitting and null tests (G2–G5).</li><li>Plugins: <code>Plugin::CPU_BUDGET</code> and a release perf check that fails over budget at the worst knob settings (P6); <code>plugin_checks!</code> now compiles under <code>--release</code>.</li><li>Fixes: VST3/CLAP drop (not fail) a block that races a state save; ModLfo&#x27;s walk interval; interpolated GRU/LSTM state bounds; rate-independent plate/membrane/bar gain and comb damping; subnormal outputs flushed.</li></ul>
+  <p class="tw-src"><a href="https://github.com/bitdepth-audio/stave/blob/930b211600f4be220dfcc52db1124fe94914b568/releases/v0.5.0.md">Source: releases/v0.5.0.md</a></p>
+  <h2 id="v0.4.0">stave 0.4.0 <span class="tw-src">2026-11-12</span></h2>
+  <p>Breaking: <code>NoParams</code> is now <code>Copy</code> and a public struct gained a field.</p>
+  <ul><li>Docs: a documentation site built from the code at bitdepth-audio.github.io/stave, replacing docs/. Its articles are doctests and its reference pages are generated.</li><li>Fix: CLAP honours a breakpoint&#x27;s pause like VST3 (one shared mute).</li><li>Fix: <code>NoParams</code> has <code>Default</code>, so a plugin with no params compiles.</li><li>Fix: <code>PluginHarness::prepare</code> resets as the wrappers do.</li><li>Faster checks: validation mounts as one test per check, and the per-parameter checks run in four parts.</li><li>CI: every framework change also builds and lints the plugins; a CLAP event fuzz target.</li></ul>
+  <p class="tw-src"><a href="https://github.com/bitdepth-audio/stave/blob/c1ebee6498ff93325de6509d0f79d4ad942a525f/releases/v0.4.0.md">Source: releases/v0.4.0.md</a></p>
+  <h2 id="v0.3.0">stave 0.3.0 <span class="tw-src">2026-11-12</span></h2>
+  <p>The overhaul: one author API, verified wrappers, Linux and Windows, and a five-minute CI. Breaking: plugins written against 0.2 need migrating (see the getting-started guide).</p>
+  <p>Author API</p>
+  <ul><li>The umbrella <code>stave</code> crate: one <code>Plugin</code> trait, <code>stave::export!</code> for VST3 and CLAP with stable class IDs, and a prelude that is all most plugins import.</li><li>Params by <code>ParamId</code> with natural-typed <code>value()</code>, <code>Smoother</code> and <code>Steps</code>, <code>Normalized</code> at the controller boundary, and a lifecycle state in which only a prepared plugin is processed.</li><li>Telemetry through <code>Plugin::new</code>, typed taps via <code>#[derive(Taps)]</code>.</li><li>Faces: named parts, grouped themes, text measured during layout, clipping and radial gradients, and new parts (clipped display, gain-reduction meter, route row, bipolar trace and lamp).</li></ul>
+  <p>Platforms</p>
+  <ul><li>Linux and Windows: build, test, validators, and native faces (Win32 and X11) in CLAP and VST3, with portable text from embedded IBM Plex.</li><li>The CLAP GUI extension and a note port for instruments.</li></ul>
+  <p>Safety and verification</p>
+  <ul><li>Every unsafe block states its invariant; a typed Objective-C core; panics never cross into the host.</li><li>Kani proofs, a seeded simulated host, protocol models checked against real traces, loom on the shipping types, fuzzing and sanitizers. They found and fixed real bugs (a dropped gesture end, NaN normalization, null output channels and more).</li></ul>
+  <p>Testing</p>
+  <ul><li><code>PluginHarness</code>, <code>plugin_checks!</code> (validation, no allocation, sample rates 8 kHz to 768 kHz, reset, automation, state, determinism) and <code>FaceDriver</code> for clicks, drags and overlays at named parts or exact coordinates, plus golden images.</li></ul>
+  <p>Fixes</p>
+  <ul><li>f64 biquads at 768 kHz; value text round-trips; CLAP state rescan.</li></ul>
+  <p class="tw-src"><a href="https://github.com/bitdepth-audio/stave/blob/4b8dfc800fbcb77da06031712bc493a8440eb476/releases/v0.3.0.md">Source: releases/v0.3.0.md</a></p>
+  <h2 id="v0.2.2">stave 0.2.2 <span class="tw-src">2026-11-11</span></h2>
+  <ul><li>Fix: biquad coefficients and state are f64, so low corners stay stable up to 768 kHz. At very high rates the f32 pole landed on the unit circle and DC blockers produced NaN.</li><li>Fix: parameter value text round-trips across unit switches (ms/s, Hz/kHz) and at the dB floor.</li></ul>
+  <p class="tw-src"><a href="https://github.com/bitdepth-audio/stave/blob/4b8dfc800fbcb77da06031712bc493a8440eb476/releases/v0.2.2.md">Source: releases/v0.2.2.md</a></p>
+  <h2 id="v0.2.1">stave 0.2.1 <span class="tw-src">2026-11-11</span></h2>
+  <ul><li>Fix: after a CLAP state load the plugin asks the host to rescan parameter values, so hosts show restored values.</li></ul>
+  <p class="tw-src"><a href="https://github.com/bitdepth-audio/stave/blob/4b8dfc800fbcb77da06031712bc493a8440eb476/releases/v0.2.1.md">Source: releases/v0.2.1.md</a></p>
+  <h2 id="v0.2.0">stave 0.2.0 <span class="tw-src">2026-11-11</span></h2>
+  <p>stave-face: a design system for lit, composable instrument faces, replacing the old UI layer.</p>
+  <ul><li>A face is a theme plus a tree of parts: knobs, toggles, footswitches, lamps, selectors, steppers, presets, pages, meters, traces, pads and screens.</li><li>Hardware forms: pedals, rack units, amp heads and speaker cabinets.</li><li>Live grab targets, pages, display binds, momentary switches and lamp colours.</li><li>A live storybook that any tool can drive.</li><li>scripts/release.sh versions, gates, commits, tags and pushes a release.</li></ul>
+  <p class="tw-src"><a href="https://github.com/bitdepth-audio/stave/blob/4b8dfc800fbcb77da06031712bc493a8440eb476/releases/v0.2.0.md">Source: releases/v0.2.0.md</a></p>
+  <h2 id="v0.1.0">stave 0.1.0 <span class="tw-src">2026-11-11</span></h2>
+  <p>The first public release: a from-scratch Rust audio plugin framework, MIT-licensed, at github.com/bitdepth-audio/stave.</p>
+  <ul><li>VST3 and CLAP from hand-written ABIs, with no C or C++ SDK.</li><li>The DSP library, the parameter model, telemetry, the host and measurement tools, and a native macOS editor.</li><li>The plugins and the website moved to their own repositories (stave-plugins, bitdepth-audio.github.io).</li></ul>
+  <p class="tw-src"><a href="https://github.com/bitdepth-audio/stave/blob/c1ebee6498ff93325de6509d0f79d4ad942a525f/releases/v0.1.0.md">Source: releases/v0.1.0.md</a></p>
+<!-- trust:page-end -->
+  <section class="buy" aria-label="Get Bitdepth Studio Software">
+    <p><strong>One-time licenses. Zero subscriptions, zero iLok.</strong> Get <strong>Bloom DAW + All 31 Plugins</strong> for <strong>$19</strong> (Early Access Founder Tier, regularly $79), <strong>Complete Studio</strong> with Halflife for <strong>$39</strong> (regularly $149), curated studio racks for <strong>$29</strong>, or individual VST3/CLAP plugins from <strong>$14.99</strong>.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <a class="btn" href="/go/bloom/checkout/">Bloom + 31 Plugins · $19</a>
+      <a class="ghost" style="margin-left:0" href="/go/complete-studio/checkout/">Complete Studio · $39</a>
+      <a class="ghost" style="margin-left:0" href="/go/collections/bundles/">Bundles · $29</a>
+      <a class="ghost" style="margin-left:0" href="/go/halflife/">Halflife · $9.99</a>
+    </div>
+    <div class="trust-strip"><span>Apple Silicon macOS + Win &amp; Linux</span><span>VST3 &amp; CLAP</span><span>No iLok / Zero DRM</span><span>All Updates Through v1</span></div>
+  </section>
+</main>
+<footer class="sitefoot">
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <a class="brand" href="../"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#0e1320" stroke="#222b3e"/><path d="M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2" fill="none" stroke="#37e3cf" stroke-width="1.8"/></svg> BITDEPTH AUDIO</a>
+      <p>Independent audio software. Bloom DAW, Halflife, and 31 studio plugins — built for modern hardware with no subscriptions and no iLok.</p>
+    </div>
+    <div class="foot-col">
+      <h3>Products &amp; Pricing</h3>
+      <ul>
+        <li><a href="/go/complete-studio/">Complete Studio ($39)</a></li>
+        <li><a href="/go/bloom/">Bloom + 31 Plugins ($19)</a></li>
+        <li><a href="/go/collections/bundles/">Studio Bundles ($29)</a></li>
+        <li><a href="/go/collections/plugins/">Standalone Plugins ($14.99+)</a></li>
+        <li><a href="../halflife/">Halflife ($9.99)</a></li>
+        <li><a href="../bloom/">Bloom DAW</a></li>
+        <li><a href="../bloom/try/">Try Bloom Live ($0)</a></li>
+        <li><a href="../plugins/">All 31 Plugins</a></li>
+        <li><a href="../samples/">Free 24-bit WAVs</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h3>Learn &amp; DSP</h3>
+      <ul>
+        <li><a href="../blog/">DSP &amp; Producer Blog</a></li>
+        <li><a href="../learn/">Learn Bloom</a></li>
+        <li><a href="../features/">Features</a></li>
+        <li><a href="../nam/">Neural Amp Modeler</a></li>
+        <li><a href="../capture/">Hardware Capture</a></li>
+        <li><a href="../how-it-works/">How It Works</a></li>
+        <li><a href="../mcp/">Claude &amp; MCP</a></li>
+        <li><a href="../faq/">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h3>Company</h3>
+      <ul>
+        <li><a href="/go/shop/">Bitdepth Storefront</a></li>
+        <li><a href="../dashboard/">Downloads &amp; Account</a></li>
+        <li><a href="../support/">Support &amp; Specs</a></li>
+        <li><a href="../privacy/">Privacy Policy</a></li>
+        <li><a href="../terms/">Terms &amp; License</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h3>Community</h3>
+      <ul>
+        <li><a href="https://www.youtube.com/@bitdepth_audio?sub_confirmation=1">YouTube</a></li>
+        <li><a href="https://www.tiktok.com/@bitdepth.audio">TikTok</a></li>
+        <li><a href="https://www.instagram.com/bitdepthaudio/">Instagram</a></li>
+        <li><a href="https://discord.com/invite/Pzs5bxfKk">Discord</a></li>
+        <li><a href="https://www.reddit.com/r/bitdepth_audio/">Reddit</a></li>
+        <li><a href="https://github.com/bitdepth-audio/stave-plugins">GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-base">
+    <span>© 2026 Bitdepth Audio. All rights reserved.</span>
+    <span>macOS 11+ (Apple Silicon) · Windows · Linux · VST3 · CLAP · NAM</span>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "984f8078410a4974a9859e4779ce409d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {pointAt} from './game.js';
+import {pointAt,mergeProgress} from './game.js';
 const phone = {w: 390, h: 844}, m = {top: 150, side: 44, bottom: 130};
 test('the first-move pointer sits over a target that is on screen', () => {
  assert.deepEqual(pointAt({...phone, x: 120, y: 500, d: 6}, m), {on: true, x: 120, y: 500, angle: Math.PI / 2});
@@ -22,4 +22,20 @@ test('a target behind the camera points down, back toward the player', () => {
  const p = pointAt({...phone, x: 195, y: 300, d: -3}, m);
  assert.equal(p.on, false);
  assert.ok(p.angle > 0 && p.angle < Math.PI);
+});
+test('progress saved from two tabs never goes backwards', () => {
+ const stored = {id: 'first', name: 'A', xp: 120, gifts: 4, goldRuns: 1, ach: ['gift1'], bestLap: 18.5, streak: 6, trail: 'Mint'};
+ const mine = {id: 'second', name: 'B', xp: 90, gifts: 7, goldRuns: 4, ach: ['race1'], bestLap: 21, streak: 0, trail: 'Gold'};
+ const m = mergeProgress(stored, mine);
+ assert.equal(m.id, 'first');
+ assert.equal(m.name, 'B');
+ assert.equal(m.xp, 120);
+ assert.equal(m.gifts, 7);
+ assert.equal(m.goldRuns, 5);
+ assert.deepEqual(m.ach, ['gift1', 'race1']);
+ assert.equal(m.bestLap, 18.5);
+ assert.equal(m.streak, 0, 'a broken streak is the newest write');
+ assert.equal(mergeProgress(stored, {...mine, bestLap: 17}).bestLap, 17);
+ assert.equal(mergeProgress({}, {bestLap: 0}).bestLap, 0);
+ assert.deepEqual(mergeProgress(undefined, mine), mine);
 });

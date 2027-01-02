@@ -42,7 +42,7 @@ feat_body = f"""  <p class="answer">Bloom is what the future of the DAW must loo
   <h2>Can an AI assistant make music in Bloom?</h2>
   <p>Yes. Bloom has a local HTTP API, a headless mode, offline rendering, and an MCP server with 44 tools, so Claude or any MCP client can build, arrange, mix and render tracks. <a href="../mcp/">Using Bloom with Claude</a>.</p>
   <h2>Is Bloom open source?</h2>
-  <p>The Stave framework (github.com/bitdepth-audio/stave) and Bitdepth plugins (github.com/bitdepth-audio/stave-plugins) are public on GitHub under MIT. Bloom DAW is being prepared for GPLv3 release.</p>"""
+  <p>The Stave framework (github.com/bitdepth-audio/stave) and Bitdepth plugins (github.com/bitdepth-audio/stave-plugins) are public on GitHub under MIT. Bloom DAW is open source under GPLv3 (github.com/bitdepth-audio/stave, tools/bitdepth-daw).</p>"""
 write("features", page(
     slug="features", crumb="Features",
     title="Bloom features: the future of the DAW (VST3, CLAP, NAM)",
@@ -245,13 +245,17 @@ faq = [
     ("How low is the latency?",
      "Bloom was benchmarked at a 32-sample buffer recording 100 tracks while playing 100 more, with no dropouts."),
     ("Can I export stems?",
-     "Yes. Bloom exports a mixdown and stems with LUFS loudness, and can bounce and freeze tracks."),
+     "Yes. Bloom exports a mixdown and stems as 24-bit or 32-bit float WAV. Stems share a start and length and are pre-master; the Master option affects only the mixdown. A JSON sidecar records tempo, meter, format, frames and routing."),
+    ("Can I export MIDI?",
+     "Yes. Export MIDI writes a type-1 Standard MIDI File with every MIDI track, the tempo, time signature and clip controller events. Per-note tuning and expression are omitted and reported."),
+    ("Can I move a Bloom project to another machine?",
+     "Yes. File → Collect and Save As… copies the project's referenced audio, Replica NAM models and impulse responses into a portable project folder. Any missing external files are listed."),
     ("Can Claude make music in Bloom?",
      f"Yes. Bloom ships an MCP server, bloom-mcp, with 44 tools. Connect it with: {MCP_CMD}"),
     ("Does Bloom have an API?",
      "Yes. A local HTTP API, a headless mode and offline rendering."),
     ("Is Bloom open source?",
-     "The Stave framework (github.com/bitdepth-audio/stave) and Bitdepth plugins (github.com/bitdepth-audio/stave-plugins) are public on GitHub under MIT. Bloom DAW is being prepared for GPLv3 release."),
+     "The Stave framework (github.com/bitdepth-audio/stave) and Bitdepth plugins (github.com/bitdepth-audio/stave-plugins) are public on GitHub under MIT. Bloom DAW is open source under GPLv3 (github.com/bitdepth-audio/stave, tools/bitdepth-daw)."),
     ("Does Bloom have ads, upsells or AI slop?",
      "No. There are no ads and no bullshit. AI in Bloom is there only where you want it: assistants that can tune, set up channels and help you create, never generated filler."),
     ("Can I earn money recommending Bloom?",
