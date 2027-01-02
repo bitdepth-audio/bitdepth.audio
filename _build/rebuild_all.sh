@@ -24,6 +24,9 @@ python3 "$ROOT/_build/sync_site_catalog.py"
 echo "==> Writing /trust/, /changelog/, /roadmap/ and the trust blocks from site_facts.json..."
 python3 "$ROOT/_build/trust_pages.py"
 
+echo "==> Writing /compatibility/ and its links from compat.json..."
+python3 "$ROOT/_build/compat_pages.py"
+
 echo "==> Building /blog/ articles, RSS feed & sitemap.xml..."
 python3 "$ROOT/_build/blog_pages.py"
 
