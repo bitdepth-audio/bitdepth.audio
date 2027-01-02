@@ -228,7 +228,10 @@ async function measure(browser, name, {seconds, hot, quality, ride, deterministi
 
  const ms = deterministic ? 1000 : seconds * 1000, fps = {}, frame = {};
  const area = async key => {
-  if (!deterministic) await page.waitForTimeout(1000);
+  // Settle first in both modes. With the render worker the GL count moves when a frame comes back, so frames
+  // sent before the move (up to two full village frames as the festival opens) would land in this area's window;
+  // on a slow, throttled machine with few page frames a second that alone pushed mobile festival to 62 calls.
+  await page.waitForTimeout(1000);
   const a = deterministic ? null : await metrics(), ca = deterministic ? null : await browserCpu();
   const f = await page.evaluate(ms => window.__perf.frames(ms), ms);
   const b = deterministic ? null : await metrics(), cb = deterministic ? null : await browserCpu(), per = k => (b[k] - a[k]) * 1000 / f.frames;
