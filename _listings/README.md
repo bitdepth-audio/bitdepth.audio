@@ -17,7 +17,7 @@ table first, then the files that quote it.
 | Complete Studio | Bloom + Halflife + 31 plugins + 4 upcoming v1 plugins, $39 (reg. $149) | /llms-full.txt |
 | Halflife | macOS app, 1×–100× paulstretch + 7 tape decay switches, 24-bit WAV, $9.99 (reg. $19.99) | /halflife/ |
 | Plugins | 31 VST3 + CLAP on macOS, 26 on early Windows/Linux; $14.99/$19.99 each; 5 racks $29 | /llms-full.txt |
-| Platforms | macOS 11+ Apple Silicon (notarized DMG); early Windows x86_64 and Linux x86_64 | /faq/ |
+| Platforms | macOS 11+ Apple Silicon (DMG); early Windows x86_64 and Linux x86_64 (Windows not code-signed: SmartScreen warns) | /faq/, /trust/ |
 | Formats | Bloom hosts VST3 + CLAP (editors docked), MPE/MIDI 2.0, NAM (.nam) + IRs. No AU yet | /faq/ |
 | Latency | "benchmarked at a 32-sample buffer recording 100 tracks while playing 100 more, with no dropouts" | /faq/ |
 | MCP | bloom-mcp, 44 tools, local; `claude mcp add bloom -- /Applications/Bloom.app/Contents/MacOS/bloom-mcp` | /mcp/ |
@@ -27,7 +27,8 @@ table first, then the files that quote it.
 | No | subscriptions, iLok, ads | /bloom/ |
 
 Never say: Bloom is open source; AU/Logic plugin support; Intel Mac support;
-"signed" for the Windows/Linux builds.
+"signed" for the Windows/Linux builds; "notarized" for any download until
+/trust/ shows the signing audit passing (roadmap buyer-trust-2).
 
 ## Assets
 
